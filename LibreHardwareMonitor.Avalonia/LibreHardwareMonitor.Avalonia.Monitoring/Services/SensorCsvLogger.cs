@@ -26,6 +26,11 @@ public sealed class SensorCsvLogger : IDisposable
     }
 
     /// <summary>
+    /// Gets the folder for the log files.
+    /// </summary>
+    public string Folder => _directory;
+
+    /// <summary>
     /// Gets the file that is currently written, or null before the first reading.
     /// </summary>
     public string CurrentFile { get; private set; }

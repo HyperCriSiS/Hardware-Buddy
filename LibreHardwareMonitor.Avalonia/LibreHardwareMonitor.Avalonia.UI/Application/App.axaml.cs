@@ -29,11 +29,6 @@ public sealed partial class App : AvaloniaApplication
     private SensorMonitor _monitor;
     private SensorWebServer _webServer;
     private SensorCsvLogger _logger;
-
-    /// <summary>
-    /// Gets the folder for the CSV logs of the pinned sensors.
-    /// </summary>
-    public static string LogDirectory { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Logs");
     private GadgetWindow _gadget;
     private TrayIcon _trayIcon;
     private volatile SensorTreeSnapshot _lastSnapshot;
@@ -121,16 +116,18 @@ public sealed partial class App : AvaloniaApplication
     /// <param name="time">The time of the reading.</param>
     private void WriteLog(MainWindowViewModel viewModel, DateTime time)
     {
-        if (!viewModel.IsLoggingEnabled)
+        // A new folder starts a new file there with the next reading.
+        if (!viewModel.IsLoggingEnabled || _logger?.Folder !=viewModel.CurrentLogDirectory)
         {
             _logger?.Dispose();
             _logger = null;
-            return;
+            if (!viewModel.IsLoggingEnabled)
+                return;
         }
 
         try
         {
-            _logger ??= new SensorCsvLogger(LogDirectory);
+            _logger ??= new SensorCsvLogger(viewModel.CurrentLogDirectory);
             _logger.Write(time, viewModel.GetPinnedReadings());
         }
         catch (IOException)

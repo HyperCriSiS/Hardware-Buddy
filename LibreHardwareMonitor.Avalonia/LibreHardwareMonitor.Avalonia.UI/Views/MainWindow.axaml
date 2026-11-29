@@ -80,10 +80,23 @@
                                       IsChecked="{Binding IsGadgetVisible}"/>
                             <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
                                       IsChecked="{Binding IsLoggingEnabled}"/>
-                            <Button Margin="24,0,0,0"
-                                    Content="{x:Static language:Resources.LoggingOpenFolder}"
-                                    IsEnabled="{Binding IsLoggingEnabled}"
-                                    Click="OnOpenLogFolderClick"/>
+                            <WrapPanel Margin="24,0,0,0">
+                                <Button Margin="0,0,8,4"
+                                        Content="{x:Static language:Resources.LoggingOpenFolder}"
+                                        IsEnabled="{Binding IsLoggingEnabled}"
+                                        Click="OnOpenLogFolderClick"/>
+                                <Button Margin="0,0,8,4"
+                                        Content="{x:Static language:Resources.LoggingChooseFolder}"
+                                        Click="OnChooseLogFolderClick"/>
+                                <Button Margin="0,0,0,4"
+                                        Content="{x:Static language:Resources.LoggingDefaultFolder}"
+                                        IsVisible="{Binding HasCustomLogDirectory}"
+                                        Click="OnDefaultLogFolderClick"/>
+                            </WrapPanel>
+                            <SelectableTextBlock Margin="24,0,0,0"
+                                                 Opacity="0.7"
+                                                 TextWrapping="Wrap"
+                                                 Text="{Binding CurrentLogDirectory}"/>
                             <CheckBox Content="{x:Static language:Resources.WebServerEnabled}"
                                       IsChecked="{Binding IsWebServerEnabled}"/>
                             <CheckBox Margin="24,0,0,0"
