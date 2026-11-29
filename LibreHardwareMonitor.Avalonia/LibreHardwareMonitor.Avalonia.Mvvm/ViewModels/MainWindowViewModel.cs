@@ -31,6 +31,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _selectedHistoryRange = string.Empty;
     private bool _isWebServerEnabled;
     private bool _isLoggingEnabled;
+    private string _logDirectory;
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
     private bool _isMinimizeToTray;
@@ -141,6 +142,7 @@ public sealed class MainWindowViewModel : ObservableObject
         IsWebServerLocalOnly = settings.IsWebServerLocalOnly;
         IsWebServerEnabled = settings.IsWebServerEnabled;
         IsLoggingEnabled = settings.IsLoggingEnabled;
+        LogDirectory = settings.LogDirectory;
         GadgetPosition = settings.GadgetPosition is [int x, int y] ? (x, y) : null;
         IsGadgetVisible = settings.IsGadgetVisible;
         UseFahrenheit = settings.UseFahrenheit;
@@ -174,6 +176,7 @@ public sealed class MainWindowViewModel : ObservableObject
             DetailsWidth = DetailsWidth,
             IsWebServerEnabled = IsWebServerEnabled,
             IsLoggingEnabled = IsLoggingEnabled,
+            LogDirectory = LogDirectory,
             IsGadgetVisible = IsGadgetVisible,
             GadgetPosition = GadgetPosition is { } position ? [position.X, position.Y] : null,
             UseFahrenheit = UseFahrenheit,
@@ -734,6 +737,38 @@ public sealed class MainWindowViewModel : ObservableObject
             }
         }
     }
+
+    /// <summary>
+    /// Gets the folder for the CSV files when none is chosen.
+    /// </summary>
+    public static string DefaultLogDirectory { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Logs");
+
+    /// <summary>
+    /// Gets or sets the chosen folder for the CSV files, or null for <see cref="DefaultLogDirectory" />.
+    /// </summary>
+    public string LogDirectory
+    {
+        get { return _logDirectory; }
+        set
+        {
+            if (SetProperty(ref _logDirectory, string.IsNullOrWhiteSpace(value) ? null : value))
+            {
+                OnPropertyChanged(nameof(CurrentLogDirectory));
+                OnPropertyChanged(nameof(HasCustomLogDirectory));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the folder the CSV files are written to.
+    /// </summary>
+    public string CurrentLogDirectory => _logDirectory ?? DefaultLogDirectory;
+
+    /// <summary>
+    /// Gets whether a folder other than the default is chosen.
+    /// </summary>
+    public bool HasCustomLogDirectory => _logDirectory != null;
 
     /// <summary>
     /// Gets the latest readings of the pinned sensors in dashboard order, for the CSV log.

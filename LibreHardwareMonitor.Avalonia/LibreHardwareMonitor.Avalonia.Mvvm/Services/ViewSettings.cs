@@ -93,6 +93,11 @@ public sealed class ViewSettings
     public bool IsLoggingEnabled { get; set; }
 
     /// <summary>
+    /// Gets or sets the folder for the CSV files, or null for the default folder.
+    /// </summary>
+    public string LogDirectory { get; set; }
+
+    /// <summary>
     /// Gets or sets whether the web server with data.json runs.
     /// </summary>
     public bool IsWebServerEnabled { get; set; }

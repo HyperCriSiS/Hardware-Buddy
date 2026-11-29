@@ -163,6 +163,12 @@
   <data name="LoggingOpenFolder" xml:space="preserve">
     <value>Protokollordner öffnen</value>
   </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Protokollordner wählen</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Standardordner verwenden</value>
+  </data>
   <data name="StatusSearching" xml:space="preserve">
     <value>Sensoren werden gesucht...</value>
   </data>
