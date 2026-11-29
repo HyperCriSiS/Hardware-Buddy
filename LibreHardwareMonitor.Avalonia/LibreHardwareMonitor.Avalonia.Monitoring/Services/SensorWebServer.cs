@@ -305,6 +305,9 @@ public sealed class SensorWebServer : IDisposable
         if (value is not { } v)
             return "-";
 
+        if (type is SensorType.Data or SensorType.Throughput)
+            return FormatBytes(v, type == SensorType.Throughput);
+
         string format = type switch
         {
             SensorType.Voltage => "{0:F3} V",
@@ -317,10 +320,8 @@ public sealed class SensorWebServer : IDisposable
             SensorType.Control => "{0:F1} %",
             SensorType.Level => "{0:F1} %",
             SensorType.Power => "{0:F1} W",
-            SensorType.Data => "{0:F1} GB",
             SensorType.Factor => "{0:F3}",
             SensorType.Frequency => "{0:F1} Hz",
-            SensorType.Throughput => "{0:F1} B/s",
             SensorType.TimeSpan => "{0:F0} s",
             SensorType.Timing => "{0:F3} ns",
             SensorType.Energy => "{0:F0} mWh",
@@ -331,5 +332,23 @@ public sealed class SensorWebServer : IDisposable
         };
 
         return string.Format(CultureInfo.InvariantCulture, format, v);
+    }
+
+    /// <summary>
+    /// Scales a byte count to the largest unit below 1024, as the app shows it.
+    /// </summary>
+    private static string FormatBytes(float value, bool perSecond)
+    {
+        string[] units = ["B", "KB", "MB", "GB", "TB", "PB"];
+        double amount = value;
+        int unit = 0;
+
+        while (Math.Abs(amount) >= 1024 && unit < units.Length - 1)
+        {
+            amount /= 1024;
+            unit++;
+        }
+
+        return string.Format(CultureInfo.InvariantCulture, "{0:F1} {1}{2}", amount, units[unit], perSecond ? "/s" : string.Empty);
     }
 }
