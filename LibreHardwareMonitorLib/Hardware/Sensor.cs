@@ -94,9 +94,19 @@ internal class Sensor : ISensor
         get { return _name; }
         set
         {
-            _name = !string.IsNullOrEmpty(value) ? value : _defaultName;
+            string identifier = new Identifier(Identifier, "name").ToString();
 
-            _settings.SetValue(new Identifier(Identifier, "name").ToString(), _name);
+            // An empty name restores the default and forgets the custom one, so a later default from the library shows.
+            if (!string.IsNullOrEmpty(value))
+            {
+                _name = value;
+                _settings.SetValue(identifier, value);
+            }
+            else
+            {
+                _name = _defaultName;
+                _settings.Remove(identifier);
+            }
         }
     }
 
