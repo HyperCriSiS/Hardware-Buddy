@@ -98,7 +98,7 @@ t	CPU Core	0
 t	System	1
 t	VRM MOS	2
 t	Chipset	3
-t	PCIe x1	5
+t	Chipset #2	5
 t	Thermistor Sensor #1	6
 t	Thermistor Sensor #2	4
 f	CPU Fan	0
