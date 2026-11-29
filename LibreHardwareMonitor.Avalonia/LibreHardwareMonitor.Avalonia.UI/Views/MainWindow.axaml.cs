@@ -5,11 +5,13 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform.Storage;
 using BlackSharp.UI.Avalonia.Controls;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 using LibreHardwareMonitor.Avalonia.UI.MockData;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
 
@@ -191,8 +193,49 @@ public sealed partial class MainWindow : DecoratedWindow
     /// </summary>
     private void OnOpenLogFolderClick(object sender, RoutedEventArgs e)
     {
-        Directory.CreateDirectory(Application.App.LogDirectory);
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Application.App.LogDirectory) { UseShellExecute = true });
+        if (DataContext is not MainWindowViewModel viewModel)
+            return;
+
+        try
+        {
+            Directory.CreateDirectory(viewModel.CurrentLogDirectory);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(viewModel.CurrentLogDirectory) { UseShellExecute = true });
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // A chosen folder on a removed drive cannot be opened; logging tries it again with every reading.
+        }
+    }
+
+    /// <summary>
+    /// Lets the user choose the folder for the CSV logs.
+    /// </summary>
+    private async void OnChooseLogFolderClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel viewModel)
+            return;
+
+        IReadOnlyList<IStorageFolder> folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = LanguageResources.LoggingChooseFolder,
+            SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(viewModel.CurrentLogDirectory)
+        });
+
+        if (folders.Count > 0 && folders[0].TryGetLocalPath() is { } path)
+        {
+            viewModel.LogDirectory = path;
+        }
+    }
+
+    /// <summary>
+    /// Writes the CSV logs to the default folder again.
+    /// </summary>
+    private void OnDefaultLogFolderClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+        {
+            viewModel.LogDirectory = null;
+        }
     }
 
     /// <summary>

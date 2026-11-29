@@ -52,3 +52,4 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Read the Cooler Master XG750 Plus Platinum PSU over USB | 2643 | loredavid |
 | Monitor Windows Storage Spaces: pools with health, capacity, missing disks and repair progress, member disks under their pool, space details on the space's disk (adapted: shown in the Avalonia app and its web server, WinForms parts left out) | 2541 | scardus |
 | Name the second chipset temperature of the MSI X870E Carbon WiFi and Godlike (adapted: "Chipset #2" like the X870E Ace Max) | 2617 | igor-tkachev |
+| Choose the folder for the CSV logs, for example on a removable drive, or go back to the default folder (adapted: written for the Avalonia options) | 2548 | sguergachi-tdy |
