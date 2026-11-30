@@ -32,6 +32,7 @@
 - NVIDIA GPU fans show no value instead of impossible speeds above 20000 RPM. Reported in upstream issue 1006.
 - The voltage sensors of the 12VHPWR pins on ASUS Astral graphics cards no longer share an identifier with the GPU core voltage. Reported in upstream issue 2615.
 - The sensor mapping no longer fails when two temperatures share an identifier.
+- The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
 
 ### Adopted from upstream
 
