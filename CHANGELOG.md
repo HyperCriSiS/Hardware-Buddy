@@ -32,6 +32,7 @@
 - NVIDIA GPU fans show no value instead of impossible speeds above 20000 RPM. Reported in upstream issue 1006.
 - The voltage sensors of the 12VHPWR pins on ASUS Astral graphics cards no longer share an identifier with the GPU core voltage. Reported in upstream issue 2615.
 - The sensor mapping no longer fails when two temperatures share an identifier.
+- Network adapters are listed once: the filter drivers Windows binds to them (QoS, WFP, VPN, Hyper-V) no longer show up as extra adapters with the same traffic.
 
 ### Adopted from upstream
 

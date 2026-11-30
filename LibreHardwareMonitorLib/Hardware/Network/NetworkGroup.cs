@@ -123,10 +123,10 @@ internal class NetworkGroup : IGroup, IHardwareChanged
         {
             try
             {
-                return NetworkInterface.GetAllNetworkInterfaces()
-                                       .Where(IsDesiredNetworkType)
-                                       .OrderBy(static x => x.Name)
-                                       .ToList();
+                NetworkInterface[] all = NetworkInterface.GetAllNetworkInterfaces();
+                return all.Where(x => IsDesiredNetworkType(x) && !IsFilter(x, all))
+                          .OrderBy(static x => x.Name)
+                          .ToList();
             }
             catch (NetworkInformationException)
             {
@@ -141,6 +141,19 @@ internal class NetworkGroup : IGroup, IHardwareChanged
     private void NetworkChange_NetworkAddressChanged(object sender, EventArgs e)
     {
         UpdateNetworkInterfaces(_settings);
+    }
+
+    /// <summary>
+    /// Windows also lists each filter driver bound to an adapter (QoS, WFP, VPN or Hyper-V filters) as an interface named
+    /// "&lt;adapter&gt;-&lt;filter&gt;-0000", with the same traffic as the adapter itself.
+    /// </summary>
+    private static bool IsFilter(NetworkInterface nic, NetworkInterface[] all)
+    {
+        string name = nic.Name;
+        return name.Length > 5 &&
+               name[name.Length - 5] == '-' &&
+               name.Substring(name.Length - 4).All(char.IsDigit) &&
+               all.Any(x => x != nic && name.StartsWith(x.Name + "-", StringComparison.Ordinal));
     }
 
     private static bool IsDesiredNetworkType(NetworkInterface nic)
