@@ -810,7 +810,6 @@ internal sealed class Amd17Cpu : AmdCpu
             cpu.ActivateSensor(_clockEffective);
             cpu.ActivateSensor(_multiplier);
             cpu.ActivateSensor(_power);
-            cpu.ActivateSensor(_vcore);
         }
 
         public int CoreId { get; }
@@ -1003,6 +1002,10 @@ internal sealed class Amd17Cpu : AmdCpu
             {
                 _vcore.Value = _pmTableVoltage;
             }
+
+            // Some systems read the P-state status as 0 and have no PM table voltage, so the VID stays hidden until known.
+            if (_vcore.Value.HasValue)
+                _cpu.ActivateSensor(_vcore);
         }
 
         private void UpdatePmTableSensors()
