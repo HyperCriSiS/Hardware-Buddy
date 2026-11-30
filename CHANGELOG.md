@@ -34,6 +34,7 @@
 - The sensor mapping no longer fails when two temperatures share an identifier.
 - Network adapters are listed once: the filter drivers Windows binds to them (QoS, WFP, VPN, Hyper-V) no longer show up as extra adapters with the same traffic.
 - AMD Ryzen CPUs whose core VIDs cannot be read no longer show a VID sensor per core that stays empty.
+- The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
 
 ### Adopted from upstream
 
