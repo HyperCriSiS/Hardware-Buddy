@@ -104,6 +104,14 @@ internal static class D3DDisplayDevice
             };
         }
 
+        // GPUs can have several engines of one type, such as two copy engines; number them so their sensors differ.
+        foreach (IGrouping<string, D3DDeviceNodeInfo> engines in deviceInfo.Nodes.GroupBy(x => x.Name).Where(x => x.Count() > 1))
+        {
+            int number = 1;
+            foreach (D3DDeviceNodeInfo engine in engines)
+                deviceInfo.Nodes[engine.Id].Name = engine.Name + " #" + number++;
+        }
+
         GetSegmentSize(out status, adapter, out D3DKMT_SEGMENTSIZEINFO segmentSizeInfo);
         if (status != NTSTATUS.STATUS_SUCCESS)
             return false;

@@ -304,7 +304,7 @@ internal sealed class NvidiaGpu : GenericGpu
             GetTachReading(out status);
             if (status == NvApi.NvStatus.OK)
             {
-                _fans = new[] { new Sensor("GPU", 1, SensorType.Fan, this, settings) };
+                _fans = new[] { new Sensor("GPU Fan", 1, SensorType.Fan, this, settings) };
                 ActivateSensor(_fans[0]);
             }
         }

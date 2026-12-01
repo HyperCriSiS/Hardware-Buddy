@@ -35,6 +35,7 @@
 - Network adapters are listed once: the filter drivers Windows binds to them (QoS, WFP, VPN, Hyper-V) no longer show up as extra adapters with the same traffic.
 - AMD Ryzen CPUs whose core VIDs cannot be read no longer show a VID sensor per core that stays empty.
 - The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
+- GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream
 
