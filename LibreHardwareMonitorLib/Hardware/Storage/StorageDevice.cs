@@ -11,7 +11,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using BlackSharp.Core.Converters;
 using DiskInfoToolkit.Devices;
 using DiskInfoToolkit.Smart;
 using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
@@ -532,7 +531,8 @@ public sealed class StorageDevice : Hardware, ISmart
                 var a = s.SmartAttributes.FirstOrDefault(a => a.TextKey == smartTextKey);
                 if (a != null)
                 {
-                    return TemperatureConverter.KelvinToCelsius(a.RawValue);
+                    // NVMe reports whole kelvin; 273 keeps whole degrees like the composite temperature.
+                    return a.RawValue - 273;
                 }
 
                 return 0;
