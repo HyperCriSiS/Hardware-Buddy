@@ -4229,10 +4229,8 @@ v	CMOS Battery	8	34	34	0	0
 v	CPU Termination	9	0	1	0	0
 t	CPU	1
 t	Motherboard	2
-t	Temperature #3	3
 t	Temperature #4	4
 t	Temperature #5	5
-t	Temperature #6	6
 t	Temperature #7	7
 f	Chassis Fan 1	0
 f	CPU Fan	1
