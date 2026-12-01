@@ -40,6 +40,7 @@
 - The extra NVMe temperature sensors no longer read 0.15 °C too low.
 - The effective clocks of AMD Ryzen CPUs no longer record a minimum of 0 MHz from the first reading.
 - AMD Ryzen 5000 CPUs with one CCD, such as the Ryzen 7 5800X, show TDC, the fabric, uncore and memory clocks and the SoC temperature again.
+- A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
 - GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream

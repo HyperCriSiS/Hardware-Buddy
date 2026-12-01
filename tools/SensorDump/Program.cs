@@ -5,7 +5,8 @@
 
 // Records every sensor of this computer and compares two recordings, to check a library change on real hardware.
 //
-//   SensorDump dump <file> [report-file]   writes one line per device and sensor; with a second file also the full report
+//   SensorDump dump <file> [report-file]   writes one line per device, device property and sensor; with a second file
+//                                          also the full report
 //   SensorDump compare <before> <after>    lists devices and sensors that appeared, disappeared or changed their name,
 //                                          and steady readings that moved a lot; exit code 1 if anything is listed
 //
@@ -91,10 +92,13 @@ static void Update(IHardware hardware)
         Update(subHardware);
 }
 
-// One line per device or sensor: identifier, type, name, value.
+// One line per device, device property or sensor: identifier, type, name, value.
 static void Write(StringBuilder text, IHardware hardware)
 {
     text.AppendLine(string.Join("\t", hardware.Identifier, hardware.HardwareType, hardware.Name, string.Empty));
+    foreach (KeyValuePair<string, string> property in hardware.Properties.OrderBy(x => x.Key, StringComparer.Ordinal))
+        text.AppendLine(string.Join("\t", hardware.Identifier + "#" + property.Key, "Property", property.Key, property.Value));
+
     foreach (ISensor sensor in hardware.Sensors.OrderBy(x => x.Identifier.ToString(), StringComparer.Ordinal))
         text.AppendLine(string.Join("\t", sensor.Identifier, sensor.SensorType, sensor.Name, sensor.Value?.ToString("0.###", CultureInfo.InvariantCulture)));
 
@@ -119,6 +123,10 @@ static Dictionary<string, string[]> Read(string file)
 // scaling or source rather than noise. Loads, clocks, fans and rates move too much to compare.
 static bool Moved(string[] before, string[] after)
 {
+    // Properties are fixed facts, except the SMART table, whose counters move all the time.
+    if (before[1] == "Property")
+        return before[3] != after[3] && !before[2].StartsWith("SMART ", StringComparison.Ordinal);
+
     if (before[1] is not ("Voltage" or "Temperature" or "Timing" or "Level"))
         return false;
 
