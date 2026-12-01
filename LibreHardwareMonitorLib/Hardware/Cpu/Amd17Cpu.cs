@@ -239,7 +239,7 @@ internal sealed class Amd17Cpu : AmdCpu
 
             foreach (KeyValuePair<uint, RyzenSMU.SmuSensorType> sensor in _cpu._smu.GetPmTableStructure())
             {
-                _smuSensors.Add(sensor, new Sensor(sensor.Value.Name, _cpu._sensorTypeIndex[sensor.Value.Type]++, sensor.Value.Type, _cpu, _cpu._settings));
+                _smuSensors.Add(sensor, new Sensor(sensor.Value.Name, sensor.Value.Index ?? _cpu._sensorTypeIndex[sensor.Value.Type]++, sensor.Value.Type, _cpu, _cpu._settings));
             }
         }
 
@@ -588,6 +588,9 @@ internal sealed class Amd17Cpu : AmdCpu
             return pmTableVersion switch
             {
                 0x00621202 => new PerCoreBaseIndices { Frequency = 349, Voltage = 317, Temperature = 333, Power = 301 },
+
+                // Zen 3 with one CCD. The voltage block holds an average that drops while a core sleeps, not a VID, so it is left out.
+                0x00380905 => new PerCoreBaseIndices { Frequency = 212, Voltage = -1, Temperature = 188, Power = 172 },
                 _ => null,
             };
         }
@@ -1021,6 +1024,13 @@ internal sealed class Amd17Cpu : AmdCpu
                 return;
             }
 
+            // The blocks of this table have a slot per core position of the die. Only with all eight cores present is
+            // the n-th core known to sit in the n-th slot; with fewer, a value could belong to a neighbor.
+            if (_cpu._smu.PmTableVersion == 0x00380905 && _cpu._coreCount != 8)
+            {
+                return;
+            }
+
             float[] pmTable = _cpu._processor.PmTable;
             if (pmTable.Length == 0)
             {
@@ -1030,7 +1040,7 @@ internal sealed class Amd17Cpu : AmdCpu
             int coreIndex = CoreId - 1;
 
             int voltageIndex = indices.Voltage + coreIndex;
-            if ((uint)voltageIndex < (uint)pmTable.Length)
+            if (indices.Voltage >= 0 && (uint)voltageIndex < (uint)pmTable.Length)
             {
                 _pmTableVoltage = pmTable[voltageIndex];
             }
