@@ -2,6 +2,7 @@
 
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
 
@@ -183,6 +184,31 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
+    /// Forgets stored names that are only an old default, such as "Fan #1" stored before the board got its fan names.
+    /// Older versions stored the default name when a rename was reverted, so such a placeholder without the marker of a
+    /// user rename gives way to the current default.
+    /// </summary>
+    private void ForgetPlaceholderNames(IHardware hardware)
+    {
+        if (_settings == null)
+            return;
+
+        foreach (ISensor sensor in hardware.Sensors)
+        {
+            string identifier = sensor.Identifier.ToString();
+            if (_settings.GetValue(identifier + "/" + UserNameKey, null) == null &&
+                _settings.Contains(identifier + "/name") &&
+                Regex.IsMatch(sensor.Name, @"^(Temperature|Fan|Voltage|Control) #\d+$"))
+            {
+                sensor.Name = string.Empty;
+            }
+        }
+
+        foreach (IHardware subHardware in hardware.SubHardware)
+            ForgetPlaceholderNames(subHardware);
+    }
+
+    /// <summary>
     /// Gets the name and hidden flag of a sensor, using the board files unless the user renamed it.
     /// </summary>
     private (string Name, bool Hidden) GetDisplayName(ISensor sensor)
@@ -260,6 +286,9 @@ public sealed class SensorMonitor : IDisposable
         try
         {
             _computer.Open();
+            foreach (IHardware hardware in _computer.Hardware)
+                ForgetPlaceholderNames(hardware);
+
             LoadBoardDefinitions();
             long lastPoll = Environment.TickCount64;
 
