@@ -26,6 +26,7 @@
 ### Fixed
 
 - AMD GPUs no longer show a voltage of millions of volts when the driver reports nonsense for it (seen on the integrated GPU of a Ryzen 5 5600H, upstream issue 2652). Voltages above 5 V are ignored.
+- As a precaution, boards with a management controller (BMC) are no longer searched for memory modules over the SMBus on Windows, so they show no memory modules and no module temperatures. On such boards the bus can be shared with the BMC and with power sequencing, and the search has left Supermicro TRX50 boards without standby power until mains power was removed (upstream issue 2649). A BMC is recognized by the IPMI entry of the firmware (SMBIOS type 38) or by the IPMI driver of Windows. Memory load and usage are still shown; the report says when the search was skipped. Not tested on such a board.
 - Reading an NVIDIA GPU takes about half the time: the PCIe throughput, which the driver measures over 20 ms per direction, is read for one direction per update.
 - AMD Ryzen 5000 CPUs with one CCD show CPU PPT, core power and SoC power from the SMU, and those with eight cores a temperature per core. The SMU sensors of these CPUs have fixed identifiers, so the identifiers of the core sensors are the same as without them.
 - Drive details show host reads and writes in the same unit base as the sensors (powers of 1024), and NVMe SMART entries as raw values without the value, worst and threshold columns that only ATA drives have.
