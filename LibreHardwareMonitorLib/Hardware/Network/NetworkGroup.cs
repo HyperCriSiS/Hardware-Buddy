@@ -44,7 +44,7 @@ internal class NetworkGroup : IGroup, IHardwareChanged
             foreach (ISensor sensor in network.Sensors)
             {
                 report.AppendLine(sensor.Name);
-                report.AppendLine(sensor.Value?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+                report.AppendLine(sensor.Value?.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture));
                 report.AppendLine();
             }
         }

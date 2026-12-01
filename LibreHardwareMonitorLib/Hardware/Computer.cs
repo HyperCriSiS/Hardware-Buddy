@@ -604,7 +604,7 @@ public class Computer : IComputer
         Array.Sort(sensors, CompareSensor);
 
         foreach (ISensor sensor in sensors)
-            w.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0}|  +- {1,-14} : {2,8:0.###} {3,8:0.###} {4,8:0.###} ({5})", space, sensor.Name, sensor.Value, sensor.Min, sensor.Max, sensor.Identifier));
+            w.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0}|  +- {1,-14} : {2,8:0.######} {3,8:0.######} {4,8:0.######} ({5})", space, sensor.Name, sensor.Value, sensor.Min, sensor.Max, sensor.Identifier));
 
         foreach (IHardware subHardware in hardware.SubHardware)
             ReportHardwareSensorTree(subHardware, w, "|  ");

@@ -1024,6 +1024,13 @@ internal sealed class Amd17Cpu : AmdCpu
                 return;
             }
 
+            // The blocks of this table have a slot per core position of the die. Only with all eight cores present is
+            // the n-th core known to sit in the n-th slot; with fewer, a value could belong to a neighbor.
+            if (_cpu._smu.PmTableVersion == 0x00380905 && _cpu._coreCount != 8)
+            {
+                return;
+            }
+
             float[] pmTable = _cpu._processor.PmTable;
             if (pmTable.Length == 0)
             {
