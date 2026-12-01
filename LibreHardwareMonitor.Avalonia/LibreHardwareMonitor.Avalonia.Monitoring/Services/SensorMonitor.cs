@@ -263,6 +263,9 @@ public sealed class SensorMonitor : IDisposable
             LoadBoardDefinitions();
             long lastPoll = Environment.TickCount64;
 
+            // A fixed period, so a reading starts every second however long the update took.
+            using PeriodicTimer timer = new(TimeSpan.FromSeconds(1));
+
             while (!cancellationToken.IsCancellationRequested)
             {
                 // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
@@ -286,9 +289,7 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
-                // Wait only for the rest of the second, so a reading starts every second however long the update took.
-                long elapsed = Environment.TickCount64 - now;
-                await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(100, 1000 - elapsed)), cancellationToken);
+                await timer.WaitForNextTickAsync(cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
