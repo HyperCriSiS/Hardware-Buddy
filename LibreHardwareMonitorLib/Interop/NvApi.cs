@@ -413,8 +413,8 @@ internal static class NvApi
     internal struct NvSensor
     {
         public NvThermalController Controller;
-        public uint DefaultMinTemp;
-        public uint DefaultMaxTemp;
+        public int DefaultMinTemp;
+        public int DefaultMaxTemp;
         public uint CurrentTemp;
         public NvThermalTarget Target;
     }
