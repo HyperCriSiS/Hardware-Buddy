@@ -118,6 +118,11 @@ public sealed class ViewSettings
     public List<string> HiddenSensors { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the limits above which a sensor raises a warning, by sensor identifier, in the unit of the raw value.
+    /// </summary>
+    public Dictionary<string, float> SensorLimits { get; set; } = [];
+
+    /// <summary>
     /// Loads settings from a file.
     /// </summary>
     /// <param name="path">The settings file.</param>

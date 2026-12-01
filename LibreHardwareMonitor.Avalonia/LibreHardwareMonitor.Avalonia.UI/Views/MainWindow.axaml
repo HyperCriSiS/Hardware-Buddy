@@ -205,6 +205,9 @@
                               Click="OnPinClick"/>
                     <MenuItem Header="{x:Static language:Resources.DashboardUnpin}"
                               Click="OnUnpinClick"/>
+                    <Separator/>
+                    <MenuItem Header="{x:Static language:Resources.LimitSet}"
+                              Click="OnLimitClick"/>
                 </ContextMenu>
             </tree:TreeDataGrid.ContextMenu>
 
@@ -446,6 +449,10 @@
                            TextWrapping="Wrap"
                            IsVisible="{Binding HardwareWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                            Text="{Binding HardwareWarning}"/>
+                <TextBlock FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding LimitWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Text="{Binding LimitWarning}"/>
                 <TextBlock Opacity="0.7"
                            Text="{Binding Status}"/>
             </StackPanel>
