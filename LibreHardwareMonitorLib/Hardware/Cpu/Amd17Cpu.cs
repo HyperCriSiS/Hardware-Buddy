@@ -544,8 +544,10 @@ internal sealed class Amd17Cpu : AmdCpu
             else
                 _avgClock.Value = null;
 
-            double clock = Nodes.Average(x => x.EffectiveClock);
-            _avgClockEffective.Value = (float)Math.Round(clock, 0);
+            if (Nodes.All(node => node.Cores.Count > 0 && node.Cores.All(core => core.HasEffectiveClock)))
+                _avgClockEffective.Value = (float)Math.Round(Nodes.Average(x => x.EffectiveClock), 0);
+            else
+                _avgClockEffective.Value = null;
 
             double voltage = Nodes.Average(x => x.CoreVoltage);
             if (voltage > 0)
@@ -792,6 +794,7 @@ internal sealed class Amd17Cpu : AmdCpu
 
         public double CoreClock { get; set; } = 0;
         public bool HasCoreClock => _clock.Value.HasValue;
+        public bool HasEffectiveClock => _clockEffective.Value.HasValue;
         public double EffectiveClock { get; set; } = 0;
         public double CoreVoltage => _pmTableVoltage is > 0.1f and < 3.0f ? _pmTableVoltage : 0;
 
@@ -896,7 +899,9 @@ internal sealed class Amd17Cpu : AmdCpu
             // Update clock counter and cffective clock calculation
             Threads.ForEach(t => t.UpdateMeasurements());
             EffectiveClock = Threads.Average(x => x.EffectiveClock);
-            _clockEffective.Value = (float)EffectiveClock;
+
+            // The first update has no earlier counter sample, so the clock is unknown rather than 0.
+            _clockEffective.Value = Threads.All(t => t.SampleDuration.Ticks > 0) ? (float)EffectiveClock : null;
 
             if (thread.HasValidCounters())
             {
