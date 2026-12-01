@@ -4,6 +4,7 @@
 
 ### Added
 
+- The sensor tree remembers which nodes were expanded or collapsed: between sessions, after hardware was added or removed, and for hardware that was gone for a while.
 - More memory timings on AMD Zen with DDR4 in the CPU details: tRDRD and tWRWR (SCL, SC, SD, DD), tRDWR and tWRRD.
 - Warnings for sensors (context menu, Warn above): when a sensor rises above its limit, a small window in the corner of the screen tells so, and the status bar lists the sensors above their limit. The limit is entered in the unit shown and kept between sessions.
 - tools/SensorDump records every device and sensor of a computer and compares two recordings, to check a library change on real hardware: it lists sensors that appeared, disappeared or changed their name and steady readings that moved a lot.
@@ -26,6 +27,7 @@
 ### Fixed
 
 - AMD GPUs no longer show a voltage of millions of volts when the driver reports nonsense for it (seen on the integrated GPU of a Ryzen 5 5600H, upstream issue 2652). Voltages above 5 V are ignored.
+- As a precaution, boards with a management controller (BMC) are no longer searched for memory modules over the SMBus on Windows, so they show no memory modules and no module temperatures. On such boards the bus can be shared with the BMC and with power sequencing, and the search has left Supermicro TRX50 boards without standby power until mains power was removed (upstream issue 2649). A BMC is recognized by the IPMI entry of the firmware (SMBIOS type 38) or by the IPMI driver of Windows. Memory load and usage are still shown; the report says when the search was skipped. Not tested on such a board.
 - Reading an NVIDIA GPU takes about half the time: the PCIe throughput, which the driver measures over 20 ms per direction, is read for one direction per update.
 - AMD Ryzen 5000 CPUs with one CCD show CPU PPT, core power and SoC power from the SMU, and those with eight cores a temperature per core. The SMU sensors of these CPUs have fixed identifiers, so the identifiers of the core sensors are the same as without them.
 - Drive details show host reads and writes in the same unit base as the sensors (powers of 1024), and NVMe SMART entries as raw values without the value, worst and threshold columns that only ATA drives have.
@@ -77,3 +79,4 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Choose the folder for the CSV logs, for example on a removable drive, or go back to the default folder (adapted: written for the Avalonia options) | 2548 | sguergachi-tdy |
 | Restoring the default name of a sensor or device removes the custom name from the settings instead of storing the default, so later default names show (adapted: library part only, the app's rename dialog already restores the default) | 2605 | ageorge95 |
 | Do not report an ITE chip that is detected right after as an unknown Winbond, Nuvoton or Fintek chip | 2660 | gameshack |
+| Add the PM table 0x00620205 of Granite Ridge desktop CPUs (Ryzen 9 9950X3D): power, current, voltage and temperature sensors from the SMU | 2653 | ElSerda |

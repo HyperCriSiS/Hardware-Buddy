@@ -50,6 +50,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _limitWarning;
     private readonly Dictionary<string, float> _limits = new();
     private readonly HashSet<string> _aboveLimit = new();
+    private readonly Dictionary<string, bool> _expandedNodes = new();
 
     /// <summary>
     /// Initializes the main window with sensors grouped by hardware.
@@ -159,6 +160,10 @@ public sealed class MainWindowViewModel : ObservableObject
             Tiles.Add(new DashboardTileViewModel(identifier));
         }
 
+        _expandedNodes.Clear();
+        foreach (KeyValuePair<string, bool> node in settings.ExpandedNodes ?? [])
+            _expandedNodes[node.Key] = node.Value;
+
         _limits.Clear();
         foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
             _limits[limit.Key] = limit.Value;
@@ -194,7 +199,8 @@ public sealed class MainWindowViewModel : ObservableObject
             IsDashboardVisible = IsDashboardVisible,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
-            SensorLimits = new Dictionary<string, float>(_limits)
+            SensorLimits = new Dictionary<string, float>(_limits),
+            ExpandedNodes = new Dictionary<string, bool>(_expandedNodes)
         };
     }
 
@@ -1050,7 +1056,46 @@ public sealed class MainWindowViewModel : ObservableObject
             MarkHidden(Hardware);
             SetCaptions(Hardware);
             UpdateDetails();
+
+            if (SyncExpansion(Hardware))
+                SettingsChanged?.Invoke();
         }
+    }
+
+    /// <summary>
+    /// Gives new nodes the state the user left them in, and remembers the nodes the user expanded or collapsed since.
+    /// </summary>
+    /// <param name="nodes">The nodes to go through, with everything below them.</param>
+    /// <returns>True if the remembered states changed.</returns>
+    private bool SyncExpansion(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        bool changed = false;
+
+        foreach (SensorTreeNodeViewModel node in nodes)
+        {
+            if (node.Children.Count == 0)
+                continue;
+
+            if (!node.IsExpansionRestored)
+            {
+                node.IsExpansionRestored = true;
+                if (_expandedNodes.TryGetValue(node.Identifier, out bool expanded))
+                    node.IsExpanded = expanded;
+            }
+            else if (node.IsExpanded == node.IsExpandedByDefault)
+            {
+                changed |= _expandedNodes.Remove(node.Identifier);
+            }
+            else if (!_expandedNodes.TryGetValue(node.Identifier, out bool stored) || stored != node.IsExpanded)
+            {
+                _expandedNodes[node.Identifier] = node.IsExpanded;
+                changed = true;
+            }
+
+            changed |= SyncExpansion(node.Children);
+        }
+
+        return changed;
     }
 
     /// <summary>
