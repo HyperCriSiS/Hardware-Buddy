@@ -7,7 +7,8 @@ using Avalonia.Markup.Xaml;
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
 
 /// <summary>
-/// Asks for a new name. The dialog result is the name, an empty string for the default name, or null when canceled.
+/// Asks for a new name or another short text. The dialog result is the text, an empty string for the default, or null
+/// when canceled.
 /// </summary>
 public sealed partial class RenameWindow : Window
 {
@@ -24,9 +25,17 @@ public sealed partial class RenameWindow : Window
     /// Initializes the dialog with the current name.
     /// </summary>
     /// <param name="name">The current name.</param>
-    public RenameWindow(string name)
+    /// <param name="title">The window title, or null to ask for a name.</param>
+    /// <param name="defaultText">The caption of the button that returns an empty text, or null for the default name.</param>
+    public RenameWindow(string name, string title = null, string defaultText = null)
     {
         AvaloniaXamlLoader.Load(this);
+
+        if (title != null)
+            Title = title;
+
+        if (defaultText != null)
+            this.FindControl<Button>("DefaultButton").Content = defaultText;
 
         _nameBox = this.FindControl<TextBox>("NameBox");
         _nameBox.Text = name;

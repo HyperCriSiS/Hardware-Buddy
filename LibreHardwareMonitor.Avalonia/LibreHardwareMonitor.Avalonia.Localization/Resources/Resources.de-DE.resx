@@ -580,4 +580,19 @@
   <data name="MockCpuFan" xml:space="preserve">
     <value>CPU-Lüfter</value>
   </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Warnen ab…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Warnen ab</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Kein Grenzwert</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Über Grenzwert: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} (Grenzwert {2})</value>
+  </data>
 </root>
