@@ -305,6 +305,7 @@ public sealed class SensorMonitor : IDisposable
             _computer.Open();
             LoadBoardDefinitions();
             long lastPoll = Environment.TickCount64;
+            long nextPoll = lastPoll;
 
             while (!cancellationToken.IsCancellationRequested)
             {
@@ -330,7 +331,15 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
-                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+                // A reading starts every second on a fixed schedule, so neither the update time nor the delay adds up.
+                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full second
+                // later, so rates are not computed over a few milliseconds.
+                nextPoll += 1000;
+                long current = Environment.TickCount64;
+                if (nextPoll - current < 100)
+                    nextPoll = current + 1000;
+
+                await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
