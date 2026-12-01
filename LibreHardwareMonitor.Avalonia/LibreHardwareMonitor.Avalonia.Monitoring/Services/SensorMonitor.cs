@@ -262,9 +262,7 @@ public sealed class SensorMonitor : IDisposable
             _computer.Open();
             LoadBoardDefinitions();
             long lastPoll = Environment.TickCount64;
-
-            // A fixed period, so a reading starts every second however long the update took.
-            using PeriodicTimer timer = new(TimeSpan.FromSeconds(1));
+            long nextPoll = lastPoll;
 
             while (!cancellationToken.IsCancellationRequested)
             {
@@ -289,12 +287,15 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
-                // After a poll longer than the period, such as a reset after sleep, the timer has a tick waiting. Skip it,
-                // so the next poll does not follow right away and rates are not computed over a few milliseconds.
-                if (Environment.TickCount64 - now > 1000)
-                    await timer.WaitForNextTickAsync(cancellationToken);
+                // A reading starts every second on a fixed schedule, so neither the update time nor the delay adds up.
+                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full second
+                // later, so rates are not computed over a few milliseconds.
+                nextPoll += 1000;
+                long current = Environment.TickCount64;
+                if (nextPoll - current < 100)
+                    nextPoll = current + 1000;
 
-                await timer.WaitForNextTickAsync(cancellationToken);
+                await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
