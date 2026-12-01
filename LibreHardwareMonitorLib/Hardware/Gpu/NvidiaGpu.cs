@@ -55,6 +55,7 @@ internal sealed class NvidiaGpu : GenericGpu
     private readonly uint _pciBusId;
     private readonly uint _pciDeviceId;
     private readonly Sensor _pcieThroughputRx;
+    private bool _readPcieRx;
     private readonly Sensor _pcieThroughputTx;
     private readonly Sensor _pcieLinkGeneration;
     private readonly Sensor _pcieLinkWidth;
@@ -934,8 +935,11 @@ internal sealed class NvidiaGpu : GenericGpu
                     if (!currentThrottleReasons.HasValue)
                         currentThrottleReasons = NvidiaML.NvmlDeviceGetCurrentClocksThrottleReasons(nvmlDevice.Value);
 
-                    rx = NvidiaML.NvmlDeviceGetPcieThroughput(nvmlDevice.Value, NvidiaML.NvmlPcieUtilCounter.RxBytes);
-                    tx = NvidiaML.NvmlDeviceGetPcieThroughput(nvmlDevice.Value, NvidiaML.NvmlPcieUtilCounter.TxBytes);
+                    // NVML measures the throughput over 20 ms inside each call, so an update reads only one direction.
+                    if (_readPcieRx)
+                        rx = NvidiaML.NvmlDeviceGetPcieThroughput(nvmlDevice.Value, NvidiaML.NvmlPcieUtilCounter.RxBytes);
+                    else
+                        tx = NvidiaML.NvmlDeviceGetPcieThroughput(nvmlDevice.Value, NvidiaML.NvmlPcieUtilCounter.TxBytes);
 
                     linkGeneration = NvidiaML.NvmlDeviceGetUInt32(nvmlDevice.Value, "nvmlDeviceGetCurrPcieLinkGeneration");
                     linkWidth = NvidiaML.NvmlDeviceGetUInt32(nvmlDevice.Value, "nvmlDeviceGetCurrPcieLinkWidth");
@@ -960,13 +964,20 @@ internal sealed class NvidiaGpu : GenericGpu
             }
 
             // In MB/s, throughput sensors are passed as in KB/s.
-            _pcieThroughputRx.Value = rx * 1024;
-            if (rx.HasValue)
-                ActivateSensor(_pcieThroughputRx);
+            if (_readPcieRx)
+            {
+                _pcieThroughputRx.Value = rx * 1024;
+                if (rx.HasValue)
+                    ActivateSensor(_pcieThroughputRx);
+            }
+            else
+            {
+                _pcieThroughputTx.Value = tx * 1024;
+                if (tx.HasValue)
+                    ActivateSensor(_pcieThroughputTx);
+            }
 
-            _pcieThroughputTx.Value = tx * 1024;
-            if (tx.HasValue)
-                ActivateSensor(_pcieThroughputTx);
+            _readPcieRx = !_readPcieRx;
 
             _pcieLinkGeneration.Value = linkGeneration;
             if (linkGeneration.HasValue)
