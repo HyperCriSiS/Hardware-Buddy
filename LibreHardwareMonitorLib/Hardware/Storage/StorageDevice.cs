@@ -72,7 +72,8 @@ public sealed class StorageDevice : Hardware, ISmart
 
     private static string FormatTerabytes(double bytes)
     {
-        return string.Format(CultureInfo.InvariantCulture, "{0:0.00} TB", bytes / 1e12);
+        // Powers of 1024, like the data sensors of the same counters are shown.
+        return string.Format(CultureInfo.InvariantCulture, "{0:0.00} TB", bytes / (1024.0 * 1024 * 1024 * 1024));
     }
 
     /// <summary>
@@ -129,15 +130,20 @@ public sealed class StorageDevice : Hardware, ISmart
                 AddProperty("Host reads", FormatTerabytes(hostReads));
 
             // The full SMART table, which user interfaces may show as advanced values.
+            // The NVMe health log only has raw values; value, worst and threshold exist for ATA attributes.
+            bool isNvme = _storage.SmartAttributeProfile == SmartAttributeProfile.NVMe;
+
             foreach (SmartAttribute attribute in _attributes)
             {
                 AddProperty(string.Format(CultureInfo.InvariantCulture, "SMART {0:X2} {1}", attribute.Id, attribute.Name),
-                            string.Format(CultureInfo.InvariantCulture,
-                                          "raw {0}, value {1}, worst {2}, threshold {3}",
-                                          attribute.Attribute.RawValue,
-                                          attribute.Attribute.CurrentValue,
-                                          attribute.Attribute.WorstValue,
-                                          attribute.Threshold));
+                            isNvme
+                                ? string.Format(CultureInfo.InvariantCulture, "raw {0}", attribute.Attribute.RawValue)
+                                : string.Format(CultureInfo.InvariantCulture,
+                                                "raw {0}, value {1}, worst {2}, threshold {3}",
+                                                attribute.Attribute.RawValue,
+                                                attribute.Attribute.CurrentValue,
+                                                attribute.Attribute.WorstValue,
+                                                attribute.Threshold));
             }
 
             return properties;
