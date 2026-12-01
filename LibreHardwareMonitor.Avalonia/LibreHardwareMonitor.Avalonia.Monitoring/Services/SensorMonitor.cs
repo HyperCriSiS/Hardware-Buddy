@@ -289,6 +289,11 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
+                // After a poll longer than the period, such as a reset after sleep, the timer has a tick waiting. Skip it,
+                // so the next poll does not follow right away and rates are not computed over a few milliseconds.
+                if (Environment.TickCount64 - now > 1000)
+                    await timer.WaitForNextTickAsync(cancellationToken);
+
                 await timer.WaitForNextTickAsync(cancellationToken);
             }
         }
