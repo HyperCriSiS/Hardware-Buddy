@@ -37,6 +37,7 @@
 - The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
 - The hardware report shows SMART raw values as whole numbers instead of rounded scientific notation, and NVIDIA default thermal limits below zero as negative values.
 - The extra NVMe temperature sensors no longer read 0.15 °C too low.
+- The effective clocks of AMD Ryzen CPUs no longer record a minimum of 0 MHz from the first reading.
 
 ### Adopted from upstream
 
