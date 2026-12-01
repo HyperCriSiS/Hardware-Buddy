@@ -361,6 +361,26 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Asks for the limit above which the selected sensor raises a warning. An entry that is not a number is asked again.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private async void OnLimitClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel && MainWindowViewModel.CanSetLimit(viewModel.SelectedNode))
+        {
+            SensorTreeNodeViewModel node = viewModel.SelectedNode;
+            string text = viewModel.GetLimitText(node);
+
+            do
+            {
+                text = await new RenameWindow(text, LanguageResources.LimitTitle + ": " + node.Name, LanguageResources.LimitNone).ShowDialog<string>(this);
+            }
+            while (text != null && !viewModel.SetLimit(node, text));
+        }
+    }
+
+    /// <summary>
     /// Hides the selected sensors.
     /// </summary>
     /// <param name="sender">The menu item.</param>

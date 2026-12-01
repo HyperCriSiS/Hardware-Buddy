@@ -47,6 +47,9 @@ public sealed class MainWindowViewModel : ObservableObject
     private SensorSortOption _selectedSortOrder;
     private string _status = LanguageResources.StatusSearching;
     private string _hardwareWarning;
+    private string _limitWarning;
+    private readonly Dictionary<string, float> _limits = new();
+    private readonly HashSet<string> _aboveLimit = new();
 
     /// <summary>
     /// Initializes the main window with sensors grouped by hardware.
@@ -156,6 +159,10 @@ public sealed class MainWindowViewModel : ObservableObject
             Tiles.Add(new DashboardTileViewModel(identifier));
         }
 
+        _limits.Clear();
+        foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
+            _limits[limit.Key] = limit.Value;
+
         OnPropertyChanged(nameof(HasTiles));
         UpdateTree();
     }
@@ -186,7 +193,8 @@ public sealed class MainWindowViewModel : ObservableObject
             WebServerPort = WebServerPort,
             IsDashboardVisible = IsDashboardVisible,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
-            HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList()
+            HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
+            SensorLimits = new Dictionary<string, float>(_limits)
         };
     }
 
@@ -608,14 +616,121 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Shows the latest readings on the dashboard tiles.
+    /// Occurs when a sensor rises above its limit. The argument is the text of the warning.
     /// </summary>
-    private void UpdateDashboard()
-    {
-        if (_snapshot == null || Tiles.Count == 0)
-            return;
+    public event Action<string> LimitExceeded;
 
+    /// <summary>
+    /// Gets the sensors that are above their limit as one line of text, or null if none is.
+    /// </summary>
+    public string LimitWarning
+    {
+        get { return _limitWarning; }
+        private set { SetProperty(ref _limitWarning, value); }
+    }
+
+    /// <summary>
+    /// Gets whether a limit can be set for a node: for sensors whose value is shown in the unit it is measured in.
+    /// </summary>
+    /// <param name="node">The node to check.</param>
+    /// <returns>True if a limit can be set.</returns>
+    public static bool CanSetLimit(SensorTreeNodeViewModel node)
+    {
+        return node?.Kind == SensorTreeNodeKind.Sensor &&
+               node.Snapshot.SensorType is not (null or LibreHardwareMonitor.Hardware.SensorType.Data or LibreHardwareMonitor.Hardware.SensorType.Throughput or LibreHardwareMonitor.Hardware.SensorType.TimeSpan or LibreHardwareMonitor.Hardware.SensorType.Health);
+    }
+
+    /// <summary>
+    /// Gets the limit of a sensor as the number to edit, in the unit the value is shown in.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <returns>The limit, or an empty text if the sensor has none.</returns>
+    public string GetLimitText(SensorTreeNodeViewModel node)
+    {
+        if (!_limits.TryGetValue(node.Identifier, out float limit))
+            return string.Empty;
+
+        if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
+            limit = limit * 1.8f + 32;
+
+        return limit.ToString("0.###", CultureInfo.CurrentCulture);
+    }
+
+    /// <summary>
+    /// Sets or removes the limit above which a sensor raises a warning.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <param name="text">The limit in the unit the value is shown in, or an empty text for no limit.</param>
+    /// <returns>False if the text is not a number; the limit is unchanged then.</returns>
+    public bool SetLimit(SensorTreeNodeViewModel node, string text)
+    {
+        if (!CanSetLimit(node))
+            return false;
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            _limits.Remove(node.Identifier);
+        }
+        else if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float limit) && float.IsFinite(limit))
+        {
+            if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
+                limit = (limit - 32) / 1.8f;
+
+            _limits[node.Identifier] = limit;
+        }
+        else
+        {
+            return false;
+        }
+
+        _aboveLimit.Remove(node.Identifier);
+        UpdateLimits(CollectSensors());
+        SettingsChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// Compares the sensors with their limits. A sensor that rises above its limit raises a warning once, and again
+    /// only after it fell clearly below the limit, so a value at the limit does not warn with every reading.
+    /// </summary>
+    private void UpdateLimits(Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors)
+    {
+        List<string> warnings = [];
+
+        foreach (KeyValuePair<string, float> limit in _limits)
+        {
+            if (!sensors.TryGetValue(limit.Key, out (SensorTreeNodeSnapshot Sensor, string Hardware) found) || found.Sensor.Value is not { } value)
+                continue;
+
+            if (value > limit.Value)
+            {
+                string warning = string.Format(CultureInfo.CurrentCulture,
+                    LanguageResources.LimitItemFormat,
+                    found.Hardware + " " + found.Sensor.Name,
+                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, value),
+                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, limit.Value));
+
+                warnings.Add(warning);
+                if (_aboveLimit.Add(limit.Key))
+                    LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, warning));
+            }
+            else if (value < limit.Value - Math.Abs(limit.Value) * 0.03f)
+            {
+                _aboveLimit.Remove(limit.Key);
+            }
+        }
+
+        LimitWarning = warnings.Count == 0 ? null : string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, string.Join(", ", warnings));
+    }
+
+    /// <summary>
+    /// Gets the sensors of the latest snapshot by identifier, each with the name of its hardware.
+    /// </summary>
+    private Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> CollectSensors()
+    {
         Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = new();
+        if (_snapshot == null)
+            return sensors;
 
         void Collect(SensorTreeNodeSnapshot node, string hardware)
         {
@@ -631,6 +746,20 @@ public sealed class MainWindowViewModel : ObservableObject
 
         foreach (SensorTreeNodeSnapshot root in _snapshot.Roots)
             Collect(root, null);
+
+        return sensors;
+    }
+
+    /// <summary>
+    /// Shows the latest readings on the dashboard tiles and compares the sensors with their limits.
+    /// </summary>
+    private void UpdateDashboard()
+    {
+        if (_snapshot == null || Tiles.Count == 0 && _limits.Count == 0)
+            return;
+
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        UpdateLimits(sensors);
 
         foreach (DashboardTileViewModel tile in Tiles)
         {
