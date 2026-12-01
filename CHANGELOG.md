@@ -74,3 +74,4 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Name the second chipset temperature of the MSI X870E Carbon WiFi and Godlike (adapted: "Chipset #2" like the X870E Ace Max) | 2617 | igor-tkachev |
 | Choose the folder for the CSV logs, for example on a removable drive, or go back to the default folder (adapted: written for the Avalonia options) | 2548 | sguergachi-tdy |
 | Restoring the default name of a sensor or device removes the custom name from the settings instead of storing the default, so later default names show (adapted: library part only, the app's rename dialog already restores the default) | 2605 | ageorge95 |
+| Do not report an ITE chip that is detected right after as an unknown Winbond, Nuvoton or Fintek chip | 2660 | gameshack |
