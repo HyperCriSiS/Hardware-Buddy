@@ -16,6 +16,10 @@ namespace LibreHardwareMonitor.Hardware.Gpu;
 internal sealed class AmdGpu : GenericGpu
 {
     private readonly AtiAdlxx.ADLAdapterInfo _adapterInfo;
+
+    // No rail of a GPU carries more; the driver of some integrated GPUs reports millions of volts.
+    private const float MaxVoltage = 5;
+
     private readonly AtiAdlxx.ADLPMLogStartOutput _adlPMLogStartOutput;
     private readonly AtiAdlxx.ADLPMLogSupportInfo _adlPMLogSupportInfo;
     private readonly AtiAdlxx.ADLGcnInfo _adlGcnInfo;
@@ -433,9 +437,9 @@ internal sealed class AmdGpu : GenericGpu
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_FAN_RPM, _fan, reset: false);
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_FAN_PERCENTAGE, _controlSensor, reset: false);
 
-            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_GFX_VOLTAGE, _coreVoltage, 0.001f, false);
-            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_SOC_VOLTAGE, _socVoltage, 0.001f);
-            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_MEM_VOLTAGE, _memoryVoltage, 0.001f);
+            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_GFX_VOLTAGE, _coreVoltage, 0.001f, false, MaxVoltage);
+            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_SOC_VOLTAGE, _socVoltage, 0.001f, limit: MaxVoltage);
+            GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_MEM_VOLTAGE, _memoryVoltage, 0.001f, limit: MaxVoltage);
 
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_INFO_ACTIVITY_GFX, _coreLoad, reset: false);
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_INFO_ACTIVITY_MEM, _memoryLoad);
@@ -488,9 +492,10 @@ internal sealed class AmdGpu : GenericGpu
     /// <param name="sensor">The sensor.</param>
     /// <param name="factor">The factor.</param>
     /// <param name="reset">If set to <c>true</c>, resets the sensor value to <c>null</c>.</param>
+    /// <param name="limit">Readings above this value are ignored. Some drivers report nonsense for sensors they list as supported.</param>
     /// <returns>true if sensor is supported, false otherwise</returns>
     private bool GetAdlSensor(AtiAdlxx.ADLPMLogData adlPMLogData, AtiAdlxx.ADLPMLogDataOutput od8Log,
-                              AtiAdlxx.ADLPMLogSensors sensorType, Sensor sensor, float factor = 1.0f, bool reset = true)
+                              AtiAdlxx.ADLPMLogSensors sensorType, Sensor sensor, float factor = 1.0f, bool reset = true, float limit = float.MaxValue)
     {
         int i = (int)sensorType;
         bool supportedByPMLog = IsSensorSupportedByPMLog(sensorType);
@@ -529,7 +534,7 @@ internal sealed class AmdGpu : GenericGpu
                     if (adlPMLogData.ulValues[k] == (ushort)AtiAdlxx.ADLPMLogSensors.ADL_SENSOR_MAXTYPES)
                         break;
 
-                    if (adlPMLogData.ulValues[k] == i)
+                    if (adlPMLogData.ulValues[k] == i && adlPMLogData.ulValues[k + 1] * factor <= limit)
                     {
                         sensor.Value = adlPMLogData.ulValues[k + 1] * factor;
                         ActivateSensor(sensor);
@@ -545,7 +550,7 @@ internal sealed class AmdGpu : GenericGpu
         }
         else if (_overdrive8LogExists)
         {
-            if (supportedByOD8)
+            if (supportedByOD8 && od8Log.sensors[i].value * factor <= limit)
             {
                 sensor.Value = od8Log.sensors[i].value * factor;
                 ActivateSensor(sensor);
