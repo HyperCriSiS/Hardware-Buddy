@@ -39,6 +39,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly string _boardDirectory;
 
     /// <summary>
+    /// The sensors whose stored name was already checked for an old placeholder.
+    /// </summary>
+    private readonly HashSet<string> _namesChecked = [];
+
+    /// <summary>
     /// Sensor names and hidden flags for this motherboard from the board files.
     /// </summary>
     private IReadOnlyDictionary<string, (string Name, bool Hidden)> _boardDefinitions = new Dictionary<string, (string Name, bool Hidden)>();
@@ -186,7 +191,8 @@ public sealed class SensorMonitor : IDisposable
     /// <summary>
     /// Forgets stored names that are only an old default, such as "Fan #1" stored before the board got its fan names.
     /// Older versions stored the default name when a rename was reverted, so such a placeholder without the marker of a
-    /// user rename gives way to the current default.
+    /// user rename gives way to the current default. Sensors show up once they have a value, so this runs with every poll
+    /// and checks each sensor once.
     /// </summary>
     private void ForgetPlaceholderNames(IHardware hardware)
     {
@@ -196,7 +202,8 @@ public sealed class SensorMonitor : IDisposable
         foreach (ISensor sensor in hardware.Sensors)
         {
             string identifier = sensor.Identifier.ToString();
-            if (_settings.GetValue(identifier + "/" + UserNameKey, null) == null &&
+            if (_namesChecked.Add(identifier) &&
+                _settings.GetValue(identifier + "/" + UserNameKey, null) == null &&
                 _settings.Contains(identifier + "/name") &&
                 Regex.IsMatch(sensor.Name, @"^(Temperature|Fan|Voltage|Control) #\d+$"))
             {
@@ -286,9 +293,6 @@ public sealed class SensorMonitor : IDisposable
         try
         {
             _computer.Open();
-            foreach (IHardware hardware in _computer.Hardware)
-                ForgetPlaceholderNames(hardware);
-
             LoadBoardDefinitions();
             long lastPoll = Environment.TickCount64;
 
@@ -308,6 +312,7 @@ public sealed class SensorMonitor : IDisposable
                 foreach (IHardware hardware in _computer.Hardware)
                 {
                     UpdateHardware(hardware);
+                    ForgetPlaceholderNames(hardware);
                 }
 
                 ApplyRenames();
