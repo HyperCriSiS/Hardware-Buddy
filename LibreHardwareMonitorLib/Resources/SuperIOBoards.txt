@@ -4227,11 +4227,13 @@ v	+12V	4	11	1	0	0
 v	+3V Standby	7	34	34	0	0
 v	CMOS Battery	8	34	34	0	0
 v	CPU Termination	9	0	1	0	0
-t	CPU	1
+t	CPU Socket	1
 t	Motherboard	2
 t	Temperature #4	4
 t	Temperature #5	5
 t	Temperature #7	7
+t	CPU	22
+t	Chipset	23
 f	Chassis Fan 1	0
 f	CPU Fan	1
 f	Chassis Fan 2	2

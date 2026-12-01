@@ -43,7 +43,7 @@
 - AMD Ryzen 5000 CPUs with one CCD, such as the Ryzen 7 5800X, show TDC, the fabric, uncore and memory clocks and the SoC temperature again.
 - A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
 - Sensors are read every second instead of every second plus the time the update takes, so the CSV log no longer skips seconds.
-- The ASUS ROG Strix X570-E Gaming no longer shows two unconnected temperature inputs that always read about 91 °C.
+- The ASUS ROG Strix X570-E Gaming no longer shows two unconnected temperature inputs that always read about 91 °C. Its Super I/O chip now shows the CPU and chipset temperatures of the BIOS, and the input that was called CPU is named CPU Socket.
 
 ### Adopted from upstream
 
