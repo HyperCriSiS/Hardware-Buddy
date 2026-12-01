@@ -100,6 +100,17 @@ internal class RyzenSMU
             }
         },
         {
+            // Zen 3 with one CCD, such as the Ryzen 7 5800X. These values sit at the same indexes as in 0x00380805.
+            0x00380905, new Dictionary<uint, SmuSensorType>
+            {
+                { 3, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1 } },
+                { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
+                { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
+                { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
+                { 127, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1 } }
+            }
+        },
+        {
             // Zen 4.
             0x00540004, new Dictionary<uint, SmuSensorType>
             {
