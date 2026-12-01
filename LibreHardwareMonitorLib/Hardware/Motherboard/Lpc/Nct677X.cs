@@ -400,14 +400,16 @@ internal class Nct677X : ISuperIO
             
                             // SMBUS Group (Indices 8-9 are consistent)
                             new(SourceNct67Xxd.SMBUSMASTER0, 0x150, 0x151, 7, 0x622),
-                            new(SourceNct67Xxd.SMBUSMASTER1, 0x670, 0, -1, 0xC26),
+                            new(SourceNct67Xxd.SMBUSMASTER1, 0x670, 0x671, 7, 0xC26),
             
+                            // The second byte of the 0x670 to 0x67B pairs holds the half degree in bit 7, like the pairs above.
+
                             // PECI / PCH / DIMM Group (Indices 16-25)
-                            new(SourceNct67Xxd.PECI_1, 0x672, 0, -1, 0xC27),
-                            new(SourceNct67Xxd.PCH_CHIP_CPU_MAX_TEMP, 0x674, 0, -1, 0xC28, 0x400),
-                            new(SourceNct67Xxd.PCH_CHIP_TEMP, 0x676, 0, -1, 0xC29, 0x401),
-                            new(SourceNct67Xxd.PCH_CPU_TEMP, 0x678, 0, -1, 0xC2A, 0x402),
-                            new(SourceNct67Xxd.PCH_MCH_TEMP, 0x67A, 0, -1, 0xC2B, 0x404),
+                            new(SourceNct67Xxd.PECI_1, 0x672, 0x673, 7, 0xC27),
+                            new(SourceNct67Xxd.PCH_CHIP_CPU_MAX_TEMP, 0x674, 0x675, 7, 0xC28, 0x400),
+                            new(SourceNct67Xxd.PCH_CHIP_TEMP, 0x676, 0x677, 7, 0xC29, 0x401),
+                            new(SourceNct67Xxd.PCH_CPU_TEMP, 0x678, 0x679, 7, 0xC2A, 0x402),
+                            new(SourceNct67Xxd.PCH_MCH_TEMP, 0x67A, 0x67B, 7, 0xC2B, 0x404),
                             new(SourceNct67Xxd.AGENT0_DIMM0, 0x405, 0, -1),
                             new(SourceNct67Xxd.AGENT0_DIMM1, 0x406, 0, -1),
                             new(SourceNct67Xxd.AGENT1_DIMM0, 0x407, 0, -1),
