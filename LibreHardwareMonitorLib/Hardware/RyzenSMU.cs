@@ -101,16 +101,17 @@ internal class RyzenSMU
         },
         {
             // Zen 3 with one CCD, such as the Ryzen 7 5800X. These values sit at the same indexes as in 0x00380805.
+            // The sensor indexes are fixed, so the identifiers of the core sensors stay what they were without this layout.
             0x00380905, new Dictionary<uint, SmuSensorType>
             {
-                { 1, new SmuSensorType { Name = "CPU PPT", Type = SensorType.Power, Scale = 1 } },
-                { 3, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1 } },
-                { 24, new SmuSensorType { Name = "Core Power", Type = SensorType.Power, Scale = 1 } },
-                { 25, new SmuSensorType { Name = "SOC Power", Type = SensorType.Power, Scale = 1 } },
-                { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
-                { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
-                { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
-                { 127, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1 } }
+                { 1, new SmuSensorType { Name = "CPU PPT", Type = SensorType.Power, Scale = 1, Index = 100 } },
+                { 3, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1, Index = 100 } },
+                { 24, new SmuSensorType { Name = "Core Power", Type = SensorType.Power, Scale = 1, Index = 101 } },
+                { 25, new SmuSensorType { Name = "SOC Power", Type = SensorType.Power, Scale = 1, Index = 102 } },
+                { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1, Index = 100 } },
+                { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1, Index = 101 } },
+                { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1, Index = 102 } },
+                { 127, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1, Index = 100 } }
             }
         },
         {
@@ -451,6 +452,12 @@ internal class RyzenSMU
         public string Name;
         public SensorType Type;
         public float Scale;
+
+        /// <summary>
+        /// A fixed sensor index. Without one the sensor takes the next free index of its type, which moves the indexes
+        /// of the per-core sensors created after it; layouts added later set it to leave those where they were.
+        /// </summary>
+        public int? Index;
     }
 
     private enum CpuCodeName

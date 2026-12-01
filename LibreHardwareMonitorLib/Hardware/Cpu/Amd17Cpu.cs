@@ -239,7 +239,7 @@ internal sealed class Amd17Cpu : AmdCpu
 
             foreach (KeyValuePair<uint, RyzenSMU.SmuSensorType> sensor in _cpu._smu.GetPmTableStructure())
             {
-                _smuSensors.Add(sensor, new Sensor(sensor.Value.Name, _cpu._sensorTypeIndex[sensor.Value.Type]++, sensor.Value.Type, _cpu, _cpu._settings));
+                _smuSensors.Add(sensor, new Sensor(sensor.Value.Name, sensor.Value.Index ?? _cpu._sensorTypeIndex[sensor.Value.Type]++, sensor.Value.Type, _cpu, _cpu._settings));
             }
         }
 

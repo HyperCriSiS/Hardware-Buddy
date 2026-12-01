@@ -24,6 +24,11 @@
 
 ### Fixed
 
+- AMD Ryzen 5000 CPUs with one CCD show a temperature per core and, from the SMU, CPU PPT, core power and SoC power. The SMU sensors of these CPUs have fixed identifiers, so the identifiers of the core sensors are the same as without them.
+- Drive details show host reads and writes in the same unit base as the sensors (powers of 1024), and NVMe SMART entries as raw values without the value, worst and threshold columns that only ATA drives have.
+- Six more temperature registers of the Nuvoton NCT6798D and NCT6799D show half degrees.
+- Network adapters without a link speed no longer carry a utilization sensor that stays empty.
+- The hardware report prints sensor values as plain numbers instead of scientific notation.
 - Reading the embedded controller is much faster where it answers quickly (144 ms down to 8 ms per update on an ASUS ROG Strix X570-E Gaming), because waits for the controller no longer start with a sleep of up to 15 ms.
 - Intel CPUs that the app does not know yet read TjMax from the processor instead of assuming 100 °C, so their core temperatures are right.
 - CPU load sensors get unique identifiers and correct values on systems with more than 64 logical processors, and every CPU of a multi-socket system shows its thread loads. Reported in upstream issue 1703.
