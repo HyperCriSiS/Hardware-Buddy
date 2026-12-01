@@ -286,7 +286,9 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
-                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+                // Wait only for the rest of the second, so a reading starts every second however long the update took.
+                long elapsed = Environment.TickCount64 - now;
+                await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(100, 1000 - elapsed)), cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
