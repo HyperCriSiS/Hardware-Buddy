@@ -123,6 +123,12 @@ public sealed class ViewSettings
     public Dictionary<string, float> SensorLimits { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the nodes of the sensor tree that the user expanded or collapsed, by identifier. Nodes in their
+    /// default state are not listed.
+    /// </summary>
+    public Dictionary<string, bool> ExpandedNodes { get; set; } = [];
+
+    /// <summary>
     /// Loads settings from a file.
     /// </summary>
     /// <param name="path">The settings file.</param>
