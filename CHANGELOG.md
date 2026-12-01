@@ -36,6 +36,7 @@
 - AMD Ryzen CPUs whose core VIDs cannot be read no longer show a VID sensor per core that stays empty.
 - The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
 - The hardware report shows SMART raw values as whole numbers instead of rounded scientific notation, and NVIDIA default thermal limits below zero as negative values.
+- The extra NVMe temperature sensors no longer read 0.15 °C too low.
 - GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream
