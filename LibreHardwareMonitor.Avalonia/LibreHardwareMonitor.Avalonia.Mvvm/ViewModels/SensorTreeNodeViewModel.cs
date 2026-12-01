@@ -39,8 +39,19 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
                       // Groups start open, except virtual devices and filter drivers, which are rarely of interest.
                       Kind == SensorTreeNodeKind.Group && !Identifier.EndsWith("/Virtual", StringComparison.Ordinal) && !Identifier.EndsWith("/Filter", StringComparison.Ordinal);
 
+        IsExpandedByDefault = _isExpanded;
         Update(snapshot);
     }
+
+    /// <summary>
+    /// Gets whether the node is expanded when the user has not expanded or collapsed it.
+    /// </summary>
+    public bool IsExpandedByDefault { get; }
+
+    /// <summary>
+    /// Gets or sets whether the state the user left the node in has been restored from the settings.
+    /// </summary>
+    public bool IsExpansionRestored { get; set; }
 
     /// <summary>
     /// Gets the stable identifier used to reconcile sensor updates.
