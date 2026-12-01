@@ -72,7 +72,7 @@ internal class MemoryGroup : IGroup, IHardwareChanged
             report.AppendLine();
             foreach (ISensor sensor in hardware.Sensors)
             {
-                report.AppendLine($"{sensor.Name}: {sensor.Value?.ToString() ?? "No value"}");
+                report.AppendLine($"{sensor.Name}: {sensor.Value?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) ?? "No value"}");
             }
         }
 
