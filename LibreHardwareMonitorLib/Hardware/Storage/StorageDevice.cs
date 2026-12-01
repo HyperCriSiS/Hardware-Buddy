@@ -529,10 +529,11 @@ public sealed class StorageDevice : Hardware, ISmart
             AddSensor($"Temperature #{thermalSensorIndex}", index, defaultHidden, SensorType.Temperature, s =>
             {
                 var a = s.SmartAttributes.FirstOrDefault(a => a.TextKey == smartTextKey);
-                if (a != null)
+                // NVMe reports whole kelvin; 273 keeps whole degrees like the composite temperature. The raw value is
+                // unsigned, and 0 means the sensor is not implemented, so it must not be subtracted from.
+                if (a != null && a.RawValue > 273)
                 {
-                    // NVMe reports whole kelvin; 273 keeps whole degrees like the composite temperature.
-                    return a.RawValue - 273;
+                    return a.RawValue - 273f;
                 }
 
                 return 0;
