@@ -26,18 +26,27 @@ internal class MemoryGroup : IGroup, IHardwareChanged
     private CancellationTokenSource _cancellationTokenSource;
     private Exception _lastException;
     private bool _disposed = false;
+    private readonly bool _skippedForBmc;
 
     public MemoryGroup(ISettings settings)
     {
+        _hardware.Add(new VirtualMemory(settings));
+        _hardware.Add(new TotalMemory(settings));
+
+        // On boards with a management controller the SMBus can be shared with it and with power sequencing. Probing
+        // that bus for memory modules has left such boards without standby power until mains power was removed.
+        if (Motherboard.Lpc.Ipmi.IsBmcPresent())
+        {
+            _skippedForBmc = true;
+            return;
+        }
+
         if (DriverManager.Driver is null || !DriverManager.Driver.IsOpen)
         {
             // Assign implementation of IDriver.
             DriverManager.Driver = new RAMSPDToolkitDriver();
             SMBusManager.UseWMI = false;
         }
-
-        _hardware.Add(new VirtualMemory(settings));
-        _hardware.Add(new TotalMemory(settings));
 
         if (DriverManager.Driver == null || !DriverManager.LoadDriver())
         {
@@ -61,6 +70,11 @@ internal class MemoryGroup : IGroup, IHardwareChanged
     {
         StringBuilder report = new();
         report.AppendLine("Memory Report:");
+        if (_skippedForBmc)
+        {
+            report.AppendLine("Memory modules were not searched: this board has a management controller (BMC) that can share the SMBus.");
+        }
+
         if (_lastException != null)
         {
             report.AppendLine($"Error while detecting memory: {_lastException.Message}");
