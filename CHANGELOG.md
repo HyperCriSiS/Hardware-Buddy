@@ -4,6 +4,7 @@
 
 ### Added
 
+- tools/SensorDump records every device and sensor of a computer and compares two recordings, to check a library change on real hardware: it lists sensors that appeared, disappeared or changed their name and steady readings that moved a lot.
 - Super I/O board configurations as data: the sensor lists of about 400 boards moved from SuperIOHardware.cs (6600 to 1150 lines) to LibreHardwareMonitorLib/Resources/SuperIOBoards.txt, so a new board is a few lines there. A board that is the same for several manufacturers is written once, with * for all of them. A new board can be added by its SMBIOS product name in quotes, without a new model in the code. Boards with their own read functions, a mutex or GPIO access stay in code. tools/SuperIOBoardData checks the file in CI and can record the full board configuration before and after a refactor. No sensor changes.
 - The details pane can be made wider or narrower by dragging its left edge; the width is kept between sessions.
 - Board files: JSON files in Documents\LibreHardwareMonitor\Boards name or hide sensors of a motherboard without a new release; your own renames always win. See docs/board-files.md.
@@ -37,6 +38,7 @@
 - The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
 - The hardware report shows SMART raw values as whole numbers instead of rounded scientific notation, and NVIDIA default thermal limits below zero as negative values.
 - The extra NVMe temperature sensors no longer read 0.15 °C too low.
+- The effective clocks of AMD Ryzen CPUs no longer record a minimum of 0 MHz from the first reading.
 - A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
 
 ### Adopted from upstream
