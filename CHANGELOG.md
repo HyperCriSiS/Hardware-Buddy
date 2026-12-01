@@ -24,6 +24,7 @@
 
 ### Fixed
 
+- Reading the embedded controller is much faster where it answers quickly (144 ms down to 8 ms per update on an ASUS ROG Strix X570-E Gaming), because waits for the controller no longer start with a sleep of up to 15 ms.
 - Intel CPUs that the app does not know yet read TjMax from the processor instead of assuming 100 °C, so their core temperatures are right.
 - CPU load sensors get unique identifiers and correct values on systems with more than 64 logical processors, and every CPU of a multi-socket system shows its thread loads. Reported in upstream issue 1703.
 - IPMI no longer fails when the board controller answers the SDR repository request with a completion code only. Reported in upstream issue 2599.
@@ -43,6 +44,7 @@
 - AMD Ryzen 5000 CPUs with one CCD, such as the Ryzen 7 5800X, show TDC, the fabric, uncore and memory clocks and the SoC temperature again.
 - A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
 - Sensors are read every second instead of every second plus the time the update takes, so the CSV log no longer skips seconds.
+- The ASUS ROG Strix X570-E Gaming no longer shows two unconnected temperature inputs that always read about 91 °C. Its Super I/O chip now shows the CPU and chipset temperatures of the BIOS, and the input that was called CPU is named CPU Socket.
 - GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream
