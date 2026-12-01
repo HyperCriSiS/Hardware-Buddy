@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.LimitWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        Title="{x:Static language:Resources.ApplicationTitle}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        SystemDecorations="None"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+
+    <Border Padding="14,10"
+            CornerRadius="6"
+            Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+            BorderThickness="1"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+            PointerPressed="OnPointerPressed">
+        <StackPanel Spacing="4"
+                    MaxWidth="360">
+            <TextBlock FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.ApplicationTitle}"/>
+            <TextBlock x:Name="MessageText"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+    </Border>
+
+</Window>

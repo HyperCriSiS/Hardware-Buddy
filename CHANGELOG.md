@@ -4,6 +4,7 @@
 
 ### Added
 
+- Warnings for sensors (context menu, Warn above): when a sensor rises above its limit, a small window in the corner of the screen tells so, and the status bar lists the sensors above their limit. The limit is entered in the unit shown and kept between sessions.
 - tools/SensorDump records every device and sensor of a computer and compares two recordings, to check a library change on real hardware: it lists sensors that appeared, disappeared or changed their name and steady readings that moved a lot.
 - Super I/O board configurations as data: the sensor lists of about 400 boards moved from SuperIOHardware.cs (6600 to 1150 lines) to LibreHardwareMonitorLib/Resources/SuperIOBoards.txt, so a new board is a few lines there. A board that is the same for several manufacturers is written once, with * for all of them. A new board can be added by its SMBIOS product name in quotes, without a new model in the code. Boards with their own read functions, a mutex or GPIO access stay in code. tools/SuperIOBoardData checks the file in CI and can record the full board configuration before and after a refactor. No sensor changes.
 - The details pane can be made wider or narrower by dragging its left edge; the width is kept between sessions.
@@ -41,6 +42,7 @@
 - The effective clocks of AMD Ryzen CPUs no longer record a minimum of 0 MHz from the first reading.
 - AMD Ryzen 5000 CPUs with one CCD, such as the Ryzen 7 5800X, show TDC, the fabric, uncore and memory clocks and the SoC temperature again.
 - A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
+- Sensors are read every second instead of every second plus the time the update takes, so the CSV log no longer skips seconds.
 - GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream

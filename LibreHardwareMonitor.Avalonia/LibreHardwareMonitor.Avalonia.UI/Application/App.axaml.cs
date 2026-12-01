@@ -218,6 +218,7 @@ public sealed partial class App : AvaloniaApplication
                 _lastSnapshot = snapshot;
                 _webServer?.Update(snapshot);
             };
+            viewModel.LimitExceeded += message => new LimitWindow(message).Show();
             viewModel.SettingsChanged += () => UpdateWebServer(viewModel);
             UpdateWebServer(viewModel);
             viewModel.SettingsChanged += () => UpdateGadget(viewModel);
