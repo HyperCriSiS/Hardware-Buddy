@@ -35,6 +35,7 @@
 - Network adapters are listed once: the filter drivers Windows binds to them (QoS, WFP, VPN, Hyper-V) no longer show up as extra adapters with the same traffic.
 - AMD Ryzen CPUs whose core VIDs cannot be read no longer show a VID sensor per core that stays empty.
 - The Vcore of the ASUS ROG Strix X570-E Gaming no longer reads twice the real voltage.
+- The hardware report shows SMART raw values as whole numbers instead of rounded scientific notation, and NVIDIA default thermal limits below zero as negative values.
 - AMD Ryzen 5000 CPUs with one CCD, such as the Ryzen 7 5800X, show TDC, the fabric, uncore and memory clocks and the SoC temperature again.
 
 ### Adopted from upstream
