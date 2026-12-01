@@ -25,6 +25,10 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     // implementation
     private const int WaitSpins = 50;
 
+    // The EC usually answers within a fraction of a millisecond, while Thread.Sleep(1) lasts up to 15 ms at the default
+    // timer resolution. Every wait therefore first polls this many times without sleeping, then as before.
+    private const int SpinAttempts = 30;
+
     private readonly LpcAcpiEc _pawnModule;
     private bool _disposed;
 
@@ -123,7 +127,7 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
 
     private bool WaitForStatus(Status status, bool isSet)
     {
-        for (int i = 0; i < WaitSpins; i++)
+        for (int i = 0; i < WaitSpins + SpinAttempts; i++)
         {
             byte value = ReadIOPort(Port.Command);
 
@@ -132,7 +136,7 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            Pause(i);
         }
 
         return false;
@@ -146,7 +150,7 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
         }
 
         // Try OBF with reduced timeout
-        for (int i = 0; i < MaxRetries; i++)
+        for (int i = 0; i < MaxRetries + SpinAttempts; i++)
         {
             byte status = ReadIOPort(Port.Command);
             if ((status & (byte)Status.OutputBufferFull) != 0)
@@ -155,12 +159,12 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            Pause(i);
         }
 
         // ASUS workaround: Wait for IBF to clear instead of OBF
         // Testing on Z170 Pro Gaming shows IBF clears in 1-3ms when data is ready
-        for (int i = 0; i < WaitSpins; i++)
+        for (int i = 0; i < WaitSpins + SpinAttempts; i++)
         {
             byte status = ReadIOPort(Port.Command);
             if ((status & (byte)Status.InputBufferFull) == 0)
@@ -169,11 +173,19 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            Pause(i);
         }
 
         _waitReadFailures++;
         return false;
+    }
+
+    private static void Pause(int attempt)
+    {
+        if (attempt < SpinAttempts)
+            Thread.SpinWait(50);
+        else
+            Thread.Sleep(1);
     }
 
     private bool WaitWrite()

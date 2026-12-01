@@ -23,6 +23,7 @@
 
 ### Fixed
 
+- Reading the embedded controller of ASUS boards takes about a quarter of the time, because waits for the controller no longer start with a sleep of up to 15 ms.
 - Intel CPUs that the app does not know yet read TjMax from the processor instead of assuming 100 °C, so their core temperatures are right.
 - CPU load sensors get unique identifiers and correct values on systems with more than 64 logical processors, and every CPU of a multi-socket system shows its thread loads. Reported in upstream issue 1703.
 - IPMI no longer fails when the board controller answers the SDR repository request with a completion code only. Reported in upstream issue 2599.
