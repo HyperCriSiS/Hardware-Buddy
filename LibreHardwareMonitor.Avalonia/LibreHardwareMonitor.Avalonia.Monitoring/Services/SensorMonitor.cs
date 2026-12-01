@@ -38,6 +38,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly string _boardDirectory;
 
     /// <summary>
+    /// The sensors whose stored name was already checked for an old placeholder.
+    /// </summary>
+    private readonly HashSet<string> _namesChecked = [];
+
+    /// <summary>
     /// Sensor names and hidden flags for this motherboard from the board files.
     /// </summary>
     private IReadOnlyDictionary<string, (string Name, bool Hidden)> _boardDefinitions = new Dictionary<string, (string Name, bool Hidden)>();
@@ -183,6 +188,44 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
+    /// Forgets stored names that are only an old default, such as "Fan #1" stored before the board got its fan names.
+    /// Older versions stored the default name when a rename was reverted, so such a placeholder without the marker of a
+    /// user rename gives way to the current default. Sensors show up once they have a value, so this runs with every poll
+    /// and checks each sensor once.
+    /// </summary>
+    private void ForgetPlaceholderNames(IHardware hardware)
+    {
+        if (_settings == null)
+            return;
+
+        foreach (ISensor sensor in hardware.Sensors)
+        {
+            string identifier = sensor.Identifier.ToString();
+
+            // Only the generic name this sensor itself would have, so a user who renumbered sensors keeps the names.
+            string placeholder = sensor.SensorType switch
+            {
+                SensorType.Temperature => "Temperature",
+                SensorType.Fan or SensorType.Control => "Fan",
+                SensorType.Voltage => "Voltage",
+                _ => null
+            };
+
+            if (_namesChecked.Add(identifier) &&
+                placeholder != null &&
+                sensor.Name == placeholder + " #" + (sensor.Index + 1) &&
+                _settings.GetValue(identifier + "/" + UserNameKey, null) == null &&
+                _settings.Contains(identifier + "/name"))
+            {
+                sensor.Name = string.Empty;
+            }
+        }
+
+        foreach (IHardware subHardware in hardware.SubHardware)
+            ForgetPlaceholderNames(subHardware);
+    }
+
+    /// <summary>
     /// Gets the name and hidden flag of a sensor, using the board files unless the user renamed it.
     /// </summary>
     private (string Name, bool Hidden) GetDisplayName(ISensor sensor)
@@ -279,6 +322,7 @@ public sealed class SensorMonitor : IDisposable
                 foreach (IHardware hardware in _computer.Hardware)
                 {
                     UpdateHardware(hardware);
+                    ForgetPlaceholderNames(hardware);
                 }
 
                 ApplyRenames();
