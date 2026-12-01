@@ -24,6 +24,7 @@
 
 ### Fixed
 
+- AMD GPUs no longer show a voltage of millions of volts when the driver reports nonsense for it (seen on the integrated GPU of a Ryzen 5 5600H, upstream issue 2652). Voltages above 5 V are ignored.
 - Reading an NVIDIA GPU takes about half the time: the PCIe throughput, which the driver measures over 20 ms per direction, is read for one direction per update.
 - AMD Ryzen 5000 CPUs with one CCD show CPU PPT, core power and SoC power from the SMU, and those with eight cores a temperature per core. The SMU sensors of these CPUs have fixed identifiers, so the identifiers of the core sensors are the same as without them.
 - Drive details show host reads and writes in the same unit base as the sensors (powers of 1024), and NVMe SMART entries as raw values without the value, worst and threshold columns that only ATA drives have.
@@ -74,4 +75,5 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Name the second chipset temperature of the MSI X870E Carbon WiFi and Godlike (adapted: "Chipset #2" like the X870E Ace Max) | 2617 | igor-tkachev |
 | Choose the folder for the CSV logs, for example on a removable drive, or go back to the default folder (adapted: written for the Avalonia options) | 2548 | sguergachi-tdy |
 | Restoring the default name of a sensor or device removes the custom name from the settings instead of storing the default, so later default names show (adapted: library part only, the app's rename dialog already restores the default) | 2605 | ageorge95 |
+| Do not report an ITE chip that is detected right after as an unknown Winbond, Nuvoton or Fintek chip | 2660 | gameshack |
 | Add the PM table 0x00620205 of Granite Ridge desktop CPUs (Ryzen 9 9950X3D): power, current, voltage and temperature sensors from the SMU | 2653 | ElSerda |
