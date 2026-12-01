@@ -44,7 +44,6 @@ internal sealed class Network : Hardware
         _downloadSpeed = new Sensor("Download Speed", 8, SensorType.Throughput, this, settings);
         ActivateSensor(_downloadSpeed);
         _networkUtilization = new Sensor("Network Utilization", 1, SensorType.Load, this, settings);
-        ActivateSensor(_networkUtilization);
         _bytesUploaded = NetworkInterface.GetIPStatistics().BytesSent;
         _bytesDownloaded = NetworkInterface.GetIPStatistics().BytesReceived;
         _lastTick = Stopwatch.GetTimestamp();
@@ -186,7 +185,10 @@ internal sealed class Network : Hardware
 
             // Finally clamp the value between 0% and 100% to avoid reporting nonsensical numbers
             // Adapters without a link speed, for example some virtual ones, cannot report a utilization.
+            // The sensor shows up with its first value, so those adapters do not carry one that stays empty.
             _networkUtilization.Value = NetworkInterface.Speed > 0 ? (float)Math.Min(Math.Max(load, 0), 100) : null;
+            if (_networkUtilization.Value.HasValue)
+                ActivateSensor(_networkUtilization);
 
             // Store the recorded values and time, so they can be used in the next update
             _bytesUploaded = interfaceStats.BytesSent;
