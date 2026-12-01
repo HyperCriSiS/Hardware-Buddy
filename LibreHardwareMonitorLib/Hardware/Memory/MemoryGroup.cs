@@ -28,14 +28,15 @@ internal class MemoryGroup : IGroup, IHardwareChanged
     private bool _disposed = false;
     private readonly bool _skippedForBmc;
 
-    public MemoryGroup(ISettings settings)
+    public MemoryGroup(SMBios smbios, ISettings settings)
     {
         _hardware.Add(new VirtualMemory(settings));
         _hardware.Add(new TotalMemory(settings));
 
         // On boards with a management controller the SMBus can be shared with it and with power sequencing. Probing
-        // that bus for memory modules has left such boards without standby power until mains power was removed.
-        if (Motherboard.Lpc.Ipmi.IsBmcPresent())
+        // that bus for memory modules has left such boards without standby power until mains power was removed. The
+        // firmware table is asked first: the IPMI driver of Windows can be inactive or not answer yet.
+        if (smbios?.HasIpmiDevice == true || Motherboard.Lpc.Ipmi.IsBmcPresent())
         {
             _skippedForBmc = true;
             return;

@@ -1262,6 +1262,9 @@ public class SMBios
                             case 0x11:
                                 memoryDeviceList.Add(new MemoryDevice(data, strings));
                                 break;
+                            case 0x26:
+                                HasIpmiDevice = true;
+                                break;
                         }
                     }
                 }
@@ -1277,6 +1280,11 @@ public class SMBios
     /// Gets <inheritdoc cref="BiosInformation" />
     /// </summary>
     public BiosInformation Bios { get; }
+
+    /// <summary>
+    /// Gets whether the firmware describes an IPMI device (table type 38), which means the board has a management controller (BMC).
+    /// </summary>
+    public bool HasIpmiDevice { get; }
 
     /// <summary>
     /// Gets <inheritdoc cref="BaseBoardInformation" />
