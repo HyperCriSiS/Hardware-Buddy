@@ -25,6 +25,12 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     // implementation
     private const int WaitSpins = 50;
 
+    // The EC usually answers within a fraction of a millisecond, while Thread.Sleep(1) lasts up to 15 ms at the default
+    // timer resolution. Every wait therefore first polls without sleeping for this long, then with sleeps as before.
+    // The status is read at most this often, because some firmware does not cope with back to back reads.
+    private static readonly long FastPhase = Stopwatch.Frequency / 500; // 2 ms
+    private static readonly long FastPollInterval = Stopwatch.Frequency / 10000; // 100 microseconds
+
     private readonly LpcAcpiEc _pawnModule;
     private bool _disposed;
 
@@ -123,7 +129,8 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
 
     private bool WaitForStatus(Status status, bool isSet)
     {
-        for (int i = 0; i < WaitSpins; i++)
+        long fastEnd = Stopwatch.GetTimestamp() + FastPhase;
+        for (int i = 0; i < WaitSpins;)
         {
             byte value = ReadIOPort(Port.Command);
 
@@ -132,7 +139,8 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            if (!Pause(fastEnd))
+                i++;
         }
 
         return false;
@@ -146,7 +154,8 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
         }
 
         // Try OBF with reduced timeout
-        for (int i = 0; i < MaxRetries; i++)
+        long fastEnd = Stopwatch.GetTimestamp() + FastPhase;
+        for (int i = 0; i < MaxRetries;)
         {
             byte status = ReadIOPort(Port.Command);
             if ((status & (byte)Status.OutputBufferFull) != 0)
@@ -155,12 +164,14 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            if (!Pause(fastEnd))
+                i++;
         }
 
         // ASUS workaround: Wait for IBF to clear instead of OBF
         // Testing on Z170 Pro Gaming shows IBF clears in 1-3ms when data is ready
-        for (int i = 0; i < WaitSpins; i++)
+        fastEnd = Stopwatch.GetTimestamp() + FastPhase;
+        for (int i = 0; i < WaitSpins;)
         {
             byte status = ReadIOPort(Port.Command);
             if ((status & (byte)Status.InputBufferFull) == 0)
@@ -169,11 +180,31 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
                 return true;
             }
 
-            Thread.Sleep(1);
+            if (!Pause(fastEnd))
+                i++;
         }
 
         _waitReadFailures++;
         return false;
+    }
+
+    /// <summary>
+    /// Waits before the next status read: a short spin during the fast phase, a sleep after it.
+    /// </summary>
+    /// <returns>False if it slept, which counts against the number of sleeps a wait allows.</returns>
+    private static bool Pause(long fastEnd)
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (now >= fastEnd)
+        {
+            Thread.Sleep(1);
+            return false;
+        }
+
+        while (Stopwatch.GetTimestamp() - now < FastPollInterval)
+            Thread.SpinWait(20);
+
+        return true;
     }
 
     private bool WaitWrite()
