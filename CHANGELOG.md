@@ -45,6 +45,7 @@
 - A placeholder name such as "Fan #1" that an older version stored when a rename was reverted no longer hides the board's own sensor name.
 - Sensors are read every second instead of every second plus the time the update takes, so the CSV log no longer skips seconds.
 - The ASUS ROG Strix X570-E Gaming no longer shows two unconnected temperature inputs that always read about 91 °C. Its Super I/O chip now shows the CPU and chipset temperatures of the BIOS, and the input that was called CPU is named CPU Socket.
+- GPU engines of the same type, such as two copy engines, are numbered instead of sharing one name, and the NVIDIA fan speed read from the tachometer is called "GPU Fan" like its control.
 
 ### Adopted from upstream
 
