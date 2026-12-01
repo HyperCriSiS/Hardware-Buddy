@@ -2,7 +2,6 @@
 
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
 
@@ -202,10 +201,21 @@ public sealed class SensorMonitor : IDisposable
         foreach (ISensor sensor in hardware.Sensors)
         {
             string identifier = sensor.Identifier.ToString();
+
+            // Only the generic name this sensor itself would have, so a user who renumbered sensors keeps the names.
+            string placeholder = sensor.SensorType switch
+            {
+                SensorType.Temperature => "Temperature",
+                SensorType.Fan or SensorType.Control => "Fan",
+                SensorType.Voltage => "Voltage",
+                _ => null
+            };
+
             if (_namesChecked.Add(identifier) &&
+                placeholder != null &&
+                sensor.Name == placeholder + " #" + (sensor.Index + 1) &&
                 _settings.GetValue(identifier + "/" + UserNameKey, null) == null &&
-                _settings.Contains(identifier + "/name") &&
-                Regex.IsMatch(sensor.Name, @"^(Temperature|Fan|Voltage|Control) #\d+$"))
+                _settings.Contains(identifier + "/name"))
             {
                 sensor.Name = string.Empty;
             }
