@@ -588,6 +588,9 @@ internal sealed class Amd17Cpu : AmdCpu
             return pmTableVersion switch
             {
                 0x00621202 => new PerCoreBaseIndices { Frequency = 349, Voltage = 317, Temperature = 333, Power = 301 },
+
+                // Zen 3 with one CCD. The voltage block holds an average that drops while a core sleeps, not a VID, so it is left out.
+                0x00380905 => new PerCoreBaseIndices { Frequency = 212, Voltage = -1, Temperature = 188, Power = 172 },
                 _ => null,
             };
         }
@@ -1030,7 +1033,7 @@ internal sealed class Amd17Cpu : AmdCpu
             int coreIndex = CoreId - 1;
 
             int voltageIndex = indices.Voltage + coreIndex;
-            if ((uint)voltageIndex < (uint)pmTable.Length)
+            if (indices.Voltage >= 0 && (uint)voltageIndex < (uint)pmTable.Length)
             {
                 _pmTableVoltage = pmTable[voltageIndex];
             }
