@@ -96,6 +96,11 @@ internal sealed class DimmMemory : Hardware
     /// </summary>
     private void ReadPropertiesDDR4(DDR4Accessor accessor)
     {
+        // The library uses the same accessor for LPDDR4, whose bytes mean other things. The type byte is read again
+        // here, because a read that fails returns zero and would otherwise be shown as a module with one rank.
+        if (accessor.At(2) is not (0x0C or 0x0E))
+            return;
+
         AddProperty("Module type", (accessor.At(3) & 0x0F) switch
         {
             1 => "RDIMM",
@@ -107,8 +112,13 @@ internal sealed class DimmMemory : Hardware
             _ => null
         });
 
-        AddProperty("Ranks", (((accessor.At(12) >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
-        AddProperty("Chip width", "x" + (4 << (accessor.At(12) & 0x07)).ToString(CultureInfo.InvariantCulture));
+        // Each read takes a few milliseconds, so no byte is read twice.
+        byte organization = accessor.At(12);
+        AddProperty("Ranks", (((organization >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
+
+        if ((organization & 0x07) <= 3)
+            AddProperty("Chip width", "x" + (4 << (organization & 0x07)).ToString(CultureInfo.InvariantCulture));
+
         AddProperty("Chip density", (accessor.At(4) & 0x0F) switch
         {
             2 => "1 Gbit",
@@ -136,9 +146,11 @@ internal sealed class DimmMemory : Hardware
         if (accessor.At(384) != 0x0C || accessor.At(385) != 0x4A)
             return;
 
+        byte enabled = accessor.At(386);
+
         for (int profile = 0; profile < 2; profile++)
         {
-            if (((accessor.At(386) >> profile) & 1) == 0)
+            if (((enabled >> profile) & 1) == 0)
                 continue;
 
             ushort start = (ushort)(393 + (profile * 47));
@@ -164,8 +176,9 @@ internal sealed class DimmMemory : Hardware
         if (cycle is < 0.3 or > 2)
             return null;
 
-        // A time is rounded up to whole clock cycles, less a hundredth of a cycle for the rounding of the times themselves.
-        int Cycles(double time) => (int)Math.Ceiling((time / cycle) - 0.01);
+        // A time is rounded up to whole clock cycles. The standard allows 0.026 cycles for the rounding of the stored
+        // times, or a cycle time stored as 0.555 ns for DDR4-3600 would turn CL18 into CL19.
+        int Cycles(double time) => (int)Math.Ceiling((time / cycle) - 0.026);
 
         if (Cycles(cas) is < 5 or > 40 || voltage is < 1 or > 2)
             return null;
