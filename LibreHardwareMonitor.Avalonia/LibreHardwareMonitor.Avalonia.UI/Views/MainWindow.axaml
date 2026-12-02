@@ -416,6 +416,10 @@
                     <TextBlock Opacity="0.7"
                                Text="{Binding SelectedHistoryRange}"/>
                 </StackPanel>
+                <Button Margin="0,0,0,12"
+                        Content="{x:Static language:Resources.SmartOpen}"
+                        IsVisible="{Binding SmartIdentifier, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Click="OnSmartClick"/>
                 <TextBlock IsVisible="{Binding !Details.Count}"
                            Opacity="0.7"
                            Text="{x:Static language:Resources.DetailsEmpty}"

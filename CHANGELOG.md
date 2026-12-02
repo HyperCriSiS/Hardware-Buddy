@@ -4,6 +4,7 @@
 
 ### Added
 
+- A window with the SMART values of a drive (details pane, SMART values): each value with its unit, such as temperatures in degrees instead of Kelvin and data amounts instead of sector counts, and a description of what it means and when it matters. The window follows the values while it is open. The details pane keeps the summary and no longer lists the raw SMART table.
 - The sensor tree remembers which nodes were expanded or collapsed: between sessions, after hardware was added or removed, and for hardware that was gone for a while.
 - Warnings for sensors (context menu, Warn above): when a sensor rises above its limit, a small window in the corner of the screen tells so, and the status bar lists the sensors above their limit. The limit is entered in the unit shown and kept between sessions.
 - tools/SensorDump records every device and sensor of a computer and compares two recordings, to check a library change on real hardware: it lists sensors that appeared, disappeared or changed their name and steady readings that moved a lot.

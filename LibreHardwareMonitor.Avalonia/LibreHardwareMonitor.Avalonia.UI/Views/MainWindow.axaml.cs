@@ -178,6 +178,17 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Shows the SMART values of the drive that belongs to the selected node in a window of their own.
+    /// </summary>
+    private void OnSmartClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel { SmartIdentifier: { } identifier } viewModel)
+        {
+            new SmartWindow(viewModel, identifier).Show(this);
+        }
+    }
+
+    /// <summary>
     /// Shows the anonymized hardware report for review before it is saved or copied.
     /// </summary>
     private async void OnReportClick(object sender, RoutedEventArgs e)

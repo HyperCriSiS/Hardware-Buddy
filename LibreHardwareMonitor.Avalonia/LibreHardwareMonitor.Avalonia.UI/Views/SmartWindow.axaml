@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.SmartWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        Title="{x:Static language:Resources.SmartTitle}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        Width="1040" Height="640"
+        MinWidth="560" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <TextBlock Grid.Row="0"
+                   Margin="0,0,0,12"
+                   Opacity="0.7"
+                   TextWrapping="Wrap"
+                   Text="{x:Static language:Resources.SmartHint}"/>
+        <ScrollViewer Grid.Row="1">
+            <!-- The lines are filled in code, so the columns of all lines share their widths. -->
+            <Grid x:Name="Table"
+                  Margin="0,0,16,0"
+                  ColumnDefinitions="Auto,Auto,Auto,Auto,*"/>
+        </ScrollViewer>
+    </Grid>
+
+</Window>

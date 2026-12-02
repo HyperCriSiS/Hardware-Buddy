@@ -25,6 +25,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private SensorGroupingOption _selectedGrouping;
     private SensorTreeNodeViewModel _selectedNode;
     private IReadOnlyList<DetailViewModel> _details = [];
+    private string _smartIdentifier;
     private bool _isDetailsVisible;
     private readonly Dictionary<string, Queue<float>> _histories = new();
     private IReadOnlyList<float> _selectedHistory = [];
@@ -350,7 +351,7 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <summary>
     /// Property name prefixes of details that are shown only with the advanced values.
     /// </summary>
-    private static readonly string[] AdvancedPropertyPrefixes = ["SMART ", "PCIe ", "Throttle ", "Advanced ", "RAM "];
+    private static readonly string[] AdvancedPropertyPrefixes = ["PCIe ", "Throttle ", "Advanced ", "RAM "];
 
     /// <summary>
     /// Gets or sets whether hidden sensors are shown.
@@ -543,6 +544,42 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         get { return _details; }
         private set { SetProperty(ref _details, value); }
+    }
+
+    /// <summary>
+    /// Gets the identifier of the drive whose SMART values belong to the selected node, or null when there are none.
+    /// </summary>
+    public string SmartIdentifier
+    {
+        get { return _smartIdentifier; }
+        private set { SetProperty(ref _smartIdentifier, value); }
+    }
+
+    /// <summary>
+    /// Raised after each update of the tree, for windows that show more about one device.
+    /// </summary>
+    public event Action Updated;
+
+    /// <summary>
+    /// Gets the SMART table of a drive from the latest snapshot.
+    /// </summary>
+    /// <param name="identifier">The hardware identifier of the drive.</param>
+    /// <returns>The drive name and its SMART lines; no name and no lines when the drive is gone.</returns>
+    public (string Name, IReadOnlyList<SmartRowViewModel> Rows) GetSmartTable(string identifier)
+    {
+        SensorTreeNodeSnapshot Find(IEnumerable<SensorTreeNodeSnapshot> nodes)
+        {
+            foreach (SensorTreeNodeSnapshot node in nodes)
+            {
+                if (node.Kind != SensorTreeNodeKind.Sensor && (node.Identifier == identifier ? node : Find(node.Children)) is { } found)
+                    return found;
+            }
+
+            return null;
+        }
+
+        SensorTreeNodeSnapshot drive = _snapshot == null ? null : Find(_snapshot.Roots);
+        return (drive?.Name, SmartTable.Build(drive?.Properties));
     }
 
     /// <summary>
@@ -1056,6 +1093,7 @@ public sealed class MainWindowViewModel : ObservableObject
             MarkHidden(Hardware);
             SetCaptions(Hardware);
             UpdateDetails();
+            Updated?.Invoke();
 
             if (SyncExpansion(Hardware))
                 SettingsChanged?.Invoke();
@@ -1104,9 +1142,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private void UpdateDetails()
     {
         List<DetailViewModel> details = [];
+        string smartIdentifier = null;
 
         if (SelectedNode != null && TryFindHardware(Hardware, null, out SensorTreeNodeSnapshot hardware))
         {
+            smartIdentifier = new[] { SelectedNode.Snapshot, hardware }.FirstOrDefault(HasSmart)?.Identifier;
             AddDetails(details, SelectedNode.Snapshot);
 
             if (hardware != null && hardware != SelectedNode.Snapshot)
@@ -1119,7 +1159,17 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             Details = details;
         }
+
+        SmartIdentifier = smartIdentifier;
+
+        static bool HasSmart(SensorTreeNodeSnapshot node) =>
+            node is { Kind: SensorTreeNodeKind.Hardware, Properties: not null } && node.Properties.Keys.Any(IsSmart);
     }
+
+    /// <summary>
+    /// Gets whether a hardware property is a SMART attribute. Those have their own window instead of the details.
+    /// </summary>
+    private static bool IsSmart(string property) => property.StartsWith(SmartTable.PropertyPrefix, StringComparison.Ordinal);
 
     /// <summary>
     /// Searches the selected node and the closest hardware that contains it.
@@ -1170,7 +1220,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             bool IsAdvanced(KeyValuePair<string, string> property) => AdvancedPropertyPrefixes.Any(prefix => property.Key.StartsWith(prefix, StringComparison.Ordinal));
 
-            details.AddRange(node.Properties.Where(property => !IsAdvanced(property)).Select(property => new DetailViewModel(property.Key, property.Value)));
+            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key)).Select(property => new DetailViewModel(property.Key, property.Value)));
 
             if (ShowAdvanced)
             {

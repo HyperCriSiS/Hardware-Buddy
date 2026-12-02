@@ -595,4 +595,169 @@
   <data name="LimitItemFormat" xml:space="preserve">
     <value>{0}: {1} (limit {2})</value>
   </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART values</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART values</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>What the drive reports about itself. Values a manufacturer does not document are shown as plain numbers.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attribute</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Current / worst / threshold</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Meaning</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} days)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Set by the manufacturer, without a public description.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Warnings the drive raises itself: spare space low, temperature out of range, reliability degraded, read-only mode or failed backup of volatile memory. Anything but none needs attention.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>When the available spare falls below this share, the drive raises a critical warning.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Spare blocks that are still free to replace worn or defective ones. Falls as the drive ages; a low value means it is close to the end of its life.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Spare blocks already used to replace defective ones. Should stay at zero or rise very slowly.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>How much of the write endurance the manufacturer rates the drive for is used up. Can go above 100; the drive may keep working, but beyond what is guaranteed.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Remaining life as rated by the manufacturer, from the wear of the memory cells. Counts down from 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Wear of the memory cells. The raw value is usually the average number of erase cycles; the current value counts down from 100 toward the end of the rated life.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>How often and for how long the drive slowed itself down to cool off. Above zero means it gets too hot under load.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Time the drive spent above its warning or critical temperature. Should be zero.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperature measured by the drive. Lasting high temperatures shorten its life.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Number of read commands the computer sent.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Number of write commands the computer sent.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Amount of data the computer has read from the drive over its life.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Amount of data the computer has written to the drive over its life. Writing is what wears flash memory.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Time the controller was busy with commands.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>How often the drive was switched on.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Time the drive has been switched on over its life.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>How often power was lost without a proper shutdown. Each one can cost data that was not written yet.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Data the drive could not read back correctly. Should be zero; a rising value is a serious sign.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Entries in the error log of the drive. Many drives also count harmless commands they do not support, so a slow rise is common.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Defective sectors replaced by spare ones. A few that stay the same are harmless; a rising value announces a failure.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>How often the drive moved data from a defective sector to a spare one. Should not rise.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sectors that could not be read and wait to be checked or replaced. Should be zero; data in them may be lost.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Errors the drive could not correct. Should be zero; any rise means data was or may be lost.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Transfer errors between drive and computer. The cause is nearly always the cable or the connector, not the drive. The count never goes back.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Failed attempts to write to flash memory. Should be zero or rise very slowly.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Failed attempts to erase flash memory. Should be zero or rise very slowly.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Memory blocks marked as defective. Some exist from the factory; a rise during use is the sign to watch.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Erase cycles of the memory cells. Each cell only survives a limited number.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Read errors the error correction repaired. Normal up to a point; the scale differs between manufacturers.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Errors while writing. The raw value is scaled differently by each manufacturer; judge it by the current value against the threshold.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Errors while reading. The raw value is scaled differently by each manufacturer and can be huge on a healthy drive; judge it by the current value against the threshold.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Errors while positioning the heads. The raw value is scaled differently by each manufacturer; judge it by the current value against the threshold.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Attempts it took to bring the platters up to speed again. Should be zero; a rise points to a mechanical or power problem.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Time the platters take to reach their speed. A drive that gets slower here is wearing mechanically.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>How often the platters were started and stopped.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>How often the heads were parked and brought back. Drives are rated for a few hundred thousand cycles.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Shocks or vibration the drive registered while working.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Data that changed on its way through the drive's own memory. Should be zero; a rise is a defect of the drive.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Commands that were aborted because the drive did not answer in time. Often the cable or the power supply.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>How often the connection fell back to a slower speed. Usually the cable or the connector.</value>
+  </data>
 </root>
