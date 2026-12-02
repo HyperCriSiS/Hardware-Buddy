@@ -910,4 +910,16 @@
   <data name="MemoryDescWrrd" xml:space="preserve">
     <value>Zyklen zwischen einem Schreibvorgang und einem Lesen auf einem anderen Rank oder Modul.</value>
   </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Abschlusswiderstand des Prozessors für die Datenleitungen. Eine der wichtigsten Einstellungen für Stabilität bei hohen Geschwindigkeiten.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Abschlusswiderstand der Speicherchips: Nom, während ein anderer Rank gelesen oder beschrieben wird, Wr beim Beschreiben dieses Ranks, Park im Leerlauf. Als Bruchteil von 240 Ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Wie stark der Prozessor diese Gruppe von Signalleitungen treibt: Takt, Adresse und Befehl, Chipauswahl und Abschlusssteuerung oder Taktfreigabe. Ein niedrigerer Widerstand ist ein stärkeres Signal.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Wie weit diese Signalgruppe gegen den Takt verschoben ist, von der Firmware eingestellt. Null ist der Standard.</value>
+  </data>
 </root>

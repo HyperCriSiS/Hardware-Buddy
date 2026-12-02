@@ -910,4 +910,16 @@
   <data name="MemoryDescWrrd" xml:space="preserve">
     <value>Cycles between a write and a read on another rank or module.</value>
   </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Termination resistance of the processor for the data lines. One of the main settings for stability at high speeds.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Termination resistance of the memory chips: Nom while another rank is read or written, Wr while this rank is written, Park while it is idle. As a fraction of 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>How strongly the processor drives this group of signal lines: the clock, address and command, chip select and termination control, or clock enable. A lower resistance is a stronger signal.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>How far this group of signals is shifted against the clock, set by the firmware. Zero is the default.</value>
+  </data>
 </root>

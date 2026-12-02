@@ -54,7 +54,18 @@ public static class MemoryTable
         ("tWRWR SD", "MemoryDescWrwr"),
         ("tWRWR DD", "MemoryDescWrwr"),
         ("tRDWR", "MemoryDescRdwr"),
-        ("tWRRD", "MemoryDescWrrd")
+        ("tWRRD", "MemoryDescWrrd"),
+        ("ProcODT", "MemoryDescProcOdt"),
+        ("RttNom", "MemoryDescRtt"),
+        ("RttWr", "MemoryDescRtt"),
+        ("RttPark", "MemoryDescRtt"),
+        ("ClkDrvStr", "MemoryDescDrvStr"),
+        ("AddrCmdDrvStr", "MemoryDescDrvStr"),
+        ("CsOdtDrvStr", "MemoryDescDrvStr"),
+        ("CkeDrvStr", "MemoryDescDrvStr"),
+        ("AddrCmdSetup", "MemoryDescSetup"),
+        ("CsOdtSetup", "MemoryDescSetup"),
+        ("CkeSetup", "MemoryDescSetup")
     ];
 
     /// <summary>
