@@ -159,6 +159,8 @@ internal sealed class Amd17Cpu : AmdCpu
             properties["RAM tWRRD"] = (turnaround & 0xF).ToString(CultureInfo.InvariantCulture);
         }
 
+        AmdBiosMemory.AddProperties(properties, cl, ras, rp);
+
         // tRFC has one register per refresh mode. The one that differs from the reset value is in use.
         foreach (uint offset in new uint[] { 0x260, 0x264, 0x268, 0x26C })
         {

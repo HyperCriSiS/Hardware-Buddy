@@ -4,6 +4,7 @@
 
 ### Added
 
+- The electrical memory settings on AMD boards with DDR4, in the memory window: ProcODT, RttNom, RttWr, RttPark, the four drive strengths and the three setup times. They come from the firmware (WMI class AMD_ACPI), which is asked once with its own read function; boards without it show nothing.
 - A window with the memory details (details pane, Memory details, on the CPU and on memory modules): the timings in use with a description of each, and every module with its build and rated profiles. The CPU details keep one line such as DDR4-3600 16-20-20-36 1T instead of the list of timings.
 - A history of the SMART values of each drive, one line per day in Documents\LibreHardwareMonitor\SmartHistory. The SMART window shows how far each value moved in the last 30 days, and the verdict turns to caution when a counter that should stand still rises, such as reallocated sectors, even while its count is small. For NVMe drives the wear so far gives an estimate of the years left. A drive that is not rated good raises a warning window once and again when the reasons change, and is named in the status bar.
 - DDR4 memory modules show how they are built and what they are rated for: module type, ranks, chip width and density, the standard speed and the XMP profiles, each as speed, main timings and voltage.
