@@ -75,17 +75,118 @@ internal sealed class DimmMemory : Hardware
                 AddProperty("Capacity", capacity.ToString("0.##", CultureInfo.InvariantCulture) + " GB");
 
             AddProperty("Manufacturing date", accessor.ModuleManufacturingDate()?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+
+            if (accessor is DDR4Accessor ddr4)
+                ReadPropertiesDDR4(ddr4);
         }
         catch (Exception)
         {
             // The properties are optional.
         }
+    }
 
-        void AddProperty(string name, string value)
+    private void AddProperty(string name, string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+            _properties[name] = value;
+    }
+
+    /// <summary>
+    /// Reads how a DDR4 module is built and the speeds it is rated for: the standard one and the XMP profiles.
+    /// </summary>
+    private void ReadPropertiesDDR4(DDR4Accessor accessor)
+    {
+        // The library uses the same accessor for LPDDR4, whose bytes mean other things. The type byte is read again
+        // here, because a read that fails returns zero and would otherwise be shown as a module with one rank.
+        if (accessor.At(2) is not (0x0C or 0x0E))
+            return;
+
+        AddProperty("Module type", (accessor.At(3) & 0x0F) switch
         {
-            if (!string.IsNullOrWhiteSpace(value))
-                _properties[name] = value;
+            1 => "RDIMM",
+            2 => "UDIMM",
+            3 => "SO-DIMM",
+            4 => "LRDIMM",
+            5 => "Mini-RDIMM",
+            6 => "Mini-UDIMM",
+            _ => null
+        });
+
+        // Each read takes a few milliseconds, so no byte is read twice.
+        byte organization = accessor.At(12);
+        AddProperty("Ranks", (((organization >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
+
+        if ((organization & 0x07) <= 3)
+            AddProperty("Chip width", "x" + (4 << (organization & 0x07)).ToString(CultureInfo.InvariantCulture));
+
+        AddProperty("Chip density", (accessor.At(4) & 0x0F) switch
+        {
+            2 => "1 Gbit",
+            3 => "2 Gbit",
+            4 => "4 Gbit",
+            5 => "8 Gbit",
+            6 => "16 Gbit",
+            7 => "32 Gbit",
+            8 => "12 Gbit",
+            9 => "24 Gbit",
+            _ => null
+        });
+
+        var timings = accessor.SDRAMTimings;
+        AddProperty("JEDEC profile",
+                    FormatProfile((double)timings.MinimumCycleTime,
+                                  (double)timings.MinimumCASLatencyTime,
+                                  (double)timings.MinimumRASToCASDelayTime,
+                                  (double)timings.MinimumRowPrechargeDelayTime,
+                                  (double)timings.MinimumActiveToPrechargeDelayTime,
+                                  1.2));
+
+        // XMP 2.0: a header at byte 384 and up to two profiles of 47 bytes from byte 393. Times are multiples of
+        // 0.125 ns with a signed correction in picoseconds.
+        if (accessor.At(384) != 0x0C || accessor.At(385) != 0x4A)
+            return;
+
+        byte enabled = accessor.At(386);
+
+        for (int profile = 0; profile < 2; profile++)
+        {
+            if (((enabled >> profile) & 1) == 0)
+                continue;
+
+            ushort start = (ushort)(393 + (profile * 47));
+            double Time(int coarse, int fine) => (accessor.At((ushort)(start + coarse)) * 0.125) + ((sbyte)accessor.At((ushort)(start + fine)) * 0.001);
+
+            byte voltage = accessor.At(start);
+            AddProperty("XMP profile " + (profile + 1).ToString(CultureInfo.InvariantCulture),
+                        FormatProfile(Time(3, 38),
+                                      Time(8, 37),
+                                      Time(9, 36),
+                                      Time(10, 35),
+                                      (((accessor.At((ushort)(start + 11)) & 0x0F) << 8) | accessor.At((ushort)(start + 12))) * 0.125,
+                                      (voltage >> 7) + ((voltage & 0x7F) / 100.0)));
         }
+    }
+
+    /// <summary>
+    /// Formats a speed rating such as "DDR4-3200 16-18-18-36 1.35 V" from times in nanoseconds.
+    /// </summary>
+    /// <returns>The rating, or null if the times cannot be a DDR4 rating.</returns>
+    private static string FormatProfile(double cycle, double cas, double rcd, double rp, double ras, double voltage)
+    {
+        if (cycle is < 0.3 or > 2)
+            return null;
+
+        // A time is rounded up to whole clock cycles. The standard allows 0.026 cycles for the rounding of the stored
+        // times, or a cycle time stored as 0.555 ns for DDR4-3600 would turn CL18 into CL19.
+        int Cycles(double time) => (int)Math.Ceiling((time / cycle) - 0.026);
+
+        if (Cycles(cas) is < 5 or > 40 || voltage is < 1 or > 2)
+            return null;
+
+        // Speeds are multiples of 33.3 MHz; the cycle time is stored rounded.
+        double speed = Math.Round(2000 / cycle / (100 / 3.0)) * (100 / 3.0);
+
+        return string.Format(CultureInfo.InvariantCulture, "DDR4-{0:0} {1}-{2}-{3}-{4} {5:0.0##} V", Math.Floor(speed), Cycles(cas), Cycles(rcd), Cycles(rp), Cycles(ras), voltage);
     }
 
     public override void Update()
