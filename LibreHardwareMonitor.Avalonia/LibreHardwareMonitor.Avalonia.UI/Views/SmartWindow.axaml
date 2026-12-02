@@ -26,7 +26,7 @@
                            FontWeight="SemiBold"
                            Text="{Binding Title}"/>
             </StackPanel>
-            <ItemsControl ItemsSource="{Binding Reasons}">
+            <ItemsControl ItemsSource="{Binding Lines}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="x:String">
                         <TextBlock Margin="0,4,0,0"
@@ -45,7 +45,7 @@
             <!-- The lines are filled in code, so the columns of all lines share their widths. -->
             <Grid x:Name="Table"
                   Margin="0,0,16,0"
-                  ColumnDefinitions="Auto,Auto,Auto,Auto,*"/>
+                  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*"/>
         </ScrollViewer>
     </Grid>
 

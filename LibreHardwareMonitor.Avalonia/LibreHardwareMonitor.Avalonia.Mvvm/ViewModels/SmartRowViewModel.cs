@@ -10,4 +10,5 @@ namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 /// <param name="Value">The raw value with its unit.</param>
 /// <param name="Normalized">The normalized value, its worst reading and its threshold, or null for drives without them.</param>
 /// <param name="Description">What the value means.</param>
-public sealed record SmartRowViewModel(string Id, string Name, string Value, string Normalized, string Description);
+/// <param name="Change">How far the value moved since the day it is compared with, or null when it did not.</param>
+public sealed record SmartRowViewModel(string Id, string Name, string Value, string Normalized, string Description, string Change = null);

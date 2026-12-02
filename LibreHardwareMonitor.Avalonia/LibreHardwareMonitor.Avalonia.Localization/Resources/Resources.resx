@@ -814,4 +814,25 @@
   <data name="SmartNoteCrc" xml:space="preserve">
     <value>{0:N0} transfer errors: check the cable and the connector. This does not count against the drive.</value>
   </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: risen from {1:N0} to {2:N0} since {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: fallen from {1:N0} to {2:N0} since {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>At the pace since {0:d}, the rated write endurance is used up in about {1:0.#} years.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Since {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Drives: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>

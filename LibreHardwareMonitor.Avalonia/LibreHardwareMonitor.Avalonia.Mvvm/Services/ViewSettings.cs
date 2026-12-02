@@ -123,6 +123,12 @@ public sealed class ViewSettings
     public Dictionary<string, float> SensorLimits { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the reasons each drive was last warned about, by hardware identifier, so a known state does not
+    /// warn again.
+    /// </summary>
+    public Dictionary<string, string> WarnedDrives { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets the nodes of the sensor tree that the user expanded or collapsed, by identifier. Nodes in their
     /// default state are not listed.
     /// </summary>

@@ -427,7 +427,7 @@
                         <TextBlock FontWeight="SemiBold"
                                    Text="{Binding SmartVerdict.Title}"/>
                     </StackPanel>
-                    <ItemsControl ItemsSource="{Binding SmartVerdict.Reasons}">
+                    <ItemsControl ItemsSource="{Binding SmartVerdict.Lines}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="x:String">
                                 <TextBlock Margin="0,4,0,0"
@@ -478,6 +478,10 @@
                            TextWrapping="Wrap"
                            IsVisible="{Binding LimitWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                            Text="{Binding LimitWarning}"/>
+                <TextBlock FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding DriveWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Text="{Binding DriveWarning}"/>
                 <TextBlock Opacity="0.7"
                            Text="{Binding Status}"/>
             </StackPanel>

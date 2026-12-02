@@ -204,6 +204,7 @@ public sealed partial class App : AvaloniaApplication
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Boards"));
             viewModel.RenameRequested += _monitor.Rename;
             viewModel.ReportProvider = _monitor.CreateReportAsync;
+            viewModel.SmartHistory = new SmartHistory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "SmartHistory"));
 
             _monitor.SnapshotAvailable += snapshot => Dispatcher.UIThread.Post(() =>
             {

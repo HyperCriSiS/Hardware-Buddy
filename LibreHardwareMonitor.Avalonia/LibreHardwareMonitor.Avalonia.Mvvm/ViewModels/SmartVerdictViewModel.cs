@@ -13,11 +13,15 @@ public sealed class SmartVerdictViewModel : IEquatable<SmartVerdictViewModel>
     /// Initializes the verdict.
     /// </summary>
     /// <param name="level">0 for good, 1 for caution, 2 for critical.</param>
-    /// <param name="reasons">The reasons in plain words, followed by notes that do not change the rating.</param>
-    public SmartVerdictViewModel(int level, IReadOnlyList<string> reasons)
+    /// <param name="reasons">The reasons for a rating other than good, in plain words.</param>
+    /// <param name="notes">Remarks that do not change the rating.</param>
+    /// <param name="warned">What a warning about this verdict stands for. A new warning is raised when it changes.</param>
+    public SmartVerdictViewModel(int level, IReadOnlyList<string> reasons, IReadOnlyList<string> notes, string warned)
     {
+        Warned = warned;
         Level = level;
         Reasons = reasons;
+        Lines = [.. reasons, .. notes];
     }
 
     /// <summary>
@@ -26,9 +30,19 @@ public sealed class SmartVerdictViewModel : IEquatable<SmartVerdictViewModel>
     public int Level { get; }
 
     /// <summary>
-    /// Gets the reasons for the rating.
+    /// Gets the reasons for a rating other than good.
     /// </summary>
     public IReadOnlyList<string> Reasons { get; }
+
+    /// <summary>
+    /// Gets what a warning about this verdict stands for.
+    /// </summary>
+    public string Warned { get; }
+
+    /// <summary>
+    /// Gets the reasons followed by the remarks, as they are shown.
+    /// </summary>
+    public IReadOnlyList<string> Lines { get; }
 
     /// <summary>
     /// Gets the rating as a word.
@@ -51,7 +65,7 @@ public sealed class SmartVerdictViewModel : IEquatable<SmartVerdictViewModel>
     };
 
     /// <inheritdoc />
-    public bool Equals(SmartVerdictViewModel other) => other != null && Level == other.Level && Reasons.SequenceEqual(other.Reasons);
+    public bool Equals(SmartVerdictViewModel other) => other != null && Level == other.Level && Lines.SequenceEqual(other.Lines);
 
     /// <inheritdoc />
     public override bool Equals(object obj) => Equals(obj as SmartVerdictViewModel);
