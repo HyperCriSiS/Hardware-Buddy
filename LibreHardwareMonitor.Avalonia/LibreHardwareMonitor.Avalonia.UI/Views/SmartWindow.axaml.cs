@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: MPL-2.0
+
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Markup.Xaml;
+using Avalonia.Media;
+using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
+
+namespace LibreHardwareMonitor.Avalonia.UI.Views;
+
+/// <summary>
+/// Shows the SMART values of one drive with units and a description of each value, and follows their changes.
+/// </summary>
+public sealed partial class SmartWindow : Window
+{
+    private readonly MainWindowViewModel _viewModel;
+    private readonly string _identifier;
+    private readonly Grid _table;
+    private IReadOnlyList<SmartRowViewModel> _rows = [];
+
+    /// <summary>
+    /// Initializes the window for XAML preview.
+    /// </summary>
+    public SmartWindow() : this(new MainWindowViewModel(), string.Empty)
+    {
+    }
+
+    /// <summary>
+    /// Initializes the window for a drive.
+    /// </summary>
+    /// <param name="viewModel">The view model that holds the latest readings.</param>
+    /// <param name="identifier">The hardware identifier of the drive.</param>
+    public SmartWindow(MainWindowViewModel viewModel, string identifier)
+    {
+        AvaloniaXamlLoader.Load(this);
+
+        _viewModel = viewModel;
+        _identifier = identifier;
+        _table = this.FindControl<Grid>("Table");
+
+        viewModel.Updated += Refresh;
+        Closed += (_, _) => viewModel.Updated -= Refresh;
+        Refresh();
+    }
+
+    /// <summary>
+    /// Shows the latest values. When the drive is gone, the last values stay.
+    /// </summary>
+    private void Refresh()
+    {
+        (string name, IReadOnlyList<SmartRowViewModel> rows) = _viewModel.GetSmartTable(_identifier);
+        if (rows.Count == 0 || rows.SequenceEqual(_rows))
+            return;
+
+        _rows = rows;
+        Title = LanguageResources.SmartTitle + ": " + name;
+
+        // Only ATA drives have normalized values.
+        bool hasNormalized = rows.Any(row => row.Normalized != null);
+
+        _table.Children.Clear();
+        _table.RowDefinitions.Clear();
+
+        AddLine(true, LanguageResources.SmartColumnId, LanguageResources.SmartColumnName, LanguageResources.SmartColumnValue,
+                hasNormalized ? LanguageResources.SmartColumnNormalized : null, LanguageResources.SmartColumnDescription);
+
+        foreach (SmartRowViewModel row in rows)
+            AddLine(false, row.Id, row.Name, row.Value, row.Normalized, row.Description);
+    }
+
+    /// <summary>
+    /// Adds one line to the table.
+    /// </summary>
+    private void AddLine(bool isHeader, params string[] cells)
+    {
+        int line = _table.RowDefinitions.Count;
+        _table.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+
+        for (int column = 0; column < cells.Length; column++)
+        {
+            if (cells[column] == null)
+                continue;
+
+            bool isLast = column == cells.Length - 1;
+            TextBlock text = new()
+            {
+                Text = cells[column],
+                Margin = new Thickness(0, 0, isLast ? 0 : 20, 10),
+                FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
+                Opacity = isHeader || column is 1 or 2 ? 1 : 0.75,
+                TextWrapping = isLast ? TextWrapping.Wrap : TextWrapping.NoWrap
+            };
+
+            Grid.SetRow(text, line);
+            Grid.SetColumn(text, column);
+            _table.Children.Add(text);
+        }
+    }
+}

@@ -595,4 +595,169 @@
   <data name="LimitItemFormat" xml:space="preserve">
     <value>{0}: {1} (Grenzwert {2})</value>
   </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART-Werte</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART-Werte</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Was das Laufwerk über sich selbst meldet. Werte, die ein Hersteller nicht dokumentiert, stehen als reine Zahl da.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktuell / schlechtester / Schwelle</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Bedeutung</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} Tage)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Vom Hersteller festgelegt, ohne öffentliche Beschreibung.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Warnungen, die das Laufwerk selbst auslöst: Reserve knapp, Temperatur außerhalb des Bereichs, Zuverlässigkeit eingeschränkt, nur noch lesbar oder Sicherung des flüchtigen Speichers fehlgeschlagen. Alles außer Keine braucht Aufmerksamkeit.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Fällt die verfügbare Reserve unter diesen Anteil, löst das Laufwerk eine kritische Warnung aus.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Reserveblöcke, die noch frei sind, um verschlissene oder defekte zu ersetzen. Sinkt mit dem Alter; ein niedriger Wert heißt, das Laufwerk ist nah am Ende seiner Lebensdauer.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Reserveblöcke, die schon defekte ersetzt haben. Sollte bei null bleiben oder nur sehr langsam steigen.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Wie viel der vom Hersteller zugesagten Schreibleistung verbraucht ist. Kann über 100 steigen; das Laufwerk läuft dann oft weiter, aber außerhalb der Zusage.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Restliche Lebensdauer laut Hersteller, aus dem Verschleiß der Speicherzellen. Zählt von 100 herunter.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Verschleiß der Speicherzellen. Der Rohwert ist meist die durchschnittliche Zahl der Löschzyklen; der aktuelle Wert zählt von 100 herunter bis zum Ende der zugesagten Lebensdauer.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Wie oft und wie lange sich das Laufwerk gebremst hat, um abzukühlen. Über null heißt: Es wird unter Last zu warm.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Zeit, die das Laufwerk über seiner Warn- oder kritischen Temperatur verbracht hat. Sollte null sein.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Vom Laufwerk gemessene Temperatur. Dauerhaft hohe Temperaturen verkürzen die Lebensdauer.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Zahl der Lesebefehle, die der Rechner gesendet hat.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Zahl der Schreibbefehle, die der Rechner gesendet hat.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Datenmenge, die der Rechner über die Lebensdauer vom Laufwerk gelesen hat.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Datenmenge, die der Rechner über die Lebensdauer auf das Laufwerk geschrieben hat. Schreiben ist das, was Flash-Speicher verschleißt.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Zeit, in der der Controller mit Befehlen beschäftigt war.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Wie oft das Laufwerk eingeschaltet wurde.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Zeit, die das Laufwerk über seine Lebensdauer eingeschaltet war.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Wie oft der Strom ohne sauberes Herunterfahren wegfiel. Jedes Mal können noch nicht geschriebene Daten verloren gehen.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Daten, die das Laufwerk nicht korrekt zurücklesen konnte. Sollte null sein; ein steigender Wert ist ein ernstes Zeichen.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Einträge im Fehlerprotokoll des Laufwerks. Viele Laufwerke zählen auch harmlose, nicht unterstützte Befehle mit, ein langsamer Anstieg ist daher üblich.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Defekte Sektoren, die durch Reserve ersetzt wurden. Wenige, die gleich bleiben, sind harmlos; ein steigender Wert kündigt einen Ausfall an.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Wie oft das Laufwerk Daten von einem defekten Sektor in die Reserve verschoben hat. Sollte nicht steigen.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektoren, die nicht lesbar waren und auf Prüfung oder Ersatz warten. Sollte null sein; Daten darin können verloren sein.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Fehler, die das Laufwerk nicht korrigieren konnte. Sollte null sein; jeder Anstieg heißt, dass Daten verloren sind oder sein können.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Übertragungsfehler zwischen Laufwerk und Rechner. Ursache ist fast immer das Kabel oder der Stecker, nicht das Laufwerk. Der Zähler geht nie zurück.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Fehlgeschlagene Schreibversuche im Flash-Speicher. Sollte null sein oder nur sehr langsam steigen.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Fehlgeschlagene Löschversuche im Flash-Speicher. Sollte null sein oder nur sehr langsam steigen.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Als defekt markierte Speicherblöcke. Einige gibt es ab Werk; ein Anstieg im Betrieb ist das Zeichen, auf das es ankommt.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Löschzyklen der Speicherzellen. Jede Zelle übersteht nur eine begrenzte Zahl.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Lesefehler, die die Fehlerkorrektur behoben hat. In Maßen normal; die Skala ist je Hersteller verschieden.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Fehler beim Schreiben. Der Rohwert ist je Hersteller anders skaliert; maßgeblich ist der aktuelle Wert gegenüber der Schwelle.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Fehler beim Lesen. Der Rohwert ist je Hersteller anders skaliert und kann bei einem gesunden Laufwerk riesig sein; maßgeblich ist der aktuelle Wert gegenüber der Schwelle.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Fehler beim Positionieren der Köpfe. Der Rohwert ist je Hersteller anders skaliert; maßgeblich ist der aktuelle Wert gegenüber der Schwelle.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Versuche, die Scheiben erneut auf Drehzahl zu bringen. Sollte null sein; ein Anstieg deutet auf ein mechanisches Problem oder die Stromversorgung.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Zeit, bis die Scheiben ihre Drehzahl erreichen. Wird das Laufwerk hier langsamer, verschleißt die Mechanik.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Wie oft die Scheiben angelaufen und angehalten sind.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Wie oft die Köpfe geparkt und zurückgeholt wurden. Laufwerke sind für einige Hunderttausend Zyklen ausgelegt.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Stöße oder Vibrationen, die das Laufwerk im Betrieb registriert hat.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Daten, die sich auf dem Weg durch den eigenen Speicher des Laufwerks verändert haben. Sollte null sein; ein Anstieg ist ein Defekt des Laufwerks.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Befehle, die abgebrochen wurden, weil das Laufwerk nicht rechtzeitig antwortete. Oft das Kabel oder die Stromversorgung.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Wie oft die Verbindung auf eine langsamere Geschwindigkeit zurückfiel. Meist das Kabel oder der Stecker.</value>
+  </data>
 </root>
