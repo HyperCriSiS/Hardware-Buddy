@@ -141,6 +141,24 @@ internal sealed class Amd17Cpu : AmdCpu
         properties["RAM command rate"] = ((config >> 10) & 1) == 1 ? "2T" : "1T";
         properties["RAM gear down"] = ((config >> 11) & 1) == 1 ? "On" : "Off";
 
+        // The delays between two reads, two writes and a change of direction: same chip select, same module, other module.
+        uint readRead = ReadUmc(channel, 0x220);
+        uint writeWrite = ReadUmc(channel, 0x224);
+        uint turnaround = ReadUmc(channel, 0x228);
+        if (((readRead >> 24) & 0x3F) is >= 1 and <= 15 && ((writeWrite >> 24) & 0x3F) is >= 1 and <= 15)
+        {
+            foreach ((string name, uint register) in new[] { ("tRDRD", readRead), ("tWRWR", writeWrite) })
+            {
+                properties["RAM " + name + " SCL"] = ((register >> 24) & 0x3F).ToString(CultureInfo.InvariantCulture);
+                properties["RAM " + name + " SC"] = ((register >> 16) & 0xF).ToString(CultureInfo.InvariantCulture);
+                properties["RAM " + name + " SD"] = ((register >> 8) & 0xF).ToString(CultureInfo.InvariantCulture);
+                properties["RAM " + name + " DD"] = (register & 0xF).ToString(CultureInfo.InvariantCulture);
+            }
+
+            properties["RAM tRDWR"] = ((turnaround >> 8) & 0x1F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tWRRD"] = (turnaround & 0xF).ToString(CultureInfo.InvariantCulture);
+        }
+
         // tRFC has one register per refresh mode. The one that differs from the reset value is in use.
         foreach (uint offset in new uint[] { 0x260, 0x264, 0x268, 0x26C })
         {
