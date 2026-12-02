@@ -82,15 +82,124 @@ public static class SmartTable
     ];
 
     /// <summary>
+    /// One SMART attribute as the drive reports it. Normalized is current, worst and threshold, or null on NVMe.
+    /// </summary>
+    private sealed record Attribute(byte Id, string Name, ulong Raw, int[] Normalized)
+    {
+        public bool IsNvme => Normalized == null;
+    }
+
+    /// <summary>
     /// Builds the SMART table from the properties of a drive.
     /// </summary>
     /// <param name="properties">The hardware properties, or null.</param>
     /// <returns>One line per attribute, ordered by attribute number. Empty for hardware without SMART data.</returns>
     public static IReadOnlyList<SmartRowViewModel> Build(IReadOnlyDictionary<string, string> properties)
     {
-        List<SmartRowViewModel> rows = [];
+        return Parse(properties).Select(a => new SmartRowViewModel(a.Id.ToString("X2", CultureInfo.InvariantCulture),
+                                                                   a.Name,
+                                                                   a.IsNvme ? FormatNvme(a.Id, a.Raw) : FormatAta(a.Name, a.Raw, properties),
+                                                                   a.IsNvme ? null : string.Join(" / ", a.Normalized),
+                                                                   Describe(a.Name))).ToList();
+    }
+
+    /// <summary>
+    /// Rates the health of a drive from its SMART values and says why.
+    /// </summary>
+    /// <param name="properties">The hardware properties, or null.</param>
+    /// <returns>The verdict, or null for hardware without SMART data.</returns>
+    public static SmartVerdictViewModel Assess(IReadOnlyDictionary<string, string> properties)
+    {
+        List<Attribute> attributes = Parse(properties);
+        if (attributes.Count == 0)
+            return null;
+
+        int level = 0;
+        List<string> reasons = [];
+
+        void Add(int reasonLevel, string format, params object[] values)
+        {
+            level = Math.Max(level, reasonLevel);
+            reasons.Add(string.Format(CultureInfo.CurrentCulture, format, values));
+        }
+
+        Attribute Nvme(byte id) => attributes.FirstOrDefault(a => a.IsNvme && a.Id == id);
+
+        if (Nvme(0xE0) is { } warning)
+        {
+            (int Bit, int Level, string Text)[] flags =
+            [
+                (0, 2, LanguageResources.SmartReasonSpareWarning),
+                (1, 1, LanguageResources.SmartReasonTemperatureWarning),
+                (2, 2, LanguageResources.SmartReasonReliability),
+                (3, 2, LanguageResources.SmartReasonReadOnly),
+                (4, 2, LanguageResources.SmartReasonBackup)
+            ];
+
+            foreach ((int bit, int flagLevel, string text) in flags)
+            {
+                if ((warning.Raw >> bit & 1) == 1)
+                    Add(flagLevel, text);
+            }
+        }
+
+        if (Nvme(0xE2) is { } spare && Nvme(0xE3) is { } spareThreshold && spare.Raw <= spareThreshold.Raw)
+        {
+            Add(spare.Raw < spareThreshold.Raw ? 2 : 1,
+                spare.Raw < spareThreshold.Raw ? LanguageResources.SmartReasonSpareBelow : LanguageResources.SmartReasonSpareAt,
+                spare.Raw,
+                spareThreshold.Raw);
+        }
+
+        if (Nvme(0xE4) is { Raw: >= 90 } used)
+            Add(1, LanguageResources.SmartReasonUsed, used.Raw);
+
+        if (Nvme(0xED) is { Raw: > 0 } mediaErrors)
+            Add(1, LanguageResources.SmartReasonMediaErrors, mediaErrors.Raw);
+
+        // Flash drives replace worn cells as a matter of course; on a hard disk every such sector is damage.
+        bool isHardDisk = properties.TryGetValue("Drive type", out string driveType) && driveType == "HDD";
+
+        foreach (Attribute attribute in attributes.Where(a => !a.IsNvme))
+        {
+            // The threshold is the manufacturer's own line for "about to fail". Zero means the value is only informative.
+            if (attribute.Normalized[2] > 0 && attribute.Normalized[0] <= attribute.Normalized[2])
+                Add(2, LanguageResources.SmartReasonBelowThreshold, attribute.Name, attribute.Normalized[0], attribute.Normalized[2]);
+            else if (isHardDisk && attribute.Id is 0x05 or 0xC5 or 0xC6 && attribute.Raw > 0)
+                Add(1, LanguageResources.SmartReasonNonZero, attribute.Name, attribute.Raw);
+        }
+
+        // The remaining life as the library works it out from the wear values, such as "5 %".
+        if (properties.TryGetValue("Health", out string life) &&
+            int.TryParse(life.Split(' ')[0], NumberStyles.None, CultureInfo.InvariantCulture, out int percent) &&
+            percent <= 10 &&
+            Nvme(0xE4) == null)
+        {
+            Add(percent <= 1 ? 2 : 1, LanguageResources.SmartReasonLife, life);
+        }
+
+        // The library rates more manufacturer specific values than the rules above; its verdict counts as well.
+        int libraryLevel = properties.TryGetValue("Health status", out string status) ? status switch { "Good" => 0, "Bad" => 2, _ => 1 } : 0;
+        if (libraryLevel > level)
+            Add(libraryLevel, LanguageResources.SmartReasonLibrary);
+
+        if (reasons.Count == 0)
+            reasons.Add(LanguageResources.SmartReasonNone);
+
+        if (attributes.FirstOrDefault(a => !a.IsNvme && a.Name.Contains("crc error", StringComparison.OrdinalIgnoreCase)) is { Raw: > 0 } crc)
+            reasons.Add(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartNoteCrc, crc.Raw));
+
+        return new SmartVerdictViewModel(level, reasons);
+    }
+
+    /// <summary>
+    /// Reads the SMART attributes from the properties of a drive, ordered by attribute number.
+    /// </summary>
+    private static List<Attribute> Parse(IReadOnlyDictionary<string, string> properties)
+    {
+        List<Attribute> attributes = [];
         if (properties == null)
-            return rows;
+            return attributes;
 
         foreach (KeyValuePair<string, string> property in properties.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
@@ -113,18 +222,18 @@ public static class SmartTable
             if (isNvme && id is >= 0xF1 and <= 0xF8 && raw == 0)
                 continue;
 
-            string normalized = parts.Length == 4
-                ? string.Join(" / ", parts.Skip(1).Select(part => part.Substring(part.LastIndexOf(' ') + 1)))
-                : null;
+            int[] normalized = null;
+            if (!isNvme)
+            {
+                normalized = parts.Skip(1).Select(part => int.TryParse(part.AsSpan(part.LastIndexOf(' ') + 1), NumberStyles.None, CultureInfo.InvariantCulture, out int number) ? number : -1).ToArray();
+                if (normalized.Length != 3 || normalized.Contains(-1))
+                    continue;
+            }
 
-            rows.Add(new SmartRowViewModel(id.ToString("X2", CultureInfo.InvariantCulture),
-                                           name,
-                                           isNvme ? FormatNvme(id, raw) : FormatAta(name, raw, properties),
-                                           normalized,
-                                           Describe(name)));
+            attributes.Add(new Attribute(id, name, raw, normalized));
         }
 
-        return rows;
+        return attributes;
     }
 
     /// <summary>

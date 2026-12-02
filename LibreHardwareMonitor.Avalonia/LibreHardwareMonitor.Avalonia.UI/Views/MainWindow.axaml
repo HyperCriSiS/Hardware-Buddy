@@ -416,6 +416,27 @@
                     <TextBlock Opacity="0.7"
                                Text="{Binding SelectedHistoryRange}"/>
                 </StackPanel>
+                <StackPanel Margin="0,0,0,12"
+                            IsVisible="{Binding SmartVerdict, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+                        <Ellipse Width="12"
+                                 Height="12"
+                                 VerticalAlignment="Center"
+                                 Fill="{Binding SmartVerdict.Color}"/>
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="{Binding SmartVerdict.Title}"/>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding SmartVerdict.Reasons}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Margin="0,4,0,0"
+                                           TextWrapping="Wrap"
+                                           Text="{Binding}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
                 <Button Margin="0,0,0,12"
                         Content="{x:Static language:Resources.SmartOpen}"
                         IsVisible="{Binding SmartIdentifier, Converter={x:Static ObjectConverters.IsNotNull}}"

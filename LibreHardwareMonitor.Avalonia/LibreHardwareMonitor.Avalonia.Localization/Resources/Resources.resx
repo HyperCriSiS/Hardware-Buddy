@@ -760,4 +760,58 @@
   <data name="SmartDescDownshift" xml:space="preserve">
     <value>How often the connection fell back to a slower speed. Usually the cable or the connector.</value>
   </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Caution</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>No value points to a problem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>The drive warns that its spare space is running out.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>The drive warns that its temperature is out of range.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>The drive reports that it is no longer reliable.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>The drive has switched to read-only mode.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>The backup of the volatile memory has failed.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Available spare {0} % is below the threshold of {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Available spare {0} % has reached the threshold of {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % of the rated write endurance is used up.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} errors while reading data back.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: the current value {1} has reached the threshold {2}. The drive expects to fail.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Should be zero.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Remaining life {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>The SMART values together are rated this way.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} transfer errors: check the cable and the connector. This does not count against the drive.</value>
+  </data>
 </root>
