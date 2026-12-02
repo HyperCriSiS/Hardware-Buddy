@@ -28,6 +28,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _smartIdentifier;
     private SmartVerdictViewModel _smartVerdict;
     private string _driveWarning;
+    private bool _hasMemoryDetails;
     private readonly Dictionary<string, (IReadOnlyDictionary<string, string> Properties, IReadOnlyList<SmartHistoryEntry> History, SmartVerdictViewModel Verdict)> _drives = new();
     private readonly Dictionary<string, string> _warnedDrives = new();
     private bool _isDetailsVisible;
@@ -360,7 +361,7 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <summary>
     /// Property name prefixes of details that are shown only with the advanced values.
     /// </summary>
-    private static readonly string[] AdvancedPropertyPrefixes = ["PCIe ", "Throttle ", "Advanced ", "RAM "];
+    private static readonly string[] AdvancedPropertyPrefixes = ["PCIe ", "Throttle ", "Advanced "];
 
     /// <summary>
     /// Gets or sets whether hidden sensors are shown.
@@ -571,6 +572,24 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         get { return _smartVerdict; }
         private set { SetProperty(ref _smartVerdict, value); }
+    }
+
+    /// <summary>
+    /// Gets whether the selected node belongs to hardware with memory details: the timings in use or a memory module.
+    /// </summary>
+    public bool HasMemoryDetails
+    {
+        get { return _hasMemoryDetails; }
+        private set { SetProperty(ref _hasMemoryDetails, value); }
+    }
+
+    /// <summary>
+    /// Gets the memory timings in use and the memory modules from the latest snapshot.
+    /// </summary>
+    /// <returns>The timings and the modules; both empty before the first snapshot.</returns>
+    public (IReadOnlyList<MemoryTimingViewModel> Timings, IReadOnlyList<MemoryModuleViewModel> Modules) GetMemoryTable()
+    {
+        return _snapshot == null ? ([], []) : (MemoryTable.GetTimings(_snapshot.Roots), MemoryTable.GetModules(_snapshot.Roots));
     }
 
     /// <summary>
@@ -1234,10 +1253,12 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         List<DetailViewModel> details = [];
         SensorTreeNodeSnapshot smartDrive = null;
+        SensorTreeNodeSnapshot selectedHardware = null;
 
         if (SelectedNode != null && TryFindHardware(Hardware, null, out SensorTreeNodeSnapshot hardware))
         {
             smartDrive = new[] { SelectedNode.Snapshot, hardware }.FirstOrDefault(HasSmart);
+            selectedHardware = hardware;
             AddDetails(details, SelectedNode.Snapshot);
 
             if (hardware != null && hardware != SelectedNode.Snapshot)
@@ -1251,6 +1272,7 @@ public sealed class MainWindowViewModel : ObservableObject
             Details = details;
         }
 
+        HasMemoryDetails = SelectedNode != null && (MemoryTable.HasMemoryDetails(SelectedNode.Snapshot) || MemoryTable.HasMemoryDetails(selectedHardware));
         SmartIdentifier = smartDrive?.Identifier;
         SmartVerdict = smartDrive != null && _drives.TryGetValue(smartDrive.Identifier, out var known) ? known.Verdict : null;
 
@@ -1312,7 +1334,10 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             bool IsAdvanced(KeyValuePair<string, string> property) => AdvancedPropertyPrefixes.Any(prefix => property.Key.StartsWith(prefix, StringComparison.Ordinal));
 
-            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
+            if (MemoryTable.GetSummary(node.Properties) is { } memory)
+                details.Add(new DetailViewModel(LanguageResources.MemorySummary, memory));
+
+            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
 
             if (ShowAdvanced)
             {
