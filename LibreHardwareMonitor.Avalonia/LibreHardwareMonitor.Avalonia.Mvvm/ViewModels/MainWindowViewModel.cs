@@ -26,6 +26,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private SensorTreeNodeViewModel _selectedNode;
     private IReadOnlyList<DetailViewModel> _details = [];
     private string _smartIdentifier;
+    private SmartVerdictViewModel _smartVerdict;
     private bool _isDetailsVisible;
     private readonly Dictionary<string, Queue<float>> _histories = new();
     private IReadOnlyList<float> _selectedHistory = [];
@@ -556,6 +557,15 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets the health verdict of the drive that belongs to the selected node, or null when it has no SMART values.
+    /// </summary>
+    public SmartVerdictViewModel SmartVerdict
+    {
+        get { return _smartVerdict; }
+        private set { SetProperty(ref _smartVerdict, value); }
+    }
+
+    /// <summary>
     /// Raised after each update of the tree, for windows that show more about one device.
     /// </summary>
     public event Action Updated;
@@ -564,8 +574,8 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets the SMART table of a drive from the latest snapshot.
     /// </summary>
     /// <param name="identifier">The hardware identifier of the drive.</param>
-    /// <returns>The drive name and its SMART lines; no name and no lines when the drive is gone.</returns>
-    public (string Name, IReadOnlyList<SmartRowViewModel> Rows) GetSmartTable(string identifier)
+    /// <returns>The drive name, its health verdict and its SMART lines; nothing when the drive is gone.</returns>
+    public (string Name, SmartVerdictViewModel Verdict, IReadOnlyList<SmartRowViewModel> Rows) GetSmartTable(string identifier)
     {
         SensorTreeNodeSnapshot Find(IEnumerable<SensorTreeNodeSnapshot> nodes)
         {
@@ -579,7 +589,7 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         SensorTreeNodeSnapshot drive = _snapshot == null ? null : Find(_snapshot.Roots);
-        return (drive?.Name, SmartTable.Build(drive?.Properties));
+        return (drive?.Name, SmartTable.Assess(drive?.Properties), SmartTable.Build(drive?.Properties));
     }
 
     /// <summary>
@@ -1142,11 +1152,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private void UpdateDetails()
     {
         List<DetailViewModel> details = [];
-        string smartIdentifier = null;
+        SensorTreeNodeSnapshot smartDrive = null;
 
         if (SelectedNode != null && TryFindHardware(Hardware, null, out SensorTreeNodeSnapshot hardware))
         {
-            smartIdentifier = new[] { SelectedNode.Snapshot, hardware }.FirstOrDefault(HasSmart)?.Identifier;
+            smartDrive = new[] { SelectedNode.Snapshot, hardware }.FirstOrDefault(HasSmart);
             AddDetails(details, SelectedNode.Snapshot);
 
             if (hardware != null && hardware != SelectedNode.Snapshot)
@@ -1160,7 +1170,8 @@ public sealed class MainWindowViewModel : ObservableObject
             Details = details;
         }
 
-        SmartIdentifier = smartIdentifier;
+        SmartIdentifier = smartDrive?.Identifier;
+        SmartVerdict = SmartTable.Assess(smartDrive?.Properties);
 
         static bool HasSmart(SensorTreeNodeSnapshot node) =>
             node is { Kind: SensorTreeNodeKind.Hardware, Properties: not null } && node.Properties.Keys.Any(IsSmart);
@@ -1220,7 +1231,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             bool IsAdvanced(KeyValuePair<string, string> property) => AdvancedPropertyPrefixes.Any(prefix => property.Key.StartsWith(prefix, StringComparison.Ordinal));
 
-            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key)).Select(property => new DetailViewModel(property.Key, property.Value)));
+            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
 
             if (ShowAdvanced)
             {

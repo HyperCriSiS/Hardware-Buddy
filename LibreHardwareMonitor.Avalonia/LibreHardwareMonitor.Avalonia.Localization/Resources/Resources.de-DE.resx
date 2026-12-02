@@ -760,4 +760,58 @@
   <data name="SmartDescDownshift" xml:space="preserve">
     <value>Wie oft die Verbindung auf eine langsamere Geschwindigkeit zurückfiel. Meist das Kabel oder der Stecker.</value>
   </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Gut</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Achtung</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Kein Wert deutet auf ein Problem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Das Laufwerk warnt, dass seine Reserve zur Neige geht.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Das Laufwerk warnt, dass seine Temperatur außerhalb des Bereichs liegt.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Das Laufwerk meldet, dass es nicht mehr zuverlässig ist.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Das Laufwerk hat auf nur lesbar umgeschaltet.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Die Sicherung des flüchtigen Speichers ist fehlgeschlagen.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Verfügbare Reserve {0} % liegt unter der Schwelle von {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Verfügbare Reserve {0} % hat die Schwelle von {1} % erreicht.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % der zugesagten Schreibleistung sind verbraucht.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} Fehler beim Zurücklesen von Daten.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: Der aktuelle Wert {1} hat die Schwelle {2} erreicht. Das Laufwerk rechnet mit seinem Ausfall.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Sollte null sein.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Restliche Lebensdauer {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Die SMART-Werte zusammen ergeben diese Einstufung.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} Übertragungsfehler: Kabel und Stecker prüfen. Das zählt nicht gegen das Laufwerk.</value>
+  </data>
 </root>

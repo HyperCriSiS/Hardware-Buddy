@@ -17,6 +17,7 @@ public sealed partial class SmartWindow : Window
     private readonly MainWindowViewModel _viewModel;
     private readonly string _identifier;
     private readonly Grid _table;
+    private readonly StackPanel _verdict;
     private IReadOnlyList<SmartRowViewModel> _rows = [];
 
     /// <summary>
@@ -38,6 +39,7 @@ public sealed partial class SmartWindow : Window
         _viewModel = viewModel;
         _identifier = identifier;
         _table = this.FindControl<Grid>("Table");
+        _verdict = this.FindControl<StackPanel>("Verdict");
 
         viewModel.Updated += Refresh;
         Closed += (_, _) => viewModel.Updated -= Refresh;
@@ -49,8 +51,14 @@ public sealed partial class SmartWindow : Window
     /// </summary>
     private void Refresh()
     {
-        (string name, IReadOnlyList<SmartRowViewModel> rows) = _viewModel.GetSmartTable(_identifier);
-        if (rows.Count == 0 || rows.SequenceEqual(_rows))
+        (string name, SmartVerdictViewModel verdict, IReadOnlyList<SmartRowViewModel> rows) = _viewModel.GetSmartTable(_identifier);
+        if (rows.Count == 0)
+            return;
+
+        if (!Equals(verdict, _verdict.DataContext))
+            _verdict.DataContext = verdict;
+
+        if (rows.SequenceEqual(_rows))
             return;
 
         _rows = rows;

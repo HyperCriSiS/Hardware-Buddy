@@ -4,6 +4,7 @@
 
 ### Added
 
+- A health verdict for drives with SMART values, in the details pane and the SMART window: good, caution or critical with the reasons in plain words, such as a value that reached its threshold, spare space running out or sectors a hard disk could not read. Transfer errors are named as a cable matter and do not count against the drive.
 - A window with the SMART values of a drive (details pane, SMART values): each value with its unit, such as temperatures in degrees instead of Kelvin and data amounts instead of sector counts, and a description of what it means and when it matters. The window follows the values while it is open. The details pane keeps the summary and no longer lists the raw SMART table.
 - The sensor tree remembers which nodes were expanded or collapsed: between sessions, after hardware was added or removed, and for hardware that was gone for a while.
 - More memory timings on AMD Zen with DDR4 in the CPU details: tRDRD and tWRWR (SCL, SC, SD, DD), tRDWR and tWRRD.

@@ -4,19 +4,44 @@
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        xmlns:vm="using:LibreHardwareMonitor.Avalonia.Mvvm.ViewModels"
         Title="{x:Static language:Resources.SmartTitle}"
         Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
         Width="1040" Height="640"
         MinWidth="560" MinHeight="320"
         WindowStartupLocation="CenterOwner">
 
-    <Grid RowDefinitions="Auto,*" Margin="16">
-        <TextBlock Grid.Row="0"
+    <Grid RowDefinitions="Auto,Auto,*" Margin="16">
+        <StackPanel x:Name="Verdict"
+                    x:DataType="vm:SmartVerdictViewModel"
+                    Grid.Row="0"
+                    Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8">
+                <Ellipse Width="14"
+                         Height="14"
+                         VerticalAlignment="Center"
+                         Fill="{Binding Color}"/>
+                <TextBlock FontSize="16"
+                           FontWeight="SemiBold"
+                           Text="{Binding Title}"/>
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Reasons}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Margin="0,4,0,0"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        <TextBlock Grid.Row="1"
                    Margin="0,0,0,12"
                    Opacity="0.7"
                    TextWrapping="Wrap"
                    Text="{x:Static language:Resources.SmartHint}"/>
-        <ScrollViewer Grid.Row="1">
+        <ScrollViewer Grid.Row="2">
             <!-- The lines are filled in code, so the columns of all lines share their widths. -->
             <Grid x:Name="Table"
                   Margin="0,0,16,0"
