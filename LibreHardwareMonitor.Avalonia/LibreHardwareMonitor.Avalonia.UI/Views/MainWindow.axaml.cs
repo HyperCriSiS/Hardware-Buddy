@@ -178,6 +178,18 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Shows the memory timings in use and the memory modules in a window of their own.
+    /// </summary>
+    private void OnMemoryClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+        {
+            (IReadOnlyList<MemoryTimingViewModel> timings, IReadOnlyList<MemoryModuleViewModel> modules) = viewModel.GetMemoryTable();
+            new MemoryWindow(timings, modules).Show(this);
+        }
+    }
+
+    /// <summary>
     /// Shows the SMART values of the drive that belongs to the selected node in a window of their own.
     /// </summary>
     private void OnSmartClick(object sender, RoutedEventArgs e)

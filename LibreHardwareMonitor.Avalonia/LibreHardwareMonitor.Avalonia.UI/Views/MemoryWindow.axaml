@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.MemoryWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        Title="{x:Static language:Resources.MemoryTitle}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        Width="900" Height="680"
+        MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+
+    <ScrollViewer Margin="16">
+        <!-- The lines are filled in code, so the columns of all lines share their widths. -->
+        <StackPanel Margin="0,0,16,0">
+            <TextBlock x:Name="TimingsTitle"
+                       Margin="0,0,0,4"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.MemoryTimingsTitle}"/>
+            <TextBlock x:Name="TimingsHint"
+                       Margin="0,0,0,12"
+                       Opacity="0.7"
+                       TextWrapping="Wrap"
+                       Text="{x:Static language:Resources.MemoryTimingsHint}"/>
+            <Grid x:Name="Timings"
+                  Margin="0,0,0,16"
+                  ColumnDefinitions="Auto,Auto,*"/>
+            <TextBlock x:Name="ModulesTitle"
+                       Margin="0,0,0,12"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.MemoryModulesTitle}"/>
+            <Grid x:Name="Modules"
+                  ColumnDefinitions="Auto,*"/>
+        </StackPanel>
+    </ScrollViewer>
+
+</Window>

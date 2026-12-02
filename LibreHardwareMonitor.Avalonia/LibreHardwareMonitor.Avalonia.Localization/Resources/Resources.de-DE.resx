@@ -835,4 +835,79 @@
   <data name="SmartDriveItemFormat" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Speicher-Details</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Speicher-Timings</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Aktive Timings</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Worauf der Speichercontroller gerade eingestellt ist, in Taktzyklen. Niedriger ist schneller, solange der Speicher stabil bleibt.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Datenrate des Speichers. Der Takt läuft mit der Hälfte: DDR4-3600 entspricht 1800 MHz Takt.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-Latenz: Zyklen zwischen einem Lesebefehl und den ersten Daten. Das bekannteste Timing und die erste Zahl einer Angabe.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Zyklen zwischen dem Öffnen einer Zeile und dem Lesen oder Schreiben darin. Die zweite Zahl einer Angabe.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Zyklen, um eine Zeile zu schließen, bevor eine andere geöffnet werden kann. Die dritte Zahl einer Angabe.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Kürzeste Zeit, die eine Zeile offen bleiben muss. Die vierte Zahl einer Angabe.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Kürzeste Zeit zwischen dem Öffnen einer Zeile und dem Öffnen der nächsten in derselben Bank: etwa tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Wie viele Zyklen ein Befehl am Bus anliegt. 1T ist schneller, 2T leichter stabil zu halten.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Befehle werden nur bei jeder zweiten Taktflanke übernommen. Erleichtert stabile hohe Geschwindigkeiten; ungerade CAS-Latenzen werden dann aufgerundet.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Zyklen zwischen dem Öffnen von Zeilen in zwei Bänken: S für Bänke verschiedener Gruppen, L für dieselbe Gruppe.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Fenster, in dem höchstens vier Zeilen geöffnet werden dürfen. Begrenzt die Leistungsaufnahme der Chips.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Zyklen zwischen einem Schreibvorgang und dem nächsten Lesen: S für verschiedene Bankgruppen, L für dieselbe Gruppe.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Zyklen nach einem Schreibvorgang, bevor die Zeile geschlossen werden darf.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Zyklen nach einem Lesevorgang, bevor die Zeile geschlossen werden darf.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-Schreiblatenz: Zyklen zwischen einem Schreibbefehl und den ersten Daten.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Zyklen, die eine Auffrischung dauert und in denen der Speicher nicht nutzbar ist. Hängt stark von den Speicherchips ab.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Zyklen zwischen zwei Lesevorgängen: SCL in derselben Bankgruppe, SC auf demselben Rank, SD auf einem anderen Rank des Moduls, DD auf einem anderen Modul.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Zyklen zwischen zwei Schreibvorgängen: SCL in derselben Bankgruppe, SC auf demselben Rank, SD auf einem anderen Rank des Moduls, DD auf einem anderen Modul.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Zyklen zwischen einem Lesevorgang und dem nächsten Schreiben.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Zyklen zwischen einem Schreibvorgang und einem Lesen auf einem anderen Rank oder Modul.</value>
+  </data>
 </root>

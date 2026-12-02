@@ -438,6 +438,10 @@
                     </ItemsControl>
                 </StackPanel>
                 <Button Margin="0,0,0,12"
+                        Content="{x:Static language:Resources.MemoryOpen}"
+                        IsVisible="{Binding HasMemoryDetails}"
+                        Click="OnMemoryClick"/>
+                <Button Margin="0,0,0,12"
                         Content="{x:Static language:Resources.SmartOpen}"
                         IsVisible="{Binding SmartIdentifier, Converter={x:Static ObjectConverters.IsNotNull}}"
                         Click="OnSmartClick"/>

@@ -835,4 +835,79 @@
   <data name="SmartDriveItemFormat" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Memory details</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Memory timings</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timings in use</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>What the memory controller is set to right now, in clock cycles. Lower is faster, as long as the memory stays stable.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modules</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Data rate of the memory. The clock runs at half of it: DDR4-3600 is an 1800 MHz clock.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS latency: cycles between a read command and the first data. The best known timing and the first number of a rating.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cycles between opening a row and reading from or writing to it. The second number of a rating.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cycles to close a row before another one can be opened. The third number of a rating.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Shortest time a row has to stay open. The fourth number of a rating.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Shortest time between opening a row and opening the next one in the same bank: about tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>How many cycles a command is held on the bus. 1T is faster, 2T is easier to keep stable.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Commands are only taken on every second clock edge. Makes high speeds easier to keep stable; odd CAS latencies are then rounded up.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cycles between opening rows in two banks: S for banks in different groups, L for the same group.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Window in which at most four rows may be opened. Limits the power the chips draw.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cycles between a write and the next read: S for different bank groups, L for the same group.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cycles after a write before the row may be closed.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cycles after a read before the row may be closed.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS write latency: cycles between a write command and the first data.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cycles a refresh takes, during which the memory cannot be used. Depends strongly on the memory chips.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cycles between two reads: SCL in the same bank group, SC on the same rank, SD on another rank of the module, DD on another module.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cycles between two writes: SCL in the same bank group, SC on the same rank, SD on another rank of the module, DD on another module.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cycles between a read and the next write.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cycles between a write and a read on another rank or module.</value>
+  </data>
 </root>
