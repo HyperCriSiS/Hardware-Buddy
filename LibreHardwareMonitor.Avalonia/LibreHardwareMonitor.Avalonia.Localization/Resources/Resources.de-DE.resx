@@ -814,4 +814,25 @@
   <data name="SmartNoteCrc" xml:space="preserve">
     <value>{0:N0} Übertragungsfehler: Kabel und Stecker prüfen. Das zählt nicht gegen das Laufwerk.</value>
   </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: seit {3:d} von {1:N0} auf {2:N0} gestiegen.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: seit {3:d} von {1:N0} auf {2:N0} gefallen.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Im Tempo seit {0:d} ist die zugesagte Schreibleistung in etwa {1:0.#} Jahren verbraucht.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Seit {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Laufwerke: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
 </root>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -51,7 +52,7 @@ public sealed partial class SmartWindow : Window
     /// </summary>
     private void Refresh()
     {
-        (string name, SmartVerdictViewModel verdict, IReadOnlyList<SmartRowViewModel> rows) = _viewModel.GetSmartTable(_identifier);
+        (string name, SmartVerdictViewModel verdict, IReadOnlyList<SmartRowViewModel> rows, DateOnly? since) = _viewModel.GetSmartTable(_identifier);
         if (rows.Count == 0)
             return;
 
@@ -70,11 +71,13 @@ public sealed partial class SmartWindow : Window
         _table.Children.Clear();
         _table.RowDefinitions.Clear();
 
+        // The change column appears with the second day of history.
         AddLine(true, LanguageResources.SmartColumnId, LanguageResources.SmartColumnName, LanguageResources.SmartColumnValue,
+                since == null ? null : string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartColumnChange, since),
                 hasNormalized ? LanguageResources.SmartColumnNormalized : null, LanguageResources.SmartColumnDescription);
 
         foreach (SmartRowViewModel row in rows)
-            AddLine(false, row.Id, row.Name, row.Value, row.Normalized, row.Description);
+            AddLine(false, row.Id, row.Name, row.Value, row.Change, row.Normalized, row.Description);
     }
 
     /// <summary>

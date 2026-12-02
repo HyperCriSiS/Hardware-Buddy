@@ -4,6 +4,7 @@
 
 ### Added
 
+- A history of the SMART values of each drive, one line per day in Documents\LibreHardwareMonitor\SmartHistory. The SMART window shows how far each value moved in the last 30 days, and the verdict turns to caution when a counter that should stand still rises, such as reallocated sectors, even while its count is small. For NVMe drives the wear so far gives an estimate of the years left. A drive that is not rated good raises a warning window once and again when the reasons change, and is named in the status bar.
 - DDR4 memory modules show how they are built and what they are rated for: module type, ranks, chip width and density, the standard speed and the XMP profiles, each as speed, main timings and voltage.
 - A health verdict for drives with SMART values, in the details pane and the SMART window: good, caution or critical with the reasons in plain words, such as a value that reached its threshold, spare space running out or sectors a hard disk could not read. Transfer errors are named as a cable matter and do not count against the drive.
 - A window with the SMART values of a drive (details pane, SMART values): each value with its unit, such as temperatures in degrees instead of Kelvin and data amounts instead of sector counts, and a description of what it means and when it matters. The window follows the values while it is open. The details pane keeps the summary and no longer lists the raw SMART table.
