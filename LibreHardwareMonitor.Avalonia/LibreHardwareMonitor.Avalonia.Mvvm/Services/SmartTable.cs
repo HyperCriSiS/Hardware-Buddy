@@ -84,7 +84,7 @@ public static class SmartTable
     /// <summary>
     /// One SMART attribute as the drive reports it. Normalized is current, worst and threshold, or null on NVMe.
     /// </summary>
-    private sealed record Attribute(byte Id, string Name, ulong Raw, int[] Normalized)
+    internal sealed record Attribute(byte Id, string Name, ulong Raw, int[] Normalized)
     {
         public bool IsNvme => Normalized == null;
     }
@@ -93,22 +93,71 @@ public static class SmartTable
     /// Builds the SMART table from the properties of a drive.
     /// </summary>
     /// <param name="properties">The hardware properties, or null.</param>
+    /// <param name="history">The history of the drive with today as its last line, or null.</param>
     /// <returns>One line per attribute, ordered by attribute number. Empty for hardware without SMART data.</returns>
-    public static IReadOnlyList<SmartRowViewModel> Build(IReadOnlyDictionary<string, string> properties)
+    public static IReadOnlyList<SmartRowViewModel> Build(IReadOnlyDictionary<string, string> properties, IReadOnlyList<SmartHistoryEntry> history = null)
     {
+        SmartHistoryEntry reference = GetReference(history);
+
         return Parse(properties).Select(a => new SmartRowViewModel(a.Id.ToString("X2", CultureInfo.InvariantCulture),
                                                                    a.Name,
                                                                    a.IsNvme ? FormatNvme(a.Id, a.Raw) : FormatAta(a.Name, a.Raw, properties),
                                                                    a.IsNvme ? null : string.Join(" / ", a.Normalized),
-                                                                   Describe(a.Name))).ToList();
+                                                                   Describe(a.Name),
+                                                                   FormatChange(a, reference))).ToList();
     }
+
+    /// <summary>
+    /// Gets the day a drive is compared with: the oldest line of the last 30 days, or the last line before them when
+    /// the app did not run in that time.
+    /// </summary>
+    /// <param name="history">The history of the drive with today as its last line, or null.</param>
+    /// <returns>The line to compare with, or null when the history starts today.</returns>
+    public static SmartHistoryEntry GetReference(IReadOnlyList<SmartHistoryEntry> history)
+    {
+        if (history == null || history.Count < 2)
+            return null;
+
+        DateOnly start = history[^1].Date.AddDays(-30);
+        return history.Take(history.Count - 1).FirstOrDefault(entry => entry.Date >= start) ?? history[^2];
+    }
+
+    /// <summary>
+    /// Formats how far a value moved since the day of comparison. Temperatures and the warning flags are states, not
+    /// counters, so they have no change.
+    /// </summary>
+    private static string FormatChange(Attribute attribute, SmartHistoryEntry reference)
+    {
+        if (reference == null ||
+            !reference.Raw.TryGetValue(attribute.Id, out ulong before) ||
+            before == attribute.Raw ||
+            attribute.Name.Contains("temperature", StringComparison.OrdinalIgnoreCase) && !attribute.Name.Contains("time", StringComparison.OrdinalIgnoreCase) ||
+            attribute is { IsNvme: true, Id: 0xE0 })
+        {
+            return null;
+        }
+
+        ulong difference = attribute.Raw > before ? attribute.Raw - before : before - attribute.Raw;
+        return (attribute.Raw > before ? "+" : "\u2212") + (attribute.IsNvme && attribute.Id != 0xEB ? FormatNvme(attribute.Id, difference) : difference.ToString("N0", CultureInfo.CurrentCulture));
+    }
+
+    /// <summary>
+    /// Descriptions of counters that should stay where they are: a rise within weeks is a warning sign even when the
+    /// count itself is small.
+    /// </summary>
+    private static readonly HashSet<string> RisingIsBad =
+    [
+        "SmartDescReallocated", "SmartDescReallocationEvents", "SmartDescPending", "SmartDescUncorrectable", "SmartDescProgramFail",
+        "SmartDescEraseFail", "SmartDescBadBlocks", "SmartDescUsedReserved", "SmartDescEndToEnd", "SmartDescSpinRetry", "SmartDescMediaErrors"
+    ];
 
     /// <summary>
     /// Rates the health of a drive from its SMART values and says why.
     /// </summary>
     /// <param name="properties">The hardware properties, or null.</param>
+    /// <param name="history">The history of the drive with today as its last line, or null.</param>
     /// <returns>The verdict, or null for hardware without SMART data.</returns>
-    public static SmartVerdictViewModel Assess(IReadOnlyDictionary<string, string> properties)
+    public static SmartVerdictViewModel Assess(IReadOnlyDictionary<string, string> properties, IReadOnlyList<SmartHistoryEntry> history = null)
     {
         List<Attribute> attributes = Parse(properties);
         if (attributes.Count == 0)
@@ -117,10 +166,14 @@ public static class SmartTable
         int level = 0;
         List<string> reasons = [];
 
+        // What a warning was raised for. It differs from the reasons where their text changes without news.
+        List<string> warned = [];
+
         void Add(int reasonLevel, string format, params object[] values)
         {
             level = Math.Max(level, reasonLevel);
             reasons.Add(string.Format(CultureInfo.CurrentCulture, format, values));
+            warned.Add(reasons[^1]);
         }
 
         Attribute Nvme(byte id) => attributes.FirstOrDefault(a => a.IsNvme && a.Id == id);
@@ -183,19 +236,48 @@ public static class SmartTable
         if (libraryLevel > level)
             Add(libraryLevel, LanguageResources.SmartReasonLibrary);
 
+        // What moved since the day of comparison.
+        List<string> notes = [];
+
+        if (GetReference(history) is { } reference)
+        {
+            foreach (Attribute attribute in attributes)
+            {
+                if (!reference.Raw.TryGetValue(attribute.Id, out ulong before))
+                    continue;
+
+                if (attribute.Raw > before && RisingIsBad.Contains(GetDescription(attribute.Name) ?? string.Empty))
+                    Add(1, LanguageResources.SmartReasonRisen, attribute.Name, before, attribute.Raw, reference.Date);
+                else if (attribute.Raw < before && attribute is { IsNvme: true, Id: 0xE2 })
+                    Add(1, LanguageResources.SmartReasonFallen, attribute.Name, before, attribute.Raw, reference.Date);
+                else
+                    continue;
+
+                // The day of comparison moves on every day; only a new value is news.
+                warned[^1] = attribute.Name + " " + attribute.Raw.ToString(CultureInfo.InvariantCulture);
+            }
+
+            // The wear over the whole history, which is steadier than a month. A year of history is not needed, but a
+            // few days say nothing.
+            SmartHistoryEntry first = history[0];
+            int days = history[^1].Date.DayNumber - first.Date.DayNumber;
+            if (Nvme(0xE4) is { Raw: < 100 } wear && days >= 30 && first.Raw.TryGetValue(0xE4, out ulong wearBefore) && wear.Raw > wearBefore)
+                notes.Add(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartNoteWear, first.Date, (100 - (double)wear.Raw) * days / (wear.Raw - wearBefore) / 365.25));
+        }
+
         if (reasons.Count == 0)
-            reasons.Add(LanguageResources.SmartReasonNone);
+            notes.Insert(0, LanguageResources.SmartReasonNone);
 
         if (attributes.FirstOrDefault(a => !a.IsNvme && a.Name.Contains("crc error", StringComparison.OrdinalIgnoreCase)) is { Raw: > 0 } crc)
-            reasons.Add(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartNoteCrc, crc.Raw));
+            notes.Add(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartNoteCrc, crc.Raw));
 
-        return new SmartVerdictViewModel(level, reasons);
+        return new SmartVerdictViewModel(level, reasons, notes, string.Join("; ", warned));
     }
 
     /// <summary>
     /// Reads the SMART attributes from the properties of a drive, ordered by attribute number.
     /// </summary>
-    private static List<Attribute> Parse(IReadOnlyDictionary<string, string> properties)
+    internal static List<Attribute> Parse(IReadOnlyDictionary<string, string> properties)
     {
         List<Attribute> attributes = [];
         if (properties == null)
@@ -241,13 +323,17 @@ public static class SmartTable
     /// </summary>
     private static string Describe(string name)
     {
-        foreach ((string words, string description) in Descriptions)
-        {
-            if (name.Contains(words, StringComparison.OrdinalIgnoreCase))
-                return LanguageResources.ResourceManager.GetString(description, LanguageResources.Culture);
-        }
+        return GetDescription(name) is { } description
+            ? LanguageResources.ResourceManager.GetString(description, LanguageResources.Culture)
+            : LanguageResources.SmartDescUnknown;
+    }
 
-        return LanguageResources.SmartDescUnknown;
+    /// <summary>
+    /// Gets the resource name of the description for an attribute name, or null when there is none.
+    /// </summary>
+    private static string GetDescription(string name)
+    {
+        return Descriptions.FirstOrDefault(x => name.Contains(x.Words, StringComparison.OrdinalIgnoreCase)).Description;
     }
 
     /// <summary>

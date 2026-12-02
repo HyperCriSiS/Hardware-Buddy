@@ -27,6 +27,9 @@ public sealed class MainWindowViewModel : ObservableObject
     private IReadOnlyList<DetailViewModel> _details = [];
     private string _smartIdentifier;
     private SmartVerdictViewModel _smartVerdict;
+    private string _driveWarning;
+    private readonly Dictionary<string, (IReadOnlyDictionary<string, string> Properties, IReadOnlyList<SmartHistoryEntry> History, SmartVerdictViewModel Verdict)> _drives = new();
+    private readonly Dictionary<string, string> _warnedDrives = new();
     private bool _isDetailsVisible;
     private readonly Dictionary<string, Queue<float>> _histories = new();
     private IReadOnlyList<float> _selectedHistory = [];
@@ -170,6 +173,10 @@ public sealed class MainWindowViewModel : ObservableObject
         foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
             _limits[limit.Key] = limit.Value;
 
+        _warnedDrives.Clear();
+        foreach (KeyValuePair<string, string> drive in settings.WarnedDrives ?? [])
+            _warnedDrives[drive.Key] = drive.Value;
+
         OnPropertyChanged(nameof(HasTiles));
         UpdateTree();
     }
@@ -202,6 +209,7 @@ public sealed class MainWindowViewModel : ObservableObject
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
             SensorLimits = new Dictionary<string, float>(_limits),
+            WarnedDrives = new Dictionary<string, string>(_warnedDrives),
             ExpandedNodes = new Dictionary<string, bool>(_expandedNodes)
         };
     }
@@ -566,6 +574,77 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets or sets where the SMART values of each day are kept, or null to keep none.
+    /// </summary>
+    public SmartHistory SmartHistory { get; set; }
+
+    /// <summary>
+    /// Gets the drives that are not rated good as one line of text, or null if all are.
+    /// </summary>
+    public string DriveWarning
+    {
+        get { return _driveWarning; }
+        private set { SetProperty(ref _driveWarning, value); }
+    }
+
+    /// <summary>
+    /// Rates every drive of the latest snapshot and adds its SMART values to its history. A drive that is not rated
+    /// good raises a warning once, and again only when the reasons change, so a known state does not warn with every
+    /// start of the app.
+    /// </summary>
+    private void UpdateDrives()
+    {
+        List<string> warnings = [];
+        bool changed = false;
+
+        void Visit(SensorTreeNodeSnapshot node)
+        {
+            if (node.Kind == SensorTreeNodeKind.Sensor)
+                return;
+
+            foreach (SensorTreeNodeSnapshot child in node.Children)
+                Visit(child);
+
+            if (node.Kind != SensorTreeNodeKind.Hardware || node.Properties == null)
+                return;
+
+            // The properties are read again only now and then; between that the same ones come back.
+            if (!_drives.TryGetValue(node.Identifier, out var drive) || !ReferenceEquals(drive.Properties, node.Properties))
+            {
+                IReadOnlyList<SmartHistoryEntry> history = SmartHistory?.Record(node.Identifier, node.Properties);
+                drive = (node.Properties, history, SmartTable.Assess(node.Properties, history));
+                _drives[node.Identifier] = drive;
+            }
+
+            if (drive.Verdict == null)
+                return;
+
+            if (drive.Verdict.Level == 0)
+            {
+                changed |= _warnedDrives.Remove(node.Identifier);
+                return;
+            }
+
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartDriveItemFormat, node.Name, drive.Verdict.Title));
+
+            if (!_warnedDrives.TryGetValue(node.Identifier, out string warned) || warned != drive.Verdict.Warned)
+            {
+                _warnedDrives[node.Identifier] = drive.Verdict.Warned;
+                changed = true;
+                LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartDriveWarningFormat, node.Name, drive.Verdict.Title, string.Join(" ", drive.Verdict.Reasons)));
+            }
+        }
+
+        foreach (SensorTreeNodeSnapshot root in _snapshot.Roots)
+            Visit(root);
+
+        DriveWarning = warnings.Count == 0 ? null : string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartDrivesFormat, string.Join(", ", warnings));
+
+        if (changed)
+            SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
     /// Raised after each update of the tree, for windows that show more about one device.
     /// </summary>
     public event Action Updated;
@@ -575,7 +654,7 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     /// <param name="identifier">The hardware identifier of the drive.</param>
     /// <returns>The drive name, its health verdict and its SMART lines; nothing when the drive is gone.</returns>
-    public (string Name, SmartVerdictViewModel Verdict, IReadOnlyList<SmartRowViewModel> Rows) GetSmartTable(string identifier)
+    public (string Name, SmartVerdictViewModel Verdict, IReadOnlyList<SmartRowViewModel> Rows, DateOnly? Since) GetSmartTable(string identifier)
     {
         SensorTreeNodeSnapshot Find(IEnumerable<SensorTreeNodeSnapshot> nodes)
         {
@@ -589,7 +668,8 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         SensorTreeNodeSnapshot drive = _snapshot == null ? null : Find(_snapshot.Roots);
-        return (drive?.Name, SmartTable.Assess(drive?.Properties), SmartTable.Build(drive?.Properties));
+        _drives.TryGetValue(identifier, out var known);
+        return (drive?.Name, known.Verdict, SmartTable.Build(drive?.Properties, known.History), SmartTable.GetReference(known.History)?.Date);
     }
 
     /// <summary>
@@ -1066,6 +1146,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public void Apply(SensorTreeSnapshot snapshot)
     {
         _snapshot = snapshot;
+        UpdateDrives();
         Mapping.Record(snapshot);
         RecordHistories(snapshot);
         UpdateTree();
@@ -1171,7 +1252,7 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         SmartIdentifier = smartDrive?.Identifier;
-        SmartVerdict = SmartTable.Assess(smartDrive?.Properties);
+        SmartVerdict = smartDrive != null && _drives.TryGetValue(smartDrive.Identifier, out var known) ? known.Verdict : null;
 
         static bool HasSmart(SensorTreeNodeSnapshot node) =>
             node is { Kind: SensorTreeNodeKind.Hardware, Properties: not null } && node.Properties.Keys.Any(IsSmart);
