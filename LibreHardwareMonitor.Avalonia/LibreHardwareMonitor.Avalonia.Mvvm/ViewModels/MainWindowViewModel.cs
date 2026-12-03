@@ -25,6 +25,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private SensorGroupingOption _selectedGrouping;
     private SensorTreeNodeViewModel _selectedNode;
     private IReadOnlyList<DetailViewModel> _details = [];
+    private IReadOnlyList<SummaryCardViewModel> _summaries = [];
     private string _smartIdentifier;
     private SmartVerdictViewModel _smartVerdict;
     private string _driveWarning;
@@ -553,8 +554,31 @@ public sealed class MainWindowViewModel : ObservableObject
     public IReadOnlyList<DetailViewModel> Details
     {
         get { return _details; }
-        private set { SetProperty(ref _details, value); }
+        private set
+        {
+            if (SetProperty(ref _details, value))
+                OnPropertyChanged(nameof(IsDetailsEmpty));
+        }
     }
+
+    /// <summary>
+    /// Gets the summaries of the selected hardware: one for a device, one for each device of a group or of the
+    /// computer, and those of the whole computer while nothing is selected.
+    /// </summary>
+    public IReadOnlyList<SummaryCardViewModel> Summaries
+    {
+        get { return _summaries; }
+        private set
+        {
+            if (SetProperty(ref _summaries, value))
+                OnPropertyChanged(nameof(IsDetailsEmpty));
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the details have nothing to show.
+    /// </summary>
+    public bool IsDetailsEmpty => Details.Count == 0 && Summaries.Count == 0;
 
     /// <summary>
     /// Gets the identifier of the drive whose SMART values belong to the selected node, or null when there are none.
@@ -1272,12 +1296,55 @@ public sealed class MainWindowViewModel : ObservableObject
             Details = details;
         }
 
+        List<SummaryCardViewModel> summaries = [];
+
+        if (SelectedNode == null)
+        {
+            foreach (SensorTreeNodeViewModel root in Hardware)
+                AddSummaries(summaries, root.Snapshot);
+        }
+        else if (SelectedNode.Kind != SensorTreeNodeKind.Sensor)
+        {
+            AddSummaries(summaries, SelectedNode.Snapshot);
+        }
+
+        if (summaries.Count != Summaries.Count || summaries.Where((card, index) => card.Title != Summaries[index].Title || !card.Rows.SequenceEqual(Summaries[index].Rows)).Any())
+        {
+            Summaries = summaries;
+        }
+
         HasMemoryDetails = SelectedNode != null && (MemoryTable.HasMemoryDetails(SelectedNode.Snapshot) || MemoryTable.HasMemoryDetails(selectedHardware));
         SmartIdentifier = smartDrive?.Identifier;
         SmartVerdict = smartDrive != null && _drives.TryGetValue(smartDrive.Identifier, out var known) ? known.Verdict : null;
 
         static bool HasSmart(SensorTreeNodeSnapshot node) =>
             node is { Kind: SensorTreeNodeKind.Hardware, Properties: not null } && node.Properties.Keys.Any(IsSmart);
+    }
+
+    /// <summary>
+    /// Adds the summary of a device, or of each device below the computer or a group. The chips of a device, such as
+    /// those of the mainboard, are part of its summary.
+    /// </summary>
+    /// <param name="summaries">The list to fill.</param>
+    /// <param name="node">The node as the tree shows it.</param>
+    private void AddSummaries(List<SummaryCardViewModel> summaries, SensorTreeNodeSnapshot node)
+    {
+        if (node.Kind is SensorTreeNodeKind.Computer or SensorTreeNodeKind.Group)
+        {
+            foreach (SensorTreeNodeSnapshot child in node.Children)
+                AddSummaries(summaries, child);
+        }
+        else if (node.Kind == SensorTreeNodeKind.Hardware)
+        {
+            // The tree may be filtered; the summary is not.
+            List<DetailViewModel> rows = [.. HardwareSummary.GetRows(_snapshot == null ? node : HardwareSummary.Find(_snapshot.Roots, node.Identifier) ?? node)];
+
+            if (_drives.TryGetValue(node.Identifier, out var drive) && drive.Verdict != null)
+                rows.Insert(0, new DetailViewModel(LanguageResources.SummaryHealth, drive.Verdict.Title));
+
+            if (rows.Count > 0)
+                summaries.Add(new SummaryCardViewModel(node.Name, rows));
+        }
     }
 
     /// <summary>

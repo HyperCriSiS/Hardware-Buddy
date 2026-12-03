@@ -922,4 +922,25 @@
   <data name="MemoryDescSetup" xml:space="preserve">
     <value>Wie weit diese Signalgruppe gegen den Takt verschoben ist, von der Firmware eingestellt. Null ist der Standard.</value>
   </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Spannung</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Lüfter</value>
+  </data>
 </root>
