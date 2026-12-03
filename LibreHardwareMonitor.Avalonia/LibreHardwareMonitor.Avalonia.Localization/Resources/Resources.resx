@@ -922,4 +922,25 @@
   <data name="MemoryDescSetup" xml:space="preserve">
     <value>How far this group of signals is shifted against the clock, set by the firmware. Zero is the default.</value>
   </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Voltage</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
 </root>

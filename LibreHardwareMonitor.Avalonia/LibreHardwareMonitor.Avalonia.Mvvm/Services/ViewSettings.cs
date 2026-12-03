@@ -14,7 +14,7 @@ public static class MainWindowDefaults
     /// <summary>
     /// The default width of the details pane beside the tree.
     /// </summary>
-    public const double DetailsWidth = 260;
+    public const double DetailsWidth = 340;
 }
 
 /// <summary>

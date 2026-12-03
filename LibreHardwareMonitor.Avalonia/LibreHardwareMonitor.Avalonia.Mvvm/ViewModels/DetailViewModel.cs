@@ -9,3 +9,10 @@ namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 /// <param name="Value">The displayed value.</param>
 /// <param name="IsFirstAdvanced">Whether this is the first advanced detail, which starts the advanced section.</param>
 public sealed record DetailViewModel(string Name, string Value, bool IsFirstAdvanced = false);
+
+/// <summary>
+/// Represents the summary of one hardware: the few values that say how it is doing right now.
+/// </summary>
+/// <param name="Title">The name of the hardware.</param>
+/// <param name="Rows">The values.</param>
+public sealed record SummaryCardViewModel(string Title, IReadOnlyList<DetailViewModel> Rows);

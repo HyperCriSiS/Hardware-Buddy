@@ -390,7 +390,7 @@
         <ScrollViewer x:Name="DetailsPane"
                       Grid.Row="1"
                       Grid.Column="1"
-                      Width="260"
+                      Width="340"
                       Margin="0,12,12,12"
                       IsVisible="{Binding IsDetailsVisible}">
             <StackPanel>
@@ -445,7 +445,40 @@
                         Content="{x:Static language:Resources.SmartOpen}"
                         IsVisible="{Binding SmartIdentifier, Converter={x:Static ObjectConverters.IsNotNull}}"
                         Click="OnSmartClick"/>
-                <TextBlock IsVisible="{Binding !Details.Count}"
+                <ItemsControl ItemsSource="{Binding Summaries}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SummaryCardViewModel">
+                            <Border Margin="0,0,0,12"
+                                    Padding="12,8"
+                                    CornerRadius="6"
+                                    BorderThickness="1"
+                                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                                <StackPanel>
+                                    <TextBlock Margin="0,0,0,4"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"
+                                               Text="{Binding Title}"/>
+                                    <ItemsControl ItemsSource="{Binding Rows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DetailViewModel">
+                                                <Grid ColumnDefinitions="*,Auto"
+                                                      Margin="0,2">
+                                                    <TextBlock Opacity="0.7"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Text="{Binding Name}"/>
+                                                    <TextBlock Grid.Column="1"
+                                                               Margin="12,0,0,0"
+                                                               Text="{Binding Value}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock IsVisible="{Binding IsDetailsEmpty}"
                            Opacity="0.7"
                            Text="{x:Static language:Resources.DetailsEmpty}"
                            TextWrapping="Wrap"/>
