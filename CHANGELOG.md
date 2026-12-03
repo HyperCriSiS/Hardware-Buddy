@@ -4,6 +4,7 @@
 
 ### Added
 
+- The embedded controller sensors of 29 more ASUS boards, as the Linux driver asus-ec-sensors knows them: chipset, VRM, T_Sensor and water temperatures, extra fans and the CPU current, depending on the board. Among them the ProArt X870E-CREATOR WIFI, ROG STRIX B850-I, ROG STRIX X670E-A and X670E-I, TUF GAMING X670E-PLUS, ROG MAXIMUS Z790 EXTREME and the Pro WS boards for Threadripper.
 - A summary of each device in the details: load, temperature, power and the other values that say how it is doing right now, for drives with the health verdict. Selecting the computer or a group, or nothing, shows the summaries of all its devices. The details pane is wider by default.
 - The electrical memory settings on AMD boards with DDR4, in the memory window: ProcODT, RttNom, RttWr, RttPark, the four drive strengths and the three setup times. They come from the firmware (WMI class AMD_ACPI), which is asked once with its own read function; boards without it show nothing.
 - A window with the memory details (details pane, Memory details, on the CPU and on memory modules): the timings in use with a description of each, and every module with its build and rated profiles. The CPU details keep one line such as DDR4-3600 16-20-20-36 1T instead of the list of timings.
@@ -33,6 +34,7 @@
 
 ### Fixed
 
+- The PRIME X470-PRO shows its T_Sensor temperature instead of the VRM temperature twice.
 - AMD GPUs no longer show a voltage of millions of volts when the driver reports nonsense for it (seen on the integrated GPU of a Ryzen 5 5600H, upstream issue 2652). Voltages above 5 V are ignored.
 - As a precaution, boards with a management controller (BMC) are no longer searched for memory modules over the SMBus on Windows, so they show no memory modules and no module temperatures. On such boards the bus can be shared with the BMC and with power sequencing, and the search has left Supermicro TRX50 boards without standby power until mains power was removed (upstream issue 2649). A BMC is recognized by the IPMI entry of the firmware (SMBIOS type 38) or by the IPMI driver of Windows. Memory load and usage are still shown; the report says when the search was skipped. Not tested on such a board.
 - Reading an NVIDIA GPU takes about half the time: the PCIe throughput, which the driver measures over 20 ms per direction, is read for one direction per update.
