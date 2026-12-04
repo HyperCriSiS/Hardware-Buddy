@@ -101,9 +101,25 @@ internal static class SuperIOBoardData
     /// <summary>
     /// Gets the product name of a board as SMBIOS reports it, in the case-insensitive form the data is looked up in.
     /// </summary>
+    /// <remarks>
+    /// The Gigabyte boards that the data lists by product name come from the sensor templates of the it87 driver fork
+    /// at https://github.com/frankcrawford/it87: which input carries which name, and the scaling of the voltages.
+    /// tools/SuperIOBoardData/gigabyte-it87.py converts them.
+    /// </remarks>
     internal static string NormalizeProductName(string name)
     {
-        return name?.Trim().ToUpperInvariant();
+        name = name?.Trim().ToUpperInvariant();
+        if (name == null)
+            return null;
+
+        // Gigabyte reports the same board with or without these, depending on the firmware.
+        if (name.StartsWith("GA-", StringComparison.Ordinal))
+            name = name.Substring(3);
+
+        if (name.EndsWith("-CF", StringComparison.Ordinal))
+            name = name.Substring(0, name.Length - 3);
+
+        return name;
     }
 
     private static string GetProductName(string field)

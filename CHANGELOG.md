@@ -4,6 +4,7 @@
 
 ### Added
 
+- Named sensors for 592 more Gigabyte boards, from the A320 and B350 generation up to X870, B850, Z890 and B860: voltages with their scaling, temperatures, fans and fan controls carry the names of the board instead of numbers; what a board does not name stays under its number, so no fan and no fan control is lost. The boards are recognized by their product name. The data comes from the sensor templates of the it87 driver fork by Frank Crawford.
 - The embedded controller sensors of 29 more ASUS boards, as the Linux driver asus-ec-sensors knows them: chipset, VRM, T_Sensor and water temperatures, extra fans and the CPU current, depending on the board. Among them the ProArt X870E-CREATOR WIFI, ROG STRIX B850-I, ROG STRIX X670E-A and X670E-I, TUF GAMING X670E-PLUS, ROG MAXIMUS Z790 EXTREME and the Pro WS boards for Threadripper.
 - A summary of each device in the details: load, temperature, power and the other values that say how it is doing right now, for drives with the health verdict. Selecting the computer or a group, or nothing, shows the summaries of all its devices. The details pane is wider by default.
 - The electrical memory settings on AMD boards with DDR4, in the memory window: ProcODT, RttNom, RttWr, RttPark, the four drive strengths and the three setup times. They come from the firmware (WMI class AMD_ACPI), which is asked once with its own read function; boards without it show nothing.
