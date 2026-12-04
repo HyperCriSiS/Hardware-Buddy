@@ -222,6 +222,52 @@ internal class Identification
                 return Model.ROG_STRIX_X470_I;
             case var _ when name.Equals("ROG STRIX B450-F GAMING", StringComparison.OrdinalIgnoreCase):
                 return Model.ROG_STRIX_B450_F_GAMING;
+            case var _ when name.Equals("MAXIMUS IX EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.MAXIMUS_IX_EXTREME;
+            case var _ when name.Equals("MAXIMUS VI HERO", StringComparison.OrdinalIgnoreCase):
+                return Model.MAXIMUS_VI_HERO;
+            case var _ when name.Equals("PRIME X670E-PRO WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X670E_PRO_WIFI;
+            case var _ when name.Equals("PRIME Z270-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z270_A;
+            case var _ when name.Equals("PRIME Z590-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590_A;
+            case var _ when name.Equals("Pro WS TRX50-SAGE WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_TRX50_SAGE_WIFI;
+            case var _ when name.Equals("Pro WS TRX50-SAGE WIFI A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_TRX50_SAGE_WIFI_A;
+            case var _ when name.Equals("Pro WS WRX90E-SAGE SE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_WRX90E_SAGE_SE;
+            case var _ when name.Equals("ProArt B550-CREATOR", StringComparison.OrdinalIgnoreCase):
+                return Model.PROART_B550_CREATOR;
+            case var _ when name.Equals("ProArt Z690-CREATOR WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PROART_Z690_CREATOR_WIFI;
+            case var _ when name.Equals("ROG MAXIMUS X HERO", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_X_HERO;
+            case var _ when name.Equals("ROG MAXIMUS Z790 EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_Z790_EXTREME;
+            case var _ when name.Equals("ROG STRIX B650E-E GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B650E_E_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX B650E-I GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B650E_I_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX X470-F GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X470_F_GAMING;
+            case var _ when name.Equals("ROG STRIX X670E-I GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X670E_I_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z490-A GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_A_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-F GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_F_GAMING;
+            case var _ when name.Equals("ROG STRIX Z690-E GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z690_E_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z790-H GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z790_H_GAMING_WIFI;
+            case var _ when name.Equals("ROG ZENITH II EXTREME ALPHA", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_ZENITH_II_EXTREME_ALPHA;
+            case var _ when name.Equals("TUF GAMING X670E-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_X670E_PLUS;
+            case var _ when name.Equals("TUF GAMING X670E-PLUS WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_X670E_PLUS_WIFI;
             case var _ when name.Equals("ROG STRIX B550-E GAMING", StringComparison.OrdinalIgnoreCase):
                 return Model.ROG_STRIX_B550_E_GAMING;
             case var _ when name.Equals("ROG STRIX B550-I GAMING", StringComparison.OrdinalIgnoreCase):
