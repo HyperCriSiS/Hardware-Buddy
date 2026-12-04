@@ -313,6 +313,44 @@ c	CHA_FAN2	2
 c	Fan #4	3
 c	Fan #5	4
 c	Fan #6	5
+board	NCT6686D,NCT6687D	ASRock	0,1	"W790 WS R2.0"
+v	+12V	0	0	1	0	0
+v	+5V	1	0	1	0	0
+v	Vcore	2	0	1	0	0
+v	Voltage #1	3	0	1	0	0
+v	DIMM	4	0	1	0	0
+v	CPU I/O	5	0	1	0	0
+v	CPU System Agent	6	0	1	0	0
+v	Voltage #2	7	0	1	0	0
+v	AVCC3	8	0	1	0	0
+v	CPU Termination	9	0	1	0	0
+v	VRef	10	0	1	0	0
+v	VSB	11	0	1	0	0
+v	AVSB	12	0	1	0	0
+v	CMOS Battery	13	0	1	0	0
+t	CPU	0
+t	System	1
+t	VRM MOS	2
+t	PCH	3
+t	CPU Socket	4
+t	PCIe x1	5
+t	M2 #1	6
+f	CPU_FAN1	0
+f	CHA_FAN1	1
+f	CPU_FAN2/W_PUMP	2
+f	CHA_FAN3	3
+f	Fan #5	4
+f	Fan #6	5
+f	Fan #7	6
+f	Fan #8	7
+c	CPU_FAN1	0
+c	CHA_FAN1	1
+c	CPU_FAN2/W_PUMP	2
+c	CHA_FAN3	3
+c	Fan #5	4
+c	Fan #6	5
+c	Fan #7	6
+c	Fan #8	7
 board	NCT6779D	ASRock	0,1	"X370 GAMING K4","X370 TAICHI"
 v	Vcore	0	10	10	0	0
 v	VPPM	1	10	10	0	0
@@ -450,6 +488,41 @@ c	CPU Fan 1	1
 c	Fan #3	2
 c	Fan #4	3
 c	Chassis Fan 2	4
+c	Fan #6	5
+board	NCT6791D	ASRock	0,1	"Z97 EXTREME6"
+v	Vcore	0	10	10	0	0
+v	+5V	1	20	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	110	10	0	0
+v	CPU I/O	5	0	1	0	0
+v	CPU Vcore 0	6	0	1	0	0
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU Termination	9	0	1	0	0
+v	CPU Graphics	10	0	1	0	0
+v	VCCIOA	11	0	1	0	0
+v	CPU Ring	12	0	1	0	0
+v	CPU System Agent	13	0	1	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	Temperature #1	1
+t	Temperature #2	2
+t	Temperature #3	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	Fan #1	0
+f	Fan #2	1
+f	Fan #3	2
+f	Fan #4	3
+f	Fan #5	4
+f	Fan #6	5
+c	Fan #1	0
+c	Fan #2	1
+c	Fan #3	2
+c	Fan #4	3
+c	Fan #5	4
 c	Fan #6	5
 board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	ASRock	0,1	A320M_HDV
 v	Vcore	0	10	10	0	0
@@ -1660,6 +1733,40 @@ c	M.2_FAN	2
 c	Fan #4	3
 c	AIO_PUMP	4
 c	CHA_FAN2	5
+board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	ASUS	0,1	"ROG STRIX B860-I GAMING WIFI"
+v	Vcore	0	0	1	0	0
+v	+5V	1	4.02	1	0	0
+v	AVSB	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	10.98	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	VTT	9	34	34	0	0
+v	CPU VDDIO Memory	10	34	34	0	0
+v	VMISC	11	34	34	0	0
+v	1.8V Standby	12	7.66	10	0	0
+v	Voltage #14	13	0	1	0	1
+v	Voltage #15	14	0	1	0	1
+v	Voltage #16	15	0	1	0	1
+t	CPU	22
+t	Motherboard	2
+t	T-Sensor	6
+f	Chassis Fan	0
+f	CPU Fan	1
+f	Fan #3	2
+f	Fan #4	3
+f	Fan #5	4
+f	Fan #6	5
+f	AIO Pump	6
+c	Chassis Fan	0
+c	CPU Fan	1
+c	Fan #3	2
+c	Fan #4	3
+c	Fan #5	4
+c	Fan #6	5
+c	AIO Pump	6
 board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	ASUS	0,1	B150M_C,B150M_C_D3
 v	Vcore	0	2	2	0	0
 v	+5V	1	4	1	0	0
@@ -10076,6 +10183,44 @@ c	System Fan 2	3
 c	System Fan 3	4
 c	Fan #6	5
 c	Fan #7	6
+board	NCT6686D,NCT6687D	MSI	0,1	"PRO Z690-A DDR4(MS-7D25)","PRO Z690-A WIFI DDR4(MS-7D25)"
+v	+12V	0	0	1	0	0
+v	+5V	1	0	1	0	0
+v	Vcore	2	0	1	0	0
+v	Voltage #1	3	0	1	0	0
+v	DIMM	4	0	1	0	0
+v	CPU System Agent	5	0	1	0	0
+v	CPU Auxiliary	6	10	10	0	0
+v	Voltage #2	7	0	1	0	0
+v	AVCC3	8	0	1	0	0
+v	CPU Termination	9	0	1	0	0
+v	VRef	10	0	1	0	0
+v	VSB	11	0	1	0	0
+v	AVSB	12	0	1	0	0
+v	CMOS Battery	13	0	1	0	0
+t	CPU	0
+t	System	1
+t	VRM MOS	2
+t	PCH	3
+t	CPU Socket	4
+t	PCIe x1	5
+t	M2 #1	6
+f	CPU Fan	0
+f	Pump Fan	1
+f	System Fan #1	2
+f	System Fan #2	3
+f	System Fan #3	4
+f	System Fan #4	5
+f	System Fan #5	6
+f	System Fan #6	7
+c	CPU Fan	0
+c	Pump Fan	1
+c	System Fan #1	2
+c	System Fan #2	3
+c	System Fan #3	4
+c	System Fan #4	5
+c	System Fan #5	6
+c	System Fan #6	7
 board	NCT6795D	MSI	0,1	"X470 GAMING PRO (MS-7B79)"
 v	Vcore	0	0	1	0	0
 v	+5V	1	4.04	1	0	0
@@ -10534,7 +10679,7 @@ v	DIMM	4	0	1	0	0
 v	CPU I/O	5	0	1	0	0
 v	CPU System Agent	6	0	1	0	0
 v	Voltage #2	7	0	1	0	0
-v	AVCC3	8	0	1	0	0
+v	+3.3V	8	0	1	0	0
 v	CPU Termination	9	0	1	0	0
 v	VRef	10	0	1	0	0
 v	VSB	11	0	1	0	0
