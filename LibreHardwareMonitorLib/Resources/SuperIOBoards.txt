@@ -260,9 +260,9 @@ v	Voltage #13	12	0	1	0	1
 v	+5V	13	20	10	0	0
 v	Voltage #15	14	0	1	0	1
 t	CPU Core	0
-t	VRM	1
+t	Temperature #1	1
 t	Temperature #2	2
-t	Motherboard	3
+t	Temperature #3	3
 t	Temperature #4	4
 t	Temperature #5	5
 t	Temperature #6	6
@@ -295,9 +295,9 @@ v	Voltage #13	12	0	1	0	1
 v	+5V	13	20	10	0	0
 v	Voltage #15	14	0	1	0	1
 t	CPU Core	0
-t	VRM	1
+t	Temperature #1	1
 t	Temperature #2	2
-t	Motherboard	3
+t	Temperature #3	3
 t	Temperature #4	4
 t	Temperature #5	5
 t	Temperature #6	6
@@ -325,7 +325,7 @@ v	+3V Standby	7	34	34	0	0
 v	CMOS Battery	8	34	34	0	0
 v	CPU Termination	9	0	1	0	0
 v	DRAM VTT	10	0	1	0	0
-v	Voltage #12	11	0	1	0	1
+v	Chipset 1.05V	11	0	1	0	0
 v	+5V	12	20	10	0	0
 v	VDDP	13	0	1	0	0
 v	+1.8V	14	0	1	0	0
@@ -348,10 +348,10 @@ c	Chassis Fan 1	3
 c	Chassis Fan 2	4
 board	NCT6791D	ASRock	0,1	"Z390 EXTREME4"
 v	Vcore	0	10	10	0	0
-v	+5V	1	20	10	0	0
+v	Voltage #2	1	0	1	0	1
 v	AVCC	2	34	34	0	0
 v	+3.3V	3	34	34	0	0
-v	+12V	4	11	1	0	0
+v	Voltage #5	4	0	1	0	1
 v	Voltage #6	5	0	1	0	1
 v	PCH +1.0V	6	0	1	0	0
 v	+3V Standby	7	34	34	0	0
@@ -10060,7 +10060,7 @@ t	SoC VRM	1
 t	System	2
 t	CPU VRM	3
 t	Temperature #4	4
-t	Chipset	5
+t	Temperature #5	5
 t	Temperature #6	6
 f	Fan #1	0
 f	CPU Fan	1
@@ -10121,7 +10121,7 @@ v	Voltage #6	5	0	1	0	1
 v	Voltage #7	6	0	1	0	1
 v	+3V Standby	7	34	34	0	0
 v	CMOS Battery	8	34	34	0	0
-v	VTT	9	0	1	0	0
+v	CPU Termination	9	0	1	0	0
 v	Voltage #11	10	0	1	0	1
 v	Voltage #12	11	0	1	0	1
 v	CPU SoC	12	0	1	0	0
