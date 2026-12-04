@@ -243,6 +243,214 @@ c	System Fan #4	13
 c	System Fan #5	14
 c	System Fan #6	15
 c	EZ-Connect Fan	3
+board	NCT6793D	ASRock	0,1	"A300M-STX"
+v	Vcore	0	10	10	0	0
+v	Voltage #2	1	0	1	0	1
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	Voltage #5	4	0	1	0	1
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	+12V	9	45	8	0	0
+v	Voltage #11	10	0	1	0	1
+v	Voltage #12	11	0	1	0	1
+v	Voltage #13	12	0	1	0	1
+v	+5V	13	20	10	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	VRM	1
+t	Temperature #2	2
+t	Motherboard	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	CPU_FAN2	0
+f	CPU_FAN1	1
+f	Fan #3	2
+f	Fan #4	3
+f	Fan #5	4
+f	Fan #6	5
+c	CPU_FAN2	0
+c	CPU_FAN1	1
+c	Fan #3	2
+c	Fan #4	3
+c	Fan #5	4
+c	Fan #6	5
+board	NCT6792D,NCT6792DA	ASRock	0,1	"B450 GAMING-ITX/AC"
+v	Vcore	0	10	10	0	0
+v	Voltage #2	1	0	1	0	1
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	Voltage #5	4	0	1	0	1
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	+12V	9	45	8	0	0
+v	Voltage #11	10	0	1	0	1
+v	Voltage #12	11	0	1	0	1
+v	Voltage #13	12	0	1	0	1
+v	+5V	13	20	10	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	VRM	1
+t	Temperature #2	2
+t	Motherboard	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	CHA_FAN1	0
+f	CPU_FAN1	1
+f	CHA_FAN2	2
+f	Fan #4	3
+f	Fan #5	4
+f	Fan #6	5
+c	CHA_FAN1	0
+c	CPU_FAN1	1
+c	CHA_FAN2	2
+c	Fan #4	3
+c	Fan #5	4
+c	Fan #6	5
+board	NCT6779D	ASRock	0,1	"X370 GAMING K4","X370 TAICHI"
+v	Vcore	0	10	10	0	0
+v	VPPM	1	10	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	56	10	0	0
+v	VDDCR SoC	5	0	1	0	0
+v	DRAM	6	0	1	0	0
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU Termination	9	0	1	0	0
+v	DRAM VTT	10	0	1	0	0
+v	Voltage #12	11	0	1	0	1
+v	+5V	12	20	10	0	0
+v	VDDP	13	0	1	0	0
+v	+1.8V	14	0	1	0	0
+t	CPU Core	0
+t	CPU	1
+t	Motherboard	2
+t	Auxiliary	3
+t	VRM	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	Chassis Fan 3	0
+f	CPU Fan 1	1
+f	CPU Fan 2	2
+f	Chassis Fan 1	3
+f	Chassis Fan 2	4
+c	Chassis Fan 3	0
+c	CPU Fan 1	1
+c	CPU Fan 2	2
+c	Chassis Fan 1	3
+c	Chassis Fan 2	4
+board	NCT6791D	ASRock	0,1	"Z390 EXTREME4"
+v	Vcore	0	10	10	0	0
+v	+5V	1	20	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	PCH +1.0V	6	0	1	0	0
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	VCCST	9	0	1	0	0
+v	Voltage #11	10	0	1	0	1
+v	VCCIO	11	0	1	0	0
+v	DRAM	12	0	1	0	0
+v	DRAM VPP	13	10	10	0	0
+v	VCCSA	14	0	1	0	0
+t	CPU Core	0
+t	CPU	1
+t	Motherboard	2
+t	Temperature #3	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	CHA Fan 3/WP	0
+f	CPU Fan 1	1
+f	CPU Fan 2/WP	2
+f	CHA Fan 1/WP	3
+f	CHA Fan 2/WP	4
+f	Fan #6	5
+c	CHA Fan 3/WP	0
+c	CPU Fan 1	1
+c	CPU Fan 2/WP	2
+c	CHA Fan 1/WP	3
+c	CHA Fan 2/WP	4
+c	Fan #6	5
+board	NCT6791D	ASRock	0,1	"Z390 TAICHI"
+v	Vcore	0	10	10	0	0
+v	+5V	1	20	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	CPU PLL2	5	0	1	0	0
+v	PCH +1.0V	6	0	1	0	0
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU Termination	9	0	1	0	0
+v	Voltage #11	10	0	1	0	1
+v	VCCIO	11	0	1	0	0
+v	DRAM	12	0	1	0	0
+v	DRAM VPP	13	10	10	0	0
+v	VCCSA	14	0	1	0	0
+t	CPU Core	0
+t	Temperature #1	1
+t	Motherboard	2
+t	Temperature #3	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	Chassis Fan 3	0
+f	CPU Fan 1	1
+f	CPU Fan 2	2
+f	Chassis Fan 1	3
+f	Chassis Fan 2	4
+f	Fan #6	5
+c	Chassis Fan 3	0
+c	CPU Fan 1	1
+c	CPU Fan 2	2
+c	Chassis Fan 1	3
+c	Chassis Fan 2	4
+c	Fan #6	5
+board	NCT6793D	ASRock	0,1	"Z390M-ITX/AC"
+v	Vcore	0	10	10	0	0
+v	Voltage #2	1	0	1	0	1
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	Voltage #5	4	0	1	0	1
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	VTT	9	0	1	0	0
+v	Voltage #11	10	0	1	0	1
+v	Voltage #12	11	0	1	0	1
+v	+12V	12	56	10	0	0
+v	+5V	13	20	10	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	CPU	1
+t	Temperature #2	2
+t	Motherboard	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	Chassis Fan 1/Pump	0
+f	CPU Fan 1	1
+f	Fan #3	2
+f	Fan #4	3
+f	Chassis Fan 2	4
+f	Fan #6	5
+c	Chassis Fan 1/Pump	0
+c	CPU Fan 1	1
+c	Fan #3	2
+c	Fan #4	3
+c	Chassis Fan 2	4
+c	Fan #6	5
 board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	ASRock	0,1	A320M_HDV
 v	Vcore	0	10	10	0	0
 v	Chipset 1.05V	1	0	1	0	0
@@ -1417,6 +1625,41 @@ f	Power Fan	2
 c	System Fan	0
 c	CPU Fan	1
 c	Auxiliary Fan	2
+board	NCT6793D	ASUS	0,1	"PRIME Z370-A"
+v	Vcore	0	10	10	0	0
+v	+5V	1	40	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	CPU Graphics	6	10	10	0	0
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU Sustain	9	0	1	0	0
+v	DRAM	10	10	10	0	0
+v	CPU System Agent	11	0	1	0	0
+v	PCH Core	12	0	1	0	0
+v	Voltage #14	13	0	1	0	1
+v	CPU I/O	14	0	1	0	0
+t	CPU Core	0
+t	Temperature #1	1
+t	Motherboard	2
+t	Temperature #3	3
+t	Temperature #4	4
+t	Temperature #5	5
+t	Temperature #6	6
+f	CHA_FAN1	0
+f	CPU_FAN	1
+f	M.2_FAN	2
+f	Fan #4	3
+f	AIO_PUMP	4
+f	CHA_FAN2	5
+c	CHA_FAN1	0
+c	CPU_FAN	1
+c	M.2_FAN	2
+c	Fan #4	3
+c	AIO_PUMP	4
+c	CHA_FAN2	5
 board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	ASUS	0,1	B150M_C,B150M_C_D3
 v	Vcore	0	2	2	0	0
 v	+5V	1	4	1	0	0
@@ -9796,6 +10039,115 @@ f	Power Fan	4
 c	PWM #1	0
 c	PWM #2	1
 c	PWM #3	2
+board	NCT6797D	MSI	0,1	"B450M MORTAR (MS-7B89)","B450M MORTAR TITANIUM (MS-7B89)"
+v	Vcore	0	0	1	0	0
+v	+5V	1	40	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU 1.8V	9	0	1	0	0
+v	CPU VDDP	10	0	1	0	0
+v	Voltage #12	11	0	1	0	1
+v	CPU SoC	12	0	1	0	0
+v	DRAM	13	10	10	0	0
+v	+5V Standby	14	768	330	0	0
+t	CPU Core	0
+t	SoC VRM	1
+t	System	2
+t	CPU VRM	3
+t	Temperature #4	4
+t	Chipset	5
+t	Temperature #6	6
+f	Fan #1	0
+f	CPU Fan	1
+f	System Fan 1	2
+f	System Fan 2	3
+f	System Fan 3	4
+f	Fan #6	5
+f	Fan #7	6
+c	Fan #1	0
+c	CPU Fan	1
+c	System Fan 1	2
+c	System Fan 2	3
+c	System Fan 3	4
+c	Fan #6	5
+c	Fan #7	6
+board	NCT6795D	MSI	0,1	"X470 GAMING PRO (MS-7B79)"
+v	Vcore	0	0	1	0	0
+v	+5V	1	4.04	1	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	CPU 1.8V	9	0	1	0	0
+v	Voltage #11	10	0	1	0	1
+v	Voltage #12	11	0	1	0	1
+v	CPU SoC	12	0	1	0	0
+v	DRAM	13	10	10	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	SoC VRM	1
+t	System	2
+t	CPU VRM	3
+t	Temperature #4	4
+t	Chipset	5
+t	Temperature #6	6
+f	Pump Fan	0
+f	CPU Fan	1
+f	System Fan 1	2
+f	System Fan 2	3
+f	System Fan 3	4
+f	System Fan 4	5
+c	Pump Fan	0
+c	CPU Fan	1
+c	System Fan 1	2
+c	System Fan 2	3
+c	System Fan 3	4
+c	System Fan 4	5
+board	NCT6797D	MSI	0,1	"X570-A PRO (MS-7C37)"
+v	Vcore	0	0	1	0	0
+v	+5V	1	40	10	0	0
+v	AVCC	2	34	34	0	0
+v	+3.3V	3	34	34	0	0
+v	+12V	4	11	1	0	0
+v	Voltage #6	5	0	1	0	1
+v	Voltage #7	6	0	1	0	1
+v	+3V Standby	7	34	34	0	0
+v	CMOS Battery	8	34	34	0	0
+v	VTT	9	0	1	0	0
+v	Voltage #11	10	0	1	0	1
+v	Voltage #12	11	0	1	0	1
+v	CPU SoC	12	0	1	0	0
+v	DRAM	13	10	10	0	0
+v	Voltage #15	14	0	1	0	1
+t	CPU Core	0
+t	Temperature #1	1
+t	System	2
+t	VRM MOS	3
+t	Temperature #4	4
+t	Chipset	5
+t	Temperature #6	6
+f	Pump Fan	0
+f	CPU Fan	1
+f	System Fan 1	2
+f	System Fan 2	3
+f	System Fan 3	4
+f	System Fan 4	5
+f	Chipset Fan	6
+c	Pump Fan	0
+c	CPU Fan	1
+c	System Fan 1	2
+c	System Fan 2	3
+c	System Fan 3	4
+c	System Fan 4	5
+c	Chipset Fan	6
 board	NCT6779D,NCT6683D,NCT6791D,NCT6792D,NCT6792DA,NCT6793D,NCT6795D,NCT6796D,NCT6796DR,NCT6798D,NCT6797D,NCT6799D,NCT6701D,NCT6796DS	MSI	0,1	B360M_PRO_VDH
 v	Vcore	0	0	1	0	0
 v	+5V	1	4	1	0	0
