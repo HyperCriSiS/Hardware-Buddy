@@ -82,25 +82,29 @@ internal sealed class DimmMemory : Hardware
 
             AddProperty("Manufacturing date", accessor.ModuleManufacturingDate()?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
+            // Each read takes a few milliseconds, so the SPD is read in blocks of 32 bytes, the most one block read
+            // returns, and each block once.
+            Dictionary<int, byte[]> blocks = new();
+            byte Read(int address)
+            {
+                int start = address & ~31;
+                if (!blocks.TryGetValue(start, out byte[] block))
+                    blocks.Add(start, block = accessor.At((ushort)start, 32));
+
+                return address - start < block.Length ? block[address - start] : (byte)0;
+            }
+
             if (accessor is DDR4Accessor ddr4)
-                ReadPropertiesDDR4(ddr4);
+            {
+                // A block read that fails returns zeros. If the first block does not hold the memory type, as on a bus
+                // that cannot read blocks, the bytes are read one by one.
+                ReadPropertiesDDR4(ddr4, Read(2) is 0x0C or 0x0E ? Read : address => ddr4.At((ushort)address));
+            }
             else if (accessor is DDR5Accessor ddr5)
             {
                 // A failed page change reads the page that is selected instead. So the pages after the first are only
                 // read when the change to the page of the part number works, as for the name of the module.
                 bool allPages = ddr5.ChangePage(PageData.ModulePartNumber);
-
-                // Each read takes a few milliseconds, so the SPD is read in blocks of 32 bytes, the most one block read
-                // returns, and each block once.
-                Dictionary<int, byte[]> blocks = new();
-                byte Read(int address)
-                {
-                    int start = address & ~31;
-                    if (!blocks.TryGetValue(start, out byte[] block))
-                        blocks.Add(start, block = ddr5.At((ushort)start, 32));
-
-                    return address - start < block.Length ? block[address - start] : (byte)0;
-                }
 
                 foreach ((string name, string value) in ReadPropertiesDDR5(Read, allPages))
                     AddProperty(name, value);
@@ -121,14 +125,14 @@ internal sealed class DimmMemory : Hardware
     /// <summary>
     /// Reads how a DDR4 module is built and the speeds it is rated for: the standard one and the XMP profiles.
     /// </summary>
-    private void ReadPropertiesDDR4(DDR4Accessor accessor)
+    private void ReadPropertiesDDR4(DDR4Accessor accessor, Func<int, byte> read)
     {
         // The library uses the same accessor for LPDDR4, whose bytes mean other things. The type byte is read again
         // here, because a read that fails returns zero and would otherwise be shown as a module with one rank.
-        if (accessor.At(2) is not (0x0C or 0x0E))
+        if (read(2) is not (0x0C or 0x0E))
             return;
 
-        AddProperty("Module type", (accessor.At(3) & 0x0F) switch
+        AddProperty("Module type", (read(3) & 0x0F) switch
         {
             1 => "RDIMM",
             2 => "UDIMM",
@@ -140,13 +144,13 @@ internal sealed class DimmMemory : Hardware
         });
 
         // Each read takes a few milliseconds, so no byte is read twice.
-        byte organization = accessor.At(12);
+        byte organization = read(12);
         AddProperty("Ranks", (((organization >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
 
         if ((organization & 0x07) <= 3)
             AddProperty("Chip width", "x" + (4 << (organization & 0x07)).ToString(CultureInfo.InvariantCulture));
 
-        AddProperty("Chip density", (accessor.At(4) & 0x0F) switch
+        AddProperty("Chip density", (read(4) & 0x0F) switch
         {
             2 => "1 Gbit",
             3 => "2 Gbit",
@@ -171,27 +175,27 @@ internal sealed class DimmMemory : Hardware
 
         // XMP 2.0: a header at byte 384 and up to two profiles of 47 bytes from byte 393. Times are multiples of
         // 0.125 ns with a signed correction in picoseconds.
-        if (accessor.At(384) != 0x0C || accessor.At(385) != 0x4A)
+        if (read(384) != 0x0C || read(385) != 0x4A)
             return;
 
-        byte enabled = accessor.At(386);
+        byte enabled = read(386);
 
         for (int profile = 0; profile < 2; profile++)
         {
             if (((enabled >> profile) & 1) == 0)
                 continue;
 
-            ushort start = (ushort)(393 + (profile * 47));
-            double Time(int coarse, int fine) => (accessor.At((ushort)(start + coarse)) * 0.125) + ((sbyte)accessor.At((ushort)(start + fine)) * 0.001);
+            int start = 393 + (profile * 47);
+            double Time(int coarse, int fine) => (read(start + coarse) * 0.125) + ((sbyte)read(start + fine) * 0.001);
 
-            byte voltage = accessor.At(start);
+            byte voltage = read(start);
             AddProperty("XMP profile " + (profile + 1).ToString(CultureInfo.InvariantCulture),
                         FormatProfile(false,
                                       Time(3, 38),
                                       Time(8, 37),
                                       Time(9, 36),
                                       Time(10, 35),
-                                      (((accessor.At((ushort)(start + 11)) & 0x0F) << 8) | accessor.At((ushort)(start + 12))) * 0.125,
+                                      (((read(start + 11) & 0x0F) << 8) | read(start + 12)) * 0.125,
                                       (voltage >> 7) + ((voltage & 0x7F) / 100.0)));
         }
     }
