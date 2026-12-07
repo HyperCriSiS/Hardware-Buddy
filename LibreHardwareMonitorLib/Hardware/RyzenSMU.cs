@@ -57,7 +57,11 @@ internal class RyzenSMU
                 { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
                 { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
                 { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
-                { 115, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1 } }
+                { 115, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1 } },
+
+                // The voltages of the internal regulators. A fixed index keeps the core VID sensors where they were.
+                { 125, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1, Index = 100 } },
+                { 126, new SmuSensorType { Name = "CLDO VDDG", Type = SensorType.Voltage, Scale = 1, Index = 101 } }
                 //{ 66, new SmuSensorType { Name = "Bus Speed", Type = SensorType.Clock, Scale = 1 } },
                 //{ 188, new SmuSensorType { Name = "Core #1", Type = SensorType.Clock, Scale = 1000 } },
                 //{ 189, new SmuSensorType { Name = "Core #2", Type = SensorType.Clock, Scale = 1000 } },
@@ -78,6 +82,10 @@ internal class RyzenSMU
                 { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
                 { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
                 { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
+                // The voltages of the internal regulators. A fixed index keeps the core VID sensors where they were.
+                { 137, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1, Index = 100 } },
+                { 138, new SmuSensorType { Name = "CLDO VDDG IOD", Type = SensorType.Voltage, Scale = 1, Index = 101 } },
+                { 139, new SmuSensorType { Name = "CLDO VDDG CCD", Type = SensorType.Voltage, Scale = 1, Index = 102 } },
                 { 127, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1 } },
 
                 //Core effective clock is now calculated in Amd17Cpu/Core
@@ -111,6 +119,10 @@ internal class RyzenSMU
                 { 48, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1, Index = 100 } },
                 { 50, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1, Index = 101 } },
                 { 51, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1, Index = 102 } },
+                // The voltages of the internal regulators. A fixed index keeps the core VID sensors where they were.
+                { 137, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1, Index = 100 } },
+                { 138, new SmuSensorType { Name = "CLDO VDDG IOD", Type = SensorType.Voltage, Scale = 1, Index = 101 } },
+                { 139, new SmuSensorType { Name = "CLDO VDDG CCD", Type = SensorType.Voltage, Scale = 1, Index = 102 } },
                 { 127, new SmuSensorType { Name = "SoC", Type = SensorType.Temperature, Scale = 1, Index = 100 } }
             }
         },
