@@ -865,6 +865,12 @@
   <data name="MemoryModulesTitle" xml:space="preserve">
     <value>Modules</value>
   </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Meaning</value>
+  </data>
   <data name="MemoryDescSpeed" xml:space="preserve">
     <value>Data rate of the memory. The clock runs at half of it: DDR4-3600 is an 1800 MHz clock.</value>
   </data>

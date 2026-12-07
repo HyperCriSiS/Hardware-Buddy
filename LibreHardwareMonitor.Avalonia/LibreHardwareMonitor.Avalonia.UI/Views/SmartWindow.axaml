@@ -11,21 +11,6 @@
         MinWidth="560" MinHeight="320"
         WindowStartupLocation="CenterOwner">
 
-    <Window.Styles>
-        <!-- Each cell draws the line below it and, after the first column, the line on its left. -->
-        <Style Selector="Grid#Table > Border">
-            <Setter Property="Padding" Value="10,6"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
-        </Style>
-        <Style Selector="Grid#Table > Border.header">
-            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundListLowBrush}"/>
-        </Style>
-        <Style Selector="Grid#Table > Border.stripe">
-            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundListLowBrush}"/>
-            <Setter Property="Opacity" Value="0.5"/>
-        </Style>
-    </Window.Styles>
-
     <Grid RowDefinitions="Auto,Auto,*" Margin="16">
         <StackPanel x:Name="Verdict"
                     x:DataType="vm:SmartVerdictViewModel"
@@ -57,15 +42,11 @@
                    TextWrapping="Wrap"
                    Text="{x:Static language:Resources.SmartHint}"/>
         <ScrollViewer Grid.Row="2">
-            <!-- The lines are filled in code, so the columns of all lines share their widths. The last line draws the
-                 bottom of the frame. -->
-            <Border Margin="0,0,16,0"
-                    VerticalAlignment="Top"
-                    BorderThickness="1,1,1,0"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
-                <Grid x:Name="Table"
-                      ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*"/>
-            </Border>
+            <!-- The lines are filled in code, so the columns of all lines share their widths. -->
+            <Grid x:Name="Table"
+                  Classes="table"
+                  Margin="0,0,16,0"
+                  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*"/>
         </ScrollViewer>
     </Grid>
 

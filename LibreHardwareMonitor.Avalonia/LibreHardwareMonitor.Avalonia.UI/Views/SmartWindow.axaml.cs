@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using System.Globalization;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
@@ -85,39 +84,11 @@ public sealed partial class SmartWindow : Window
     /// </summary>
     private void AddLine(bool isHeader, params string[] cells)
     {
-        int line = _table.RowDefinitions.Count;
-        _table.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-
-        // The header and every second line get a background behind their cells.
-        if (isHeader || line % 2 == 0)
+        TableLines.Add(_table, isHeader, cells.Select((text, column) => text == null ? null : new TextBlock
         {
-            Border band = new();
-            band.Classes.Add(isHeader ? "header" : "stripe");
-            Grid.SetRow(band, line);
-            Grid.SetColumnSpan(band, cells.Length);
-            _table.Children.Add(band);
-        }
-
-        for (int column = 0; column < cells.Length; column++)
-        {
-            if (cells[column] == null)
-                continue;
-
-            Border cell = new()
-            {
-                BorderThickness = new Thickness(column > 0 ? 1 : 0, 0, 0, 1),
-                Child = new TextBlock
-                {
-                    Text = cells[column],
-                    FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
-                    Opacity = isHeader || column is 1 or 2 ? 1 : 0.75,
-                    TextWrapping = column == cells.Length - 1 ? TextWrapping.Wrap : TextWrapping.NoWrap
-                }
-            };
-
-            Grid.SetRow(cell, line);
-            Grid.SetColumn(cell, column);
-            _table.Children.Add(cell);
-        }
+            Text = text,
+            FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
+            Opacity = isHeader || column is 1 or 2 ? 1 : 0.75
+        }).ToArray());
     }
 }
