@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using LibreHardwareMonitor.Hardware.Memory.Sensors;
 using RAMSPDToolkit.SPD;
+using RAMSPDToolkit.SPD.Enums;
 using RAMSPDToolkit.SPD.Interfaces;
 using RAMSPDToolkit.SPD.Interop.Shared;
 
@@ -55,6 +56,11 @@ internal sealed class DimmMemory : Hardware
 
         //Add other sensors
         CreateSensors(accessor, hasThermalSensor);
+
+        // Leave the hub on page 0, where it shows its temperature: some hubs hide it on the other pages, and the library
+        // reads the capacity from page 1.
+        if (accessor is DDR5Accessor ddr5)
+            ddr5.ChangePage(PageData.ThermalData);
     }
 
     public override HardwareType HardwareType => HardwareType.Memory;
@@ -80,12 +86,24 @@ internal sealed class DimmMemory : Hardware
                 ReadPropertiesDDR4(ddr4);
             else if (accessor is DDR5Accessor ddr5)
             {
-                foreach ((string name, string value) in ReadPropertiesDDR5(address => ddr5.At((ushort)address)))
-                    AddProperty(name, value);
+                // A failed page change reads the page that is selected instead. So the pages after the first are only
+                // read when the change to the page of the part number works, as for the name of the module.
+                bool allPages = ddr5.ChangePage(PageData.ModulePartNumber);
 
-                // Select page 0 again, as the library does before each temperature reading. Without a temperature
-                // sensor, nothing else would.
-                ddr5.At(0);
+                // Each read takes a few milliseconds, so the SPD is read in blocks of 32 bytes, the most one block read
+                // returns, and each block once.
+                Dictionary<int, byte[]> blocks = new();
+                byte Read(int address)
+                {
+                    int start = address & ~31;
+                    if (!blocks.TryGetValue(start, out byte[] block))
+                        blocks.Add(start, block = ddr5.At((ushort)start, 32));
+
+                    return address - start < block.Length ? block[address - start] : (byte)0;
+                }
+
+                foreach ((string name, string value) in ReadPropertiesDDR5(Read, allPages))
+                    AddProperty(name, value);
             }
         }
         catch (Exception)
@@ -183,8 +201,9 @@ internal sealed class DimmMemory : Hardware
     /// and EXPO profiles. Each byte is read once, because each read takes a few milliseconds.
     /// </summary>
     /// <param name="read">Reads one byte of the SPD by its address.</param>
+    /// <param name="allPages">Whether the pages after the first can be read; if not, only the first page is decoded.</param>
     /// <returns>The properties; a value is null when it is not known.</returns>
-    internal static IEnumerable<(string Name, string Value)> ReadPropertiesDDR5(Func<int, byte> read)
+    internal static IEnumerable<(string Name, string Value)> ReadPropertiesDDR5(Func<int, byte> read, bool allPages)
     {
         // LPDDR5 and LPDDR5X share the accessor, but their bytes mean other things.
         if (read(2) != 0x12)
@@ -205,7 +224,9 @@ internal sealed class DimmMemory : Hardware
             _ => null
         });
 
-        yield return ("Ranks", (((read(234) >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
+        // The organization is on the second page.
+        if (allPages)
+            yield return ("Ranks", (((read(234) >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
 
         int width = (read(6) >> 5) & 0x07;
         if (width <= 3)
@@ -235,6 +256,9 @@ internal sealed class DimmMemory : Hardware
         }
 
         yield return ("JEDEC profile", FormatProfile(true, Time(20), Time(30), Time(32), Time(34), Time(36), 1.1));
+
+        if (!allPages)
+            yield break;
 
         // XMP 3.0: a header at byte 640 and up to three profiles of 64 bytes from byte 704.
         if (read(640) == 0x0C && read(641) == 0x4A && read(642) == 0x30)
@@ -275,17 +299,21 @@ internal sealed class DimmMemory : Hardware
     /// <returns>The rating, or null if the times cannot be a DDR4 or DDR5 rating.</returns>
     private static string FormatProfile(bool ddr5, double cycle, double cas, double rcd, double rp, double ras, double voltage)
     {
-        if (cycle < (ddr5 ? 0.2 : 0.3) || cycle > 2)
+        if (cycle < (ddr5 ? 0.15 : 0.3) || cycle > 2)
             return null;
 
-        // A time is rounded up to whole clock cycles. The standard allows 0.026 cycles for the rounding of the stored
-        // times, or a cycle time stored as 0.555 ns for DDR4-3600 would turn CL18 into CL19.
-        int Cycles(double time) => (int)Math.Ceiling((time / cycle) - 0.026);
+        // A time is rounded up to whole clock cycles, with an allowance for the rounding of the stored values. DDR4 allows
+        // 0.026 cycles, or a cycle time stored as 0.555 ns for DDR4-3600 would turn CL18 into CL19. DDR5 stores whole
+        // picoseconds with the cycle time rounded down (333 ps for DDR5-6000), and JESD400-5 rounds in picoseconds with a
+        // margin of 0.3 %.
+        int Cycles(double time) => ddr5
+            ? (int)(((((long)Math.Round(time * 1000)) * 997 / (long)Math.Round(cycle * 1000)) + 1000) / 1000)
+            : (int)Math.Ceiling((time / cycle) - 0.026);
 
         // DDR5 only has even CAS latencies.
         int cl = ddr5 ? (Cycles(cas) + 1) & ~1 : Cycles(cas);
 
-        if (cl < 5 || cl > (ddr5 ? 80 : 40) || voltage is < 1 or > 2)
+        if (cl < 5 || cl > (ddr5 ? 98 : 40) || voltage is < 1 or > 2)
             return null;
 
         // DDR4 speeds are multiples of 33.3 MHz, DDR5 speeds of 100 MHz; the cycle time is stored rounded.
