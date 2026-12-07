@@ -140,7 +140,7 @@
         <ScrollViewer Grid.Row="1"
                       Margin="12"
                       IsVisible="{Binding IsDashboardVisible}">
-            <Panel>
+            <Panel IsVisible="{Binding !IsLoading}">
                 <TextBlock Opacity="0.7"
                            TextWrapping="Wrap"
                            IsVisible="{Binding !HasTiles}"
@@ -393,6 +393,19 @@
                 </tree:TreeDataGridTemplateColumn>
             </tree:TreeDataGrid.Columns>
         </tree:TreeDataGrid>
+
+        <!-- Shown over the empty tree and the dashboard until the first sensor readings arrive. -->
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8"
+                    IsVisible="{Binding IsLoading}">
+            <ProgressBar Width="240"
+                         IsIndeterminate="True"/>
+            <TextBlock HorizontalAlignment="Center"
+                       Opacity="0.7"
+                       Text="{x:Static language:Resources.LoadingHardware}"/>
+        </StackPanel>
 
         <Border x:Name="DetailsSplitter"
                 Grid.Row="1"

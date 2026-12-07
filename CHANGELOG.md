@@ -4,6 +4,7 @@
 
 ### Added
 
+- A hint while the window waits for the first sensor readings, which can take several seconds: a moving bar with "Detecting hardware…" over the empty sensor tree and the dashboard.
 - Sorting per device when grouped by sensor type: each device row shows the column captions, like the category rows when grouped by hardware, and a click on one sorts the sensors of that device. The sensor type rows above them no longer show captions.
 - DDR5 memory modules show how they are built and what they are rated for, like DDR4 modules: module type, ranks, chip width and density, the standard speed and the XMP 3.0 and EXPO profiles, each as speed, main timings and voltage. The timings are rounded as JESD400-5 prescribes, checked against the SPD contents of real DDR5 modules and the 128 JEDEC speed bins, not yet on a computer with DDR5.
 - The SMART and memory windows draw their values as tables: a shaded header, lines between the rows and columns, every second row tinted and a frame around it. The memory timings get column captions, and each memory module gets its own shaded header.

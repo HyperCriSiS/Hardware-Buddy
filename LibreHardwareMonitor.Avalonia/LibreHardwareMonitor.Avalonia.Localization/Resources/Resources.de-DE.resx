@@ -184,6 +184,9 @@
   <data name="StatusSearching" xml:space="preserve">
     <value>Sensoren werden gesucht...</value>
   </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Hardware wird erkannt …</value>
+  </data>
   <data name="StatusUpdatedFormat" xml:space="preserve">
     <value>Aktualisiert {0}</value>
   </data>
