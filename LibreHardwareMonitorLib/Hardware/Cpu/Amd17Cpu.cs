@@ -79,12 +79,15 @@ internal sealed class Amd17Cpu : AmdCpu
         {
             IDictionary<string, string> properties = base.Properties;
 
-            if (!HasDdr4Controller)
+            if (!HasDdr4Controller && !HasDdr5Controller)
                 return properties;
 
             try
             {
-                AddMemoryTimings(properties);
+                if (HasDdr4Controller)
+                    AddMemoryTimings(properties);
+                else
+                    AddDdr5MemoryTimings(properties);
             }
             catch (Exception)
             {
@@ -100,6 +103,120 @@ internal sealed class Amd17Cpu : AmdCpu
     /// (Milan, Chagall, Vermeer, Cezanne). Rembrandt and Zen 4 use DDR5 or LPDDR5 with another layout.
     /// </summary>
     private bool HasDdr4Controller => _family == 0x17 || _family == 0x19 && (_model < 0x10 || _model is >= 0x20 and < 0x30 || _model is >= 0x50 and < 0x60);
+
+    /// <summary>
+    /// Gets whether the CPU has a DDR5 memory controller with the Zen 4 register layout: family 19h from model 60h on
+    /// (Raphael, Phoenix, Dragon Range) and family 1Ah (Zen 5).
+    /// </summary>
+    private bool HasDdr5Controller => _family == 0x1A || _family == 0x19 && _model >= 0x60;
+
+    /// <summary>
+    /// Adds the DRAM timings of a DDR5 memory controller. The layout follows DDR4 in most registers, with wider fields,
+    /// one set of timing registers per memory P-state and one tRFC register per chip select.
+    /// </summary>
+    private void AddDdr5MemoryTimings(IDictionary<string, string> properties)
+    {
+        uint channel = 0;
+        if (ReadUmc(channel, 0x204) is 0 or 0xFFFFFFFF)
+            channel = 0x100000;
+
+        // The registers 0x200 to 0x2DF exist once per memory P-state, 0x100 apart. The P-state in use is in 0xD6C.
+        uint pstate = ReadUmc(channel, 0xD6C) & 0x7;
+        uint set = pstate is >= 1 and <= 3 && (ReadUmc(channel, 0x200 + pstate * 0x100) & 0xFFFF) != 0 ? pstate * 0x100 : 0;
+
+        uint config = Read(0x200);
+        uint timing1 = Read(0x204);
+        uint timing2 = Read(0x208);
+
+        uint cl = timing1 & 0x3F;
+        uint ras = (timing1 >> 8) & 0x7F;
+        uint rc = timing2 & 0xFF;
+        uint rp = (timing2 >> 16) & 0x3F;
+
+        // Reject values that cannot be DDR5 timings, so a different register layout shows nothing instead of nonsense.
+        if (cl is < 16 or > 80 || rp is < 16 or > 80 || ras < 24 || rc < ras)
+            return;
+
+        // The register holds the memory clock in MHz. LPDDR5 (a WCK ratio other than 0) runs at another data rate.
+        uint clock = config & 0xFFFF;
+        if (((config >> 26) & 0x3) == 0 && clock is >= 1600 and <= 6000)
+            properties["RAM speed"] = string.Format(CultureInfo.InvariantCulture, "DDR5-{0}", clock * 2);
+
+        void Add(string name, uint value) => properties["RAM " + name] = value.ToString(CultureInfo.InvariantCulture);
+        uint Field(uint register, int shift, uint mask) => (register >> shift) & mask;
+
+        Add("tCL", cl);
+        Add("tRCD read", Field(timing1, 16, 0x3F));
+        Add("tRCD write", Field(timing1, 24, 0x3F));
+        Add("tRP", rp);
+        Add("tRAS", ras);
+        Add("tRC", rc);
+        properties["RAM command rate"] = ((config >> 17) & 1) == 1 ? "2T" : "1T";
+        properties["RAM gear down"] = OnOff(config, 18);
+        properties["RAM power down"] = OnOff(ReadUmc(channel, 0x12C), 28);
+
+        uint timing3 = Read(0x20C);
+        uint timing5 = Read(0x214);
+        Add("tRRD S", Field(timing3, 0, 0x1F));
+        Add("tRRD L", Field(timing3, 8, 0x1F));
+        Add("tRTP", Field(timing3, 24, 0x1F));
+        Add("tFAW", Field(Read(0x210), 0, 0xFF));
+        Add("tCWL", Field(timing5, 0, 0x3F));
+        Add("tWTR S", Field(timing5, 8, 0x1F));
+        Add("tWTR L", Field(timing5, 16, 0x7F));
+        Add("tWR", Field(Read(0x218), 0, 0xFF));
+
+        uint readRead = Read(0x220);
+        uint writeWrite = Read(0x224);
+        uint turnaround = Read(0x228);
+        Add("tRDRD SCL", Field(readRead, 24, 0x3F));
+        Add("tRDRD SC", Field(readRead, 16, 0xF));
+        Add("tRDRD SD", Field(readRead, 8, 0xF));
+        Add("tRDRD DD", Field(readRead, 0, 0xF));
+        Add("tWRWR SCL", Field(writeWrite, 24, 0x3F));
+        Add("tWRWR SC", Field(writeWrite, 16, 0xF));
+        Add("tWRWR SD", Field(writeWrite, 8, 0x3F));
+        Add("tWRWR DD", Field(writeWrite, 0, 0xF));
+        Add("tRDWR", Field(turnaround, 8, 0x3F));
+        Add("tWRRD", Field(turnaround, 0, 0xF));
+        Add("tRDRD ban", readRead >> 30);
+        Add("tWRWR ban", writeWrite >> 30);
+
+        uint modeRegister = Read(0x234);
+        uint phy = Read(0x258);
+        Add("tREFI", Field(Read(0x230), 0, 0xFFFF));
+        Add("tCKE", Field(Read(0x254), 24, 0x1F));
+        Add("tSTAG", Field(Read(0x250), 16, 0x7FF));
+        Add("tMOD", Field(modeRegister, 8, 0x3F));
+        Add("tMODPDA", Field(modeRegister, 24, 0x3F));
+        Add("tMRD", Field(modeRegister, 0, 0x3F));
+        Add("tMRDPDA", Field(modeRegister, 16, 0x3F));
+        Add("tWRMPR", Field(Read(0x28C), 24, 0x3F));
+        Add("tPHYWRD", Field(phy, 24, 0x7));
+        Add("tPHYWRL", Field(phy, 8, 0xFF));
+        Add("tPHYRDL", Field(phy, 16, 0xFF));
+
+        // tRFC has one register per chip select, with the normal and the fine granularity refresh time. The first chip
+        // select in use gives it. The same rule picks tRFCsb, the time of a refresh of one bank.
+        for (uint cs = 0; cs < 4; cs++)
+        {
+            if ((ReadUmc(channel, 4 * cs) & 1) == 0 && (ReadUmc(channel, 0x10 + 4 * cs) & 1) == 0)
+                continue;
+
+            uint rfcRegister = Read(0x260 + 4 * cs);
+            if (rfcRegister == 0)
+                continue;
+
+            Add("tRFC", Field(rfcRegister, 0, 0xFFFF));
+            Add("tRFC2", Field(rfcRegister, 16, 0xFFFF));
+            Add("tRFCsb", Field(Read(0x2C0 + 4 * cs), 0, 0x7FF));
+            break;
+        }
+
+        uint Read(uint register) => ReadUmc(channel, set + register);
+        uint ReadUmc(uint channelOffset, uint register) => _pawnModule.ReadSmn(0x50000 + channelOffset + register);
+        static string OnOff(uint register, int bit) => ((register >> bit) & 1) == 1 ? "On" : "Off";
+    }
 
     private void AddMemoryTimings(IDictionary<string, string> properties)
     {

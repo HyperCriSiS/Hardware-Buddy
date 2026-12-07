@@ -4,6 +4,7 @@
 
 ### Added
 
+- Memory timings on AMD with DDR5 (Ryzen 7000, 8000 and 9000), in the memory window: the speed, the main, secondary and tertiary timings, tRFC, tRFC2 and tRFCsb, tREFI and the other timings DDR4 shows, from the memory P-state in use. Not yet checked on a DDR5 system.
 - More memory timings on AMD with DDR4, in the memory window: tRFC2 and tRFC4, tREFI, tCKE, tSTAG, tMOD and tMODPDA, tMRD and tMRDPDA, tWRMPR, tRCPAGE, the read and write bans, the PHY delays (tPHYWRD, tPHYWRL, tPHYRDL), power down and bank group swap (BGS, BGS alt). The timings are now read on every Zen, Zen+, Zen 2 and Zen 3 CPU with DDR4, among them Ryzen 1000 and 2000, the APUs up to Cezanne and Threadripper, not only on Ryzen 3000 and 5000. tRFC comes from the register of the module that is in use.
 - A switch between Sensors and Dashboard at the left of the toolbar, instead of a single Dashboard button. The details pane and its button belong to the sensor view and are hidden on the dashboard, which gets the full width.
 - Start options (Options): the view after the start, either the last one used, the sensors or the dashboard, and starting minimized, which goes to the notification area when minimizing does.
