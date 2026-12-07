@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using BlackSharp.UI.Avalonia.Controls;
@@ -38,6 +39,7 @@ public sealed partial class MainWindow : DecoratedWindow
         ScrollViewer dashboard = this.FindControl<ScrollViewer>("DashboardView");
         dashboard.AddHandler(DragDrop.DragOverEvent, OnDashboardDragOver);
         dashboard.AddHandler(DragDrop.DropEvent, OnDashboardDrop);
+        dashboard.AddHandler(DragDrop.DragLeaveEvent, OnDashboardDragLeave);
 
         if (Design.IsDesignMode)
         {
@@ -455,6 +457,13 @@ public sealed partial class MainWindow : DecoratedWindow
     private static readonly DataFormat<DashboardTileViewModel> TileFormat = DataFormat.CreateInProcessFormat<DashboardTileViewModel>("LibreHardwareMonitor.DashboardTile");
 
     /// <summary>
+    /// The tile being dragged and the point where the pointer took it, for the picture that follows the pointer.
+    /// </summary>
+    private Control _draggedTile;
+
+    private Point _dragOffset;
+
+    /// <summary>
     /// Starts dragging a dashboard tile with the left mouse button.
     /// </summary>
     private async void OnTilePointerPressed(object sender, PointerPressedEventArgs e)
@@ -462,17 +471,67 @@ public sealed partial class MainWindow : DecoratedWindow
         if (sender is not Control { DataContext: DashboardTileViewModel tile } control || !e.GetCurrentPoint(control).Properties.IsLeftButtonPressed)
             return;
 
+        _draggedTile = control;
+        _dragOffset = e.GetPosition(control);
+
         DataTransfer data = new();
         data.Add(DataTransferItem.Create(TileFormat, tile));
-        await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Move);
+
+        try
+        {
+            await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Move);
+        }
+        finally
+        {
+            control.Opacity = 1;
+            _draggedTile = null;
+
+            if (this.FindControl<Border>("DragGhost") is { Child: Image image } ghost)
+            {
+                ghost.IsVisible = false;
+                (image.Source as IDisposable)?.Dispose();
+                image.Source = null;
+            }
+        }
     }
 
     /// <summary>
-    /// Allows dropping only dashboard tiles.
+    /// Allows dropping only dashboard tiles, and moves the picture of the dragged tile with the pointer.
     /// </summary>
     private void OnDashboardDragOver(object sender, DragEventArgs e)
     {
         e.DragEffects = e.DataTransfer.Contains(TileFormat) ? DragDropEffects.Move : DragDropEffects.None;
+
+        if (_draggedTile == null || this.FindControl<Border>("DragGhost") is not { Child: Image image } ghost)
+            return;
+
+        // The picture is taken at the first move, so a click on a tile shows nothing. The tile stays dimmed in its place.
+        if (image.Source == null)
+        {
+            double scaling = TopLevel.GetTopLevel(_draggedTile)?.RenderScaling ?? 1;
+            RenderTargetBitmap picture = new(PixelSize.FromSize(_draggedTile.Bounds.Size, scaling), new Vector(96 * scaling, 96 * scaling));
+            picture.Render(_draggedTile);
+            image.Source = picture;
+            _draggedTile.Opacity = 0.4;
+        }
+
+        Point position = e.GetPosition(this.FindControl<Canvas>("DragLayer"));
+        Canvas.SetLeft(ghost, position.X - _dragOffset.X);
+        Canvas.SetTop(ghost, position.Y - _dragOffset.Y);
+        ghost.IsVisible = true;
+    }
+
+    /// <summary>
+    /// Hides the picture of the dragged tile when the pointer leaves the dashboard. Moving from one element of the
+    /// dashboard to another raises this event too, so the position decides.
+    /// </summary>
+    private void OnDashboardDragLeave(object sender, DragEventArgs e)
+    {
+        if (sender is Control dashboard && !new Rect(dashboard.Bounds.Size).Contains(e.GetPosition(dashboard)) &&
+            this.FindControl<Border>("DragGhost") is { } ghost)
+        {
+            ghost.IsVisible = false;
+        }
     }
 
     /// <summary>

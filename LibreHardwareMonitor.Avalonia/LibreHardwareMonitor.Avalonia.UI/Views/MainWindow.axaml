@@ -236,6 +236,21 @@
             </StackPanel>
         </ScrollViewer>
 
+        <!-- A picture of the dragged tile follows the pointer over the dashboard. -->
+        <Canvas x:Name="DragLayer"
+                Grid.Row="1"
+                IsHitTestVisible="False"
+                IsVisible="{Binding IsDashboardVisible}">
+            <Border x:Name="DragGhost"
+                    IsVisible="False"
+                    Opacity="0.9"
+                    CornerRadius="6"
+                    BoxShadow="0 6 16 0 #50000000"
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                <Image Stretch="None"/>
+            </Border>
+        </Canvas>
+
         <tree:TreeDataGrid Grid.Row="1"
                            Margin="12"
                            IsVisible="{Binding !IsDashboardVisible}"
