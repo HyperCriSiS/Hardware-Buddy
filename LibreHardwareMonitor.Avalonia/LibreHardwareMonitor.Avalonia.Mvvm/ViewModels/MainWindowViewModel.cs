@@ -55,6 +55,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly Dictionary<string, SensorSortOrder> _groupSortOrders = new();
     private SensorSortOption _selectedSortOrder;
     private string _status = LanguageResources.StatusSearching;
+    private bool _isLoading = true;
     private string _hardwareWarning;
     private string _limitWarning;
     private readonly Dictionary<string, float> _limits = new();
@@ -1243,6 +1244,15 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets whether the window still waits for the first sensor readings, which ends with them or with an error.
+    /// </summary>
+    public bool IsLoading
+    {
+        get { return _isLoading; }
+        private set { SetProperty(ref _isLoading, value); }
+    }
+
+    /// <summary>
     /// Gets or sets a warning about missing hardware access, or null if sensors can be read.
     /// </summary>
     public string HardwareWarning
@@ -1272,6 +1282,7 @@ public sealed class MainWindowViewModel : ObservableObject
         CultureInfo systemCulture = AppCulture.SystemFormattingCulture;
 
         Status = string.Format(systemCulture, format, snapshot.Updated.ToString("T", systemCulture));
+        IsLoading = false;
     }
 
     /// <summary>
@@ -1281,6 +1292,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public void ShowError(string message)
     {
         Status = string.Format(CultureInfo.CurrentCulture, LanguageResources.StatusMonitoringUnavailableFormat, message);
+        IsLoading = false;
     }
 
     /// <summary>
