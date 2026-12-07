@@ -15,6 +15,7 @@ using RAMSPDToolkit.SPD;
 using RAMSPDToolkit.SPD.Enums;
 using RAMSPDToolkit.SPD.Interop.Shared;
 using RAMSPDToolkit.Windows.Driver;
+using Windows.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Memory;
 
@@ -112,6 +113,11 @@ internal class MemoryGroup : IGroup, IHardwareChanged
 
     private bool TryAddDimms(ISettings settings)
     {
+        // The toolkit waits 1 ms after most accesses to the SPD, and Windows stretches each wait to its timer resolution
+        // of 15.6 ms: two DDR4 modules took six seconds to read. A resolution of 1 ms shortens the waits. Windows 11 can
+        // ignore it while the windows of the app are minimized or hidden.
+        bool finerTimer = !Software.OperatingSystem.IsUnix && PInvoke.timeBeginPeriod(1) == 0;
+
         try
         {
             lock (_lock)
@@ -132,6 +138,11 @@ internal class MemoryGroup : IGroup, IHardwareChanged
         {
             _lastException = ex;
             Debug.Assert(false, "Exception while detecting RAM: " + ex.Message);
+        }
+        finally
+        {
+            if (finerTimer)
+                PInvoke.timeEndPeriod(1);
         }
 
         return false;
