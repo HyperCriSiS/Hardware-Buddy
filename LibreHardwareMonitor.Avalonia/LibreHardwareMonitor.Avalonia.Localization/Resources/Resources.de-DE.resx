@@ -910,6 +910,9 @@
   <data name="MemoryDescRfcFgr" xml:space="preserve">
     <value>Auffrischzeit in den Modi 2x und 4x, die doppelt oder viermal so oft und dafür jeweils kürzer auffrischen. Nur der Modus in Gebrauch zählt.</value>
   </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: Zyklen, die ein Same-Bank-Refresh dauert. Er frischt dieselbe Bank in jeder Bankgruppe auf, während die anderen Bänke nutzbar bleiben.</value>
+  </data>
   <data name="MemoryDescRefi" xml:space="preserve">
     <value>Zyklen zwischen zwei Auffrischungen. Ein höherer Wert lässt mehr Zeit zum Lesen und Schreiben, aber der Speicher muss kühl genug bleiben, um seine Daten so lange zu halten.</value>
   </data>
