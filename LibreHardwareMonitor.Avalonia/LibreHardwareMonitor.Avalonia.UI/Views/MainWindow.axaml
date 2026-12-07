@@ -137,54 +137,103 @@
             </Button>
         </WrapPanel>
 
-        <ScrollViewer Grid.Row="1"
+        <ScrollViewer x:Name="DashboardView"
+                      Grid.Row="1"
                       Margin="12"
+                      DragDrop.AllowDrop="True"
                       IsVisible="{Binding IsDashboardVisible}">
-            <Panel>
+            <StackPanel Spacing="16"
+                        Background="Transparent">
+                <Button Content="{x:Static language:Resources.DashboardAddCategory}"
+                        Click="OnAddCategoryClick"/>
                 <TextBlock Opacity="0.7"
                            TextWrapping="Wrap"
                            IsVisible="{Binding !HasTiles}"
                            Text="{x:Static language:Resources.DashboardEmpty}"/>
-                <ItemsControl ItemsSource="{Binding Tiles}">
+                <ItemsControl ItemsSource="{Binding Sections}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel ItemSpacing="12"
-                                       LineSpacing="12"/>
+                            <StackPanel Spacing="16"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:DashboardTileViewModel">
-                            <Border Width="220"
-                                    Padding="12"
-                                    CornerRadius="6"
-                                    BorderThickness="1"
-                                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
-                                <Border.ContextMenu>
-                                    <ContextMenu>
-                                        <MenuItem Header="{x:Static language:Resources.DashboardUnpin}"
-                                                  Click="OnUnpinTileClick"/>
-                                    </ContextMenu>
-                                </Border.ContextMenu>
-                                <StackPanel Spacing="2">
-                                    <TextBlock FontWeight="SemiBold"
-                                               TextTrimming="CharacterEllipsis"
-                                               Text="{Binding Name}"/>
-                                    <TextBlock Opacity="0.7"
-                                               TextTrimming="CharacterEllipsis"
-                                               Text="{Binding HardwareName}"/>
-                                    <TextBlock FontSize="26"
-                                               Text="{Binding Value}"/>
-                                    <Polyline Height="36"
-                                              Width="196"
-                                              StrokeThickness="1.5"
-                                              Stroke="{DynamicResource SystemControlHighlightAccentBrush}"
-                                              Points="{Binding History, Converter={x:Static converters:HistoryPointsConverter.Instance}}"/>
-                                </StackPanel>
-                            </Border>
+                        <DataTemplate x:DataType="vm:DashboardSectionViewModel">
+                            <StackPanel Spacing="8"
+                                        MinHeight="48"
+                                        Background="Transparent">
+                                <TextBlock FontSize="16"
+                                           FontWeight="SemiBold"
+                                           IsVisible="{Binding HasName}"
+                                           Text="{Binding Title}">
+                                    <TextBlock.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{x:Static language:Resources.Rename}"
+                                                      Click="OnRenameCategoryClick"/>
+                                            <MenuItem Header="{x:Static language:Resources.DashboardMoveUp}"
+                                                      Tag="-1"
+                                                      Click="OnMoveCategoryClick"/>
+                                            <MenuItem Header="{x:Static language:Resources.DashboardMoveDown}"
+                                                      Tag="1"
+                                                      Click="OnMoveCategoryClick"/>
+                                            <MenuItem Header="{x:Static language:Resources.DashboardRemoveCategory}"
+                                                      Click="OnRemoveCategoryClick"/>
+                                        </ContextMenu>
+                                    </TextBlock.ContextMenu>
+                                </TextBlock>
+                                <TextBlock FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Opacity="0.7"
+                                           IsVisible="{Binding ShowPlainTitle}"
+                                           Text="{Binding Title}"/>
+                                <ItemsControl ItemsSource="{Binding Tiles}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel ItemSpacing="12"
+                                                       LineSpacing="12"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DashboardTileViewModel">
+                                            <Border Classes="tile"
+                                                    Width="220"
+                                                    Padding="12"
+                                                    CornerRadius="6"
+                                                    BorderThickness="1"
+                                                    Cursor="SizeAll"
+                                                    Background="Transparent"
+                                                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                                                    PointerPressed="OnTilePointerPressed">
+                                                <Border.ContextMenu>
+                                                    <ContextMenu Opening="OnTileMenuOpening">
+                                                        <MenuItem Header="{x:Static language:Resources.DashboardMoveTo}"/>
+                                                        <MenuItem Header="{x:Static language:Resources.DashboardUnpin}"
+                                                                  Click="OnUnpinTileClick"/>
+                                                    </ContextMenu>
+                                                </Border.ContextMenu>
+                                                <StackPanel Spacing="2">
+                                                    <TextBlock FontWeight="SemiBold"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Text="{Binding Name}"/>
+                                                    <TextBlock Opacity="0.7"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Text="{Binding HardwareName}"/>
+                                                    <TextBlock FontSize="26"
+                                                               Text="{Binding Value}"/>
+                                                    <Polyline Height="36"
+                                                              Width="196"
+                                                              StrokeThickness="1.5"
+                                                              Stroke="{DynamicResource SystemControlHighlightAccentBrush}"
+                                                              Points="{Binding History, Converter={x:Static converters:HistoryPointsConverter.Instance}}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </Panel>
+            </StackPanel>
         </ScrollViewer>
 
         <tree:TreeDataGrid Grid.Row="1"

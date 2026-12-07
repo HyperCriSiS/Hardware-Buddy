@@ -34,8 +34,13 @@ public sealed partial class RenameWindow : Window
         if (title != null)
             Title = title;
 
+        // An empty default text hides the button, for names that have no default.
         if (defaultText != null)
-            this.FindControl<Button>("DefaultButton").Content = defaultText;
+        {
+            Button defaultButton = this.FindControl<Button>("DefaultButton");
+            defaultButton.Content = defaultText;
+            defaultButton.IsVisible = defaultText.Length > 0;
+        }
 
         _nameBox = this.FindControl<TextBox>("NameBox");
         _nameBox.Text = name;

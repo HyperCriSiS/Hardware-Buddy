@@ -43,6 +43,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _isTrayIconEnabled = true;
     private bool _isMinimizeToTray;
     private bool _startMinimized;
+    private readonly List<string> _categories = [];
     private StartViewOption _selectedStartView = null!;
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
@@ -172,10 +173,16 @@ public sealed class MainWindowViewModel : ObservableObject
         };
         Tiles.Clear();
 
+        _categories.Clear();
+        _categories.AddRange((settings.DashboardCategories ?? []).Select(name => name?.Trim()).Where(name => !string.IsNullOrEmpty(name)).Distinct());
+
         foreach (string identifier in (settings.PinnedSensors ?? []).Distinct())
         {
-            Tiles.Add(new DashboardTileViewModel(identifier));
+            string category = settings.TileCategories?.GetValueOrDefault(identifier);
+            Tiles.Add(new DashboardTileViewModel(identifier) { Category = _categories.Contains(category) ? category : string.Empty });
         }
+
+        UpdateSections();
 
         _expandedNodes.Clear();
         foreach (KeyValuePair<string, bool> node in settings.ExpandedNodes ?? [])
@@ -221,6 +228,8 @@ public sealed class MainWindowViewModel : ObservableObject
             StartView = SelectedStartView.View,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
+            DashboardCategories = _categories.ToList(),
+            TileCategories = Tiles.Where(tile => tile.Category.Length > 0).ToDictionary(tile => tile.Identifier, tile => tile.Category),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
             SensorLimits = new Dictionary<string, float>(_limits),
             WarnedDrives = new Dictionary<string, string>(_warnedDrives),
@@ -856,8 +865,128 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(HasTiles));
+        UpdateSections();
         UpdateDashboard();
         SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets the dashboard categories with their tiles, starting with the tiles without category.
+    /// </summary>
+    public ObservableCollection<DashboardSectionViewModel> Sections { get; } = new();
+
+    /// <summary>
+    /// Adds a dashboard category at the end, unless the name is empty or already taken.
+    /// </summary>
+    /// <param name="name">The name of the new category.</param>
+    public void AddCategory(string name)
+    {
+        name = name?.Trim();
+        if (string.IsNullOrEmpty(name) || _categories.Contains(name))
+            return;
+
+        _categories.Add(name);
+        OnCategoriesChanged();
+    }
+
+    /// <summary>
+    /// Renames a dashboard category, unless the new name is empty or already taken.
+    /// </summary>
+    /// <param name="name">The current name.</param>
+    /// <param name="newName">The new name.</param>
+    public void RenameCategory(string name, string newName)
+    {
+        newName = newName?.Trim();
+        int index = _categories.IndexOf(name);
+        if (index < 0 || string.IsNullOrEmpty(newName) || _categories.Contains(newName))
+            return;
+
+        _categories[index] = newName;
+        foreach (DashboardTileViewModel tile in Tiles.Where(tile => tile.Category == name))
+            tile.Category = newName;
+
+        OnCategoriesChanged();
+    }
+
+    /// <summary>
+    /// Removes a dashboard category. Its tiles stay on the dashboard without category.
+    /// </summary>
+    /// <param name="name">The name of the category.</param>
+    public void RemoveCategory(string name)
+    {
+        if (!_categories.Remove(name))
+            return;
+
+        foreach (DashboardTileViewModel tile in Tiles.Where(tile => tile.Category == name))
+            tile.Category = string.Empty;
+
+        OnCategoriesChanged();
+    }
+
+    /// <summary>
+    /// Moves a dashboard category up or down in the order.
+    /// </summary>
+    /// <param name="name">The name of the category.</param>
+    /// <param name="offset">-1 to move it up, 1 to move it down.</param>
+    public void MoveCategory(string name, int offset)
+    {
+        int index = _categories.IndexOf(name);
+        int target = index + offset;
+        if (index < 0 || target < 0 || target >= _categories.Count)
+            return;
+
+        _categories.RemoveAt(index);
+        _categories.Insert(target, name);
+        OnCategoriesChanged();
+    }
+
+    /// <summary>
+    /// Moves a tile into a category, next to another tile or at the end of the category.
+    /// </summary>
+    /// <param name="tile">The tile to move.</param>
+    /// <param name="category">The target category, or an empty string for none.</param>
+    /// <param name="target">The tile to place it next to, or null to place it at the end of the category.</param>
+    /// <param name="after">True to place it after the target tile instead of before it.</param>
+    public void MoveTile(DashboardTileViewModel tile, string category, DashboardTileViewModel target = null, bool after = false)
+    {
+        if (tile == target || !Tiles.Contains(tile) || category.Length > 0 && !_categories.Contains(category))
+            return;
+
+        Tiles.Remove(tile);
+        tile.Category = category;
+
+        int index = target != null && Tiles.IndexOf(target) is >= 0 and int position
+            ? position + (after ? 1 : 0)
+            : Tiles.Count;
+        Tiles.Insert(index, tile);
+
+        OnCategoriesChanged();
+    }
+
+    /// <summary>
+    /// Shows and stores a change of the categories or of the place of tiles.
+    /// </summary>
+    private void OnCategoriesChanged()
+    {
+        UpdateSections();
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Rebuilds the dashboard categories from the tiles.
+    /// </summary>
+    private void UpdateSections()
+    {
+        bool hasCategories = _categories.Count > 0;
+
+        Sections.Clear();
+        foreach (string name in _categories.Prepend(string.Empty))
+        {
+            Sections.Add(new DashboardSectionViewModel(name,
+                name.Length > 0 ? name : LanguageResources.DashboardUncategorized,
+                hasCategories,
+                Tiles.Where(tile => tile.Category == name).ToList()));
+        }
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MPL-2.0
+﻿// SPDX-License-Identifier: MPL-2.0
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
@@ -36,6 +36,11 @@ public sealed class DashboardTileViewModel : ObservableObject
     /// Gets the sensor identifier.
     /// </summary>
     public string Identifier { get; }
+
+    /// <summary>
+    /// Gets or sets the dashboard category of the tile, or an empty string for none.
+    /// </summary>
+    public string Category { get; set; } = string.Empty;
 
     /// <summary>
     /// Gets the sensor name.

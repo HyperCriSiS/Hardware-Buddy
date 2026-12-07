@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using BlackSharp.UI.Avalonia.Controls;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
@@ -33,6 +34,10 @@ public sealed partial class MainWindow : DecoratedWindow
         AvaloniaXamlLoader.Load(this);
 
         SizeChanged += (_, e) => UpdateDetailsLayout(e.NewSize.Width);
+
+        ScrollViewer dashboard = this.FindControl<ScrollViewer>("DashboardView");
+        dashboard.AddHandler(DragDrop.DragOverEvent, OnDashboardDragOver);
+        dashboard.AddHandler(DragDrop.DropEvent, OnDashboardDrop);
 
         if (Design.IsDesignMode)
         {
@@ -442,6 +447,113 @@ public sealed partial class MainWindow : DecoratedWindow
         {
             (DataContext as MainWindowViewModel)?.SetPinned([tile.Identifier], false);
         }
+    }
+
+    /// <summary>
+    /// The drag format of a dashboard tile, which only moves within this program.
+    /// </summary>
+    private static readonly DataFormat<DashboardTileViewModel> TileFormat = DataFormat.CreateInProcessFormat<DashboardTileViewModel>("LibreHardwareMonitor.DashboardTile");
+
+    /// <summary>
+    /// Starts dragging a dashboard tile with the left mouse button.
+    /// </summary>
+    private async void OnTilePointerPressed(object sender, PointerPressedEventArgs e)
+    {
+        if (sender is not Control { DataContext: DashboardTileViewModel tile } control || !e.GetCurrentPoint(control).Properties.IsLeftButtonPressed)
+            return;
+
+        DataTransfer data = new();
+        data.Add(DataTransferItem.Create(TileFormat, tile));
+        await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Move);
+    }
+
+    /// <summary>
+    /// Allows dropping only dashboard tiles.
+    /// </summary>
+    private void OnDashboardDragOver(object sender, DragEventArgs e)
+    {
+        e.DragEffects = e.DataTransfer.Contains(TileFormat) ? DragDropEffects.Move : DragDropEffects.None;
+    }
+
+    /// <summary>
+    /// Moves a dropped tile next to the tile below the pointer, or to the end of the category below it.
+    /// </summary>
+    private void OnDashboardDrop(object sender, DragEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel viewModel || e.DataTransfer.TryGetValue(TileFormat) is not { } tile)
+            return;
+
+        for (Visual visual = e.Source as Visual; visual != null; visual = visual.GetVisualParent())
+        {
+            if (visual is Border { DataContext: DashboardTileViewModel target } border && border.Classes.Contains("tile"))
+            {
+                viewModel.MoveTile(tile, target.Category, target, e.GetPosition(border).X > border.Bounds.Width / 2);
+                return;
+            }
+
+            if (visual is Control { DataContext: DashboardSectionViewModel section })
+            {
+                viewModel.MoveTile(tile, section.Name);
+                return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Fills the move menu of a tile with the categories it can move to.
+    /// </summary>
+    private void OnTileMenuOpening(object sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (sender is not ContextMenu { DataContext: DashboardTileViewModel tile } menu || DataContext is not MainWindowViewModel viewModel)
+            return;
+
+        MenuItem moveMenu = menu.Items.OfType<MenuItem>().First();
+        moveMenu.ItemsSource = viewModel.Sections.Select(section =>
+        {
+            MenuItem item = new() { Header = section.Title, IsEnabled = section.Name != tile.Category };
+            item.Click += (_, _) => viewModel.MoveTile(tile, section.Name);
+            return item;
+        }).ToList();
+        moveMenu.IsVisible = viewModel.Sections.Count > 1;
+    }
+
+    /// <summary>
+    /// Asks for the name of a new dashboard category and adds it.
+    /// </summary>
+    private async void OnAddCategoryClick(object sender, RoutedEventArgs e)
+    {
+        string name = await new RenameWindow(string.Empty, LanguageResources.DashboardCategoryName, string.Empty).ShowDialog<string>(this);
+        (DataContext as MainWindowViewModel)?.AddCategory(name);
+    }
+
+    /// <summary>
+    /// Asks for a new name of a dashboard category.
+    /// </summary>
+    private async void OnRenameCategoryClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is not DashboardSectionViewModel section)
+            return;
+
+        string name = await new RenameWindow(section.Name, LanguageResources.DashboardCategoryName, string.Empty).ShowDialog<string>(this);
+        (DataContext as MainWindowViewModel)?.RenameCategory(section.Name, name);
+    }
+
+    /// <summary>
+    /// Moves a dashboard category up or down by the offset in the tag of the menu item.
+    /// </summary>
+    private void OnMoveCategoryClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Control { DataContext: DashboardSectionViewModel section, Tag: string offset })
+            (DataContext as MainWindowViewModel)?.MoveCategory(section.Name, int.Parse(offset, System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>
+    /// Removes a dashboard category and keeps its tiles without category.
+    /// </summary>
+    private void OnRemoveCategoryClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is DashboardSectionViewModel section)
+            (DataContext as MainWindowViewModel)?.RemoveCategory(section.Name);
     }
 
     /// <summary>

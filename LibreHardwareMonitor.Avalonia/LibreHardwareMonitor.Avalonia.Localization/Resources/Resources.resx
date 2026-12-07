@@ -91,6 +91,27 @@
   <data name="StartMinimized" xml:space="preserve">
     <value>Start minimized</value>
   </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Name of the category</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Remove category</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Move to</value>
+  </data>
   <data name="DashboardLabel" xml:space="preserve">
     <value>Dashboard</value>
   </data>
