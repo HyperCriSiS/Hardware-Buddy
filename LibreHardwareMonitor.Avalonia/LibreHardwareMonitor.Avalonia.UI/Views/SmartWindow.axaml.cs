@@ -88,24 +88,36 @@ public sealed partial class SmartWindow : Window
         int line = _table.RowDefinitions.Count;
         _table.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
 
+        // The header and every second line get a background behind their cells.
+        if (isHeader || line % 2 == 0)
+        {
+            Border band = new();
+            band.Classes.Add(isHeader ? "header" : "stripe");
+            Grid.SetRow(band, line);
+            Grid.SetColumnSpan(band, cells.Length);
+            _table.Children.Add(band);
+        }
+
         for (int column = 0; column < cells.Length; column++)
         {
             if (cells[column] == null)
                 continue;
 
-            bool isLast = column == cells.Length - 1;
-            TextBlock text = new()
+            Border cell = new()
             {
-                Text = cells[column],
-                Margin = new Thickness(0, 0, isLast ? 0 : 20, 10),
-                FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
-                Opacity = isHeader || column is 1 or 2 ? 1 : 0.75,
-                TextWrapping = isLast ? TextWrapping.Wrap : TextWrapping.NoWrap
+                BorderThickness = new Thickness(column > 0 ? 1 : 0, 0, 0, 1),
+                Child = new TextBlock
+                {
+                    Text = cells[column],
+                    FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
+                    Opacity = isHeader || column is 1 or 2 ? 1 : 0.75,
+                    TextWrapping = column == cells.Length - 1 ? TextWrapping.Wrap : TextWrapping.NoWrap
+                }
             };
 
-            Grid.SetRow(text, line);
-            Grid.SetColumn(text, column);
-            _table.Children.Add(text);
+            Grid.SetRow(cell, line);
+            Grid.SetColumn(cell, column);
+            _table.Children.Add(cell);
         }
     }
 }
