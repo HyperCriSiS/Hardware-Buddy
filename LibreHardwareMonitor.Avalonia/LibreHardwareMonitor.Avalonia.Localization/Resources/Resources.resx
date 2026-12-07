@@ -928,6 +928,42 @@
   <data name="MemoryDescCwl" xml:space="preserve">
     <value>CAS write latency: cycles between a write command and the first data.</value>
   </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Refresh time in the 2x and 4x refresh modes, which refresh twice or four times as often for a shorter time each. Only the mode in use matters.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cycles between two refreshes. A higher value leaves more time for reads and writes, but the memory has to stay cool enough to keep its data that long.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Shortest time the clock enable signal stays in one state, for example when the memory enters or leaves power down.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cycles between the refreshes of different ranks, so they do not all draw current at the same moment.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cycles after setting a mode register before the next command. PDA is the variant that addresses single chips.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cycles between two commands that set mode registers. PDA is the variant that addresses single chips.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cycles between a write and reading the multi-purpose register of the chips, which is used while the memory is trained.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>A setting of the memory controller that holds back reads (or writes) that would follow each other at certain short distances. 0 is off.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Limits how often one row may be opened within a time span, as a protection against row hammer. 0 is off.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Delays of the memory interface in the processor (PHY): WRD between write data, WRL until write data, RDL until read data. Set by training.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Whether the memory may go into a power saving state while it is idle. Off can lower the latency a little.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: how addresses are spread over the bank groups, which decides what can run in parallel. Alt is the alternative spread.</value>
+  </data>
   <data name="MemoryDescRfc" xml:space="preserve">
     <value>Cycles a refresh takes, during which the memory cannot be used. Depends strongly on the memory chips.</value>
   </data>

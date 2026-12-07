@@ -4,6 +4,8 @@
 
 ### Added
 
+- More memory timings on AMD with DDR4, in the memory window: tRFC2 and tRFC4, tREFI, tCKE, tSTAG, tMOD and tMODPDA, tMRD and tMRDPDA, tWRMPR, tRCPAGE, the read and write bans, the PHY delays (tPHYWRD, tPHYWRL, tPHYRDL), power down and bank group swap (BGS, BGS alt). The timings are now read on every Zen, Zen+, Zen 2 and Zen 3 CPU with DDR4, among them Ryzen 1000 and 2000, the APUs up to Cezanne and Threadripper, not only on Ryzen 3000 and 5000. Laptops with soldered LPDDR4 are left out, and on Threadripper and EPYC the first channel in use is read. tRFC comes from the register of the module that is in use.
+- The voltages of the internal regulators on Ryzen 3000 and 5000 desktop CPUs: CLDO VDDP and CLDO VDDG (on Ryzen 5000 split into IOD and CCD), from the SMU table.
 - A switch between Sensors and Dashboard at the left of the toolbar, instead of a single Dashboard button. The details pane and its button belong to the sensor view and are hidden on the dashboard, which gets the full width.
 - Start options (Options): the view after the start, either the last one used, the sensors or the dashboard, and starting minimized, which goes to the notification area when minimizing does.
 - Named sensors for four more boards: ASUS ROG STRIX B860-I GAMING WIFI (voltages, temperatures and fans), ASRock Z97 Extreme6 (voltages), ASRock W790 WS R2.0 (fans) and MSI PRO Z690-A DDR4 (voltages). None of them was tested on the board.
