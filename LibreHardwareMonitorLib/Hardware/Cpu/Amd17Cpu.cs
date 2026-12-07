@@ -1,4 +1,4 @@
-// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // All Rights Reserved.
@@ -69,8 +69,9 @@ internal sealed class Amd17Cpu : AmdCpu
     }
 
     /// <summary>
-    /// Adds the DRAM timings of the memory controller on Zen 2 (Matisse) and Zen 3 (Vermeer) desktop CPUs with DDR4.
-    /// The values are read from the UMC timing registers. Keys start with "RAM ", which user interfaces may treat as advanced.
+    /// Adds the DRAM timings of the memory controller on Zen, Zen+, Zen 2 and Zen 3 CPUs with DDR4, which all share one
+    /// register layout. The values are read from the UMC timing registers. Keys start with "RAM ", which user interfaces
+    /// may treat as advanced.
     /// </summary>
     public override IDictionary<string, string> Properties
     {
@@ -78,7 +79,7 @@ internal sealed class Amd17Cpu : AmdCpu
         {
             IDictionary<string, string> properties = base.Properties;
 
-            if (!((_family == 0x17 && _model == 0x71) || (_family == 0x19 && _model == 0x21)))
+            if (!HasDdr4Controller)
                 return properties;
 
             try
@@ -93,6 +94,12 @@ internal sealed class Amd17Cpu : AmdCpu
             return properties;
         }
     }
+
+    /// <summary>
+    /// Gets whether the CPU has a DDR4 memory controller: every family 17h CPU and the family 19h ones before Zen 4
+    /// (Milan, Chagall, Vermeer, Cezanne). Rembrandt and Zen 4 use DDR5 or LPDDR5 with another layout.
+    /// </summary>
+    private bool HasDdr4Controller => _family == 0x17 || _family == 0x19 && (_model < 0x10 || _model is >= 0x20 and < 0x30 || _model is >= 0x50 and < 0x60);
 
     private void AddMemoryTimings(IDictionary<string, string> properties)
     {
@@ -139,7 +146,12 @@ internal sealed class Amd17Cpu : AmdCpu
         properties["RAM tWTR L"] = ((timing5 >> 16) & 0x7F).ToString(CultureInfo.InvariantCulture);
         properties["RAM tWR"] = (timing6 & 0x7F).ToString(CultureInfo.InvariantCulture);
         properties["RAM command rate"] = ((config >> 10) & 1) == 1 ? "2T" : "1T";
-        properties["RAM gear down"] = ((config >> 11) & 1) == 1 ? "On" : "Off";
+        properties["RAM gear down"] = OnOff(config, 11);
+        properties["RAM power down"] = OnOff(ReadUmc(channel, 0x12C), 28);
+
+        // Bank group swap: the address map is left at its reset value when the swap is off.
+        properties["RAM BGS"] = ReadUmc(channel, 0x50) == 0x87654321 && ReadUmc(channel, 0x58) == 0x87654321 ? "Off" : "On";
+        properties["RAM BGS alt"] = ((ReadUmc(channel, 0xD0) | ReadUmc(channel, 0xD4)) & 0x7F0) != 0 ? "On" : "Off";
 
         // The delays between two reads, two writes and a change of direction: same chip select, same module, other module.
         uint readRead = ReadUmc(channel, 0x220);
@@ -157,25 +169,50 @@ internal sealed class Amd17Cpu : AmdCpu
 
             properties["RAM tRDWR"] = ((turnaround >> 8) & 0x1F).ToString(CultureInfo.InvariantCulture);
             properties["RAM tWRRD"] = (turnaround & 0xF).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tRDRD ban"] = (readRead >> 30).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tWRWR ban"] = (writeWrite >> 30).ToString(CultureInfo.InvariantCulture);
+        }
+
+        uint refresh = ReadUmc(channel, 0x230) & 0xFFFF;
+        uint modeRegister = ReadUmc(channel, 0x234);
+        uint phy = ReadUmc(channel, 0x258);
+        if (refresh != 0 && (modeRegister & 0x3F) != 0)
+        {
+            properties["RAM tREFI"] = refresh.ToString(CultureInfo.InvariantCulture);
+            properties["RAM tCKE"] = ((ReadUmc(channel, 0x254) >> 24) & 0x1F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tSTAG"] = ((ReadUmc(channel, 0x250) >> 16) & 0xFF).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tMOD"] = ((modeRegister >> 8) & 0x3F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tMODPDA"] = ((modeRegister >> 24) & 0x3F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tMRD"] = (modeRegister & 0x3F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tMRDPDA"] = ((modeRegister >> 16) & 0x3F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tWRMPR"] = ((ReadUmc(channel, 0x28C) >> 24) & 0x3F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tRCPAGE"] = (ReadUmc(channel, 0x21C) >> 20).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tPHYWRD"] = ((phy >> 24) & 0x7).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tPHYWRL"] = ((phy >> 8) & 0x1F).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tPHYRDL"] = ((phy >> 16) & 0x3F).ToString(CultureInfo.InvariantCulture);
         }
 
         AmdBiosMemory.AddProperties(properties, cl, ras, rp);
 
-        // tRFC has one register per refresh mode. The one that differs from the reset value is in use.
-        foreach (uint offset in new uint[] { 0x260, 0x264, 0x268, 0x26C })
-        {
-            uint rfcRegister = ReadUmc(channel, offset);
-            if (rfcRegister != 0 && rfcRegister != 0x21060138)
-            {
-                uint rfc = rfcRegister & 0x7FF;
-                if (rfc is > 50 and < 2000)
-                    properties["RAM tRFC"] = rfc.ToString(CultureInfo.InvariantCulture);
+        // tRFC has one register per module: 0x260 for chip selects 0 and 1, 0x264 for 2 and 3. Each holds the refresh
+        // times of the three refresh modes (1x, 2x and 4x). A chip select is in use when bit 0 of its base address is set.
+        bool ChipSelect(uint cs) => (ReadUmc(channel, 4 * cs) & 1) != 0 || (ReadUmc(channel, 0x10 + 4 * cs) & 1) != 0;
 
-                break;
-            }
+        uint rfcRegister = ReadUmc(channel, 0x260);
+        if (rfcRegister == 0 || !(ChipSelect(0) || ChipSelect(1)))
+            rfcRegister = ChipSelect(2) || ChipSelect(3) ? ReadUmc(channel, 0x264) : 0;
+
+        uint rfc = rfcRegister & 0x7FF;
+        if (rfc is > 50 and < 2000)
+        {
+            properties["RAM tRFC"] = rfc.ToString(CultureInfo.InvariantCulture);
+            properties["RAM tRFC2"] = ((rfcRegister >> 11) & 0x7FF).ToString(CultureInfo.InvariantCulture);
+            properties["RAM tRFC4"] = (rfcRegister >> 22).ToString(CultureInfo.InvariantCulture);
         }
 
         uint ReadUmc(uint channelOffset, uint register) => _pawnModule.ReadSmn(0x50000 + channelOffset + register);
+
+        static string OnOff(uint register, int bit) => ((register >> bit) & 1) == 1 ? "On" : "Off";
     }
 
     public override string GetReport()

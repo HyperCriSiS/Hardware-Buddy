@@ -907,6 +907,42 @@
   <data name="MemoryDescCwl" xml:space="preserve">
     <value>CAS-Schreiblatenz: Zyklen zwischen einem Schreibbefehl und den ersten Daten.</value>
   </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Auffrischzeit in den Modi 2x und 4x, die doppelt oder viermal so oft und dafür jeweils kürzer auffrischen. Nur der Modus in Gebrauch zählt.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Zyklen zwischen zwei Auffrischungen. Ein höherer Wert lässt mehr Zeit zum Lesen und Schreiben, aber der Speicher muss kühl genug bleiben, um seine Daten so lange zu halten.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Kürzeste Zeit, die das Clock-Enable-Signal in einem Zustand bleibt, etwa beim Wechsel in den Stromsparzustand und zurück.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Zyklen zwischen den Auffrischungen verschiedener Ranks, damit sie nicht alle im selben Moment Strom ziehen.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Zyklen nach dem Setzen eines Modusregisters bis zum nächsten Befehl. PDA ist die Variante, die einzelne Chips anspricht.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Zyklen zwischen zwei Befehlen, die Modusregister setzen. PDA ist die Variante, die einzelne Chips anspricht.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Zyklen zwischen einem Schreibvorgang und dem Lesen des Mehrzweckregisters der Chips, das beim Training des Speichers gebraucht wird.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Eine Einstellung des Speichercontrollers, die Lesevorgänge (oder Schreibvorgänge) zurückhält, die in bestimmten kurzen Abständen aufeinander folgen würden. 0 ist aus.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Begrenzt, wie oft eine Zeile in einer Zeitspanne geöffnet werden darf, als Schutz gegen Row Hammer. 0 ist aus.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Verzögerungen der Speicherschnittstelle im Prozessor (PHY): WRD zwischen Schreibdaten, WRL bis zu den Schreibdaten, RDL bis zu den Lesedaten. Vom Training festgelegt.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Ob der Speicher im Leerlauf in einen Stromsparzustand gehen darf. Aus kann die Latenz etwas senken.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank Group Swap: wie Adressen auf die Bankgruppen verteilt werden, was bestimmt, was parallel laufen kann. Alt ist die alternative Verteilung.</value>
+  </data>
   <data name="MemoryDescRfc" xml:space="preserve">
     <value>Zyklen, die eine Auffrischung dauert und in denen der Speicher nicht nutzbar ist. Hängt stark von den Speicherchips ab.</value>
   </data>
