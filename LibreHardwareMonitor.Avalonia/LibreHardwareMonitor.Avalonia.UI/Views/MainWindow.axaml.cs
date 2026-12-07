@@ -348,7 +348,7 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Sorts the sensors of one category by the clicked column.
+    /// Sorts the sensors below one row by the clicked column.
     /// </summary>
     /// <param name="sender">The caption button.</param>
     /// <param name="e">The click event.</param>

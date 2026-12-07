@@ -269,13 +269,13 @@ public sealed class MainWindowViewModel : ObservableObject
     ];
 
     /// <summary>
-    /// Changes the order of the sensors below one category: descending, ascending, then back to the general order.
+    /// Changes the order of the sensors below one row: descending, ascending, then back to the general order.
     /// </summary>
-    /// <param name="node">The category.</param>
+    /// <param name="node">The row.</param>
     /// <param name="column">The column: "Value", "Min", "Max" or "Average".</param>
     public void ToggleGroupSort(SensorTreeNodeViewModel node, string column)
     {
-        if (node?.Kind != SensorTreeNodeKind.Category || !Enum.TryParse(column + "Descending", out SensorSortOrder descending))
+        if (node?.HasCaptions != true || !Enum.TryParse(column + "Descending", out SensorSortOrder descending))
         {
             return;
         }
@@ -299,14 +299,14 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Shows the column captions in the category rows, with an arrow at the column a category is sorted by.
+    /// Shows the column captions in the rows that list sensors, with an arrow at the column a row is sorted by.
     /// </summary>
     /// <param name="nodes">The nodes to update.</param>
     private void SetCaptions(IEnumerable<SensorTreeNodeViewModel> nodes)
     {
         foreach (SensorTreeNodeViewModel node in nodes)
         {
-            if (node.IsCategory)
+            if (node.HasCaptions)
             {
                 _groupSortOrders.TryGetValue(node.Identifier, out SensorSortOrder order);
                 node.SetCaptions(Caption(LanguageResources.ColumnValue, order, SensorSortOrder.ValueDescending),

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Sorting per device when grouped by sensor type: each device row shows the column captions, like the category rows when grouped by hardware, and a click on one sorts the sensors of that device. The sensor type rows above them no longer show captions.
 - DDR5 memory modules show how they are built and what they are rated for, like DDR4 modules: module type, ranks, chip width and density, the standard speed and the XMP 3.0 and EXPO profiles, each as speed, main timings and voltage. The timings are rounded as JESD400-5 prescribes, checked against the SPD contents of real DDR5 modules and the 128 JEDEC speed bins, not yet on a computer with DDR5.
 - The SMART window draws its values as a table: a shaded header, lines between the rows and columns, every second row tinted and a frame around it.
 - Memory timings on AMD Zen 4 and Zen 5 with DDR5, in the memory window: Ryzen 7000 and 9000 desktop CPUs, Ryzen 8000G, laptops with DDR5 modules, Threadripper 7000 and 9000 and EPYC 8004, 9004 and 9005. They show the speed, the main, secondary and tertiary timings, tRFC, tRFC2 and tRFCsb, tREFI, the mode register and PHY delays, power down, command rate and gear down, from the memory P-state in use. Laptops with LPDDR5 show nothing, as those with LPDDR4. The DDR4 and DDR5 timings are now read under the PCI bus lock that other monitoring programs take as well, so a program reading at the same moment cannot mix up the values. Not yet checked on a computer with DDR5.

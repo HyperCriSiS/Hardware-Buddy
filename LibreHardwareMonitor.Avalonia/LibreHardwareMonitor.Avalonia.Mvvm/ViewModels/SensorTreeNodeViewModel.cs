@@ -30,6 +30,7 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     {
         Identifier = snapshot.Identifier;
         Kind = snapshot.Kind;
+        HasCaptions = Kind != SensorTreeNodeKind.Sensor && snapshot.Children.Any(child => child.Kind == SensorTreeNodeKind.Sensor);
 
         // Hardware grouped below a sensor type lists its sensors directly.
         _isExpanded = Kind == SensorTreeNodeKind.Computer ||
@@ -167,15 +168,13 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets whether the node is a category that lists sensors, whose row shows sortable column captions.
+    /// Gets whether the row lists sensors right below it and shows sortable column captions instead of values: a category
+    /// when grouped by hardware, a device when grouped by sensor type.
     /// </summary>
-    public bool IsCategory
-    {
-        get { return Kind == SensorTreeNodeKind.Category; }
-    }
+    public bool HasCaptions { get; }
 
     /// <summary>
-    /// Shows column captions in a category row instead of values.
+    /// Shows column captions in the row instead of values.
     /// </summary>
     /// <param name="value">The caption of the value column.</param>
     /// <param name="min">The caption of the minimum column.</param>
