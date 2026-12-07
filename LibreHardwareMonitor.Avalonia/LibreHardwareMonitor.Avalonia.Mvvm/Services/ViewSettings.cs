@@ -18,6 +18,27 @@ public static class MainWindowDefaults
 }
 
 /// <summary>
+/// The view the main window shows after the start.
+/// </summary>
+public enum StartView
+{
+    /// <summary>
+    /// The view that was shown when the program was closed.
+    /// </summary>
+    Last,
+
+    /// <summary>
+    /// The sensor tree.
+    /// </summary>
+    Sensors,
+
+    /// <summary>
+    /// The dashboard.
+    /// </summary>
+    Dashboard
+}
+
+/// <summary>
 /// Holds the view choices that are kept between sessions.
 /// </summary>
 public sealed class ViewSettings
@@ -56,6 +77,16 @@ public sealed class ViewSettings
     /// Gets or sets whether the dashboard is shown instead of the sensor tree.
     /// </summary>
     public bool IsDashboardVisible { get; set; }
+
+    /// <summary>
+    /// Gets or sets the view shown after the start.
+    /// </summary>
+    public StartView StartView { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the main window starts minimized.
+    /// </summary>
+    public bool StartMinimized { get; set; }
 
     /// <summary>
     /// Gets or sets the identifiers of the sensors pinned to the dashboard, in display order.
