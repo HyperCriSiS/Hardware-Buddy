@@ -78,6 +78,15 @@ internal sealed class DimmMemory : Hardware
 
             if (accessor is DDR4Accessor ddr4)
                 ReadPropertiesDDR4(ddr4);
+            else if (accessor is DDR5Accessor ddr5)
+            {
+                foreach ((string name, string value) in ReadPropertiesDDR5(address => ddr5.At((ushort)address)))
+                    AddProperty(name, value);
+
+                // Select page 0 again, as the library does before each temperature reading. Without a temperature
+                // sensor, nothing else would.
+                ddr5.At(0);
+            }
         }
         catch (Exception)
         {
@@ -134,7 +143,8 @@ internal sealed class DimmMemory : Hardware
 
         var timings = accessor.SDRAMTimings;
         AddProperty("JEDEC profile",
-                    FormatProfile((double)timings.MinimumCycleTime,
+                    FormatProfile(false,
+                                  (double)timings.MinimumCycleTime,
                                   (double)timings.MinimumCASLatencyTime,
                                   (double)timings.MinimumRASToCASDelayTime,
                                   (double)timings.MinimumRowPrechargeDelayTime,
@@ -158,7 +168,8 @@ internal sealed class DimmMemory : Hardware
 
             byte voltage = accessor.At(start);
             AddProperty("XMP profile " + (profile + 1).ToString(CultureInfo.InvariantCulture),
-                        FormatProfile(Time(3, 38),
+                        FormatProfile(false,
+                                      Time(3, 38),
                                       Time(8, 37),
                                       Time(9, 36),
                                       Time(10, 35),
@@ -168,25 +179,120 @@ internal sealed class DimmMemory : Hardware
     }
 
     /// <summary>
+    /// Decodes how a DDR5 module is built and what it is rated for, from its SPD in the JESD400-5 layout with the XMP 3.0
+    /// and EXPO profiles. Each byte is read once, because each read takes a few milliseconds.
+    /// </summary>
+    /// <param name="read">Reads one byte of the SPD by its address.</param>
+    /// <returns>The properties; a value is null when it is not known.</returns>
+    internal static IEnumerable<(string Name, string Value)> ReadPropertiesDDR5(Func<int, byte> read)
+    {
+        // LPDDR5 and LPDDR5X share the accessor, but their bytes mean other things.
+        if (read(2) != 0x12)
+            yield break;
+
+        yield return ("Module type", (read(3) & 0x0F) switch
+        {
+            1 => "RDIMM",
+            2 => "UDIMM",
+            3 => "SO-DIMM",
+            4 => "LRDIMM",
+            5 => "CUDIMM",
+            6 => "CSODIMM",
+            7 => "MRDIMM",
+            8 => "CAMM2",
+            10 => "DDIMM",
+            11 => "Solder down",
+            _ => null
+        });
+
+        yield return ("Ranks", (((read(234) >> 3) & 0x07) + 1).ToString(CultureInfo.InvariantCulture));
+
+        int width = (read(6) >> 5) & 0x07;
+        if (width <= 3)
+            yield return ("Chip width", "x" + (4 << width).ToString(CultureInfo.InvariantCulture));
+
+        yield return ("Chip density", (read(4) & 0x1F) switch
+        {
+            1 => "4 Gbit",
+            2 => "8 Gbit",
+            3 => "12 Gbit",
+            4 => "16 Gbit",
+            5 => "24 Gbit",
+            6 => "32 Gbit",
+            7 => "48 Gbit",
+            8 => "64 Gbit",
+            _ => null
+        });
+
+        // Times are stored in picoseconds, in two bytes with the low byte first.
+        double Time(int address) => (read(address) | (read(address + 1) << 8)) / 1000.0;
+
+        // XMP and EXPO store a voltage as whole volts in the upper three bits and 50 mV steps in the lower five.
+        double Voltage(int address)
+        {
+            byte value = read(address);
+            return (value >> 5) + ((value & 0x1F) * 0.05);
+        }
+
+        yield return ("JEDEC profile", FormatProfile(true, Time(20), Time(30), Time(32), Time(34), Time(36), 1.1));
+
+        // XMP 3.0: a header at byte 640 and up to three profiles of 64 bytes from byte 704.
+        if (read(640) == 0x0C && read(641) == 0x4A && read(642) == 0x30)
+        {
+            byte enabled = read(643);
+
+            for (int profile = 0; profile < 3; profile++)
+            {
+                if (((enabled >> profile) & 1) == 0)
+                    continue;
+
+                int start = 704 + (profile * 64);
+                yield return ("XMP profile " + (profile + 1).ToString(CultureInfo.InvariantCulture),
+                              FormatProfile(true, Time(start + 5), Time(start + 13), Time(start + 15), Time(start + 17), Time(start + 19), Voltage(start + 1)));
+            }
+        }
+
+        // EXPO: a header at byte 832 and up to two profiles of 40 bytes from byte 842, enabled by bits 0 and 4.
+        if (read(832) == 'E' && read(833) == 'X' && read(834) == 'P' && read(835) == 'O')
+        {
+            byte enabled = read(837);
+
+            for (int profile = 0; profile < 2; profile++)
+            {
+                if (((enabled >> (profile * 4)) & 1) == 0)
+                    continue;
+
+                int start = 842 + (profile * 40);
+                yield return ("EXPO profile " + (profile + 1).ToString(CultureInfo.InvariantCulture),
+                              FormatProfile(true, Time(start + 4), Time(start + 6), Time(start + 8), Time(start + 10), Time(start + 12), Voltage(start)));
+            }
+        }
+    }
+
+    /// <summary>
     /// Formats a speed rating such as "DDR4-3200 16-18-18-36 1.35 V" from times in nanoseconds.
     /// </summary>
-    /// <returns>The rating, or null if the times cannot be a DDR4 rating.</returns>
-    private static string FormatProfile(double cycle, double cas, double rcd, double rp, double ras, double voltage)
+    /// <returns>The rating, or null if the times cannot be a DDR4 or DDR5 rating.</returns>
+    private static string FormatProfile(bool ddr5, double cycle, double cas, double rcd, double rp, double ras, double voltage)
     {
-        if (cycle is < 0.3 or > 2)
+        if (cycle < (ddr5 ? 0.2 : 0.3) || cycle > 2)
             return null;
 
         // A time is rounded up to whole clock cycles. The standard allows 0.026 cycles for the rounding of the stored
         // times, or a cycle time stored as 0.555 ns for DDR4-3600 would turn CL18 into CL19.
         int Cycles(double time) => (int)Math.Ceiling((time / cycle) - 0.026);
 
-        if (Cycles(cas) is < 5 or > 40 || voltage is < 1 or > 2)
+        // DDR5 only has even CAS latencies.
+        int cl = ddr5 ? (Cycles(cas) + 1) & ~1 : Cycles(cas);
+
+        if (cl < 5 || cl > (ddr5 ? 80 : 40) || voltage is < 1 or > 2)
             return null;
 
-        // Speeds are multiples of 33.3 MHz; the cycle time is stored rounded.
-        double speed = Math.Round(2000 / cycle / (100 / 3.0)) * (100 / 3.0);
+        // DDR4 speeds are multiples of 33.3 MHz, DDR5 speeds of 100 MHz; the cycle time is stored rounded.
+        double step = ddr5 ? 100 : 100 / 3.0;
+        double speed = Math.Round(2000 / cycle / step) * step;
 
-        return string.Format(CultureInfo.InvariantCulture, "DDR4-{0:0} {1}-{2}-{3}-{4} {5:0.0##} V", Math.Floor(speed), Cycles(cas), Cycles(rcd), Cycles(rp), Cycles(ras), voltage);
+        return string.Format(CultureInfo.InvariantCulture, "{0}-{1:0} {2}-{3}-{4}-{5} {6:0.0##} V", ddr5 ? "DDR5" : "DDR4", Math.Floor(speed), cl, Cycles(rcd), Cycles(rp), Cycles(ras), voltage);
     }
 
     public override void Update()
