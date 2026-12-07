@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Management;
 using System.Text;
 using LibreHardwareMonitor.PawnIo;
 
@@ -79,7 +80,8 @@ internal sealed class Amd17Cpu : AmdCpu
         {
             IDictionary<string, string> properties = base.Properties;
 
-            if (!HasDdr4Controller && !HasDdr5Controller)
+            // The registers are read over SMN of the first node, so only the first processor reports them.
+            if (Index != 0 || !(HasDdr4Controller && HasDdr4Modules.Value) && !HasDdr5Controller)
                 return properties;
 
             try
@@ -99,10 +101,50 @@ internal sealed class Amd17Cpu : AmdCpu
     }
 
     /// <summary>
-    /// Gets whether the CPU has a DDR4 memory controller: every family 17h CPU and the family 19h ones before Zen 4
-    /// (Milan, Chagall, Vermeer, Cezanne). Rembrandt and Zen 4 use DDR5 or LPDDR5 with another layout.
+    /// Gets whether the CPU has a DDR4 memory controller: family 17h up to Mendocino, except the 4700S with GDDR6, and
+    /// the family 19h ones before Zen 4 (Milan, Chagall, Vermeer, Cezanne). Van Gogh, Mendocino, Rembrandt and Zen 4 use
+    /// DDR5 or LPDDR5 with another layout.
     /// </summary>
-    private bool HasDdr4Controller => _family == 0x17 || _family == 0x19 && (_model < 0x10 || _model is >= 0x20 and < 0x30 || _model is >= 0x50 and < 0x60);
+    private bool HasDdr4Controller => _family == 0x17 && _model < 0x90 && _model != 0x47 ||
+                                      _family == 0x19 && (_model < 0x10 || _model is >= 0x20 and < 0x30 || _model is >= 0x50 and < 0x60);
+
+    /// <summary>
+    /// Gets whether the firmware reports only DDR4 modules. Laptops with soldered LPDDR4 share the controller, but not
+    /// the meaning of every register. Without the information, for example outside Windows, DDR4 is assumed.
+    /// </summary>
+    private static readonly Lazy<bool> HasDdr4Modules = new(() =>
+    {
+        try
+        {
+            using ManagementObjectSearcher searcher = new("SELECT SMBIOSMemoryType FROM Win32_PhysicalMemory");
+            // SMBIOS memory type 26 is DDR4; 0 and 2 mean the firmware does not say.
+            return searcher.Get().Cast<ManagementBaseObject>().All(module => Convert.ToUInt32(module["SMBIOSMemoryType"], CultureInfo.InvariantCulture) is 26 or 0 or 2);
+        }
+        catch (Exception)
+        {
+            return true;
+        }
+    });
+
+    /// <summary>
+    /// Finds the first memory channel that is in use, out of up to eight on Threadripper and EPYC. A channel is in use
+    /// when it is not disabled (bit 19 of 0xDF0) and one of its modules has a chip select enabled.
+    /// </summary>
+    /// <returns>The SMN offset of the channel, or null if none is found.</returns>
+    private uint? FindMemoryChannel()
+    {
+        for (uint channel = 0; channel < 8 * 0x100000; channel += 0x100000)
+        {
+            uint disable = _pawnModule.ReadSmn(0x50000 + channel + 0xDF0);
+            if (disable != 0xFFFFFFFF && (disable & (1 << 19)) == 0 &&
+                ((_pawnModule.ReadSmn(0x50000 + channel) | _pawnModule.ReadSmn(0x50000 + channel + 0x08)) & 1) != 0)
+            {
+                return channel;
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>
     /// Gets whether the CPU has a DDR5 memory controller with the Zen 4 register layout: family 19h from model 60h on
@@ -116,9 +158,8 @@ internal sealed class Amd17Cpu : AmdCpu
     /// </summary>
     private void AddDdr5MemoryTimings(IDictionary<string, string> properties)
     {
-        uint channel = 0;
-        if (ReadUmc(channel, 0x204) is 0 or 0xFFFFFFFF)
-            channel = 0x100000;
+        if (FindMemoryChannel() is not { } channel)
+            return;
 
         // The registers 0x200 to 0x2DF exist once per memory P-state, 0x100 apart. The P-state in use is in 0xD6C.
         uint pstate = ReadUmc(channel, 0xD6C) & 0x7;
@@ -220,10 +261,8 @@ internal sealed class Amd17Cpu : AmdCpu
 
     private void AddMemoryTimings(IDictionary<string, string> properties)
     {
-        // UMC channel 0 or, if it is not populated, channel 1.
-        uint channel = 0;
-        if (ReadUmc(channel, 0x204) is 0 or 0xFFFFFFFF)
-            channel = 0x100000;
+        if (FindMemoryChannel() is not { } channel)
+            return;
 
         uint config = ReadUmc(channel, 0x200);
         uint timing1 = ReadUmc(channel, 0x204);
