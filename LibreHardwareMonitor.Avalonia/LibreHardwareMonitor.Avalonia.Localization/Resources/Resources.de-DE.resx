@@ -865,6 +865,12 @@
   <data name="MemoryModulesTitle" xml:space="preserve">
     <value>Module</value>
   </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Bedeutung</value>
+  </data>
   <data name="MemoryDescSpeed" xml:space="preserve">
     <value>Datenrate des Speichers. Der Takt läuft mit der Hälfte: DDR4-3600 entspricht 1800 MHz Takt.</value>
   </data>
