@@ -42,6 +42,8 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
     private bool _isMinimizeToTray;
+    private bool _startMinimized;
+    private StartViewOption _selectedStartView = null!;
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
     private string _webServerStatus = string.Empty;
@@ -70,6 +72,7 @@ public sealed class MainWindowViewModel : ObservableObject
         }
 
         _selectedGrouping = Groupings[0];
+        _selectedStartView = StartViews[0];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -159,7 +162,14 @@ public sealed class MainWindowViewModel : ObservableObject
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
         IsMinimizeToTray = settings.IsMinimizeToTray;
-        IsDashboardVisible = settings.IsDashboardVisible;
+        SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
+        StartMinimized = settings.StartMinimized;
+        IsDashboardVisible = settings.StartView switch
+        {
+            StartView.Sensors => false,
+            StartView.Dashboard => true,
+            _ => settings.IsDashboardVisible
+        };
         Tiles.Clear();
 
         foreach (string identifier in (settings.PinnedSensors ?? []).Distinct())
@@ -208,6 +218,8 @@ public sealed class MainWindowViewModel : ObservableObject
             IsWebServerLocalOnly = IsWebServerLocalOnly,
             WebServerPort = WebServerPort,
             IsDashboardVisible = IsDashboardVisible,
+            StartView = SelectedStartView.View,
+            StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
             SensorLimits = new Dictionary<string, float>(_limits),
@@ -725,6 +737,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             if (SetProperty(ref _isDetailsVisible, value))
             {
+                OnPropertyChanged(nameof(IsDetailsPaneVisible));
                 SettingsChanged?.Invoke();
             }
         }
@@ -740,9 +753,65 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             if (SetProperty(ref _isDashboardVisible, value))
             {
+                OnPropertyChanged(nameof(IsSensorViewVisible));
+                OnPropertyChanged(nameof(IsDetailsPaneVisible));
                 SettingsChanged?.Invoke();
             }
         }
+    }
+
+    /// <summary>
+    /// Gets whether the details pane is shown, which belongs to the sensor tree and not to the dashboard.
+    /// </summary>
+    public bool IsDetailsPaneVisible => IsDetailsVisible && !IsDashboardVisible;
+
+    /// <summary>
+    /// Gets the choices for the view shown after the start.
+    /// </summary>
+    public IReadOnlyList<StartViewOption> StartViews { get; } =
+    [
+        new(StartView.Last, LanguageResources.StartViewLast),
+        new(StartView.Sensors, LanguageResources.SensorsLabel),
+        new(StartView.Dashboard, LanguageResources.DashboardLabel)
+    ];
+
+    /// <summary>
+    /// Gets or sets the view shown after the start.
+    /// </summary>
+    public StartViewOption SelectedStartView
+    {
+        get { return _selectedStartView; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedStartView, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the main window starts minimized.
+    /// </summary>
+    public bool StartMinimized
+    {
+        get { return _startMinimized; }
+        set
+        {
+            if (SetProperty(ref _startMinimized, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree is shown, the opposite of <see cref="IsDashboardVisible"/>.
+    /// </summary>
+    public bool IsSensorViewVisible
+    {
+        get { return !IsDashboardVisible; }
+        set { IsDashboardVisible = !value; }
     }
 
     /// <summary>

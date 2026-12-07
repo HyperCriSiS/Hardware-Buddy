@@ -47,6 +47,10 @@ public sealed partial class MainWindow : DecoratedWindow
     public MainWindow(MainWindowViewModel viewModel) : this()
     {
         DataContext = viewModel;
+
+        // Minimizing after the window opened also hides it to the notification area when that option is on.
+        if (viewModel.StartMinimized)
+            Opened += (_, _) => WindowState = WindowState.Minimized;
     }
 
     /// <summary>

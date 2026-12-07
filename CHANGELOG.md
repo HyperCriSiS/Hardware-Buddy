@@ -4,6 +4,8 @@
 
 ### Added
 
+- A switch between Sensors and Dashboard at the left of the toolbar, instead of a single Dashboard button. The details pane and its button belong to the sensor view and are hidden on the dashboard, which gets the full width.
+- Start options (Options): the view after the start, either the last one used, the sensors or the dashboard, and starting minimized, which goes to the notification area when minimizing does.
 - Named sensors for four more boards: ASUS ROG STRIX B860-I GAMING WIFI (voltages, temperatures and fans), ASRock Z97 Extreme6 (voltages), ASRock W790 WS R2.0 (fans) and MSI PRO Z690-A DDR4 (voltages). None of them was tested on the board.
 - Named sensors for eleven more boards, from their lm-sensors files: ASRock A300M-STX, B450 Gaming-ITX/ac, X370 Gaming K4, X370 Taichi, Z390 Extreme4, Z390M-ITX/ac and Z390 Taichi, ASUS PRIME Z370-A, MSI B450M MORTAR, X470 GAMING PRO and X570-A PRO. Voltages get their names and scaling, the board temperatures and fans their names; everything else stays as it was, and what the files mark as unsure is not used.
 - Named sensors for 592 more Gigabyte boards, from the A320 and B350 generation up to X870, B850, Z890 and B860: voltages with their scaling, temperatures, fans and fan controls carry the names of the board instead of numbers; what a board does not name stays under its number, so no fan and no fan control is lost. The boards are recognized by their product name. The data comes from the sensor templates of the it87 driver fork by Frank Crawford.
