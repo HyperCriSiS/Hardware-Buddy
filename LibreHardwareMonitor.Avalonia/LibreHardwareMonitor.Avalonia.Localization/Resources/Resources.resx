@@ -911,7 +911,7 @@
     <value>Refresh time in the 2x and 4x refresh modes, which refresh twice or four times as often for a shorter time each. Only the mode in use matters.</value>
   </data>
   <data name="MemoryDescRfcSb" xml:space="preserve">
-    <value>DDR5: cycles a refresh of a single bank takes, while the other banks stay usable.</value>
+    <value>DDR5: cycles a same-bank refresh takes. It refreshes the same bank in every bank group while the other banks stay usable.</value>
   </data>
   <data name="MemoryDescRefi" xml:space="preserve">
     <value>Cycles between two refreshes. A higher value leaves more time for reads and writes, but the memory has to stay cool enough to keep its data that long.</value>
