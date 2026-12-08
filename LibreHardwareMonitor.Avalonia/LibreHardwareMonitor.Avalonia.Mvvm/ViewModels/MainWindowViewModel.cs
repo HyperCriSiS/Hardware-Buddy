@@ -1321,8 +1321,8 @@ public sealed class MainWindowViewModel : ObservableObject
     public bool IsWindowMaximized { get; set; }
 
     /// <summary>
-    /// Gets the widths of the sensor tree columns the user resized, by column: Sensor, Value, Min, Max or Average. The
-    /// window keeps them up to date.
+    /// Gets the shares of the tree width that the user gave the sensor tree columns, as star widths, by column: Sensor, Value,
+    /// Min, Max or Average. The window keeps them up to date.
     /// </summary>
     public Dictionary<string, double> ColumnWidths { get; } = [];
 

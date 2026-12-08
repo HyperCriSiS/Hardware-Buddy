@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using BlackSharp.UI.Avalonia.Controls;
 using BlackSharp.UI.Avalonia.TreeDataGrid;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
@@ -73,16 +74,18 @@ public sealed partial class MainWindow : DecoratedWindow
         if (viewModel.IsWindowMaximized)
             WindowState = WindowState.Maximized;
 
-        PositionChanged += (_, e) =>
+        // Windows reports the place and size of a window it maximizes or minimizes before the new state, so the window
+        // checks its state after Windows reported it.
+        PositionChanged += (_, e) => Dispatcher.UIThread.Post(() =>
         {
             if (WindowState == WindowState.Normal)
                 viewModel.WindowPosition = (e.Point.X, e.Point.Y);
-        };
-        SizeChanged += (_, e) =>
+        });
+        SizeChanged += (_, e) => Dispatcher.UIThread.Post(() =>
         {
             if (WindowState == WindowState.Normal)
                 viewModel.WindowSize = (e.NewSize.Width, e.NewSize.Height);
-        };
+        });
 
         SetUpColumns(viewModel);
 
@@ -137,12 +140,12 @@ public sealed partial class MainWindow : DecoratedWindow
             column.IsVisible = viewModel.IsColumnVisible(name);
 
             if (viewModel.ColumnWidths.TryGetValue(name, out double width))
-                column.Width = new GridLength(width);
+                column.Width = new GridLength(width, GridUnitType.Star);
 
-            // The columns share the width until the user drags the edge of one, which gives it a width in pixels.
+            // The columns share the width of the tree. Dragging the edge of one moves width between it and the next one.
             column.PropertyChanged += (_, e) =>
             {
-                if (e.Property == TreeDataGridColumn.WidthProperty && column.Width.IsAbsolute)
+                if (e.Property == TreeDataGridColumn.WidthProperty && column.Width.IsStar)
                     viewModel.ColumnWidths[name] = column.Width.Value;
             };
         }

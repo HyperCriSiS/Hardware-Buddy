@@ -160,7 +160,8 @@ public sealed class ViewSettings
     public List<string> HiddenColumns { get; set; } = [];
 
     /// <summary>
-    /// Gets or sets the widths of the sensor tree columns the user resized, by column: Sensor, Value, Min, Max or Average.
+    /// Gets or sets the shares of the tree width that the user gave the sensor tree columns, as star widths, by column: Sensor,
+    /// Value, Min, Max or Average.
     /// </summary>
     public Dictionary<string, double> ColumnWidths { get; set; } = [];
 
