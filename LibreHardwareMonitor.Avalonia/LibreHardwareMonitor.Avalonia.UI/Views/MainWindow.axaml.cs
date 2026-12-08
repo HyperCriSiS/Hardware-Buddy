@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
@@ -16,6 +17,7 @@ using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 using LibreHardwareMonitor.Avalonia.UI.MockData;
 using LibreHardwareMonitor.Avalonia.UI.Services;
+using AvaloniaApplication = Avalonia.Application;
 using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
@@ -101,6 +103,22 @@ public sealed partial class MainWindow : DecoratedWindow
 
             Opened += MinimizeOnce;
         }
+
+        // The close button, Alt+F4 and the window menu send this command. Other programs that end the app send only the
+        // close message, which still ends it.
+        Win32Properties.AddWndProcHookCallback(this, (IntPtr _, uint message, IntPtr command, IntPtr _, ref bool handled) =>
+        {
+            const uint WM_SYSCOMMAND = 0x0112;
+            const long SC_CLOSE = 0xF060;
+
+            if (message == WM_SYSCOMMAND && (command.ToInt64() & 0xFFF0) == SC_CLOSE && viewModel.IsMinimizeOnClose)
+            {
+                handled = true;
+                WindowState = WindowState.Minimized;
+            }
+
+            return IntPtr.Zero;
+        });
     }
 
     /// <summary>
@@ -118,8 +136,31 @@ public sealed partial class MainWindow : DecoratedWindow
             WindowState == WindowState.Minimized &&
             DataContext is MainWindowViewModel { IsTrayIconEnabled: true, IsMinimizeToTray: true })
         {
-            Hide();
+            HideToTray();
         }
+    }
+
+    /// <summary>
+    /// The windows opened from this one, such as SMART or the report, that went to the notification area with it.
+    /// </summary>
+    private IReadOnlyList<Window> _hiddenWindows = [];
+
+    /// <summary>
+    /// Hides the window to the notification area. Avalonia hides the windows opened from it as well and lets go of them,
+    /// so they are kept to come back with it. With a dialog open the window only minimizes, as hiding would cancel the dialog.
+    /// </summary>
+    private void HideToTray()
+    {
+        static bool HasDialog(Window window) => window.OwnedWindows.Any(owned => owned.IsDialog || HasDialog(owned));
+
+        if (HasDialog(this))
+        {
+            WindowState = WindowState.Minimized;
+            return;
+        }
+
+        _hiddenWindows = OwnedWindows;
+        Hide();
     }
 
     /// <summary>
@@ -201,7 +242,23 @@ public sealed partial class MainWindow : DecoratedWindow
             WindowState = DataContext is MainWindowViewModel { IsWindowMaximized: true } ? WindowState.Maximized : WindowState.Normal;
 
         Show();
+
+        foreach (Window window in _hiddenWindows)
+            window.Show(this);
+
+        _hiddenWindows = [];
         Activate();
+    }
+
+    /// <summary>
+    /// Hides the window to the notification area, or shows it again if it is hidden or minimized.
+    /// </summary>
+    public void ShowOrHide()
+    {
+        if (IsVisible && WindowState != WindowState.Minimized)
+            HideToTray();
+        else
+            Restore();
     }
 
     /// <summary>
@@ -382,7 +439,13 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         if (DataContext is MainWindowViewModel { ReportProvider: { } provider })
         {
-            new ReportWindow(await provider()).Show(this);
+            ReportWindow report = new(await provider());
+
+            // The window may have gone to the notification area while the report was built; the report then comes with it.
+            if (IsVisible)
+                report.Show(this);
+            else
+                _hiddenWindows = [.. _hiddenWindows, report];
         }
     }
 
@@ -471,6 +534,22 @@ public sealed partial class MainWindow : DecoratedWindow
         {
             new SensorMappingWindow(viewModel).Show(this);
         }
+    }
+
+    /// <summary>
+    /// Shows the version, the license and a link to the project.
+    /// </summary>
+    private void OnAboutClick(object sender, RoutedEventArgs e)
+    {
+        new AboutWindow().ShowDialog(this);
+    }
+
+    /// <summary>
+    /// Ends the app, also when closing the window only minimizes it.
+    /// </summary>
+    private void OnExitClick(object sender, RoutedEventArgs e)
+    {
+        (AvaloniaApplication.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
     }
 
     /// <summary>

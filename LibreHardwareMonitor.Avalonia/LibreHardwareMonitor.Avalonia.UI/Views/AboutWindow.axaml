@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.AboutWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        Title="{x:Static language:Resources.AboutTitle}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        CanResize="False"
+        CanMinimize="False"
+        ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="24,20"
+                Spacing="4">
+        <StackPanel Margin="0,0,0,12"
+                    Orientation="Horizontal"
+                    Spacing="12">
+            <Image Width="48"
+                   Height="48"
+                   Source="{StaticResource LibreHardwareMonitorTitleBarIcon}"/>
+            <TextBlock VerticalAlignment="Center"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Text="{x:Static language:Resources.ApplicationTitle}"/>
+        </StackPanel>
+        <TextBlock x:Name="VersionText"/>
+        <TextBlock Text="{x:Static language:Resources.AboutCopyright}"/>
+        <HyperlinkButton Margin="0,8,0,0"
+                         Padding="0"
+                         Content="{x:Static language:Resources.AboutProject}"
+                         Tag="https://github.com/HyperCriSiS/Hardware-Buddy"
+                         Click="OnLinkClick"/>
+        <HyperlinkButton Padding="0"
+                         Content="{x:Static language:Resources.AboutLicense}"
+                         Tag="https://www.mozilla.org/MPL/2.0/"
+                         Click="OnLinkClick"/>
+        <Button Margin="0,16,0,0"
+                HorizontalAlignment="Right"
+                Content="{x:Static language:Resources.AboutClose}"
+                IsDefault="True"
+                IsCancel="True"
+                Click="OnCloseClick"/>
+    </StackPanel>
+
+</Window>

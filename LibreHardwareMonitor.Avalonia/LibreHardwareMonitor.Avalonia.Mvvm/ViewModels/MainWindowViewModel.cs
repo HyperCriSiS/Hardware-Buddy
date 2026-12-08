@@ -42,6 +42,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
     private bool _isMinimizeToTray;
+    private bool _isMinimizeOnClose;
     private bool _startMinimized;
     private StartViewOption _selectedStartView = null!;
     private ThemeOption _selectedTheme = null!;
@@ -211,6 +212,7 @@ public sealed class MainWindowViewModel : ObservableObject
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
         IsMinimizeToTray = settings.IsMinimizeToTray;
+        IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
         SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
         StartMinimized = settings.StartMinimized;
@@ -292,6 +294,7 @@ public sealed class MainWindowViewModel : ObservableObject
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
             IsMinimizeToTray = IsMinimizeToTray,
+            IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
             WebServerPort = WebServerPort,
             IsDashboardVisible = IsDashboardVisible,
@@ -1245,6 +1248,21 @@ public sealed class MainWindowViewModel : ObservableObject
         set
         {
             if (SetProperty(ref _isMinimizeToTray, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether closing the window minimizes it instead of ending the app.
+    /// </summary>
+    public bool IsMinimizeOnClose
+    {
+        get { return _isMinimizeOnClose; }
+        set
+        {
+            if (SetProperty(ref _isMinimizeOnClose, value))
             {
                 SettingsChanged?.Invoke();
             }

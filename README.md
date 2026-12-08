@@ -44,7 +44,7 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report** and **Reload hardware**.
+Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
@@ -61,6 +61,7 @@ The settings below are in **Options** and are kept between sessions.
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
 | Icon in the notification area | on | Shows the pinned sensors as tooltip |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
+| Minimize on close | off | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there; **Exit** ends the app |
 | Gadget with the pinned sensors | off | A small window with the pinned sensors that stays on top |
 | Warn at the automatic limits of the hardware | on | Warns when a sensor crosses a limit its hardware reports |
 | Write the pinned sensors to CSV files | off | One line per second, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
@@ -87,7 +88,9 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
-| Notification area | An icon with the pinned sensors as tooltip, a menu to show the window or exit, and minimizing to the notification area |
+| Notification area | An icon with the pinned sensors as tooltip, a menu to show or hide the window and to exit, and minimizing to the notification area |
+| Minimize on close | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there, and the app keeps running; Exit at the end of Options ends it |
+| About | Under Options: the version, the copyright and links to the project and to the license, which open in the browser without administrator rights |
 | Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits. The details of a sensor show its automatic limit and, where it differs, its critical limit |
 | Drive health | A verdict of good, caution or critical from the SMART values, with the reasons in plain words; transfer errors count as a cable matter, not against the drive |
 | SMART window | Each SMART value with its unit and a description. A daily history in `Documents\LibreHardwareMonitor\SmartHistory` shows how far each value moved in 30 days and, for NVMe drives, estimates the years left; a drive that is not rated good raises a warning |
