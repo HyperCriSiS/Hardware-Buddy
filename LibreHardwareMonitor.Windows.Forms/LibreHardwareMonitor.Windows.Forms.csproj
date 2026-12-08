@@ -12,6 +12,8 @@
     <ApplicationManifest>Resources\app.manifest</ApplicationManifest>
     <StartupObject>LibreHardwareMonitor.Windows.Forms.Program</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets GitHub's dependency submission restore this project on Linux; no effect on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <OutputPath>..\bin\$(Configuration)\</OutputPath>
 	  <LangVersion>latest</LangVersion>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
