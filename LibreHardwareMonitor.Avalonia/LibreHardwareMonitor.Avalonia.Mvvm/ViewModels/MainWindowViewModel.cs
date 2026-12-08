@@ -816,8 +816,8 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     public IReadOnlyList<ThemeOption> Themes { get; } =
     [
-        new(AppTheme.Classic, LanguageResources.ThemeClassic),
-        new(AppTheme.GoldenTimes, LanguageResources.ThemeGoldenTimes)
+        new(AppTheme.GoldenTimes, LanguageResources.ThemeGoldenTimes),
+        new(AppTheme.Classic, LanguageResources.ThemeClassic)
     ];
 
     /// <summary>
