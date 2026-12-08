@@ -97,6 +97,12 @@
   <data name="ThemeGoldenTimes" xml:space="preserve">
     <value>Golden Times</value>
   </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Starts the app with administrator rights without asking. Keep it in a folder that only administrators can change, such as Program Files.</value>
+  </data>
   <data name="StartMinimized" xml:space="preserve">
     <value>Start minimized</value>
   </data>
