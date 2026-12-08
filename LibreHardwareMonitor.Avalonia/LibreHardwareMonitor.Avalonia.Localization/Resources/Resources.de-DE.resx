@@ -1042,4 +1042,19 @@
   <data name="SummaryFan" xml:space="preserve">
     <value>Lüfter</value>
   </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Alles aufklappen</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Alles zuklappen</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min, Max und Durchschnitt zurücksetzen</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Hardware neu einlesen</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast.</value>
+  </data>
 </root>

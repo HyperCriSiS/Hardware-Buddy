@@ -91,6 +91,44 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action<string, string> RenameRequested;
 
     /// <summary>
+    /// Occurs when the user resets the minimum, maximum and average values of all sensors.
+    /// </summary>
+    public event Action ResetValuesRequested;
+
+    /// <summary>
+    /// Occurs when the user asks to open all hardware again.
+    /// </summary>
+    public event Action ResetHardwareRequested;
+
+    /// <summary>
+    /// Resets the minimum, maximum and average values of all sensors.
+    /// </summary>
+    public void ResetValues()
+    {
+        ResetValuesRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Opens all hardware again, for example after a device was connected.
+    /// </summary>
+    public void ResetHardware()
+    {
+        ResetHardwareRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Expands or collapses the whole tree.
+    /// </summary>
+    /// <param name="isExpanded">True to expand, false to collapse.</param>
+    public void SetTreeExpanded(bool isExpanded)
+    {
+        foreach (SensorTreeNodeViewModel node in Hardware)
+        {
+            node.SetExpandedRecursive(isExpanded);
+        }
+    }
+
+    /// <summary>
     /// Gets or sets the function that creates the anonymized hardware report, or null if monitoring is not running.
     /// </summary>
     public Func<Task<string>> ReportProvider { get; set; }

@@ -427,6 +427,50 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Expands the whole tree.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
+    private void OnExpandTreeClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.SetTreeExpanded(true);
+    }
+
+    /// <summary>
+    /// Collapses the whole tree.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
+    private void OnCollapseTreeClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.SetTreeExpanded(false);
+    }
+
+    /// <summary>
+    /// Resets the minimum, maximum and average values of all sensors.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
+    private void OnResetValuesClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.ResetValues();
+    }
+
+    /// <summary>
+    /// Opens all hardware again.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
+    private void OnResetHardwareClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.ResetHardware();
+    }
+
+    /// <summary>
     /// Sorts the sensors below one row by the clicked column.
     /// </summary>
     /// <param name="sender">The caption button.</param>

@@ -53,6 +53,16 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<TaskCompletionSource<string>> _reportRequests = new();
 
     /// <summary>
+    /// 1 while a reset of the minimum, maximum and average values waits for the polling thread.
+    /// </summary>
+    private int _resetValuesRequested;
+
+    /// <summary>
+    /// 1 while a request to open all hardware again waits for the polling thread.
+    /// </summary>
+    private int _resetHardwareRequested;
+
+    /// <summary>
     /// A pause between two polls longer than this is treated as a resume from sleep.
     /// </summary>
     private static readonly TimeSpan ResumeGap = TimeSpan.FromSeconds(15);
@@ -129,6 +139,22 @@ public sealed class SensorMonitor : IDisposable
     public void Rename(string identifier, string name)
     {
         _renames.Enqueue((identifier, name?.Trim() ?? string.Empty));
+    }
+
+    /// <summary>
+    /// Resets the minimum, maximum and average of every sensor with the next reading.
+    /// </summary>
+    public void ResetValues()
+    {
+        Interlocked.Exchange(ref _resetValuesRequested, 1);
+    }
+
+    /// <summary>
+    /// Closes and opens all hardware again with the next reading, for example after a device was connected.
+    /// </summary>
+    public void ResetHardware()
+    {
+        Interlocked.Exchange(ref _resetHardwareRequested, 1);
     }
 
     /// <summary>
@@ -310,15 +336,29 @@ public sealed class SensorMonitor : IDisposable
             while (!cancellationToken.IsCancellationRequested)
             {
                 // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
-                // lose their configuration then and report 0 RPM or full duty until they are opened again.
+                // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
+                // can ask for the same, for example after connecting a device.
+                bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
                 long now = Environment.TickCount64;
-                if (now - lastPoll > ResumeGap.TotalMilliseconds)
+                if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)
                 {
                     _computer.Reset();
                     LoadBoardDefinitions();
                 }
 
                 lastPoll = now;
+
+                // Before the update, so that the update starts the minimum and maximum at the current value.
+                if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
+                {
+                    _computer.Accept(new SensorVisitor(sensor =>
+                    {
+                        sensor.ResetMin();
+                        sensor.ResetMax();
+                    }));
+
+                    _averages.Clear();
+                }
 
                 foreach (IHardware hardware in _computer.Hardware)
                 {
@@ -426,8 +466,10 @@ public sealed class SensorMonitor : IDisposable
                     null,
                     sensor.SensorType,
                     sensor.Value,
-                    sensor.Min,
-                    sensor.Max,
+                    // After a reset a sensor has no minimum or maximum until it is read again, and some are read rarely
+                    // or only once, such as the warning temperature of a drive. Until then its value is both.
+                    sensor.Min ?? sensor.Value,
+                    sensor.Max ?? sensor.Value,
                     Array.Empty<SensorTreeNodeSnapshot>(),
                     null,
                     _averages.GetOrCreateValue(sensor).Add(sensor.Value),

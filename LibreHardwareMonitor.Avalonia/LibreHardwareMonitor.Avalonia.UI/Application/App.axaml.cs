@@ -232,6 +232,8 @@ public sealed partial class App : AvaloniaApplication
                 "LibreHardwareMonitor.Avalonia.Sensors.json")),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Boards"));
             viewModel.RenameRequested += _monitor.Rename;
+            viewModel.ResetValuesRequested += _monitor.ResetValues;
+            viewModel.ResetHardwareRequested += _monitor.ResetHardware;
             viewModel.ReportProvider = _monitor.CreateReportAsync;
             viewModel.SmartHistory = new SmartHistory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "SmartHistory"));
 
