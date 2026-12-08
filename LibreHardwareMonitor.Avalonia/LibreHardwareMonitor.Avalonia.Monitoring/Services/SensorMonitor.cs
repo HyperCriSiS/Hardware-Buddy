@@ -53,6 +53,16 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<TaskCompletionSource<string>> _reportRequests = new();
 
     /// <summary>
+    /// 1 while a reset of the minimum, maximum and average values waits for the polling thread.
+    /// </summary>
+    private int _resetValuesRequested;
+
+    /// <summary>
+    /// 1 while a request to open all hardware again waits for the polling thread.
+    /// </summary>
+    private int _resetHardwareRequested;
+
+    /// <summary>
     /// A pause between two polls longer than this is treated as a resume from sleep.
     /// </summary>
     private static readonly TimeSpan ResumeGap = TimeSpan.FromSeconds(15);
@@ -89,9 +99,15 @@ public sealed class SensorMonitor : IDisposable
     private static readonly TimeSpan PropertiesLifetime = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Keeps the running averages of the sensors.
+    /// Keeps the running minimum, maximum and average of the sensors.
     /// </summary>
-    private readonly ConditionalWeakTable<ISensor, RunningAverage> _averages = new();
+    private readonly ConditionalWeakTable<ISensor, RunningStatistics> _statistics = new();
+
+    /// <summary>
+    /// Whether the minimum, maximum and average were reset. The minimum and maximum then come from the readings of the
+    /// monitor instead of the hardware library, which keeps them since the hardware was opened.
+    /// </summary>
+    private bool _valuesReset;
 
     /// <summary>
     /// Tracks the running polling task so monitoring starts only once.
@@ -129,6 +145,22 @@ public sealed class SensorMonitor : IDisposable
     public void Rename(string identifier, string name)
     {
         _renames.Enqueue((identifier, name?.Trim() ?? string.Empty));
+    }
+
+    /// <summary>
+    /// Resets the minimum, maximum and average of every sensor with the next reading.
+    /// </summary>
+    public void ResetValues()
+    {
+        Interlocked.Exchange(ref _resetValuesRequested, 1);
+    }
+
+    /// <summary>
+    /// Closes and opens all hardware again with the next reading, for example after a device was connected.
+    /// </summary>
+    public void ResetHardware()
+    {
+        Interlocked.Exchange(ref _resetHardwareRequested, 1);
     }
 
     /// <summary>
@@ -304,21 +336,38 @@ public sealed class SensorMonitor : IDisposable
         {
             _computer.Open();
             LoadBoardDefinitions();
+
+            // A request to open the hardware again while it was opened is already fulfilled.
+            Interlocked.Exchange(ref _resetHardwareRequested, 0);
             long lastPoll = Environment.TickCount64;
             long nextPoll = lastPoll;
 
             while (!cancellationToken.IsCancellationRequested)
             {
                 // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
-                // lose their configuration then and report 0 RPM or full duty until they are opened again.
+                // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
+                // can ask for the same, for example after connecting a device.
+                bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
                 long now = Environment.TickCount64;
-                if (now - lastPoll > ResumeGap.TotalMilliseconds)
+                if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)
                 {
                     _computer.Reset();
                     LoadBoardDefinitions();
+
+                    // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
+                    // slow reset does not cause the next one.
+                    Interlocked.Exchange(ref _resetHardwareRequested, 0);
+                    now = Environment.TickCount64;
                 }
 
                 lastPoll = now;
+
+                // Each sensor starts over when it is read next, also one that is inactive at the moment.
+                if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
+                {
+                    _statistics.Clear();
+                    _valuesReset = true;
+                }
 
                 foreach (IHardware hardware in _computer.Hardware)
                 {
@@ -420,17 +469,25 @@ public sealed class SensorMonitor : IDisposable
                 ISensorLimits limits = sensor as ISensorLimits;
                 ICriticalSensorLimits criticalLimits = sensor as ICriticalSensorLimits;
 
+                float? value = sensor.Value;
+                RunningStatistics statistics = _statistics.GetOrCreateValue(sensor);
+                statistics.Add(value);
+
+                // Only for sensors whose minimum and maximum the hardware library keeps, which it does not for an
+                // uptime, for example.
+                bool ownRange = _valuesReset && (sensor.Min.HasValue || sensor.Max.HasValue);
+
                 sensors.Add(new SensorTreeNodeSnapshot(sensor.Identifier.ToString(),
                     name,
                     SensorTreeNodeKind.Sensor,
                     null,
                     sensor.SensorType,
-                    sensor.Value,
-                    sensor.Min,
-                    sensor.Max,
+                    value,
+                    ownRange ? statistics.Min : sensor.Min,
+                    ownRange ? statistics.Max : sensor.Max,
                     Array.Empty<SensorTreeNodeSnapshot>(),
                     null,
-                    _averages.GetOrCreateValue(sensor).Add(sensor.Value),
+                    statistics.Average,
                     hidden,
                     limits?.LowLimit ?? criticalLimits?.CriticalLowLimit,
                     limits?.HighLimit ?? criticalLimits?.CriticalHighLimit));
@@ -465,27 +522,44 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
-    /// Averages the values of a sensor, ignoring missing values.
+    /// Keeps the minimum, maximum and average of the values of a sensor, ignoring missing and infinite values like the
+    /// hardware library does for its minimum and maximum.
     /// </summary>
-    private sealed class RunningAverage
+    private sealed class RunningStatistics
     {
         private int _count;
         private double _sum;
 
         /// <summary>
-        /// Adds a value and returns the new average.
+        /// Gets the lowest value so far, or null if none was available.
+        /// </summary>
+        public float? Min { get; private set; }
+
+        /// <summary>
+        /// Gets the highest value so far, or null if none was available.
+        /// </summary>
+        public float? Max { get; private set; }
+
+        /// <summary>
+        /// Gets the average of all values so far, or null if none was available.
+        /// </summary>
+        public float? Average => _count > 0 ? (float)(_sum / _count) : null;
+
+        /// <summary>
+        /// Adds a value.
         /// </summary>
         /// <param name="value">The value to add, if available.</param>
-        /// <returns>The average of all values added so far, or null if none was available.</returns>
-        public float? Add(float? value)
+        public void Add(float? value)
         {
-            if (value.HasValue && !float.IsNaN(value.Value))
+            if (value is not { } reading || !float.IsFinite(reading))
             {
-                _sum += value.Value;
-                _count++;
+                return;
             }
 
-            return _count > 0 ? (float)(_sum / _count) : null;
+            _sum += reading;
+            _count++;
+            Min = Math.Min(Min ?? reading, reading);
+            Max = Math.Max(Max ?? reading, reading);
         }
     }
 

@@ -1042,4 +1042,19 @@
   <data name="SummaryFan" xml:space="preserve">
     <value>Fan</value>
   </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Reset min, max and average</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Reload hardware</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Opens all devices again, for example after you connected one. Min, max and average start over.</value>
+  </data>
 </root>

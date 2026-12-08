@@ -54,7 +54,8 @@
             <Button Content="{x:Static language:Resources.ViewLabel}">
                 <Button.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft">
-                        <StackPanel Spacing="8">
+                        <StackPanel Spacing="8"
+                                    MaxWidth="360">
                             <Grid ColumnDefinitions="Auto,*"
                                   RowDefinitions="Auto,Auto"
                                   ColumnSpacing="8"
@@ -82,6 +83,16 @@
                                       IsChecked="{Binding ShowAdvanced}"/>
                             <CheckBox Content="{x:Static language:Resources.ShowHiddenSensors}"
                                       IsChecked="{Binding ShowHidden}"/>
+                            <Separator/>
+                            <WrapPanel ItemSpacing="8"
+                                       LineSpacing="8">
+                                <Button Content="{x:Static language:Resources.ExpandTree}"
+                                        Click="OnExpandTreeClick"/>
+                                <Button Content="{x:Static language:Resources.CollapseTree}"
+                                        Click="OnCollapseTreeClick"/>
+                                <Button Content="{x:Static language:Resources.ResetValues}"
+                                        Click="OnResetValuesClick"/>
+                            </WrapPanel>
                         </StackPanel>
                     </Flyout>
                 </Button.Flyout>
@@ -176,6 +187,9 @@
                                         Click="OnMappingClick"/>
                                 <Button Content="{x:Static language:Resources.ReportOpen}"
                                         Click="OnReportClick"/>
+                                <Button Content="{x:Static language:Resources.ResetHardware}"
+                                        ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"
+                                        Click="OnResetHardwareClick"/>
                             </WrapPanel>
                         </StackPanel>
                     </Flyout>
