@@ -1055,6 +1055,6 @@
     <value>Reload hardware</value>
   </data>
   <data name="ResetHardwareHint" xml:space="preserve">
-    <value>Opens all devices again, for example after you connected one.</value>
+    <value>Opens all devices again, for example after you connected one. Min, max and average start over.</value>
   </data>
 </root>

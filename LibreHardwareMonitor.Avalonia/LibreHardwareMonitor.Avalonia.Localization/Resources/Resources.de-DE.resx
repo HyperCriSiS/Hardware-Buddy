@@ -1055,6 +1055,6 @@
     <value>Hardware neu einlesen</value>
   </data>
   <data name="ResetHardwareHint" xml:space="preserve">
-    <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast.</value>
+    <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast. Min, Max und Durchschnitt beginnen dabei neu.</value>
   </data>
 </root>
