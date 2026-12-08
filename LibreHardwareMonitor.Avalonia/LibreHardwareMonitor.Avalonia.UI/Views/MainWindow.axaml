@@ -116,6 +116,11 @@
                                       IsVisible="{OnPlatform False, Windows=True}"
                                       Loaded="OnStartWithWindowsLoaded"
                                       Click="OnStartWithWindowsClick"/>
+                            <TextBlock Margin="24,0,0,0"
+                                       Opacity="0.7"
+                                       TextWrapping="Wrap"
+                                       IsVisible="{OnPlatform False, Windows=True}"
+                                       Text="{x:Static language:Resources.StartWithWindowsHint}"/>
                             <CheckBox Content="{x:Static language:Resources.StartMinimized}"
                                       IsChecked="{Binding StartMinimized}"/>
                             <StackPanel Orientation="Horizontal"

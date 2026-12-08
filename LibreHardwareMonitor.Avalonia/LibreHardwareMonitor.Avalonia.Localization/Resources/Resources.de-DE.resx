@@ -100,6 +100,9 @@
   <data name="StartWithWindows" xml:space="preserve">
     <value>Mit Windows starten</value>
   </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Startet die App ohne Nachfrage mit Administratorrechten. Sie sollte in einem Ordner liegen, den nur Administratoren ändern können, etwa unter Programme.</value>
+  </data>
   <data name="StartMinimized" xml:space="preserve">
     <value>Minimiert starten</value>
   </data>
