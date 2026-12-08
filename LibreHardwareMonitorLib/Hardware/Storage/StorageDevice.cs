@@ -77,8 +77,7 @@ public sealed class StorageDevice : Hardware, ISmart
     }
 
     /// <summary>
-    /// Classifies the drive as "SSD", "HDD", "Removable" or "Virtual". Drives report no rotation rate here, so SSDs are
-    /// recognized by NVMe, by flash wear attributes or by their name.
+    /// Classifies the drive as "SSD", "HDD", "Removable" or "Virtual".
     /// </summary>
     private string GetDriveType()
     {
@@ -94,15 +93,19 @@ public sealed class StorageDevice : Hardware, ISmart
         if (_storage.IsUsbConnected || _storage.IsRemovable)
             return "Removable";
 
-        if (_storage.BusType.ToString() == "Nvme" ||
-            _storage.WearLevelingCount != null ||
-            _storage.NandWrites != null ||
-            (_storage.ProductName?.IndexOf("SSD", StringComparison.OrdinalIgnoreCase) ?? -1) >= 0)
-        {
-            return "SSD";
-        }
+        return IsSolidState() ? "SSD" : "HDD";
+    }
 
-        return "HDD";
+    /// <summary>
+    /// Gets whether the drive stores its data in flash memory. Drives report no rotation rate here, so SSDs are
+    /// recognized by NVMe, by flash wear attributes or by their name.
+    /// </summary>
+    private bool IsSolidState()
+    {
+        return _storage.BusType.ToString() == "Nvme" ||
+               _storage.WearLevelingCount != null ||
+               _storage.NandWrites != null ||
+               (_storage.ProductName?.IndexOf("SSD", StringComparison.OrdinalIgnoreCase) ?? -1) >= 0;
     }
 
     public override IDictionary<string, string> Properties
@@ -433,11 +436,12 @@ public sealed class StorageDevice : Hardware, ISmart
     {
         if (_storage.Temperature.HasValue)
         {
-            // The warning and critical temperatures of the drive. A drive that reports none gets the maximum operating
-            // temperature that data sheets usually give: 60 °C for hard disks, 70 °C for SSDs.
-            float? warning = _storage.TemperatureWarning > 0 ? _storage.TemperatureWarning : null;
-            float? critical = _storage.TemperatureCritical > 0 ? _storage.TemperatureCritical : null;
-            float highLimit = warning ?? critical ?? (GetDriveType() == "HDD" ? 60 : 70);
+            // The warning and critical temperatures of the drive, unless they are implausible (some USB bridges report
+            // garbage). A drive that reports none gets the maximum operating temperature that data sheets usually give:
+            // 60 °C for hard disks, 70 °C for SSDs.
+            float? warning = _storage.TemperatureWarning is >= 40 and <= 125 ? _storage.TemperatureWarning : null;
+            float? critical = _storage.TemperatureCritical is >= 40 and <= 125 ? _storage.TemperatureCritical : null;
+            float highLimit = warning ?? critical ?? (IsSolidState() ? 70 : 60);
 
             AddSensor(new StorageTemperatureSensor("Temperature", this, _settings, s => s.Temperature.GetValueOrDefault(), highLimit, critical));
         }

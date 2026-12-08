@@ -443,7 +443,8 @@ public sealed partial class MainWindow : DecoratedWindow
         {
             string limits = MainWindowViewModel.GetAutomaticLimitText(viewModel.SelectedNode);
 
-            automaticItem.IsVisible = limits != null;
+            // The item names no sensor, so it is offered only when one row is selected.
+            automaticItem.IsVisible = limits != null && _selectedNodes.Count <= 1;
             automaticItem.Header = string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitAutomaticFormat, limits);
             automaticItem.IsChecked = viewModel.IsAutomaticLimitOn(viewModel.SelectedNode);
             automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;

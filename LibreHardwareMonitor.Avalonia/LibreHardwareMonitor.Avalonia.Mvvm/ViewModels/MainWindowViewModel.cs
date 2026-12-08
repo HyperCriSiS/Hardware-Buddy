@@ -62,7 +62,9 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly Dictionary<string, float> _lowLimits = new();
     private bool _isAutomaticLimitEnabled = true;
     private readonly HashSet<string> _automaticLimitsOff = new();
-    private readonly HashSet<string> _outsideLimit = new();
+    // The sensors that warned and are not yet clearly back within their limits: true above the upper limit, false
+    // below the lower limit.
+    private readonly Dictionary<string, bool> _outsideLimit = new();
     private readonly Dictionary<string, bool> _expandedNodes = new();
 
     /// <summary>
@@ -962,7 +964,10 @@ public sealed class MainWindowViewModel : ObservableObject
             return false;
         }
 
-        _outsideLimit.Remove(node.Identifier);
+        // A changed limit warns again if the value is beyond it; the other direction keeps its state.
+        if (_outsideLimit.TryGetValue(node.Identifier, out bool above) && above != low)
+            _outsideLimit.Remove(node.Identifier);
+
         UpdateLimits(CollectSensors());
         SettingsChanged?.Invoke();
         return true;
@@ -1022,45 +1027,54 @@ public sealed class MainWindowViewModel : ObservableObject
 
     /// <summary>
     /// Compares the sensors with their limits: the limits set for a sensor and, where it has none of its own, the
-    /// limits its hardware reports, unless those are switched off. A sensor that leaves its limits raises a warning
-    /// once, and again only after it came back clearly within them, so a value at a limit does not warn with every
-    /// reading.
+    /// limits its hardware reports, unless those are switched off or the sensor is hidden. A sensor that leaves its
+    /// limits warns once, and again only after it came back clearly within the limit it crossed, so a value at a limit
+    /// does not warn with every reading. Sensors that leave their limits at the same time share one warning.
     /// </summary>
     private void UpdateLimits(Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors)
     {
         List<string> warnings = [];
+        List<string> newWarnings = [];
 
         foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {
             if (sensor.Value is not { } value)
                 continue;
 
-            bool automatic = IsAutomaticLimitEnabled && !_automaticLimitsOff.Contains(identifier);
+            bool automatic = IsAutomaticLimitEnabled && !_automaticLimitsOff.Contains(identifier) && !_hiddenSensors.Contains(identifier);
             float? high = _limits.TryGetValue(identifier, out float ownHigh) ? ownHigh : automatic ? sensor.HighLimit : null;
             float? low = _lowLimits.TryGetValue(identifier, out float ownLow) ? ownLow : automatic ? sensor.LowLimit : null;
 
-            string limit = value > high ? FormatLimit(LanguageResources.LimitAboveFormat, sensor.SensorType, high.Value) :
-                value < low ? FormatLimit(LanguageResources.LimitBelowFormat, sensor.SensorType, low.Value) : null;
-
-            if (limit != null)
+            bool? outside = value > high ? true : value < low ? false : null;
+            if (outside is { } above)
             {
                 string warning = string.Format(CultureInfo.CurrentCulture,
                     LanguageResources.LimitItemFormat,
                     hardware + " " + sensor.Name,
                     Formatting.SensorValueFormatter.Format(sensor.SensorType, value),
-                    limit);
+                    above
+                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor.SensorType, high.Value)
+                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor.SensorType, low.Value));
 
                 warnings.Add(warning);
-                if (_outsideLimit.Add(identifier))
-                    LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, warning));
+                if (!_outsideLimit.TryGetValue(identifier, out bool wasAbove) || wasAbove != above)
+                {
+                    _outsideLimit[identifier] = above;
+                    newWarnings.Add(warning);
+                }
             }
-            else if ((high is not { } h || value < h - Math.Abs(h) * 0.03f) && (low is not { } l || value > l + Math.Abs(l) * 0.03f))
+            else if (_outsideLimit.TryGetValue(identifier, out bool crossedAbove))
             {
-                _outsideLimit.Remove(identifier);
+                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again.
+                float? crossed = crossedAbove ? high : low;
+                if (crossed is not { } limit || (crossedAbove ? value < limit - Math.Abs(limit) * 0.03f : value > limit + Math.Abs(limit) * 0.03f))
+                    _outsideLimit.Remove(identifier);
             }
         }
 
         LimitWarning = warnings.Count == 0 ? null : string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, string.Join(", ", warnings));
+        if (newWarnings.Count > 0)
+            LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, string.Join(", ", newWarnings)));
     }
 
     /// <summary>

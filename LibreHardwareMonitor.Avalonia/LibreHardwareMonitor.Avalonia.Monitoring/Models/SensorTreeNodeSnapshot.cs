@@ -24,8 +24,8 @@ public sealed class SensorTreeNodeSnapshot
     /// <param name="properties">The static hardware properties, if applicable.</param>
     /// <param name="average">The average sensor value since monitoring started, if applicable.</param>
     /// <param name="isAdvanced">Whether the sensor is hidden by default and shown only with the advanced values.</param>
-    /// <param name="lowLimit">The value the sensor should stay above, as its hardware reports it, if any.</param>
-    /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it, if any.</param>
+    /// <param name="lowLimit">The value the sensor should stay above, as its hardware reports it or its standard specifies it, if any.</param>
+    /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it or its standard specifies it, if any.</param>
     public SensorTreeNodeSnapshot(string identifier,
         string name,
         SensorTreeNodeKind kind,
@@ -108,12 +108,12 @@ public sealed class SensorTreeNodeSnapshot
     public bool IsAdvanced { get; }
 
     /// <summary>
-    /// Gets the value the sensor should stay above, as its hardware reports it, or null if it reports none.
+    /// Gets the value the sensor should stay above, as its hardware reports it or its standard specifies it, or null.
     /// </summary>
     public float? LowLimit { get; }
 
     /// <summary>
-    /// Gets the value the sensor should stay below, as its hardware reports it, or null if it reports none.
+    /// Gets the value the sensor should stay below, as its hardware reports it or its standard specifies it, or null.
     /// </summary>
     public float? HighLimit { get; }
 
