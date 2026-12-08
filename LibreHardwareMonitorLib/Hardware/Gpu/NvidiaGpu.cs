@@ -164,7 +164,9 @@ internal sealed class NvidiaGpu : GenericGpu
                     _ => "GPU"
                 };
 
-                _temperatures[i] = new Sensor(name, i, SensorType.Temperature, this, Array.Empty<ParameterDescription>(), settings);
+                _temperatures[i] = sensor.Target == NvApi.NvThermalTarget.Gpu
+                    ? new CoreTemperatureSensor(name, i, this, settings)
+                    : new Sensor(name, i, SensorType.Temperature, this, Array.Empty<ParameterDescription>(), settings);
                 ActivateSensor(_temperatures[i]);
             }
         }
@@ -486,6 +488,15 @@ internal sealed class NvidiaGpu : GenericGpu
 
                 if (enabledThrottleReasons.HasValue)
                     _enabledThrottleReasons = enabledThrottleReasons.Value;
+
+                // The core temperatures at which the driver slows the GPU down and shuts it off.
+                if (_temperatures?.OfType<CoreTemperatureSensor>().FirstOrDefault() is { } core)
+                {
+                    uint? slowdown = NvidiaML.NvmlDeviceGetTemperatureThreshold(nvmlDevice.Value, NvidiaML.NvmlTemperatureThreshold.Slowdown);
+                    uint? shutdown = NvidiaML.NvmlDeviceGetTemperatureThreshold(nvmlDevice.Value, NvidiaML.NvmlTemperatureThreshold.Shutdown);
+                    core.HighLimit = slowdown is >= 40 and <= 125 ? slowdown : null;
+                    core.CriticalHighLimit = shutdown is >= 40 and <= 125 ? shutdown : null;
+                }
             }
         }
 
@@ -1826,5 +1837,20 @@ internal sealed class NvidiaGpu : GenericGpu
         }
 
         base.Close();
+    }
+
+    /// <summary>
+    /// The core temperature of the GPU, with the temperatures at which the driver slows the GPU down and shuts it off.
+    /// </summary>
+    private sealed class CoreTemperatureSensor(string name, int index, Hardware hardware, ISettings settings)
+        : Sensor(name, index, SensorType.Temperature, hardware, Array.Empty<ParameterDescription>(), settings), ISensorLimits, ICriticalSensorLimits
+    {
+        public float? HighLimit { get; set; }
+
+        public float? LowLimit => null;
+
+        public float? CriticalHighLimit { get; set; }
+
+        public float? CriticalLowLimit => null;
     }
 }

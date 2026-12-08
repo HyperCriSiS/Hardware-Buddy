@@ -632,7 +632,7 @@
     <value>Warn at the automatic limits of the hardware</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>
+    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), NVIDIA graphics cards above the temperature at which they slow down, power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART values</value>

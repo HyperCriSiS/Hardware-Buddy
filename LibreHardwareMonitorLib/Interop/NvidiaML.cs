@@ -37,6 +37,15 @@ internal static class NvidiaML
         RxBytes = 1
     }
 
+    /// <summary>
+    /// The temperature thresholds of a GPU (nvmlTemperatureThresholds_t).
+    /// </summary>
+    public enum NvmlTemperatureThreshold
+    {
+        Shutdown = 0,
+        Slowdown = 1
+    }
+
     public enum NvmlReturn
     {
         /// <summary>
@@ -420,6 +429,32 @@ internal static class NvidiaML
         }
     }
 
+    /// <summary>
+    /// Gets a temperature threshold of a GPU in °C. Windows only; the function is looked up by name on each call.
+    /// </summary>
+    /// <param name="nvmlDevice">The device.</param>
+    /// <param name="threshold">The threshold.</param>
+    /// <returns>The temperature, or null if the GPU does not report it.</returns>
+    public static uint? NvmlDeviceGetTemperatureThreshold(NvmlDevice nvmlDevice, NvmlTemperatureThreshold threshold)
+    {
+        if (!IsAvailable || Software.OperatingSystem.IsUnix || _windowsDll == null || _windowsDll.IsInvalid)
+            return null;
+
+        IntPtr address = PInvoke.GetProcAddress(_windowsDll, "nvmlDeviceGetTemperatureThreshold");
+        if (address == IntPtr.Zero)
+            return null;
+
+        try
+        {
+            WindowsNvmlDeviceGetTemperatureThresholdDelegate query = Marshal.GetDelegateForFunctionPointer<WindowsNvmlDeviceGetTemperatureThresholdDelegate>(address);
+            return query(nvmlDevice, threshold, out uint value) == NvmlReturn.Success ? value : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
     public static int? NvmlDeviceGetPowerUsage(NvmlDevice nvmlDevice)
     {
         if (IsAvailable)
@@ -654,6 +689,8 @@ internal static class NvidiaML
     private delegate NvmlReturn WindowsNvmlGetPowerUsageDelegate(NvmlDevice device, out int power);
 
     private delegate NvmlReturn WindowsNvmlDeviceGetUInt32Delegate(NvmlDevice device, out uint value);
+
+    private delegate NvmlReturn WindowsNvmlDeviceGetTemperatureThresholdDelegate(NvmlDevice device, NvmlTemperatureThreshold threshold, out uint temperature);
 
     private delegate NvmlReturn WindowsNvmlDeviceGetSupportedClocksThrottleReasonsDelegate(NvmlDevice device, out long supportedClocksThrottleReasons);
 
