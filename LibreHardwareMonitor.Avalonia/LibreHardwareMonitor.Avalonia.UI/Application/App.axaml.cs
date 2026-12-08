@@ -225,6 +225,8 @@ public sealed partial class App : AvaloniaApplication
                     ? LanguageResources.WarningPawnIoOutdated
                     : null;
 
+            // The gadget and warning windows close with the main window instead of keeping the app running without it.
+            desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = new MainWindow(viewModel);
 
             _monitor = new SensorMonitor(new JsonSettings(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

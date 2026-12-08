@@ -77,6 +77,7 @@
 
 ### Fixed
 
+- Closing the window ends the app also while the gadget or a warning window is open. Before, the app kept running with only these windows, and a click on the notification area icon failed, as the main window was gone.
 - The window comes back from the notification area as it was before it went there: maximized only if it was maximized, and with Start minimized every time, not only the first time.
 - The scroll bar of the details pane no longer covers the values at the right of the summaries: it takes a column of its own, like the scroll bar of the sensor tree.
 
