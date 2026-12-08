@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version of Hardware Buddy and of Windows.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Hardware report
+      description: For a sensor problem, paste the report from Options → Create report. It leaves out serial numbers and names; read it before pasting.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove passwords, tokens and personal data before pasting.
+      render: text

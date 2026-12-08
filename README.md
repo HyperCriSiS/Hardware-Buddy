@@ -4,9 +4,9 @@
 
 **A hardware monitor for Windows, forked from LibreHardwareMonitor and adapted to my own needs.**
 
-[![Build](https://github.com/HyperCriSiS/LibreHardwareMonitor/actions/workflows/master.yml/badge.svg)](https://github.com/HyperCriSiS/LibreHardwareMonitor/actions/workflows/master.yml)
-[![Release](https://img.shields.io/github/v/release/HyperCriSiS/LibreHardwareMonitor?include_prereleases&label=Release)](https://github.com/HyperCriSiS/LibreHardwareMonitor/releases)
-[![License](https://img.shields.io/github/license/HyperCriSiS/LibreHardwareMonitor?label=License)](LICENSE)
+[![Build](https://github.com/HyperCriSiS/Hardware-Buddy/actions/workflows/master.yml/badge.svg)](https://github.com/HyperCriSiS/Hardware-Buddy/actions/workflows/master.yml)
+[![Release](https://img.shields.io/github/v/release/HyperCriSiS/Hardware-Buddy?include_prereleases&label=Release)](https://github.com/HyperCriSiS/Hardware-Buddy/releases)
+[![License](https://img.shields.io/github/license/HyperCriSiS/Hardware-Buddy?label=License)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-x64%20%7C%20x86%20%7C%20ARM64-0078D4?logo=windows&logoColor=white)](#-installation)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
 
@@ -35,7 +35,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 ## 📦 Installation
 
 1. Install [PawnIO](https://pawnio.eu) and the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/LibreHardwareMonitor/releases), for most PCs the `win-x64` one. The releases are test builds of `master`.
+2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/Hardware-Buddy/releases), for most PCs the `win-x64` one. The releases are test builds of `master`.
 3. Unpack it into a folder that only administrators can change, such as `C:\Program Files\Hardware Buddy`, and start `LibreHardwareMonitor.Avalonia.exe`.
 
 To update, replace the files in that folder. Settings and logs are kept elsewhere.
@@ -44,7 +44,7 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the advanced values and the hidden sensors. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors** and **Create report**.
+Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report** and **Reload hardware**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
@@ -74,19 +74,21 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 
 | Feature | What it does |
 |---|---|
-| Toolbar | Sensors and Dashboard switch, filter box, View, Details and Options in one row; View holds Group by, Sort by, Advanced values and Show hidden |
+| Toolbar | Sensors and Dashboard switch, filter box, View, Details and Options in one row; View holds Group by, Sort by, Columns, Advanced values and Show hidden, plus Reset min, max and average, Expand all and Collapse all |
 | Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
 | Sorting | By name, highest or lowest value, highest maximum or highest average, or per group with a click on the column captions of a category row, or of a device row when grouped by sensor type |
 | Average column | The average of each sensor since the start |
+| Columns | Show or hide the Value, Min, Max and Average columns; the tree keeps the width you give a column |
+| Reset and reload | Reset min, max and average starts these three values of every sensor over at the current reading. Reload hardware opens all devices again, for example after you connected one, and starts them over as well |
 | Hide and rename | Hide sensors and show them again with Show hidden; rename sensors and devices, with Default name to go back |
 | Advanced values | Sensors and details that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Advanced values |
-| Expand and collapse | Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
+| Expand and collapse | Expand all and Collapse all in View for the whole tree, Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
 | Fan duty cycle | Each fan with a matching control shows it as Duty cycle below its speed; other controls stay under Controls |
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
 | Notification area | An icon with the pinned sensors as tooltip, a menu to show the window or exit, and minimizing to the notification area |
-| Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits |
+| Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits. The details of a sensor show its automatic limit and, where it differs, its critical limit |
 | Drive health | A verdict of good, caution or critical from the SMART values, with the reasons in plain words; transfer errors count as a cable matter, not against the drive |
 | SMART window | Each SMART value with its unit and a description. A daily history in `Documents\LibreHardwareMonitor\SmartHistory` shows how far each value moved in 30 days and, for NVMe drives, estimates the years left; a drive that is not rated good raises a warning |
 | Memory window | The timings in use with a description of each, and every DDR4 and DDR5 module with its build and rated profiles; the CPU details keep one line such as DDR4-3600 16-20-20-36 1T |
@@ -99,7 +101,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
 | Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0 |
 | Golden Times | A second design and the default: dark blue-gray surfaces with gold as the accent. The upstream look stays available as Classic |
-| Settings | The view, the pinned sensors, the limits and the width of the details pane are kept between sessions |
+| Settings | The view, the pinned sensors, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library
 
@@ -212,7 +214,7 @@ With only the .NET 10 SDK installed, add `-p:TargetFrameworks=net10.0`. Start th
 
 ## 💬 Support
 
-This fork has no issue tracker. Problems that also occur in LibreHardwareMonitor belong [upstream](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/issues).
+Report problems and ideas in the [issues](https://github.com/HyperCriSiS/Hardware-Buddy/issues); for a sensor problem, add the report from **Create report**. Report security problems privately, see [SECURITY.md](SECURITY.md). Problems that also occur in LibreHardwareMonitor belong [upstream](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/issues) as well.
 
 ## 🙏 Credits
 

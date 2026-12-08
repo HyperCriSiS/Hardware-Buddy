@@ -1,0 +1,38 @@
+# Agent notes
+
+- Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets its German translation: `Resources.resx` and `Resources.de-DE.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`.
+- This is an independent fork of LibreHardwareMonitor. Its app is shown to users as Hardware Buddy. Open no issues, discussions or pull requests upstream unless the owner asks.
+- New features go into the Avalonia app and the library. The Windows Forms app stays as upstream left it until it is removed.
+- Never rename the program file `LibreHardwareMonitor.Avalonia.exe`, the settings, log and data folders named `LibreHardwareMonitor`, the autostart task, the CSV file prefix, namespaces or settings keys. Installed copies depend on them.
+- Every user-visible change gets an entry under Unreleased in `CHANGELOG.md`. The README section 🔀 Differences from upstream stays a complete list of what differs from upstream commit 9e2d677.
+
+## README style
+
+- Centered icon on top, title, bold tagline, one badge row (at most six).
+- Every `##` heading starts with an emoji. Fixed ones: ✨ Features,
+  📦 Installation, 🚀 Usage, ⚙️ Configuration, 🖼️ Screenshots,
+  🩺 Troubleshooting, 💬 Support, 🙏 Credits, 📄 License. Other sections get
+  a fitting emoji of their own, never one twice per file.
+- Install path first, features as bullets, configuration as a table, one
+  screenshot when there is a UI, GitHub alerts for warnings.
+
+## Verified for real
+
+A change counts as checked only when:
+
+1. The library and the app build: `dotnet build LibreHardwareMonitor.Avalonia\LibreHardwareMonitor.Avalonia\LibreHardwareMonitor.Avalonia.csproj -c Release -p:Platform=x64`, with `-p:TargetFrameworks=net10.0` when only the .NET 10 SDK is installed. A change to the Super I/O board code or its data file also passes `dotnet run --project tools\SuperIOBoardData\SuperIOBoardData.csproj -c Release -p:Platform=x64 -- verify LibreHardwareMonitorLib\Resources\SuperIOBoards.txt`. The repository has no unit test project.
+2. Hardware Buddy was started with administrator rights on real hardware and the changed view, window or sensor was looked at. Window state, tray restore and column drags were checked in the real Windows window with real mouse input, since a headless render misses them.
+
+## Branches and releases
+
+- Default branch: `master`. Pull requests are squash merged and need the check `build`.
+- A change to the README alone is pushed straight to `master`, without a pull request.
+- A pre-release needs approval first. It is made by hand from a green `master` run: the tag is `v` plus the version the workflow stamps from `Directory.Build.props` (`0.9.6` becomes `0.9.7-pre<run number>`), the assets are that run's three Avalonia artifacts, each zipped with all files at the root as `LibreHardwareMonitor-<version>-win-<arch>.zip`, and the notes list the pull requests since the previous pre-release.
+
+## Upstream automation
+
+| Upstream | Kind | Intake | Release |
+|---|---|---|---|
+| LibreHardwareMonitor/LibreHardwareMonitor | Fork source | None. Upstream commits are reviewed by hand and adopted one at a time through pull requests, never merged wholesale | Manual |
+
+- Agent run: none, since releases are made by hand.
