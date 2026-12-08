@@ -164,7 +164,9 @@ internal sealed class NvidiaGpu : GenericGpu
                     _ => "GPU"
                 };
 
-                _temperatures[i] = new Sensor(name, i, SensorType.Temperature, this, Array.Empty<ParameterDescription>(), settings);
+                _temperatures[i] = sensor.Target == NvApi.NvThermalTarget.Gpu
+                    ? new CoreTemperatureSensor(name, i, this, settings)
+                    : new Sensor(name, i, SensorType.Temperature, this, Array.Empty<ParameterDescription>(), settings);
                 ActivateSensor(_temperatures[i]);
             }
         }
@@ -486,6 +488,14 @@ internal sealed class NvidiaGpu : GenericGpu
 
                 if (enabledThrottleReasons.HasValue)
                     _enabledThrottleReasons = enabledThrottleReasons.Value;
+
+                // The core temperatures at which the GPU hardware cuts the clock sharply and switches itself off.
+                if (_temperatures?.OfType<CoreTemperatureSensor>().FirstOrDefault() is { } core)
+                {
+                    uint? slowdown = NvidiaML.NvmlDeviceGetTemperatureThreshold(nvmlDevice.Value, NvidiaML.NvmlTemperatureThreshold.Slowdown);
+                    uint? shutdown = NvidiaML.NvmlDeviceGetTemperatureThreshold(nvmlDevice.Value, NvidiaML.NvmlTemperatureThreshold.Shutdown);
+                    core.SetLimits(slowdown, shutdown);
+                }
             }
         }
 
@@ -1826,5 +1836,31 @@ internal sealed class NvidiaGpu : GenericGpu
         }
 
         base.Close();
+    }
+
+    /// <summary>
+    /// The core temperature of the GPU, with the temperatures at which the GPU hardware cuts the clock sharply and switches
+    /// itself off.
+    /// </summary>
+    private sealed class CoreTemperatureSensor(string name, int index, Hardware hardware, ISettings settings)
+        : Sensor(name, index, SensorType.Temperature, hardware, Array.Empty<ParameterDescription>(), settings), ISensorLimits, ICriticalSensorLimits
+    {
+        public float? HighLimit { get; private set; }
+
+        public float? LowLimit => null;
+
+        public float? CriticalHighLimit { get; private set; }
+
+        public float? CriticalLowLimit => null;
+
+        /// <summary>
+        /// Takes the temperatures that the GPU reports, if they are plausible. A shutdown temperature without a slowdown
+        /// temperature stays unused, because a warning would come only when the GPU switches itself off.
+        /// </summary>
+        public void SetLimits(uint? slowdown, uint? shutdown)
+        {
+            HighLimit = slowdown is >= 40 and <= 125 ? slowdown : null;
+            CriticalHighLimit = HighLimit != null && shutdown is >= 40 and <= 125 ? shutdown : null;
+        }
     }
 }
