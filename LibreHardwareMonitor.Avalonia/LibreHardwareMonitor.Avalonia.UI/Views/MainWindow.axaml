@@ -97,6 +97,12 @@
                                           ItemsSource="{Binding StartViews}"
                                           SelectedItem="{Binding SelectedStartView}"/>
                             </StackPanel>
+                            <CheckBox Content="{x:Static language:Resources.AutomaticLimitsEnabled}"
+                                      IsChecked="{Binding IsAutomaticLimitEnabled}"/>
+                            <TextBlock Margin="24,0,0,0"
+                                       Opacity="0.7"
+                                       TextWrapping="Wrap"
+                                       Text="{x:Static language:Resources.AutomaticLimitsHint}"/>
                             <CheckBox Content="{x:Static language:Resources.GadgetEnabled}"
                                       IsChecked="{Binding IsGadgetVisible}"/>
                             <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
@@ -207,7 +213,7 @@
                            ScrollViewer.AllowAutoHide="False"
                            MinWidth="300">
             <tree:TreeDataGrid.ContextMenu>
-                <ContextMenu>
+                <ContextMenu Opening="OnTreeContextMenuOpening">
                     <MenuItem Header="{x:Static language:Resources.ExpandAll}"
                               Click="OnExpandAllClick"/>
                     <MenuItem Header="{x:Static language:Resources.CollapseAll}"
@@ -229,6 +235,11 @@
                     <Separator/>
                     <MenuItem Header="{x:Static language:Resources.LimitSet}"
                               Click="OnLimitClick"/>
+                    <MenuItem Header="{x:Static language:Resources.LimitLowSet}"
+                              Click="OnLowLimitClick"/>
+                    <MenuItem Name="AutomaticLimitItem"
+                              ToggleType="CheckBox"
+                              Click="OnAutomaticLimitClick"/>
                 </ContextMenu>
             </tree:TreeDataGrid.ContextMenu>
 

@@ -605,10 +605,31 @@
     <value>Kein Grenzwert</value>
   </data>
   <data name="LimitWarningFormat" xml:space="preserve">
-    <value>Über Grenzwert: {0}</value>
+    <value>Außerhalb der Grenzwerte: {0}</value>
   </data>
   <data name="LimitItemFormat" xml:space="preserve">
-    <value>{0}: {1} (Grenzwert {2})</value>
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>über {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>unter {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warnen unter…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warnen unter</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatische Grenze ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Bei automatischen Grenzen der Hardware warnen</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C bei Festplatten, 70 °C bei SSDs), Arbeitsspeicher über der Grenze seines Thermosensors (sonst 85 °C), Netzteile an ihren kritischen Grenzen. Eigene Grenzwerte haben Vorrang; im Kontextmenü lassen sich einzelne Sensoren abschalten.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART-Werte</value>

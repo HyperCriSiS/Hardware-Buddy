@@ -353,6 +353,7 @@ internal sealed class DimmMemory : Hardware
             AddSensor("Thermal Sensor Low Limit", 2, false, SensorType.Temperature, accessor.ThermalSensorLowLimit);
             AddSensor("Thermal Sensor High Limit", 3, false, SensorType.Temperature, accessor.ThermalSensorHighLimit);
             AddSensor("Thermal Sensor Critical Limit", 4, false, SensorType.Temperature, accessor.ThermalSensorCriticalLimit);
+            _thermalSensor.SetLimits(accessor.ThermalSensorHighLimit, accessor.ThermalSensorCriticalLimit);
         }
 
         //Timings
@@ -389,6 +390,7 @@ internal sealed class DimmMemory : Hardware
             AddSensor("Thermal Sensor High Limit", 3, false, SensorType.Temperature, accessor.ThermalSensorHighLimit);
             AddSensor("Thermal Sensor Critical Low Limit", 4, false, SensorType.Temperature, accessor.ThermalSensorCriticalLowLimit);
             AddSensor("Thermal Sensor Critical High Limit", 5, false, SensorType.Temperature, accessor.ThermalSensorCriticalHighLimit);
+            _thermalSensor.SetLimits(accessor.ThermalSensorHighLimit, accessor.ThermalSensorCriticalHighLimit);
         }
 
         //Timings

@@ -59,7 +59,10 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _hardwareWarning;
     private string _limitWarning;
     private readonly Dictionary<string, float> _limits = new();
-    private readonly HashSet<string> _aboveLimit = new();
+    private readonly Dictionary<string, float> _lowLimits = new();
+    private bool _isAutomaticLimitEnabled = true;
+    private readonly HashSet<string> _automaticLimitsOff = new();
+    private readonly HashSet<string> _outsideLimit = new();
     private readonly Dictionary<string, bool> _expandedNodes = new();
 
     /// <summary>
@@ -186,6 +189,14 @@ public sealed class MainWindowViewModel : ObservableObject
         foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
             _limits[limit.Key] = limit.Value;
 
+        _lowLimits.Clear();
+        foreach (KeyValuePair<string, float> limit in settings.SensorLowLimits ?? [])
+            _lowLimits[limit.Key] = limit.Value;
+
+        _automaticLimitsOff.Clear();
+        _automaticLimitsOff.UnionWith(settings.AutomaticLimitsOff ?? []);
+        IsAutomaticLimitEnabled = settings.IsAutomaticLimitEnabled;
+
         _warnedDrives.Clear();
         foreach (KeyValuePair<string, string> drive in settings.WarnedDrives ?? [])
             _warnedDrives[drive.Key] = drive.Value;
@@ -224,6 +235,9 @@ public sealed class MainWindowViewModel : ObservableObject
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
             SensorLimits = new Dictionary<string, float>(_limits),
+            SensorLowLimits = new Dictionary<string, float>(_lowLimits),
+            IsAutomaticLimitEnabled = IsAutomaticLimitEnabled,
+            AutomaticLimitsOff = _automaticLimitsOff.Order(StringComparer.Ordinal).ToList(),
             WarnedDrives = new Dictionary<string, string>(_warnedDrives),
             ExpandedNodes = new Dictionary<string, bool>(_expandedNodes)
         };
@@ -862,17 +876,33 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Occurs when a sensor rises above its limit. The argument is the text of the warning.
+    /// Occurs when a sensor leaves its limits. The argument is the text of the warning.
     /// </summary>
     public event Action<string> LimitExceeded;
 
     /// <summary>
-    /// Gets the sensors that are above their limit as one line of text, or null if none is.
+    /// Gets the sensors that are outside their limits as one line of text, or null if none is.
     /// </summary>
     public string LimitWarning
     {
         get { return _limitWarning; }
         private set { SetProperty(ref _limitWarning, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether sensors without a limit of their own warn at the limits that their hardware reports.
+    /// </summary>
+    public bool IsAutomaticLimitEnabled
+    {
+        get { return _isAutomaticLimitEnabled; }
+        set
+        {
+            if (SetProperty(ref _isAutomaticLimitEnabled, value))
+            {
+                UpdateLimits(CollectSensors());
+                SettingsChanged?.Invoke();
+            }
+        }
     }
 
     /// <summary>
@@ -887,13 +917,14 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets the limit of a sensor as the number to edit, in the unit the value is shown in.
+    /// Gets a limit of a sensor as the number to edit, in the unit the value is shown in.
     /// </summary>
     /// <param name="node">The sensor.</param>
+    /// <param name="low">True for the limit below which the sensor warns, false for the one above which it warns.</param>
     /// <returns>The limit, or an empty text if the sensor has none.</returns>
-    public string GetLimitText(SensorTreeNodeViewModel node)
+    public string GetLimitText(SensorTreeNodeViewModel node, bool low = false)
     {
-        if (!_limits.TryGetValue(node.Identifier, out float limit))
+        if (!(low ? _lowLimits : _limits).TryGetValue(node.Identifier, out float limit))
             return string.Empty;
 
         if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
@@ -903,66 +934,129 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Sets or removes the limit above which a sensor raises a warning.
+    /// Sets or removes a limit of a sensor.
     /// </summary>
     /// <param name="node">The sensor.</param>
     /// <param name="text">The limit in the unit the value is shown in, or an empty text for no limit.</param>
+    /// <param name="low">True for the limit below which the sensor warns, false for the one above which it warns.</param>
     /// <returns>False if the text is not a number; the limit is unchanged then.</returns>
-    public bool SetLimit(SensorTreeNodeViewModel node, string text)
+    public bool SetLimit(SensorTreeNodeViewModel node, string text, bool low = false)
     {
         if (!CanSetLimit(node))
             return false;
 
+        Dictionary<string, float> limits = low ? _lowLimits : _limits;
         if (string.IsNullOrWhiteSpace(text))
         {
-            _limits.Remove(node.Identifier);
+            limits.Remove(node.Identifier);
         }
         else if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float limit) && float.IsFinite(limit))
         {
             if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
                 limit = (limit - 32) / 1.8f;
 
-            _limits[node.Identifier] = limit;
+            limits[node.Identifier] = limit;
         }
         else
         {
             return false;
         }
 
-        _aboveLimit.Remove(node.Identifier);
+        _outsideLimit.Remove(node.Identifier);
         UpdateLimits(CollectSensors());
         SettingsChanged?.Invoke();
         return true;
     }
 
     /// <summary>
-    /// Compares the sensors with their limits. A sensor that rises above its limit raises a warning once, and again
-    /// only after it fell clearly below the limit, so a value at the limit does not warn with every reading.
+    /// Gets the limits that the hardware of a sensor reports, such as "above 70 °C", or null if it reports none.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <returns>The limits as text, or null.</returns>
+    public static string GetAutomaticLimitText(SensorTreeNodeViewModel node)
+    {
+        if (node?.Kind != SensorTreeNodeKind.Sensor)
+            return null;
+
+        string low = node.Snapshot.LowLimit is { } lowLimit ? FormatLimit(LanguageResources.LimitBelowFormat, node.Snapshot.SensorType, lowLimit) : null;
+        string high = node.Snapshot.HighLimit is { } highLimit ? FormatLimit(LanguageResources.LimitAboveFormat, node.Snapshot.SensorType, highLimit) : null;
+
+        return low == null || high == null ? low ?? high : low + ", " + high;
+    }
+
+    /// <summary>
+    /// Gets whether a sensor warns at the limits of its hardware where it has no limit of its own.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <returns>False if the warnings are switched off for the sensor.</returns>
+    public bool IsAutomaticLimitOn(SensorTreeNodeViewModel node)
+    {
+        return node != null && !_automaticLimitsOff.Contains(node.Identifier);
+    }
+
+    /// <summary>
+    /// Switches the warnings at the limits of its hardware on or off for one sensor.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <param name="on">Whether the sensor warns at the limits of its hardware.</param>
+    public void SetAutomaticLimit(SensorTreeNodeViewModel node, bool on)
+    {
+        if (node?.Kind != SensorTreeNodeKind.Sensor || (on ? !_automaticLimitsOff.Remove(node.Identifier) : !_automaticLimitsOff.Add(node.Identifier)))
+            return;
+
+        UpdateLimits(CollectSensors());
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Formats a limit with its direction, such as "above 70 °C".
+    /// </summary>
+    /// <param name="format">The format with the direction.</param>
+    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="limit">The limit in the unit of the raw value.</param>
+    /// <returns>The formatted limit.</returns>
+    private static string FormatLimit(string format, LibreHardwareMonitor.Hardware.SensorType? sensorType, float limit)
+    {
+        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensorType, limit));
+    }
+
+    /// <summary>
+    /// Compares the sensors with their limits: the limits set for a sensor and, where it has none of its own, the
+    /// limits its hardware reports, unless those are switched off. A sensor that leaves its limits raises a warning
+    /// once, and again only after it came back clearly within them, so a value at a limit does not warn with every
+    /// reading.
     /// </summary>
     private void UpdateLimits(Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors)
     {
         List<string> warnings = [];
 
-        foreach (KeyValuePair<string, float> limit in _limits)
+        foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {
-            if (!sensors.TryGetValue(limit.Key, out (SensorTreeNodeSnapshot Sensor, string Hardware) found) || found.Sensor.Value is not { } value)
+            if (sensor.Value is not { } value)
                 continue;
 
-            if (value > limit.Value)
+            bool automatic = IsAutomaticLimitEnabled && !_automaticLimitsOff.Contains(identifier);
+            float? high = _limits.TryGetValue(identifier, out float ownHigh) ? ownHigh : automatic ? sensor.HighLimit : null;
+            float? low = _lowLimits.TryGetValue(identifier, out float ownLow) ? ownLow : automatic ? sensor.LowLimit : null;
+
+            string limit = value > high ? FormatLimit(LanguageResources.LimitAboveFormat, sensor.SensorType, high.Value) :
+                value < low ? FormatLimit(LanguageResources.LimitBelowFormat, sensor.SensorType, low.Value) : null;
+
+            if (limit != null)
             {
                 string warning = string.Format(CultureInfo.CurrentCulture,
                     LanguageResources.LimitItemFormat,
-                    found.Hardware + " " + found.Sensor.Name,
-                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, value),
-                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, limit.Value));
+                    hardware + " " + sensor.Name,
+                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value),
+                    limit);
 
                 warnings.Add(warning);
-                if (_aboveLimit.Add(limit.Key))
+                if (_outsideLimit.Add(identifier))
                     LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, warning));
             }
-            else if (value < limit.Value - Math.Abs(limit.Value) * 0.03f)
+            else if ((high is not { } h || value < h - Math.Abs(h) * 0.03f) && (low is not { } l || value > l + Math.Abs(l) * 0.03f))
             {
-                _aboveLimit.Remove(limit.Key);
+                _outsideLimit.Remove(identifier);
             }
         }
 
@@ -1001,7 +1095,7 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     private void UpdateDashboard()
     {
-        if (_snapshot == null || Tiles.Count == 0 && _limits.Count == 0)
+        if (_snapshot == null || Tiles.Count == 0 && _limits.Count == 0 && _lowLimits.Count == 0 && !IsAutomaticLimitEnabled)
             return;
 
         Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();

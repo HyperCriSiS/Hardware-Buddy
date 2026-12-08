@@ -415,6 +415,11 @@ public sealed class SensorMonitor : IDisposable
             foreach (ISensor sensor in group)
             {
                 (string name, bool hidden) = GetDisplayName(sensor);
+
+                // The warning limits of the hardware, or its critical limits if it reports no warning limits.
+                ISensorLimits limits = sensor as ISensorLimits;
+                ICriticalSensorLimits criticalLimits = sensor as ICriticalSensorLimits;
+
                 sensors.Add(new SensorTreeNodeSnapshot(sensor.Identifier.ToString(),
                     name,
                     SensorTreeNodeKind.Sensor,
@@ -426,7 +431,9 @@ public sealed class SensorMonitor : IDisposable
                     Array.Empty<SensorTreeNodeSnapshot>(),
                     null,
                     _averages.GetOrCreateValue(sensor).Add(sensor.Value),
-                    hidden));
+                    hidden,
+                    limits?.LowLimit ?? criticalLimits?.CriticalLowLimit,
+                    limits?.HighLimit ?? criticalLimits?.CriticalHighLimit));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,

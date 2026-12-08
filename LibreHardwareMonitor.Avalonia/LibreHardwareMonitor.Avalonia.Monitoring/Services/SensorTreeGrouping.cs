@@ -191,6 +191,8 @@ public static class SensorTreeGrouping
             children,
             node.Properties,
             node.Average,
-            node.IsAdvanced);
+            node.IsAdvanced,
+            node.LowLimit,
+            node.HighLimit);
     }
 }

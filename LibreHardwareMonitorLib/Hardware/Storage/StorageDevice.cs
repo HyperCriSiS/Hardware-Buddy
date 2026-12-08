@@ -433,7 +433,13 @@ public sealed class StorageDevice : Hardware, ISmart
     {
         if (_storage.Temperature.HasValue)
         {
-            AddSensor("Temperature", 0, false, SensorType.Temperature, s => s.Temperature.GetValueOrDefault());
+            // The warning and critical temperatures of the drive. A drive that reports none gets the maximum operating
+            // temperature that data sheets usually give: 60 °C for hard disks, 70 °C for SSDs.
+            float? warning = _storage.TemperatureWarning > 0 ? _storage.TemperatureWarning : null;
+            float? critical = _storage.TemperatureCritical > 0 ? _storage.TemperatureCritical : null;
+            float highLimit = warning ?? critical ?? (GetDriveType() == "HDD" ? 60 : 70);
+
+            AddSensor(new StorageTemperatureSensor("Temperature", this, _settings, s => s.Temperature.GetValueOrDefault(), highLimit, critical));
         }
 
         // NVMe specific temperature sensors, if available
@@ -549,8 +555,11 @@ public sealed class StorageDevice : Hardware, ISmart
 
     private void AddSensor(string name, int index, bool defaultHidden, SensorType sensorType, GetStorageDeviceSensorValue getValue)
     {
-        var sensor = new StorageDeviceSensor(name, index, defaultHidden, sensorType, this, _settings, getValue);
+        AddSensor(new StorageDeviceSensor(name, index, defaultHidden, sensorType, this, _settings, getValue));
+    }
 
+    private void AddSensor(StorageDeviceSensor sensor)
+    {
         ActivateSensor(sensor);
         _sensors.Add(sensor);
     }

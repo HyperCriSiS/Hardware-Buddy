@@ -605,10 +605,31 @@
     <value>No limit</value>
   </data>
   <data name="LimitWarningFormat" xml:space="preserve">
-    <value>Above limit: {0}</value>
+    <value>Outside limits: {0}</value>
   </data>
   <data name="LimitItemFormat" xml:space="preserve">
-    <value>{0}: {1} (limit {2})</value>
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>above {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>below {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warn below…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warn below</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatic limit ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Warn at the automatic limits of the hardware</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), power supplies at their critical limits. Limits of your own take precedence; the context menu switches single sensors off.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART values</value>
