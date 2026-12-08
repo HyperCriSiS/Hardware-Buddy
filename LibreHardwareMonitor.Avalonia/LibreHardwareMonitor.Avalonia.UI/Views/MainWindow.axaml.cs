@@ -89,9 +89,18 @@ public sealed partial class MainWindow : DecoratedWindow
 
         SetUpColumns(viewModel);
 
-        // Minimizing after the window opened also hides it to the notification area when that option is on.
+        // Minimizing after the window opened also hides it to the notification area when that option is on. Showing the
+        // window from there raises Opened again, so only the first opening minimizes it.
         if (viewModel.StartMinimized)
-            Opened += (_, _) => WindowState = WindowState.Minimized;
+        {
+            void MinimizeOnce(object sender, EventArgs e)
+            {
+                Opened -= MinimizeOnce;
+                WindowState = WindowState.Minimized;
+            }
+
+            Opened += MinimizeOnce;
+        }
     }
 
     /// <summary>
@@ -114,14 +123,15 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Gets whether the title bar of a window at this position lies on a screen, which is no longer the case after the
-    /// screen it was on was removed, for example.
+    /// Gets whether the middle of the title bar of a window at this position lies on a screen, which is no longer the case
+    /// after the screen it was on was removed, for example.
     /// </summary>
     /// <param name="position">The top left corner of the window in pixels.</param>
     /// <returns>True if the window can be grabbed at its title bar.</returns>
     private bool IsOnScreen(PixelPoint position)
     {
-        PixelPoint titleBar = new(position.X + 100, position.Y + 10);
+        // Half the width in device-independent pixels is at most half the width in pixels, so the point lies on the title bar.
+        PixelPoint titleBar = new(position.X + (int)(Width / 2), position.Y + 10);
 
         return Screens.All.Any(screen => screen.WorkingArea.Contains(titleBar));
     }
@@ -139,14 +149,15 @@ public sealed partial class MainWindow : DecoratedWindow
             string name = (string)column.Tag;
             column.IsVisible = viewModel.IsColumnVisible(name);
 
-            if (viewModel.ColumnWidths.TryGetValue(name, out double width))
-                column.Width = new GridLength(width, GridUnitType.Star);
+            if (viewModel.ColumnWidths.TryGetValue(name, out string width) && ParseWidth(width) is { } length)
+                column.Width = length;
 
-            // The columns share the width of the tree. Dragging the edge of one moves width between it and the next one.
+            // Dragging the edge between two columns moves width from one to the other, dragging the right edge of the last
+            // column gives it a width in pixels, and a double click on an edge fits the column to its content.
             column.PropertyChanged += (_, e) =>
             {
-                if (e.Property == TreeDataGridColumn.WidthProperty && column.Width.IsStar)
-                    viewModel.ColumnWidths[name] = column.Width.Value;
+                if (e.Property == TreeDataGridColumn.WidthProperty)
+                    viewModel.ColumnWidths[name] = column.Width.ToString();
             };
         }
 
@@ -162,15 +173,34 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Shows the window again, for example after a click on the notification area icon.
+    /// Reads a stored column width: "Auto", a width in pixels such as "120", or a share of the tree width such as "1.5*".
+    /// </summary>
+    /// <param name="width">The stored width.</param>
+    /// <returns>The width, or null if the text is not one.</returns>
+    private static GridLength? ParseWidth(string width)
+    {
+        try
+        {
+            GridLength length = GridLength.Parse(width);
+            return length.Value < 100000 ? length : null;
+        }
+        catch (Exception exception) when (exception is FormatException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Shows the window again, for example after a click on the notification area icon, maximized if it was before.
     /// </summary>
     public void Restore()
     {
+        // A hidden window is shown in the state last set here, not in the one Windows may have given it since, so the window
+        // is told again whether it comes back maximized.
+        if (!IsVisible || WindowState == WindowState.Minimized)
+            WindowState = DataContext is MainWindowViewModel { IsWindowMaximized: true } ? WindowState.Maximized : WindowState.Normal;
+
         Show();
-
-        if (WindowState == WindowState.Minimized)
-            WindowState = WindowState.Normal;
-
         Activate();
     }
 

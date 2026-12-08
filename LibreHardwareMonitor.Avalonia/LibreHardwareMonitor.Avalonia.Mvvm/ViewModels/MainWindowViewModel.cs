@@ -232,16 +232,16 @@ public sealed class MainWindowViewModel : ObservableObject
             _expandedNodes[node.Key] = node.Value;
 
         _hiddenColumns.Clear();
-        _hiddenColumns.UnionWith(settings.HiddenColumns ?? []);
+        _hiddenColumns.UnionWith((settings.HiddenColumns ?? []).Where(column => column is "Value" or "Min" or "Max" or "Average"));
         OnPropertyChanged(nameof(ShowValueColumn));
         OnPropertyChanged(nameof(ShowMinColumn));
         OnPropertyChanged(nameof(ShowMaxColumn));
         OnPropertyChanged(nameof(ShowAverageColumn));
 
         ColumnWidths.Clear();
-        foreach (KeyValuePair<string, double> column in settings.ColumnWidths ?? [])
+        foreach (KeyValuePair<string, string> column in settings.ColumnWidths ?? [])
         {
-            if (column.Value is > 0 and < 10000)
+            if (column.Value != null)
                 ColumnWidths[column.Key] = column.Value;
         }
 
@@ -288,7 +288,7 @@ public sealed class MainWindowViewModel : ObservableObject
             WindowSize = WindowSize is { } windowSize ? [windowSize.Width, windowSize.Height] : null,
             IsWindowMaximized = IsWindowMaximized,
             HiddenColumns = _hiddenColumns.Order(StringComparer.Ordinal).ToList(),
-            ColumnWidths = new Dictionary<string, double>(ColumnWidths),
+            ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
             IsMinimizeToTray = IsMinimizeToTray,
@@ -1321,10 +1321,10 @@ public sealed class MainWindowViewModel : ObservableObject
     public bool IsWindowMaximized { get; set; }
 
     /// <summary>
-    /// Gets the shares of the tree width that the user gave the sensor tree columns, as star widths, by column: Sensor, Value,
-    /// Min, Max or Average. The window keeps them up to date.
+    /// Gets the widths that the user gave the sensor tree columns, by column: Sensor, Value, Min, Max or Average. Each is
+    /// "Auto", a width in pixels such as "120" or a share of the tree width such as "1.5*". The window keeps them up to date.
     /// </summary>
-    public Dictionary<string, double> ColumnWidths { get; } = [];
+    public Dictionary<string, string> ColumnWidths { get; } = [];
 
     /// <summary>
     /// The hidden value columns of the sensor tree: Value, Min, Max or Average.

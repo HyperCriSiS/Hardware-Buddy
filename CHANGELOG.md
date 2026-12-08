@@ -76,6 +76,7 @@
 
 ### Fixed
 
+- The window comes back from the notification area as it was before it went there: maximized only if it was maximized, and with Start minimized every time, not only the first time.
 - The scroll bar of the details pane no longer covers the values at the right of the summaries: it takes a column of its own, like the scroll bar of the sensor tree.
 
 - The app starts faster: searching for the memory modules and reading their SPD took 6 seconds with two DDR4 modules and now takes about 1, so the sensors show after under 3 seconds instead of 8. The SPD toolkit waits 1 ms after most accesses, which Windows stretches to 15.6 ms. The library now asks Windows for a 1 ms timer while it searches the modules, and reads the DDR4 details in blocks of 32 bytes, as for DDR5. The module details are the same as before. Computers with DDR3 or DDR5 modules should gain as well; not tested. Windows 11 can ignore the finer timer while the app is minimized, as when it starts minimized; the block reads alone take the search to about 4.5 seconds.
