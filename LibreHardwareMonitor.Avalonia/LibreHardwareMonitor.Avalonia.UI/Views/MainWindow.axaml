@@ -47,32 +47,49 @@
                              Content="{x:Static language:Resources.DashboardLabel}"
                              IsChecked="{Binding IsDashboardVisible}"/>
             </StackPanel>
-            <TextBlock VerticalAlignment="Center"
-                       Text="{x:Static language:Resources.GroupingLabel}"/>
-            <ComboBox AutomationProperties.Name="{x:Static language:Resources.GroupingLabel}"
-                      DisplayMemberBinding="{Binding Name}"
-                      ItemsSource="{Binding Groupings}"
-                      SelectedItem="{Binding SelectedGrouping}"/>
-            <TextBlock VerticalAlignment="Center"
-                       Margin="8,0,0,0"
-                       Text="{x:Static language:Resources.SortLabel}"/>
-            <ComboBox AutomationProperties.Name="{x:Static language:Resources.SortLabel}"
-                      DisplayMemberBinding="{Binding Name}"
-                      ItemsSource="{Binding SortOrders}"
-                      SelectedItem="{Binding SelectedSortOrder}"/>
             <TextBox Width="180"
                      AutomationProperties.Name="{x:Static language:Resources.FilterPlaceholder}"
                      PlaceholderText="{x:Static language:Resources.FilterPlaceholder}"
                      Text="{Binding FilterText}"/>
-            <ToggleButton Content="{x:Static language:Resources.ShowAdvanced}"
-                          IsChecked="{Binding ShowAdvanced}"/>
-            <ToggleButton Content="{x:Static language:Resources.ShowHiddenSensors}"
-                          IsChecked="{Binding ShowHidden}"/>
-            <Button Content="{x:Static language:Resources.MappingOpen}"
-                    Click="OnMappingClick"/>
+            <Button Content="{x:Static language:Resources.ViewLabel}">
+                <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="8">
+                                <TextBlock VerticalAlignment="Center"
+                                           Text="{x:Static language:Resources.GroupingLabel}"/>
+                                <ComboBox Grid.Column="1"
+                                          HorizontalAlignment="Stretch"
+                                          AutomationProperties.Name="{x:Static language:Resources.GroupingLabel}"
+                                          DisplayMemberBinding="{Binding Name}"
+                                          ItemsSource="{Binding Groupings}"
+                                          SelectedItem="{Binding SelectedGrouping}"/>
+                                <TextBlock Grid.Row="1"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Static language:Resources.SortLabel}"/>
+                                <ComboBox Grid.Row="1"
+                                          Grid.Column="1"
+                                          HorizontalAlignment="Stretch"
+                                          AutomationProperties.Name="{x:Static language:Resources.SortLabel}"
+                                          DisplayMemberBinding="{Binding Name}"
+                                          ItemsSource="{Binding SortOrders}"
+                                          SelectedItem="{Binding SelectedSortOrder}"/>
+                            </Grid>
+                            <CheckBox Content="{x:Static language:Resources.ShowAdvanced}"
+                                      IsChecked="{Binding ShowAdvanced}"/>
+                            <CheckBox Content="{x:Static language:Resources.ShowHiddenSensors}"
+                                      IsChecked="{Binding ShowHidden}"/>
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
             <ToggleButton Content="{x:Static language:Resources.DetailsLabel}"
                           IsVisible="{Binding IsSensorViewVisible}"
-                          IsChecked="{Binding IsDetailsVisible}"/>
+                          IsChecked="{Binding IsDetailsVisible}"
+                          Click="OnDetailsClick"/>
             <Button Content="{x:Static language:Resources.OptionsLabel}">
                 <Button.Flyout>
                     <Flyout Placement="BottomEdgeAlignedRight">
@@ -129,8 +146,13 @@
                                                  IsVisible="{Binding IsWebServerEnabled}"
                                                  Text="{Binding WebServerStatus}"/>
                             <Separator/>
-                            <Button Content="{x:Static language:Resources.ReportOpen}"
-                                    Click="OnReportClick"/>
+                            <WrapPanel ItemSpacing="8"
+                                       LineSpacing="8">
+                                <Button Content="{x:Static language:Resources.MappingOpen}"
+                                        Click="OnMappingClick"/>
+                                <Button Content="{x:Static language:Resources.ReportOpen}"
+                                        Click="OnReportClick"/>
+                            </WrapPanel>
                         </StackPanel>
                     </Flyout>
                 </Button.Flyout>
@@ -421,11 +443,13 @@
                 PointerMoved="OnDetailsSplitterMoved"
                 PointerReleased="OnDetailsSplitterReleased"/>
 
+        <!-- A scroll bar that stays visible takes its own column instead of covering the values. -->
         <ScrollViewer x:Name="DetailsPane"
                       Grid.Row="1"
                       Grid.Column="1"
                       Width="340"
                       Margin="0,12,12,12"
+                      AllowAutoHide="False"
                       IsVisible="{Binding IsDetailsPaneVisible}">
             <StackPanel>
                 <StackPanel Margin="0,0,0,12"

@@ -106,6 +106,9 @@
   <data name="OptionsLabel" xml:space="preserve">
     <value>Optionen</value>
   </data>
+  <data name="ViewLabel" xml:space="preserve">
+    <value>Ansicht</value>
+  </data>
   <data name="WebServerEnabled" xml:space="preserve">
     <value>Webserver (data.json für andere Programme)</value>
   </data>
