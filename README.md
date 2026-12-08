@@ -19,7 +19,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 
 ## ✨ Features
 
-- Reads motherboards, Intel and AMD processors, NVIDIA, AMD and Intel graphics cards, memory, drives, network adapters and power supplies through the LibreHardwareMonitor library
+- Reads motherboards, Intel and AMD processors, NVIDIA, AMD and Intel graphics cards, memory, drives, network adapters, power supplies, batteries, fan and pump controllers and power monitors through the LibreHardwareMonitor library
 - Sensor tree with value, minimum, maximum and average, grouped by hardware or by sensor type, to sort, filter, rename and hide
 - Details pane with a summary of each device, its properties and the last five minutes of the selected sensor
 - Dashboard with tiles of pinned sensors, a gadget that stays on top and an icon in the notification area
@@ -44,13 +44,13 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the advanced values and the hidden sensors. **Details** shows the pane on the right; on the CPU and on memory modules it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors** and **Create report**.
+Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the advanced values and the hidden sensors. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors** and **Create report**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
 ## ⚙️ Configuration
 
-All settings are in **Options** and are kept between sessions.
+The settings below are in **Options** and are kept between sessions.
 
 | Option | Default | Effect |
 |---|---|---|
@@ -75,18 +75,18 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Feature | What it does |
 |---|---|
 | Toolbar | Sensors and Dashboard switch, filter box, View, Details and Options in one row; View holds Group by, Sort by, Advanced values and Show hidden |
-| Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, removable, storage pools, other) |
+| Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
 | Sorting | By name, highest or lowest value, highest maximum or highest average, or per group with a click on the column captions of a category row, or of a device row when grouped by sensor type |
 | Average column | The average of each sensor since the start |
 | Hide and rename | Hide sensors and show them again with Show hidden; rename sensors and devices, with Default name to go back |
 | Advanced values | Sensors and details that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Advanced values |
 | Expand and collapse | Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
-| Fan duty cycle | Each fan shows its control as Duty cycle below its speed |
+| Fan duty cycle | Each fan with a matching control shows it as Duty cycle below its speed; other controls stay under Controls |
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
 | Notification area | An icon with the pinned sensors as tooltip, a menu to show the window or exit, and minimizing to the notification area |
-| Warnings | Warn above and Warn below for any sensor, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits |
+| Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits |
 | Drive health | A verdict of good, caution or critical from the SMART values, with the reasons in plain words; transfer errors count as a cable matter, not against the drive |
 | SMART window | Each SMART value with its unit and a description. A daily history in `Documents\LibreHardwareMonitor\SmartHistory` shows how far each value moved in 30 days and, for NVMe drives, estimates the years left; a drive that is not rated good raises a warning |
 | Memory window | The timings in use with a description of each, and every DDR4 and DDR5 module with its build and rated profiles; the CPU details keep one line such as DDR4-3600 16-20-20-36 1T |
@@ -109,7 +109,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | AMD memory timings, DDR5 | On Zen 4 and Zen 5 with DDR5, among them Ryzen 7000, 8000G and 9000, laptops with DDR5 modules, Threadripper 7000 and 9000 and EPYC 8004, 9004 and 9005: the main, secondary and tertiary timings, tRFC, tRFC2 and tRFCsb, tREFI, the mode register and PHY delays, power down, command rate and gear down, from the memory P-state in use |
 | AMD memory settings | ProcODT, RttNom, RttWr, RttPark, the drive strengths and the setup times from the firmware, on boards with DDR4 |
 | Memory modules | Module type, ranks, chip width and density, the standard speed and the rated profiles of DDR4 and DDR5 modules (XMP on DDR4, XMP 3.0 and EXPO on DDR5), each as speed, main timings and voltage |
-| AMD Ryzen 3000 and 5000 | CLDO VDDP and CLDO VDDG (on Ryzen 5000 split into IOD and CCD) from the SMU table; on Ryzen 5000 with one CCD also CPU PPT, core and SoC power, TDC, the fabric, uncore and memory clocks, the SoC temperature and, with eight cores, a temperature per core |
+| AMD Ryzen 3000 and 5000 desktop CPUs | With the SMU table versions 0x240903, 0x380805 and 0x380905: CLDO VDDP and CLDO VDDG (on Ryzen 5000 split into IOD and CCD); with 0x380905 (Ryzen 5000 with one CCD, such as the Ryzen 7 5800X) also CPU PPT, core and SoC power, TDC, the fabric, uncore and memory clocks, the SoC temperature and, with eight cores, a temperature per core |
 | Device properties | CPU (vendor, family, model, stepping, cores, threads, preferred core ranking from AMD CPPC2 or Intel Turbo Boost Max 3.0), memory modules, drives, NVIDIA driver, motherboard and BIOS, network adapters and their driver |
 | Kinds | Network adapters as physical, virtual or filter driver, drives as SSD, HDD, removable or virtual |
 | NVIDIA | PCIe link generation and width as sensors, hidden by default, and the PCIe link maximum and the power limits as properties |
@@ -118,7 +118,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Gigabyte boards | Named voltages with their scaling, temperatures, fans and fan controls for 592 more boards, from A320 and B350 up to X870, B850, Z890 and B860, taken from the it87 driver fork |
 | ASUS boards | The embedded controller sensors of 29 more boards, as the Linux driver asus-ec-sensors knows them, and the Super I/O sensors of the ROG STRIX X570-E GAMING |
 | More boards | Named sensors for eleven board models from their lm-sensors files, for the ASUS ROG STRIX B860-I GAMING WIFI, ASRock Z97 Extreme6, ASRock W790 WS R2.0 and MSI PRO Z690-A DDR4, and the temperatures of the MSI MEG Z690 Unify |
-| Board data file | Super I/O boards are described in `LibreHardwareMonitorLib/Resources/SuperIOBoards.txt` instead of code; a new board takes a few lines and can be matched by its product name |
+| Board data file | Super I/O boards are described in `LibreHardwareMonitorLib/Resources/SuperIOBoards.txt` instead of code, except boards that need their own read code; a new board takes a few lines and can be matched by its product name |
 
 ### Changed behavior
 
@@ -134,7 +134,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | NVIDIA PCIe throughput | Both directions on every update | One direction per update, so reading the card takes about half the time |
 | Hardware report | Values can show in scientific notation | Plain numbers; SMART raw values as whole numbers and NVIDIA thermal limits below zero as negative values |
 | Boards with a management controller | Searched for memory modules over the SMBus | Not searched, as a precaution, since the search cut the standby power of some of them; memory load and usage still show |
-| Super I/O boards | Defined in code, about 6300 lines | Read from a data file; the code shrank to about 1150 lines |
+| Super I/O boards | Defined in code, about 6300 lines | Read from a data file, except boards with their own read code; the code shrank to about 1150 lines |
 | MSI MEG Z790 GODLIKE MAX | Voltage input 8 is called AVCC3 | +3.3V |
 
 ### Fixed
@@ -153,7 +153,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 - Nuvoton NCT6683D, NCT6686D and NCT6687D fans show no value instead of 65535 RPM while the chip has no reading.
 - Six more temperature registers of the Nuvoton NCT6798D and NCT6799D show half degrees.
 - The ASUS PRIME X470-PRO shows its T Sensor temperature instead of the VRM temperature twice.
-- Reading the embedded controller is much faster where it answers quickly, because the waits no longer start with a sleep of up to 15 ms.
+- Reading the embedded controller is much faster where it answers quickly, because a wait now checks the controller every 0.1 ms for the first 2 ms, instead of sleeping up to 15 ms after each check that finds it busy.
 - The extra NVMe temperature sensors no longer read 0.15 °C lower than the composite temperature.
 - Network adapters are listed once: the filter drivers Windows binds to them no longer show up as extra adapters.
 - Network adapters without a link speed no longer get a utilization sensor that shows NaN or 100 %.
@@ -191,7 +191,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - `tools/SensorDump` records every device with its properties and sensors and compares two recordings, to check a library change on real hardware.
 - `tools/SuperIOBoardData` formats and checks the board data file and records the board configuration before and after a refactor; the pull request build runs its check. Two scripts in the same folder generated the Gigabyte and lm-sensors board data.
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files.
-- Test builds are published as pre-releases on GitHub. The NuGet steps of the workflow run only in the upstream repository.
+- Test builds are published as pre-releases on GitHub.
 
 ## 🛠️ Development
 
