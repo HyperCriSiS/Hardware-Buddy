@@ -49,6 +49,7 @@
 
 ### Changed
 
+- The Avalonia app is now called Hardware Buddy, in its windows, the notification area, the warning windows and the Windows task list, and has its own icon: a chip with a pulse line in the colors of Golden Times, with a dark edge so it stays visible on a light taskbar. Settings, logs, the autostart entry and the program file keep their names and places.
 - The Details button makes the window narrower by the details pane when it hides the pane and wider again when it shows it, so the sensor values keep their place instead of spreading over the freed space. The window grows at most to the screen and moves left when it would reach past its edge; a maximized window keeps its size. Without the pane the window also opens narrower.
 - The toolbar fits in one row down to the narrowest window: grouping, sorting, advanced values and showing hidden sensors moved into a new View button next to the filter, and Map sensors moved to Options next to Create report.
 

@@ -10,7 +10,8 @@
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</RuntimeIdentifier>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyTitle>LibreHardwareMonitor</AssemblyTitle>
+    <AssemblyTitle>Hardware Buddy</AssemblyTitle>
+    <Product>Hardware Buddy</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\LibreHardwareMonitor.Avalonia.UI\Assets\Brand\icon.ico</ApplicationIcon>
   </PropertyGroup>

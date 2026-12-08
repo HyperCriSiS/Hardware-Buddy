@@ -52,7 +52,7 @@ public sealed partial class ReportWindow : Window
     {
         IStorageFile file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            SuggestedFileName = "LibreHardwareMonitor.Report.txt",
+            SuggestedFileName = "HardwareBuddy.Report.txt",
             DefaultExtension = "txt",
             FileTypeChoices = [FilePickerFileTypes.TextPlain]
         });
