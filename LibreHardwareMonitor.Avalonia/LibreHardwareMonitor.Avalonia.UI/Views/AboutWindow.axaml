@@ -30,10 +30,12 @@
         <HyperlinkButton Margin="0,8,0,0"
                          Padding="0"
                          Content="{x:Static language:Resources.AboutProject}"
-                         NavigateUri="https://github.com/HyperCriSiS/Hardware-Buddy"/>
+                         Tag="https://github.com/HyperCriSiS/Hardware-Buddy"
+                         Click="OnLinkClick"/>
         <HyperlinkButton Padding="0"
                          Content="{x:Static language:Resources.AboutLicense}"
-                         NavigateUri="https://www.mozilla.org/MPL/2.0/"/>
+                         Tag="https://www.mozilla.org/MPL/2.0/"
+                         Click="OnLinkClick"/>
         <Button Margin="0,16,0,0"
                 HorizontalAlignment="Right"
                 Content="{x:Static language:Resources.AboutClose}"

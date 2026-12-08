@@ -103,6 +103,22 @@ public sealed partial class MainWindow : DecoratedWindow
 
             Opened += MinimizeOnce;
         }
+
+        // The close button, Alt+F4 and the window menu send this command. Other programs that end the app send only the
+        // close message, which still ends it.
+        Win32Properties.AddWndProcHookCallback(this, (IntPtr _, uint message, IntPtr command, IntPtr _, ref bool handled) =>
+        {
+            const uint WM_SYSCOMMAND = 0x0112;
+            const long SC_CLOSE = 0xF060;
+
+            if (message == WM_SYSCOMMAND && (command.ToInt64() & 0xFFF0) == SC_CLOSE && viewModel.IsMinimizeOnClose)
+            {
+                handled = true;
+                WindowState = WindowState.Minimized;
+            }
+
+            return IntPtr.Zero;
+        });
     }
 
     /// <summary>
@@ -120,22 +136,31 @@ public sealed partial class MainWindow : DecoratedWindow
             WindowState == WindowState.Minimized &&
             DataContext is MainWindowViewModel { IsTrayIconEnabled: true, IsMinimizeToTray: true })
         {
-            Hide();
+            HideToTray();
         }
     }
 
     /// <summary>
-    /// Minimizes the window instead of closing it when that option is on. Exit and signing out of Windows still end the app.
+    /// The windows opened from this one, such as SMART or the report, that went to the notification area with it.
     /// </summary>
-    protected override void OnClosing(WindowClosingEventArgs e)
-    {
-        base.OnClosing(e);
+    private IReadOnlyList<Window> _hiddenWindows = [];
 
-        if (e.CloseReason == WindowCloseReason.WindowClosing && DataContext is MainWindowViewModel { IsMinimizeOnClose: true })
+    /// <summary>
+    /// Hides the window to the notification area. Avalonia hides the windows opened from it as well and lets go of them,
+    /// so they are kept to come back with it. With a dialog open the window only minimizes, as hiding would cancel the dialog.
+    /// </summary>
+    private void HideToTray()
+    {
+        static bool HasDialog(Window window) => window.OwnedWindows.Any(owned => owned.IsDialog || HasDialog(owned));
+
+        if (HasDialog(this))
         {
-            e.Cancel = true;
             WindowState = WindowState.Minimized;
+            return;
         }
+
+        _hiddenWindows = OwnedWindows;
+        Hide();
     }
 
     /// <summary>
@@ -217,6 +242,11 @@ public sealed partial class MainWindow : DecoratedWindow
             WindowState = DataContext is MainWindowViewModel { IsWindowMaximized: true } ? WindowState.Maximized : WindowState.Normal;
 
         Show();
+
+        foreach (Window window in _hiddenWindows)
+            window.Show(this);
+
+        _hiddenWindows = [];
         Activate();
     }
 
@@ -226,7 +256,7 @@ public sealed partial class MainWindow : DecoratedWindow
     public void ShowOrHide()
     {
         if (IsVisible && WindowState != WindowState.Minimized)
-            Hide();
+            HideToTray();
         else
             Restore();
     }
@@ -409,7 +439,13 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         if (DataContext is MainWindowViewModel { ReportProvider: { } provider })
         {
-            new ReportWindow(await provider()).Show(this);
+            ReportWindow report = new(await provider());
+
+            // The window may have gone to the notification area while the report was built; the report then comes with it.
+            if (IsVisible)
+                report.Show(this);
+            else
+                _hiddenWindows = [.. _hiddenWindows, report];
         }
     }
 
