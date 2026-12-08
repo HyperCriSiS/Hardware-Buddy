@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
+using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Monitoring.Services;
@@ -33,6 +34,7 @@ public sealed partial class App : AvaloniaApplication
     private TrayIcon _trayIcon;
     private volatile SensorTreeSnapshot _lastSnapshot;
     private (bool Enabled, bool LocalOnly, int Port) _webServerConfiguration;
+    private AppTheme _theme;
 
     /// <summary>
     /// Loads the application styles and resources.
@@ -51,6 +53,24 @@ public sealed partial class App : AvaloniaApplication
         {
             Global.FontManager = new FontService();
         }
+    }
+
+    /// <summary>
+    /// Switches between the Classic design, which follows the light or dark mode of the system, and the dark Golden Times design.
+    /// </summary>
+    /// <param name="viewModel">The main window state with the chosen design.</param>
+    private void UpdateTheme(MainWindowViewModel viewModel)
+    {
+        AppTheme theme = viewModel.SelectedTheme.Theme;
+        if (theme == _theme)
+            return;
+
+        // Fluent keeps the brushes it has built, so other colors need a new instance of the theme.
+        _theme = theme;
+        Styles[Styles.IndexOf(Styles.OfType<FluentTheme>().First())] = theme == AppTheme.GoldenTimes
+            ? (FluentTheme)AvaloniaXamlLoader.Load(new Uri("avares://LibreHardwareMonitor.Avalonia.UI/Application/GoldenTimesTheme.axaml"))
+            : new FluentTheme();
+        RequestedThemeVariant = theme == AppTheme.GoldenTimes ? ThemeVariant.Dark : ThemeVariant.Default;
     }
 
     /// <summary>
@@ -188,6 +208,8 @@ public sealed partial class App : AvaloniaApplication
 
             viewModel.ApplySettings(ViewSettings.Load(settingsPath));
             viewModel.SettingsChanged += () => viewModel.GetSettings().Save(settingsPath);
+            viewModel.SettingsChanged += () => UpdateTheme(viewModel);
+            UpdateTheme(viewModel);
 
             // Without PawnIO the CPU, motherboard and memory sensors stay empty without any other hint.
             viewModel.HardwareWarning = !PawnIo.PawnIo.IsInstalled

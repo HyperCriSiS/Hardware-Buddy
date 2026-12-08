@@ -44,6 +44,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _isMinimizeToTray;
     private bool _startMinimized;
     private StartViewOption _selectedStartView = null!;
+    private ThemeOption _selectedTheme = null!;
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
     private string _webServerStatus = string.Empty;
@@ -79,6 +80,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
         _selectedGrouping = Groupings[0];
         _selectedStartView = StartViews[0];
+        _selectedTheme = Themes[0];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -169,6 +171,7 @@ public sealed class MainWindowViewModel : ObservableObject
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
         IsMinimizeToTray = settings.IsMinimizeToTray;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
+        SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
         StartMinimized = settings.StartMinimized;
         IsDashboardVisible = settings.StartView switch
         {
@@ -233,6 +236,7 @@ public sealed class MainWindowViewModel : ObservableObject
             WebServerPort = WebServerPort,
             IsDashboardVisible = IsDashboardVisible,
             StartView = SelectedStartView.View,
+            Theme = SelectedTheme.Theme,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
@@ -801,6 +805,30 @@ public sealed class MainWindowViewModel : ObservableObject
         set
         {
             if (value != null && SetProperty(ref _selectedStartView, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the design of the program.
+    /// </summary>
+    public IReadOnlyList<ThemeOption> Themes { get; } =
+    [
+        new(AppTheme.Classic, LanguageResources.ThemeClassic),
+        new(AppTheme.GoldenTimes, LanguageResources.ThemeGoldenTimes)
+    ];
+
+    /// <summary>
+    /// Gets or sets the design of the program.
+    /// </summary>
+    public ThemeOption SelectedTheme
+    {
+        get { return _selectedTheme; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedTheme, value))
             {
                 SettingsChanged?.Invoke();
             }

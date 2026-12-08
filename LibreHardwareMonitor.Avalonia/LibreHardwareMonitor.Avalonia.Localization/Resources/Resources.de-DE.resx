@@ -88,6 +88,15 @@
   <data name="StartViewLast" xml:space="preserve">
     <value>Zuletzt genutzte</value>
   </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
   <data name="StartMinimized" xml:space="preserve">
     <value>Minimiert starten</value>
   </data>

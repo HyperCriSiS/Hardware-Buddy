@@ -1,0 +1,43 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<!-- The Golden Times design: the dark Fluent theme in blue-gray tones. Gold marks only what is selected, focused or switched on. -->
+<FluentTheme xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#B49A64"
+                               AltHigh="#0F1217"
+                               RegionColor="#0F1217"
+                               ChromeLow="#14171C"
+                               ChromeMedium="#191E25"
+                               ChromeMediumLow="#191E25"
+                               BaseHigh="#F2F5F9"
+                               BaseMediumHigh="#CCF2F5F9"
+                               BaseMedium="#99B2BFCE"
+                               BaseMediumLow="#66B2BFCE"
+                               BaseLow="#33B2BFCE"
+                               ListLow="#19B2BFCE"
+                               ListMedium="#33B2BFCE"/>
+    </FluentTheme.Palettes>
+
+    <FluentTheme.Resources>
+        <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#B49A64"/>
+        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#78643E"/>
+
+        <!-- Switched on buttons get a dark gold fill with a gold line and text instead of a bright gold area. -->
+        <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#2B2419"/>
+        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#352C1E"/>
+        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#231D14"/>
+        <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#78643E"/>
+        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#78643E"/>
+        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#78643E"/>
+        <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#B49A64"/>
+        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#C9B27F"/>
+        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#B49A64"/>
+
+        <!-- A dark check mark stays readable on the gold box. -->
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#0F1217"/>
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#0F1217"/>
+        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#0F1217"/>
+    </FluentTheme.Resources>
+</FluentTheme>

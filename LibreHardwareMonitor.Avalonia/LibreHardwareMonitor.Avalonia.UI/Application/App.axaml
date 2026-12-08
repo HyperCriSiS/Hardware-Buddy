@@ -12,6 +12,11 @@
             <controls:WindowIcon x:Key="LibreHardwareMonitorWindowIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/icon.ico</controls:WindowIcon>
             <imaging:Bitmap x:Key="LibreHardwareMonitorTitleBarIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/packageicon.png</imaging:Bitmap>
 
+            <!-- The tree keeps the selection color it was built with; this one follows the accent color when the design changes. -->
+            <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush"
+                             Color="{DynamicResource SystemAccentColor}"
+                             Opacity="0.4"/>
+
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://BlackSharp.UI.Avalonia/Themes/Themes.axaml"/>
             </ResourceDictionary.MergedDictionaries>
