@@ -35,6 +35,8 @@ public sealed partial class App : AvaloniaApplication
     private volatile SensorTreeSnapshot _lastSnapshot;
     private (bool Enabled, bool LocalOnly, int Port) _webServerConfiguration;
     private AppTheme _theme;
+    private FluentTheme _classicTheme;
+    private FluentTheme _goldenTimesTheme;
 
     /// <summary>
     /// Loads the application styles and resources.
@@ -65,11 +67,16 @@ public sealed partial class App : AvaloniaApplication
         if (theme == _theme)
             return;
 
-        // Fluent keeps the brushes it has built, so other colors need a new instance of the theme.
+        // Fluent keeps the brushes it has built, so each design has its own instance of the theme, created once.
         _theme = theme;
-        Styles[Styles.IndexOf(Styles.OfType<FluentTheme>().First())] = theme == AppTheme.GoldenTimes
-            ? (FluentTheme)AvaloniaXamlLoader.Load(new Uri("avares://LibreHardwareMonitor.Avalonia.UI/Application/GoldenTimesTheme.axaml"))
-            : new FluentTheme();
+        FluentTheme current = Styles.OfType<FluentTheme>().First();
+        _classicTheme ??= current;
+        Styles[Styles.IndexOf(current)] = theme == AppTheme.GoldenTimes
+            ? _goldenTimesTheme ??= (FluentTheme)AvaloniaXamlLoader.Load(new Uri("avares://LibreHardwareMonitor.Avalonia.UI/Application/GoldenTimesTheme.axaml"))
+            : _classicTheme;
+
+        // Open popups and the rows of the tree look up their brushes again only when light and dark change.
+        RequestedThemeVariant = ThemeVariant.Light;
         RequestedThemeVariant = theme == AppTheme.GoldenTimes ? ThemeVariant.Dark : ThemeVariant.Default;
     }
 

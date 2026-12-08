@@ -1,6 +1,6 @@
 ﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
 
-<!-- The Golden Times design: the dark Fluent theme in blue-gray tones. Gold marks only what is selected, focused or switched on. -->
+<!-- The Golden Times design: the dark Fluent theme in blue-gray tones. Gold is the accent color: it marks what is selected, focused or switched on, the history line and progress bars. -->
 <FluentTheme xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <FluentTheme.Palettes>
