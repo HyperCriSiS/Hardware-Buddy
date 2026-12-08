@@ -629,7 +629,7 @@
     <value>Warn at the automatic limits of the hardware</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), power supplies at their critical limits. Limits of your own take precedence; the context menu switches single sensors off.</value>
+    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), power supplies at their critical limits. Limits of your own take precedence; the context menu switches single sensors off.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART values</value>

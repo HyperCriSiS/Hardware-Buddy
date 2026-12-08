@@ -596,10 +596,10 @@
     <value>CPU-Lüfter</value>
   </data>
   <data name="LimitSet" xml:space="preserve">
-    <value>Warnen ab…</value>
+    <value>Warnen über…</value>
   </data>
   <data name="LimitTitle" xml:space="preserve">
-    <value>Warnen ab</value>
+    <value>Warnen über</value>
   </data>
   <data name="LimitNone" xml:space="preserve">
     <value>Kein Grenzwert</value>
@@ -629,7 +629,7 @@
     <value>Bei automatischen Grenzen der Hardware warnen</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C bei Festplatten, 70 °C bei SSDs), Arbeitsspeicher über der Grenze seines Thermosensors (sonst 85 °C), Netzteile an ihren kritischen Grenzen. Eigene Grenzwerte haben Vorrang; im Kontextmenü lassen sich einzelne Sensoren abschalten.</value>
+    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C bei Festplatten, 70 °C bei SSDs), Arbeitsspeicher über der Grenze seines Thermosensors (sonst 85 °C), Netzteile an ihren kritischen Grenzen. Eigene Grenzwerte haben Vorrang; im Kontextmenü lassen sich einzelne Sensoren abschalten.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART-Werte</value>
