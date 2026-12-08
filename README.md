@@ -12,7 +12,7 @@
 
 This is an independent fork of [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). It started from upstream commit [9e2d677](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/commit/9e2d677cefff5c614ecc38da88fbc447eb478e2a) of November 11, 2026, and is developed on its own from there. Hardware Buddy is its desktop app. It grew out of upstream's Avalonia app, which was still marked as in development at that point and showed only the sensor tree with value, minimum and maximum. I adapted it to my own needs, wherever the original got in my way: drives get a health verdict in plain words, sensors warn at their limits, memory timings and module profiles are readable at a glance, and the sensor tree can be grouped, sorted, filtered, renamed and pinned to a dashboard.
 
-It is not a drop-in replacement for LibreHardwareMonitor. The program file `LibreHardwareMonitor.Avalonia.exe` and the folders for settings and logs, both named `LibreHardwareMonitor`, keep their names. The library and the Windows Forms app are still in the repository: the Windows Forms app is unchanged, but it runs on the changed library and so gets its hardware changes. No NuGet package is published from here. Upstream changes after the fork point are not pulled in automatically; a few open upstream pull requests were adopted by hand. This fork is not affiliated with the LibreHardwareMonitor project.
+Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows Forms app, so renamed or hidden sensors have to be set again. Files and folders keep the old names: the program file is still `LibreHardwareMonitor.Avalonia.exe`, and settings, logs and other data are still stored in folders named `LibreHardwareMonitor`. No NuGet package is published from here. Upstream changes after the fork point are not pulled in automatically; a few open upstream pull requests were adopted by hand. This fork is not affiliated with the LibreHardwareMonitor project.
 
 > [!IMPORTANT]
 > Hardware Buddy needs the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and administrator rights. The CPU, motherboard and memory sensors also need the [PawnIO](https://pawnio.eu) driver, version 2.0 or newer.
@@ -93,7 +93,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Start options | Start view, Start minimized and Start with Windows |
 | Fahrenheit | Temperatures in °F in the tree, the details, the dashboard and the tooltip |
 | CSV log | The pinned sensors once per second, with a new file per day or when the pinned sensors change |
-| Web server | A read-only `data.json` in the format of the Windows Forms app on port 8085, with data sizes scaled to their unit |
+| Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085, with data sizes scaled to their unit |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
 | Sensor mapping | Map sensors measures the motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
@@ -113,7 +113,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Device properties | CPU (vendor, family, model, stepping, cores, threads, preferred core ranking from AMD CPPC2 or Intel Turbo Boost Max 3.0), memory modules, drives, NVIDIA driver, motherboard and BIOS, network adapters and their driver |
 | Kinds | Network adapters as physical, virtual or filter driver, drives as SSD, HDD, removable or virtual |
 | NVIDIA | PCIe link generation and width as sensors, hidden by default, and the PCIe link maximum and the power limits as properties |
-| Limits | Drives, memory modules with a thermal sensor and NVIDIA cards report limits for warnings: drives their warning temperature, else their critical one, else 60 °C for hard disks and 70 °C for SSDs; memory modules the limit programmed into them or the JEDEC limit of 85 °C; NVIDIA cards the temperature at which they cut their clock sharply. The Windows Forms app shows them in its tooltips |
+| Limits | Drives, memory modules with a thermal sensor and NVIDIA cards report limits for warnings: drives their warning temperature, else their critical one, else 60 °C for hard disks and 70 °C for SSDs; memory modules the limit programmed into them or the JEDEC limit of 85 °C; NVIDIA cards the temperature at which they cut their clock sharply |
 | MSI MPG Ai1300TS PCIE5 | Rail currents, the twelve 12V-2x6 pin currents, output power, efficiency, temperature and fan of this power supply |
 | Gigabyte boards | Named voltages with their scaling, temperatures, fans and fan controls for 592 more boards, from A320 and B350 up to X870, B850, Z890 and B860, taken from the it87 driver fork |
 | ASUS boards | The embedded controller sensors of 29 more boards, as the Linux driver asus-ec-sensors knows them, and the Super I/O sensors of the ROG STRIX X570-E GAMING |
@@ -159,7 +159,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 - Network adapters without a link speed no longer get a utilization sensor that shows NaN or 100 %.
 - IPMI no longer fails when the board controller answers the SDR repository request with a completion code only.
 - Searching the memory modules at the start is faster, because the library asks Windows for a 1 ms timer during the search.
-- After the computer wakes from sleep, Hardware Buddy opens the hardware again, so fans no longer stay at 0 RPM and full duty. The Windows Forms app already did this.
+- After the computer wakes from sleep, Hardware Buddy opens the hardware again, so fans no longer stay at 0 RPM and full duty. LibreHardwareMonitor's Windows Forms app already did this.
 - The selected sensor stays selected when hardware appears above it.
 
 ### Adopted from upstream
