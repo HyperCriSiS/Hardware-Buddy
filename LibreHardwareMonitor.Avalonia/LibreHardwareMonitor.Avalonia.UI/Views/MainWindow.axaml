@@ -112,6 +112,10 @@
                                       Content="{x:Static language:Resources.MinimizeToTray}"
                                       IsEnabled="{Binding IsTrayIconEnabled}"
                                       IsChecked="{Binding IsMinimizeToTray}"/>
+                            <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
+                                      IsVisible="{OnPlatform False, Windows=True}"
+                                      Loaded="OnStartWithWindowsLoaded"
+                                      Click="OnStartWithWindowsClick"/>
                             <CheckBox Content="{x:Static language:Resources.StartMinimized}"
                                       IsChecked="{Binding StartMinimized}"/>
                             <StackPanel Orientation="Horizontal"

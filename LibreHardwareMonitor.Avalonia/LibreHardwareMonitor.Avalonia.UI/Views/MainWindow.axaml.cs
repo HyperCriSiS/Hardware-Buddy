@@ -13,6 +13,7 @@ using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 using LibreHardwareMonitor.Avalonia.UI.MockData;
+using LibreHardwareMonitor.Avalonia.UI.Services;
 using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
@@ -266,6 +267,30 @@ public sealed partial class MainWindow : DecoratedWindow
         if (DataContext is MainWindowViewModel { ReportProvider: { } provider })
         {
             new ReportWindow(await provider()).Show(this);
+        }
+    }
+
+    /// <summary>
+    /// Shows whether Windows starts the app, read again each time the options open, because only the scheduled task
+    /// keeps that choice.
+    /// </summary>
+    private void OnStartWithWindowsLoaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox box && OperatingSystem.IsWindows())
+        {
+            box.IsChecked = StartupTask.IsEnabled;
+        }
+    }
+
+    /// <summary>
+    /// Creates or removes the scheduled task that starts the app with Windows, and shows what is in place afterwards.
+    /// </summary>
+    private void OnStartWithWindowsClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox box && OperatingSystem.IsWindows())
+        {
+            StartupTask.IsEnabled = box.IsChecked == true;
+            box.IsChecked = StartupTask.IsEnabled;
         }
     }
 
