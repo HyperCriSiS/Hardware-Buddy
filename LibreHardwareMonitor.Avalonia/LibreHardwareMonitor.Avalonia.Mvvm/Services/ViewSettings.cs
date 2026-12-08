@@ -102,7 +102,7 @@ public sealed class ViewSettings
     /// <summary>
     /// Gets or sets the design of the program.
     /// </summary>
-    public AppTheme Theme { get; set; }
+    public AppTheme Theme { get; set; } = AppTheme.GoldenTimes;
 
     /// <summary>
     /// Gets or sets whether the main window starts minimized.
