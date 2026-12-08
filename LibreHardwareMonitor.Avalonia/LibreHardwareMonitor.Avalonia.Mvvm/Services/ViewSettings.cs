@@ -39,6 +39,22 @@ public enum StartView
 }
 
 /// <summary>
+/// The design of the program.
+/// </summary>
+public enum AppTheme
+{
+    /// <summary>
+    /// The Fluent colors, light or dark like the system.
+    /// </summary>
+    Classic,
+
+    /// <summary>
+    /// Dark blue-gray with gold accents.
+    /// </summary>
+    GoldenTimes
+}
+
+/// <summary>
 /// Holds the view choices that are kept between sessions.
 /// </summary>
 public sealed class ViewSettings
@@ -82,6 +98,11 @@ public sealed class ViewSettings
     /// Gets or sets the view shown after the start.
     /// </summary>
     public StartView StartView { get; set; }
+
+    /// <summary>
+    /// Gets or sets the design of the program.
+    /// </summary>
+    public AppTheme Theme { get; set; }
 
     /// <summary>
     /// Gets or sets whether the main window starts minimized.

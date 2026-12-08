@@ -12,6 +12,22 @@
             <controls:WindowIcon x:Key="LibreHardwareMonitorWindowIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/icon.ico</controls:WindowIcon>
             <imaging:Bitmap x:Key="LibreHardwareMonitorTitleBarIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/packageicon.png</imaging:Bitmap>
 
+            <!-- The tree theme builds these brushes once from the same colors; here they follow the colors when the design changes. -->
+            <SolidColorBrush x:Key="TreeDataGridGridLinesBrush"
+                             Color="{DynamicResource SystemListLowColor}"/>
+            <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush"
+                             Color="{DynamicResource SystemBaseHighColor}"
+                             Opacity="0.1"/>
+            <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush"
+                             Color="{DynamicResource SystemBaseMediumLowColor}"/>
+            <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPointerOverBrush"
+                             Color="{DynamicResource SystemBaseHighColor}"/>
+            <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPressedBrush"
+                             Color="{DynamicResource SystemBaseHighColor}"/>
+            <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush"
+                             Color="{DynamicResource SystemAccentColor}"
+                             Opacity="0.4"/>
+
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://BlackSharp.UI.Avalonia/Themes/Themes.axaml"/>
             </ResourceDictionary.MergedDictionaries>
