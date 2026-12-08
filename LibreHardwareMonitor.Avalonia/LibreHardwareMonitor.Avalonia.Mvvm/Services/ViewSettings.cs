@@ -140,6 +140,31 @@ public sealed class ViewSettings
     public int[] GadgetPosition { get; set; }
 
     /// <summary>
+    /// Gets or sets the screen position of the main window in pixels, or null to center it.
+    /// </summary>
+    public int[] WindowPosition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the size of the main window, or null for the default size.
+    /// </summary>
+    public double[] WindowSize { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the main window is maximized.
+    /// </summary>
+    public bool IsWindowMaximized { get; set; }
+
+    /// <summary>
+    /// Gets or sets the hidden value columns of the sensor tree: Value, Min, Max or Average.
+    /// </summary>
+    public List<string> HiddenColumns { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the widths of the sensor tree columns the user resized, by column: Sensor, Value, Min, Max or Average.
+    /// </summary>
+    public Dictionary<string, double> ColumnWidths { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets whether the pinned sensors are written to CSV files.
     /// </summary>
     public bool IsLoggingEnabled { get; set; }

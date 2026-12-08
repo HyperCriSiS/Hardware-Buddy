@@ -9,6 +9,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
 using BlackSharp.UI.Avalonia.Controls;
+using BlackSharp.UI.Avalonia.TreeDataGrid;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -51,9 +52,39 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         DataContext = viewModel;
 
-        // Without the details pane the window opens as narrow as the Details button leaves it.
-        if (!viewModel.IsDetailsVisible)
+        // The window opens where and as large as it was closed, if its title bar is still on a screen. Without a size
+        // of its own and without the details pane it opens as narrow as the Details button leaves it.
+        if (viewModel.WindowSize is { } size)
+        {
+            Width = Math.Max(MinWidth, size.Width);
+            Height = Math.Max(MinHeight, size.Height);
+        }
+        else if (!viewModel.IsDetailsVisible)
+        {
             Width = Math.Max(MinWidth, Width - GetDetailsSpace(viewModel));
+        }
+
+        if (viewModel.WindowPosition is { } position && IsOnScreen(new PixelPoint(position.X, position.Y)))
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Position = new PixelPoint(position.X, position.Y);
+        }
+
+        if (viewModel.IsWindowMaximized)
+            WindowState = WindowState.Maximized;
+
+        PositionChanged += (_, e) =>
+        {
+            if (WindowState == WindowState.Normal)
+                viewModel.WindowPosition = (e.Point.X, e.Point.Y);
+        };
+        SizeChanged += (_, e) =>
+        {
+            if (WindowState == WindowState.Normal)
+                viewModel.WindowSize = (e.NewSize.Width, e.NewSize.Height);
+        };
+
+        SetUpColumns(viewModel);
 
         // Minimizing after the window opened also hides it to the notification area when that option is on.
         if (viewModel.StartMinimized)
@@ -67,12 +98,64 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         base.OnPropertyChanged(change);
 
+        // A window minimized while maximized opens maximized again.
+        if (change.Property == WindowStateProperty && WindowState != WindowState.Minimized && DataContext is MainWindowViewModel model)
+            model.IsWindowMaximized = WindowState == WindowState.Maximized;
+
         if (change.Property == WindowStateProperty &&
             WindowState == WindowState.Minimized &&
             DataContext is MainWindowViewModel { IsTrayIconEnabled: true, IsMinimizeToTray: true })
         {
             Hide();
         }
+    }
+
+    /// <summary>
+    /// Gets whether the title bar of a window at this position lies on a screen, which is no longer the case after the
+    /// screen it was on was removed, for example.
+    /// </summary>
+    /// <param name="position">The top left corner of the window in pixels.</param>
+    /// <returns>True if the window can be grabbed at its title bar.</returns>
+    private bool IsOnScreen(PixelPoint position)
+    {
+        PixelPoint titleBar = new(position.X + 100, position.Y + 10);
+
+        return Screens.All.Any(screen => screen.WorkingArea.Contains(titleBar));
+    }
+
+    /// <summary>
+    /// Shows the columns the user chose, with the widths the user gave them, and keeps both up to date.
+    /// </summary>
+    /// <param name="viewModel">The view choices.</param>
+    private void SetUpColumns(MainWindowViewModel viewModel)
+    {
+        TreeDataGrid tree = this.FindControl<TreeDataGrid>("SensorTree");
+
+        foreach (TreeDataGridColumn column in tree.Columns)
+        {
+            string name = (string)column.Tag;
+            column.IsVisible = viewModel.IsColumnVisible(name);
+
+            if (viewModel.ColumnWidths.TryGetValue(name, out double width))
+                column.Width = new GridLength(width);
+
+            // The columns share the width until the user drags the edge of one, which gives it a width in pixels.
+            column.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == TreeDataGridColumn.WidthProperty && column.Width.IsAbsolute)
+                    viewModel.ColumnWidths[name] = column.Width.Value;
+            };
+        }
+
+        viewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(MainWindowViewModel.ShowValueColumn) or nameof(MainWindowViewModel.ShowMinColumn) or
+                nameof(MainWindowViewModel.ShowMaxColumn) or nameof(MainWindowViewModel.ShowAverageColumn))
+            {
+                foreach (TreeDataGridColumn column in tree.Columns)
+                    column.IsVisible = viewModel.IsColumnVisible((string)column.Tag);
+            }
+        };
     }
 
     /// <summary>

@@ -26,6 +26,8 @@ public sealed class SensorTreeNodeSnapshot
     /// <param name="isAdvanced">Whether the sensor is hidden by default and shown only with the advanced values.</param>
     /// <param name="lowLimit">The value the sensor should stay above, as its hardware reports it or its standard specifies it, if any.</param>
     /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it or its standard specifies it, if any.</param>
+    /// <param name="criticalLowLimit">The critical value the sensor must stay above, as its hardware reports it, if any.</param>
+    /// <param name="criticalHighLimit">The critical value the sensor must stay below, as its hardware reports it, if any.</param>
     public SensorTreeNodeSnapshot(string identifier,
         string name,
         SensorTreeNodeKind kind,
@@ -39,7 +41,9 @@ public sealed class SensorTreeNodeSnapshot
         float? average = null,
         bool isAdvanced = false,
         float? lowLimit = null,
-        float? highLimit = null)
+        float? highLimit = null,
+        float? criticalLowLimit = null,
+        float? criticalHighLimit = null)
     {
         Identifier = identifier;
         Name = name;
@@ -55,6 +59,8 @@ public sealed class SensorTreeNodeSnapshot
         IsAdvanced = isAdvanced;
         LowLimit = lowLimit;
         HighLimit = highLimit;
+        CriticalLowLimit = criticalLowLimit;
+        CriticalHighLimit = criticalHighLimit;
     }
 
     /// <summary>
@@ -116,6 +122,16 @@ public sealed class SensorTreeNodeSnapshot
     /// Gets the value the sensor should stay below, as its hardware reports it or its standard specifies it, or null.
     /// </summary>
     public float? HighLimit { get; }
+
+    /// <summary>
+    /// Gets the critical value the sensor must stay above, as its hardware reports it, or null.
+    /// </summary>
+    public float? CriticalLowLimit { get; }
+
+    /// <summary>
+    /// Gets the critical value the sensor must stay below, as its hardware reports it, or null.
+    /// </summary>
+    public float? CriticalHighLimit { get; }
 
     /// <summary>
     /// Gets the child nodes.

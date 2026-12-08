@@ -193,6 +193,8 @@ public static class SensorTreeGrouping
             node.Average,
             node.IsAdvanced,
             node.LowLimit,
-            node.HighLimit);
+            node.HighLimit,
+            node.CriticalLowLimit,
+            node.CriticalHighLimit);
     }
 }
