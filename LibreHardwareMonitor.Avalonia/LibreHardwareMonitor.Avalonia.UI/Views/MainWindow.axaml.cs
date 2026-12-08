@@ -8,7 +8,9 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using BlackSharp.UI.Avalonia.Controls;
+using BlackSharp.UI.Avalonia.TreeDataGrid;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -51,13 +53,54 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         DataContext = viewModel;
 
-        // Without the details pane the window opens as narrow as the Details button leaves it.
-        if (!viewModel.IsDetailsVisible)
+        // The window opens where and as large as it was closed, if its title bar is still on a screen. Without a size
+        // of its own and without the details pane it opens as narrow as the Details button leaves it.
+        if (viewModel.WindowSize is { } size)
+        {
+            Width = Math.Max(MinWidth, size.Width);
+            Height = Math.Max(MinHeight, size.Height);
+        }
+        else if (!viewModel.IsDetailsVisible)
+        {
             Width = Math.Max(MinWidth, Width - GetDetailsSpace(viewModel));
+        }
 
-        // Minimizing after the window opened also hides it to the notification area when that option is on.
+        if (viewModel.WindowPosition is { } position && IsOnScreen(new PixelPoint(position.X, position.Y)))
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Position = new PixelPoint(position.X, position.Y);
+        }
+
+        if (viewModel.IsWindowMaximized)
+            WindowState = WindowState.Maximized;
+
+        // Windows reports the place and size of a window it maximizes or minimizes before the new state, so the window
+        // checks its state after Windows reported it.
+        PositionChanged += (_, e) => Dispatcher.UIThread.Post(() =>
+        {
+            if (WindowState == WindowState.Normal)
+                viewModel.WindowPosition = (e.Point.X, e.Point.Y);
+        });
+        SizeChanged += (_, e) => Dispatcher.UIThread.Post(() =>
+        {
+            if (WindowState == WindowState.Normal)
+                viewModel.WindowSize = (e.NewSize.Width, e.NewSize.Height);
+        });
+
+        SetUpColumns(viewModel);
+
+        // Minimizing after the window opened also hides it to the notification area when that option is on. Showing the
+        // window from there raises Opened again, so only the first opening minimizes it.
         if (viewModel.StartMinimized)
-            Opened += (_, _) => WindowState = WindowState.Minimized;
+        {
+            void MinimizeOnce(object sender, EventArgs e)
+            {
+                Opened -= MinimizeOnce;
+                WindowState = WindowState.Minimized;
+            }
+
+            Opened += MinimizeOnce;
+        }
     }
 
     /// <summary>
@@ -66,6 +109,10 @@ public sealed partial class MainWindow : DecoratedWindow
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+
+        // A window minimized while maximized opens maximized again.
+        if (change.Property == WindowStateProperty && WindowState != WindowState.Minimized && DataContext is MainWindowViewModel model)
+            model.IsWindowMaximized = WindowState == WindowState.Maximized;
 
         if (change.Property == WindowStateProperty &&
             WindowState == WindowState.Minimized &&
@@ -76,15 +123,84 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Shows the window again, for example after a click on the notification area icon.
+    /// Gets whether the middle of the title bar of a window at this position lies on a screen, which is no longer the case
+    /// after the screen it was on was removed, for example.
+    /// </summary>
+    /// <param name="position">The top left corner of the window in pixels.</param>
+    /// <returns>True if the window can be grabbed at its title bar.</returns>
+    private bool IsOnScreen(PixelPoint position)
+    {
+        // Half the width in device-independent pixels is at most half the width in pixels, so the point lies on the title bar.
+        PixelPoint titleBar = new(position.X + (int)(Width / 2), position.Y + 10);
+
+        return Screens.All.Any(screen => screen.WorkingArea.Contains(titleBar));
+    }
+
+    /// <summary>
+    /// Shows the columns the user chose, with the widths the user gave them, and keeps both up to date.
+    /// </summary>
+    /// <param name="viewModel">The view choices.</param>
+    private void SetUpColumns(MainWindowViewModel viewModel)
+    {
+        TreeDataGrid tree = this.FindControl<TreeDataGrid>("SensorTree");
+
+        foreach (TreeDataGridColumn column in tree.Columns)
+        {
+            string name = (string)column.Tag;
+            column.IsVisible = viewModel.IsColumnVisible(name);
+
+            if (viewModel.ColumnWidths.TryGetValue(name, out string width) && ParseWidth(width) is { } length)
+                column.Width = length;
+
+            // Dragging the edge between two columns moves width from one to the other, dragging the right edge of the last
+            // column gives it a width in pixels, and a double click on an edge fits the column to its content.
+            column.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == TreeDataGridColumn.WidthProperty)
+                    viewModel.ColumnWidths[name] = column.Width.ToString();
+            };
+        }
+
+        viewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(MainWindowViewModel.ShowValueColumn) or nameof(MainWindowViewModel.ShowMinColumn) or
+                nameof(MainWindowViewModel.ShowMaxColumn) or nameof(MainWindowViewModel.ShowAverageColumn))
+            {
+                foreach (TreeDataGridColumn column in tree.Columns)
+                    column.IsVisible = viewModel.IsColumnVisible((string)column.Tag);
+            }
+        };
+    }
+
+    /// <summary>
+    /// Reads a stored column width: "Auto", a width in pixels such as "120", or a share of the tree width such as "1.5*".
+    /// </summary>
+    /// <param name="width">The stored width.</param>
+    /// <returns>The width, or null if the text is not one.</returns>
+    private static GridLength? ParseWidth(string width)
+    {
+        try
+        {
+            GridLength length = GridLength.Parse(width);
+            return length.Value < 100000 ? length : null;
+        }
+        catch (Exception exception) when (exception is FormatException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Shows the window again, for example after a click on the notification area icon, maximized if it was before.
     /// </summary>
     public void Restore()
     {
+        // A hidden window is shown in the state last set here, not in the one Windows may have given it since, so the window
+        // is told again whether it comes back maximized.
+        if (!IsVisible || WindowState == WindowState.Minimized)
+            WindowState = DataContext is MainWindowViewModel { IsWindowMaximized: true } ? WindowState.Maximized : WindowState.Normal;
+
         Show();
-
-        if (WindowState == WindowState.Minimized)
-            WindowState = WindowState.Normal;
-
         Activate();
     }
 

@@ -204,6 +204,9 @@ public sealed class MainWindowViewModel : ObservableObject
         IsLoggingEnabled = settings.IsLoggingEnabled;
         LogDirectory = settings.LogDirectory;
         GadgetPosition = settings.GadgetPosition is [int x, int y] ? (x, y) : null;
+        WindowPosition = settings.WindowPosition is [int left, int top] ? (left, top) : null;
+        WindowSize = settings.WindowSize is [> 0 and < 100000 and var width, > 0 and < 100000 and var height] ? (width, height) : null;
+        IsWindowMaximized = settings.IsWindowMaximized;
         IsGadgetVisible = settings.IsGadgetVisible;
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
@@ -227,6 +230,20 @@ public sealed class MainWindowViewModel : ObservableObject
         _expandedNodes.Clear();
         foreach (KeyValuePair<string, bool> node in settings.ExpandedNodes ?? [])
             _expandedNodes[node.Key] = node.Value;
+
+        _hiddenColumns.Clear();
+        _hiddenColumns.UnionWith((settings.HiddenColumns ?? []).Where(column => column is "Value" or "Min" or "Max" or "Average"));
+        OnPropertyChanged(nameof(ShowValueColumn));
+        OnPropertyChanged(nameof(ShowMinColumn));
+        OnPropertyChanged(nameof(ShowMaxColumn));
+        OnPropertyChanged(nameof(ShowAverageColumn));
+
+        ColumnWidths.Clear();
+        foreach (KeyValuePair<string, string> column in settings.ColumnWidths ?? [])
+        {
+            if (column.Value != null)
+                ColumnWidths[column.Key] = column.Value;
+        }
 
         _limits.Clear();
         foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
@@ -267,6 +284,11 @@ public sealed class MainWindowViewModel : ObservableObject
             LogDirectory = LogDirectory,
             IsGadgetVisible = IsGadgetVisible,
             GadgetPosition = GadgetPosition is { } position ? [position.X, position.Y] : null,
+            WindowPosition = WindowPosition is { } windowPosition ? [windowPosition.X, windowPosition.Y] : null,
+            WindowSize = WindowSize is { } windowSize ? [windowSize.Width, windowSize.Height] : null,
+            IsWindowMaximized = IsWindowMaximized,
+            HiddenColumns = _hiddenColumns.Order(StringComparer.Ordinal).ToList(),
+            ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
             IsMinimizeToTray = IsMinimizeToTray,
@@ -1046,11 +1068,20 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <returns>The limits as text, or null.</returns>
     public static string GetAutomaticLimitText(SensorTreeNodeViewModel node)
     {
-        if (node?.Kind != SensorTreeNodeKind.Sensor)
-            return null;
+        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot.SensorType, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
+    }
 
-        string low = node.Snapshot.LowLimit is { } lowLimit ? FormatLimit(LanguageResources.LimitBelowFormat, node.Snapshot.SensorType, lowLimit) : null;
-        string high = node.Snapshot.HighLimit is { } highLimit ? FormatLimit(LanguageResources.LimitAboveFormat, node.Snapshot.SensorType, highLimit) : null;
+    /// <summary>
+    /// Formats a lower and an upper limit, such as "below 10.8 V, above 13.2 V".
+    /// </summary>
+    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="lowLimit">The lower limit in the unit of the raw value, if any.</param>
+    /// <param name="highLimit">The upper limit in the unit of the raw value, if any.</param>
+    /// <returns>The limits as text, or null if there are none.</returns>
+    private static string GetLimitText(LibreHardwareMonitor.Hardware.SensorType? sensorType, float? lowLimit, float? highLimit)
+    {
+        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensorType, lowValue) : null;
+        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensorType, highValue) : null;
 
         return low == null || high == null ? low ?? high : low + ", " + high;
     }
@@ -1271,6 +1302,95 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets or sets the screen position of the gadget, or null to let the system place it. Stored with the next settings change.
     /// </summary>
     public (int X, int Y)? GadgetPosition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the screen position of the main window in pixels while it is neither maximized nor minimized, or
+    /// null to center it. The window keeps it up to date.
+    /// </summary>
+    public (int X, int Y)? WindowPosition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the size of the main window while it is neither maximized nor minimized, or null for the default
+    /// size. The window keeps it up to date.
+    /// </summary>
+    public (double Width, double Height)? WindowSize { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the main window is maximized. The window keeps it up to date.
+    /// </summary>
+    public bool IsWindowMaximized { get; set; }
+
+    /// <summary>
+    /// Gets the widths that the user gave the sensor tree columns, by column: Sensor, Value, Min, Max or Average. Each is
+    /// "Auto", a width in pixels such as "120" or a share of the tree width such as "1.5*". The window keeps them up to date.
+    /// </summary>
+    public Dictionary<string, string> ColumnWidths { get; } = [];
+
+    /// <summary>
+    /// The hidden value columns of the sensor tree: Value, Min, Max or Average.
+    /// </summary>
+    private readonly HashSet<string> _hiddenColumns = [];
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the current values.
+    /// </summary>
+    public bool ShowValueColumn
+    {
+        get { return IsColumnVisible("Value"); }
+        set { SetColumnVisible("Value", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the minimum values.
+    /// </summary>
+    public bool ShowMinColumn
+    {
+        get { return IsColumnVisible("Min"); }
+        set { SetColumnVisible("Min", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the maximum values.
+    /// </summary>
+    public bool ShowMaxColumn
+    {
+        get { return IsColumnVisible("Max"); }
+        set { SetColumnVisible("Max", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the average values.
+    /// </summary>
+    public bool ShowAverageColumn
+    {
+        get { return IsColumnVisible("Average"); }
+        set { SetColumnVisible("Average", value); }
+    }
+
+    /// <summary>
+    /// Gets whether a column of the sensor tree is shown.
+    /// </summary>
+    /// <param name="column">The column: Sensor, Value, Min, Max or Average.</param>
+    /// <returns>False if the user hid the column.</returns>
+    public bool IsColumnVisible(string column)
+    {
+        return !_hiddenColumns.Contains(column);
+    }
+
+    /// <summary>
+    /// Shows or hides a value column of the sensor tree.
+    /// </summary>
+    /// <param name="column">The column: Value, Min, Max or Average.</param>
+    /// <param name="visible">Whether the column is shown.</param>
+    /// <param name="propertyName">The property that changes with it.</param>
+    private void SetColumnVisible(string column, bool visible, [System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
+    {
+        if (visible ? _hiddenColumns.Remove(column) : _hiddenColumns.Add(column))
+        {
+            OnPropertyChanged(propertyName);
+            SettingsChanged?.Invoke();
+        }
+    }
 
     /// <summary>
     /// Gets or sets whether the pinned sensors are written to CSV files.
@@ -1649,6 +1769,15 @@ public sealed class MainWindowViewModel : ObservableObject
                 details.Add(new DetailViewModel(LanguageResources.DetailSensor, node.Name));
                 details.Add(new DetailViewModel(LanguageResources.DetailCategory, SensorCategoryName.GetName(node.SensorType.Value)));
                 details.Add(new DetailViewModel(LanguageResources.DetailIdentifier, node.Identifier));
+
+                // The limits the hardware reports: the one the automatic warning uses and the critical one if it differs.
+                if (GetLimitText(node.SensorType, node.LowLimit, node.HighLimit) is { } limit)
+                    details.Add(new DetailViewModel(LanguageResources.DetailAutomaticLimit, limit));
+
+                if ((node.CriticalLowLimit != node.LowLimit || node.CriticalHighLimit != node.HighLimit) &&
+                    GetLimitText(node.SensorType, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
+                    details.Add(new DetailViewModel(LanguageResources.DetailCriticalLimit, criticalLimit));
+
                 break;
         }
 

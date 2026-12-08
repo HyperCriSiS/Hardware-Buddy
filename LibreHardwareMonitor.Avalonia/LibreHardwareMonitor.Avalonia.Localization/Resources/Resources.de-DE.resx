@@ -1057,4 +1057,13 @@
   <data name="ResetHardwareHint" xml:space="preserve">
     <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast. Min, Max und Durchschnitt beginnen dabei neu.</value>
   </data>
+  <data name="ColumnsLabel" xml:space="preserve">
+    <value>Spalten</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatischer Grenzwert</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritischer Grenzwert</value>
+  </data>
 </root>

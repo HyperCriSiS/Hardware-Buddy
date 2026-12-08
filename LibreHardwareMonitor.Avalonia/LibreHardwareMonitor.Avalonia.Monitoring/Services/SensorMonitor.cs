@@ -490,7 +490,9 @@ public sealed class SensorMonitor : IDisposable
                     statistics.Average,
                     hidden,
                     limits?.LowLimit ?? criticalLimits?.CriticalLowLimit,
-                    limits?.HighLimit ?? criticalLimits?.CriticalHighLimit));
+                    limits?.HighLimit ?? criticalLimits?.CriticalHighLimit,
+                    criticalLimits?.CriticalLowLimit,
+                    criticalLimits?.CriticalHighLimit));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,

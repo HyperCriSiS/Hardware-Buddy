@@ -93,6 +93,8 @@ public static class SensorTreeFanControls
             node.Average,
             node.IsAdvanced,
             node.LowLimit,
-            node.HighLimit);
+            node.HighLimit,
+            node.CriticalLowLimit,
+            node.CriticalHighLimit);
     }
 }

@@ -57,7 +57,7 @@
                         <StackPanel Spacing="8"
                                     MaxWidth="360">
                             <Grid ColumnDefinitions="Auto,*"
-                                  RowDefinitions="Auto,Auto"
+                                  RowDefinitions="Auto,Auto,Auto"
                                   ColumnSpacing="8"
                                   RowSpacing="8">
                                 <TextBlock VerticalAlignment="Center"
@@ -78,6 +78,21 @@
                                           DisplayMemberBinding="{Binding Name}"
                                           ItemsSource="{Binding SortOrders}"
                                           SelectedItem="{Binding SelectedSortOrder}"/>
+                                <TextBlock Grid.Row="2"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Static language:Resources.ColumnsLabel}"/>
+                                <WrapPanel Grid.Row="2"
+                                           Grid.Column="1"
+                                           ItemSpacing="12">
+                                    <CheckBox Content="{x:Static language:Resources.ColumnValue}"
+                                              IsChecked="{Binding ShowValueColumn}"/>
+                                    <CheckBox Content="{x:Static language:Resources.ColumnMinimum}"
+                                              IsChecked="{Binding ShowMinColumn}"/>
+                                    <CheckBox Content="{x:Static language:Resources.ColumnMaximum}"
+                                              IsChecked="{Binding ShowMaxColumn}"/>
+                                    <CheckBox Content="{x:Static language:Resources.ColumnAverage}"
+                                              IsChecked="{Binding ShowAverageColumn}"/>
+                                </WrapPanel>
                             </Grid>
                             <CheckBox Content="{x:Static language:Resources.ShowAdvanced}"
                                       IsChecked="{Binding ShowAdvanced}"/>
@@ -247,7 +262,8 @@
             </Panel>
         </ScrollViewer>
 
-        <tree:TreeDataGrid Grid.Row="1"
+        <tree:TreeDataGrid Name="SensorTree"
+                           Grid.Row="1"
                            Margin="12"
                            IsVisible="{Binding !IsDashboardVisible}"
                            ItemsSource="{Binding Hardware}"
@@ -324,6 +340,7 @@
                 <!-- Hardware/Sensor Name -->
                 <tree:TreeDataGridHierarchicalExpanderColumn x:DataType="vm:SensorTreeNodeViewModel"
                                                              Header="{x:Static language:Resources.ColumnSensor}"
+                                                             Tag="Sensor"
                                                              Width="4*"
                                                              MinWidth="180"
                                                              ChildrenBinding="{CompiledBinding Children}"
@@ -360,6 +377,7 @@
                 <!-- Sensor Value -->
                 <tree:TreeDataGridTemplateColumn x:DataType="vm:SensorTreeNodeViewModel"
                                                  Header="{x:Static language:Resources.ColumnValue}"
+                                                 Tag="Value"
                                                  Width="*"
                                                  MinWidth="80">
                     <tree:TreeDataGridTemplateColumn.CellTemplate>
@@ -385,6 +403,7 @@
                 <!-- Sensor Minimum -->
                 <tree:TreeDataGridTemplateColumn x:DataType="vm:SensorTreeNodeViewModel"
                                                  Header="{x:Static language:Resources.ColumnMinimum}"
+                                                 Tag="Min"
                                                  Width="*"
                                                  MinWidth="80">
                     <tree:TreeDataGridTemplateColumn.CellTemplate>
@@ -410,6 +429,7 @@
                 <!-- Sensor Maximum -->
                 <tree:TreeDataGridTemplateColumn x:DataType="vm:SensorTreeNodeViewModel"
                                                  Header="{x:Static language:Resources.ColumnMaximum}"
+                                                 Tag="Max"
                                                  Width="*"
                                                  MinWidth="80">
                     <tree:TreeDataGridTemplateColumn.CellTemplate>
@@ -435,6 +455,7 @@
                 <!-- Sensor Average -->
                 <tree:TreeDataGridTemplateColumn x:DataType="vm:SensorTreeNodeViewModel"
                                                  Header="{x:Static language:Resources.ColumnAverage}"
+                                                 Tag="Average"
                                                  Width="*"
                                                  MinWidth="80">
                     <tree:TreeDataGridTemplateColumn.CellTemplate>

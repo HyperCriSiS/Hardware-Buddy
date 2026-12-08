@@ -1057,4 +1057,13 @@
   <data name="ResetHardwareHint" xml:space="preserve">
     <value>Opens all devices again, for example after you connected one. Min, max and average start over.</value>
   </data>
+  <data name="ColumnsLabel" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatic limit</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Critical limit</value>
+  </data>
 </root>
