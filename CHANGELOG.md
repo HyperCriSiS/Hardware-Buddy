@@ -44,7 +44,14 @@
 - A warning in the status bar when PawnIO is missing or outdated, because CPU, motherboard and memory sensors then stay empty. Prompted by upstream issues 2348 and 2363.
 - Temperature names for the MSI MEG Z690 Unify, including both T sensors, PCIe and M.2. Data from upstream issue 1306.
 
+### Changed
+
+- The Details button makes the window narrower by the details pane when it hides the pane and wider again when it shows it, so the sensor values keep their place instead of spreading over the freed space. The window grows at most to the screen and moves left when it would reach past its edge; a maximized window keeps its size. Without the pane the window also opens narrower.
+- The toolbar fits in one row down to the narrowest window: grouping, sorting, advanced values and showing hidden sensors moved into a new View button next to the filter, and Map sensors moved to Options next to Create report.
+
 ### Fixed
+
+- The scroll bar of the details pane no longer covers the values at the right of the summaries: it takes a column of its own, like the scroll bar of the sensor tree.
 
 - The app starts faster: searching for the memory modules and reading their SPD took 6 seconds with two DDR4 modules and now takes about 1, so the sensors show after under 3 seconds instead of 8. The SPD toolkit waits 1 ms after most accesses, which Windows stretches to 15.6 ms. The library now asks Windows for a 1 ms timer while it searches the modules, and reads the DDR4 details in blocks of 32 bytes, as for DDR5. The module details are the same as before. Computers with DDR3 or DDR5 modules should gain as well; not tested. Windows 11 can ignore the finer timer while the app is minimized, as when it starts minimized; the block reads alone take the search to about 4.5 seconds.
 - The PRIME X470-PRO shows its T_Sensor temperature instead of the VRM temperature twice.

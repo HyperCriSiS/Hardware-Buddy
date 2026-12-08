@@ -48,6 +48,10 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         DataContext = viewModel;
 
+        // Without the details pane the window opens as narrow as the Details button leaves it.
+        if (!viewModel.IsDetailsVisible)
+            Width = Math.Max(MinWidth, Width - GetDetailsSpace(viewModel));
+
         // Minimizing after the window opened also hides it to the notification area when that option is on.
         if (viewModel.StartMinimized)
             Opened += (_, _) => WindowState = WindowState.Minimized;
@@ -134,6 +138,54 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         double max = Math.Max(MinDetailsWidth, windowWidth - MinTreeWidth);
         return Math.Clamp(width, MinDetailsWidth, max);
+    }
+
+    /// <summary>
+    /// The margin between the details pane and the right edge of the window.
+    /// </summary>
+    private const double DetailsMargin = 12;
+
+    /// <summary>
+    /// Gets the width the details pane takes beside the tree, with its margin.
+    /// </summary>
+    private static double GetDetailsSpace(MainWindowViewModel viewModel) => Math.Max(MinDetailsWidth, viewModel.DetailsWidth) + DetailsMargin;
+
+    /// <summary>
+    /// Makes the window wider by the details pane when the pane is shown and narrower when it is hidden, so the tree keeps
+    /// its width. A maximized window keeps its size.
+    /// </summary>
+    private void OnDetailsClick(object sender, RoutedEventArgs e)
+    {
+        if (WindowState != WindowState.Normal || DataContext is not MainWindowViewModel viewModel || this.FindControl<ScrollViewer>("DetailsPane") is not { } pane)
+            return;
+
+        double width = Bounds.Width;
+
+        if (viewModel.IsDetailsVisible)
+        {
+            width += GetDetailsSpace(viewModel);
+
+            // The window grows at most to the working area of its screen and moves left when it would reach past it.
+            if (Screens.ScreenFromWindow(this) is { } screen)
+            {
+                PixelRect area = screen.WorkingArea;
+                double frame = (FrameSize?.Width ?? Bounds.Width) - Bounds.Width;
+                width = Math.Max(Bounds.Width, Math.Min(width, area.Width / DesktopScaling - frame));
+
+                int overflow = Position.X + (int)Math.Ceiling((width + frame) * DesktopScaling) - area.Right;
+                if (overflow > 0)
+                    Position = new PixelPoint(Math.Max(area.X, Position.X - overflow), Position.Y);
+            }
+        }
+        else if (!double.IsNaN(pane.Width))
+        {
+            // Only a pane beside the tree gives its width back; below the tree, in narrow windows, it takes none.
+            width = Math.Max(MinWidth, width - pane.Width - DetailsMargin);
+        }
+
+        // Placing the pane for the new width right away keeps it from showing below the tree for a moment.
+        UpdateDetailsLayout(width);
+        Width = width;
     }
 
     /// <summary>
