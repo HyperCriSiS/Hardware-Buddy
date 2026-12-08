@@ -1,5 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using System.ComponentModel;
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -440,23 +442,76 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Asks for the limit above which the selected sensor raises a warning. An entry that is not a number is asked again.
+    /// Asks for the limit above which the selected sensor raises a warning.
     /// </summary>
     /// <param name="sender">The menu item.</param>
     /// <param name="e">The click event.</param>
     private async void OnLimitClick(object sender, RoutedEventArgs e)
     {
+        await AskLimitAsync(false);
+    }
+
+    /// <summary>
+    /// Asks for the limit below which the selected sensor raises a warning.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private async void OnLowLimitClick(object sender, RoutedEventArgs e)
+    {
+        await AskLimitAsync(true);
+    }
+
+    /// <summary>
+    /// Asks for a limit of the selected sensor. An entry that is not a number is asked again.
+    /// </summary>
+    /// <param name="low">True for the limit below which the sensor warns, false for the one above which it warns.</param>
+    private async Task AskLimitAsync(bool low)
+    {
         if (DataContext is MainWindowViewModel viewModel && MainWindowViewModel.CanSetLimit(viewModel.SelectedNode))
         {
             SensorTreeNodeViewModel node = viewModel.SelectedNode;
-            string text = viewModel.GetLimitText(node);
+            string text = viewModel.GetLimitText(node, low);
+            string title = (low ? LanguageResources.LimitLowTitle : LanguageResources.LimitTitle) + ": " + node.Name;
 
             do
             {
-                text = await new RenameWindow(text, LanguageResources.LimitTitle + ": " + node.Name, LanguageResources.LimitNone).ShowDialog<string>(this);
+                text = await new RenameWindow(text, title, LanguageResources.LimitNone).ShowDialog<string>(this);
             }
-            while (text != null && !viewModel.SetLimit(node, text));
+            while (text != null && !viewModel.SetLimit(node, text, low));
         }
+    }
+
+    /// <summary>
+    /// Shows in the context menu which limits the hardware of the selected sensor reports and whether the sensor warns
+    /// at them. Sensors whose hardware reports none do not show the item.
+    /// </summary>
+    /// <param name="sender">The context menu.</param>
+    /// <param name="e">The opening event.</param>
+    private void OnTreeContextMenuOpening(object sender, CancelEventArgs e)
+    {
+        if (sender is ContextMenu menu &&
+            menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "AutomaticLimitItem") is { } automaticItem &&
+            DataContext is MainWindowViewModel viewModel)
+        {
+            string limits = MainWindowViewModel.GetAutomaticLimitText(viewModel.SelectedNode);
+
+            // The item names no sensor, so it is offered only when one row is selected.
+            automaticItem.IsVisible = limits != null && _selectedNodes.Count <= 1;
+            automaticItem.Header = string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitAutomaticFormat, limits);
+            automaticItem.IsChecked = viewModel.IsAutomaticLimitOn(viewModel.SelectedNode);
+            automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;
+        }
+    }
+
+    /// <summary>
+    /// Switches the warnings at the limits of its hardware on or off for the selected sensor.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private void OnAutomaticLimitClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.SetAutomaticLimit(viewModel.SelectedNode, !viewModel.IsAutomaticLimitOn(viewModel.SelectedNode));
     }
 
     /// <summary>

@@ -24,6 +24,8 @@ public sealed class SensorTreeNodeSnapshot
     /// <param name="properties">The static hardware properties, if applicable.</param>
     /// <param name="average">The average sensor value since monitoring started, if applicable.</param>
     /// <param name="isAdvanced">Whether the sensor is hidden by default and shown only with the advanced values.</param>
+    /// <param name="lowLimit">The value the sensor should stay above, as its hardware reports it or its standard specifies it, if any.</param>
+    /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it or its standard specifies it, if any.</param>
     public SensorTreeNodeSnapshot(string identifier,
         string name,
         SensorTreeNodeKind kind,
@@ -35,7 +37,9 @@ public sealed class SensorTreeNodeSnapshot
         IReadOnlyList<SensorTreeNodeSnapshot> children,
         IReadOnlyDictionary<string, string> properties = null,
         float? average = null,
-        bool isAdvanced = false)
+        bool isAdvanced = false,
+        float? lowLimit = null,
+        float? highLimit = null)
     {
         Identifier = identifier;
         Name = name;
@@ -49,6 +53,8 @@ public sealed class SensorTreeNodeSnapshot
         Properties = properties;
         Average = average;
         IsAdvanced = isAdvanced;
+        LowLimit = lowLimit;
+        HighLimit = highLimit;
     }
 
     /// <summary>
@@ -100,6 +106,16 @@ public sealed class SensorTreeNodeSnapshot
     /// Gets whether the sensor is hidden by default and shown only with the advanced values.
     /// </summary>
     public bool IsAdvanced { get; }
+
+    /// <summary>
+    /// Gets the value the sensor should stay above, as its hardware reports it or its standard specifies it, or null.
+    /// </summary>
+    public float? LowLimit { get; }
+
+    /// <summary>
+    /// Gets the value the sensor should stay below, as its hardware reports it or its standard specifies it, or null.
+    /// </summary>
+    public float? HighLimit { get; }
 
     /// <summary>
     /// Gets the child nodes.

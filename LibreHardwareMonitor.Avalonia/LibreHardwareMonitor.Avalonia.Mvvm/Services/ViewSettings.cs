@@ -154,6 +154,21 @@ public sealed class ViewSettings
     public Dictionary<string, float> SensorLimits { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the limits below which a sensor raises a warning, by sensor identifier, in the unit of the raw value.
+    /// </summary>
+    public Dictionary<string, float> SensorLowLimits { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets whether sensors without a limit of their own warn at the limits that their hardware reports.
+    /// </summary>
+    public bool IsAutomaticLimitEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the identifiers of the sensors that do not warn at the limits of their hardware.
+    /// </summary>
+    public List<string> AutomaticLimitsOff { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets the reasons each drive was last warned about, by hardware identifier, so a known state does not
     /// warn again.
     /// </summary>

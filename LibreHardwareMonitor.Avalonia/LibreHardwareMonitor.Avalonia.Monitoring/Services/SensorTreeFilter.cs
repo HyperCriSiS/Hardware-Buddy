@@ -106,7 +106,9 @@ public static class SensorTreeFilter
             result,
             node.Properties,
             node.Average,
-            node.IsAdvanced);
+            node.IsAdvanced,
+            node.LowLimit,
+            node.HighLimit);
     }
 
     /// <summary>
