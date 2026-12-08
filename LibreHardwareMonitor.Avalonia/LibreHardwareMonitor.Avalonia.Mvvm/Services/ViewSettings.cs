@@ -125,6 +125,11 @@ public sealed class ViewSettings
     public bool IsMinimizeToTray { get; set; }
 
     /// <summary>
+    /// Gets or sets whether closing the window minimizes it instead of ending the app.
+    /// </summary>
+    public bool IsMinimizeOnClose { get; set; }
+
+    /// <summary>
     /// Gets or sets whether temperatures are shown in degrees Fahrenheit.
     /// </summary>
     public bool UseFahrenheit { get; set; }

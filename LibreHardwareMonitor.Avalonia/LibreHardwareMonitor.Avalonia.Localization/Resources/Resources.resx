@@ -139,8 +139,8 @@
   <data name="MinimizeToTray" xml:space="preserve">
     <value>Minimize to the notification area</value>
   </data>
-  <data name="TrayShow" xml:space="preserve">
-    <value>Show</value>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Show/Hide</value>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
@@ -1065,5 +1065,29 @@
   </data>
   <data name="DetailCriticalLimit" xml:space="preserve">
     <value>Critical limit</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimize on close</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Copyright © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Project website</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>License: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Close</value>
   </data>
 </root>

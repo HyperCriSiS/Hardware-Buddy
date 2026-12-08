@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
@@ -16,6 +17,7 @@ using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 using LibreHardwareMonitor.Avalonia.UI.MockData;
 using LibreHardwareMonitor.Avalonia.UI.Services;
+using AvaloniaApplication = Avalonia.Application;
 using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
@@ -123,6 +125,20 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Minimizes the window instead of closing it when that option is on. Exit and signing out of Windows still end the app.
+    /// </summary>
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+
+        if (e.CloseReason == WindowCloseReason.WindowClosing && DataContext is MainWindowViewModel { IsMinimizeOnClose: true })
+        {
+            e.Cancel = true;
+            WindowState = WindowState.Minimized;
+        }
+    }
+
+    /// <summary>
     /// Gets whether the middle of the title bar of a window at this position lies on a screen, which is no longer the case
     /// after the screen it was on was removed, for example.
     /// </summary>
@@ -202,6 +218,17 @@ public sealed partial class MainWindow : DecoratedWindow
 
         Show();
         Activate();
+    }
+
+    /// <summary>
+    /// Hides the window to the notification area, or shows it again if it is hidden or minimized.
+    /// </summary>
+    public void ShowOrHide()
+    {
+        if (IsVisible && WindowState != WindowState.Minimized)
+            Hide();
+        else
+            Restore();
     }
 
     /// <summary>
@@ -471,6 +498,22 @@ public sealed partial class MainWindow : DecoratedWindow
         {
             new SensorMappingWindow(viewModel).Show(this);
         }
+    }
+
+    /// <summary>
+    /// Shows the version, the license and a link to the project.
+    /// </summary>
+    private void OnAboutClick(object sender, RoutedEventArgs e)
+    {
+        new AboutWindow().ShowDialog(this);
+    }
+
+    /// <summary>
+    /// Ends the app, also when closing the window only minimizes it.
+    /// </summary>
+    private void OnExitClick(object sender, RoutedEventArgs e)
+    {
+        (AvaloniaApplication.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
     }
 
     /// <summary>

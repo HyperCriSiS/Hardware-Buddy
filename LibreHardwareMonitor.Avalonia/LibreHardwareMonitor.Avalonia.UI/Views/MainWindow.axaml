@@ -138,6 +138,8 @@
                                       Content="{x:Static language:Resources.MinimizeToTray}"
                                       IsEnabled="{Binding IsTrayIconEnabled}"
                                       IsChecked="{Binding IsMinimizeToTray}"/>
+                            <CheckBox Content="{x:Static language:Resources.MinimizeOnClose}"
+                                      IsChecked="{Binding IsMinimizeOnClose}"/>
                             <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
                                       IsVisible="{OnPlatform False, Windows=True}"
                                       Loaded="OnStartWithWindowsLoaded"
@@ -205,6 +207,10 @@
                                 <Button Content="{x:Static language:Resources.ResetHardware}"
                                         ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"
                                         Click="OnResetHardwareClick"/>
+                                <Button Content="{x:Static language:Resources.AboutOpen}"
+                                        Click="OnAboutClick"/>
+                                <Button Content="{x:Static language:Resources.TrayExit}"
+                                        Click="OnExitClick"/>
                             </WrapPanel>
                         </StackPanel>
                     </Flyout>

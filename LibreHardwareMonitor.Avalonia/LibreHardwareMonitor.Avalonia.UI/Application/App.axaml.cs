@@ -101,8 +101,8 @@ public sealed partial class App : AvaloniaApplication
             return;
         }
 
-        NativeMenuItem show = new(LanguageResources.TrayShow);
-        show.Click += (_, _) => (desktop.MainWindow as MainWindow)?.Restore();
+        NativeMenuItem showOrHide = new(LanguageResources.TrayShowHide);
+        showOrHide.Click += (_, _) => (desktop.MainWindow as MainWindow)?.ShowOrHide();
         NativeMenuItem exit = new(LanguageResources.TrayExit);
         exit.Click += (_, _) => desktop.Shutdown();
 
@@ -110,7 +110,7 @@ public sealed partial class App : AvaloniaApplication
         {
             Icon = (WindowIcon)Resources["LibreHardwareMonitorWindowIcon"],
             ToolTipText = viewModel.GetTrayText(),
-            Menu = new NativeMenu { show, exit }
+            Menu = new NativeMenu { showOrHide, exit }
         };
         _trayIcon.Clicked += (_, _) => (desktop.MainWindow as MainWindow)?.Restore();
         TrayIcon.SetIcons(this, new TrayIcons { _trayIcon });
