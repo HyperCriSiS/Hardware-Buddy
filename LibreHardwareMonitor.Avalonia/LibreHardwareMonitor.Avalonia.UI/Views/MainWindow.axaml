@@ -157,15 +157,13 @@
                                       IsChecked="{Binding IsMinimizeToTray}"/>
                             <CheckBox Content="{x:Static language:Resources.MinimizeOnClose}"
                                       IsChecked="{Binding IsMinimizeOnClose}"/>
+                            <!-- Longer explanations of an option are in its tooltip, and screen readers read them as help text. -->
                             <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
+                                      ToolTip.Tip="{x:Static language:Resources.StartWithWindowsHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.StartWithWindowsHint}"
                                       IsVisible="{OnPlatform False, Windows=True}"
                                       Loaded="OnStartWithWindowsLoaded"
                                       Click="OnStartWithWindowsClick"/>
-                            <TextBlock Margin="24,0,0,0"
-                                       Opacity="0.7"
-                                       TextWrapping="Wrap"
-                                       IsVisible="{OnPlatform False, Windows=True}"
-                                       Text="{x:Static language:Resources.StartWithWindowsHint}"/>
                             <CheckBox Content="{x:Static language:Resources.StartMinimized}"
                                       IsChecked="{Binding StartMinimized}"/>
                             <StackPanel Orientation="Horizontal"
@@ -178,11 +176,9 @@
                                           SelectedItem="{Binding SelectedStartView}"/>
                             </StackPanel>
                             <CheckBox Content="{x:Static language:Resources.AutomaticLimitsEnabled}"
+                                      ToolTip.Tip="{x:Static language:Resources.AutomaticLimitsHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.AutomaticLimitsHint}"
                                       IsChecked="{Binding IsAutomaticLimitEnabled}"/>
-                            <TextBlock Margin="24,0,0,0"
-                                       Opacity="0.7"
-                                       TextWrapping="Wrap"
-                                       Text="{x:Static language:Resources.AutomaticLimitsHint}"/>
                             <CheckBox Content="{x:Static language:Resources.GadgetEnabled}"
                                       IsChecked="{Binding IsGadgetVisible}"/>
                             <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
@@ -223,6 +219,7 @@
                                         Click="OnReportClick"/>
                                 <Button Content="{x:Static language:Resources.ResetHardware}"
                                         ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"
+                                        AutomationProperties.HelpText="{x:Static language:Resources.ResetHardwareHint}"
                                         Click="OnResetHardwareClick"/>
                                 <Button Content="{x:Static language:Resources.AboutOpen}"
                                         Click="OnAboutClick"/>
