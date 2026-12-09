@@ -1136,6 +1136,13 @@ public sealed class MainWindowViewModel : ObservableObject
         List<string> warnings = [];
         List<string> newWarnings = [];
 
+        // A sensor without a value, or gone, such as an unplugged drive, starts over and warns again when it is back.
+        foreach (string identifier in _outsideLimit.Keys.ToList())
+        {
+            if (!sensors.TryGetValue(identifier, out var entry) || entry.Sensor.Value == null)
+                _outsideLimit.Remove(identifier);
+        }
+
         foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {
             if (sensor.Value is not { } value)
@@ -1165,9 +1172,10 @@ public sealed class MainWindowViewModel : ObservableObject
             }
             else if (_outsideLimit.TryGetValue(identifier, out bool crossedAbove))
             {
-                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again.
+                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again. A limit
+                // of 0 has no margin, so a value back at it is enough.
                 float? crossed = crossedAbove ? high : low;
-                if (crossed is not { } limit || (crossedAbove ? value < limit - Math.Abs(limit) * 0.03f : value > limit + Math.Abs(limit) * 0.03f))
+                if (crossed is not { } limit || (crossedAbove ? value <= limit - Math.Abs(limit) * 0.03f : value >= limit + Math.Abs(limit) * 0.03f))
                     _outsideLimit.Remove(identifier);
             }
         }

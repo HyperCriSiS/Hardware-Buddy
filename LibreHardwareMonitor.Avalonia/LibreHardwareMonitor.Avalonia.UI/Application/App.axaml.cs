@@ -252,7 +252,20 @@ public sealed partial class App : AvaloniaApplication
                 _lastSnapshot = snapshot;
                 _webServer?.Update(snapshot);
             };
-            viewModel.LimitExceeded += message => new LimitWindow(message).Show();
+            // Warnings share one window while it is open.
+            LimitWindow limitWindow = null;
+            viewModel.LimitExceeded += message =>
+            {
+                if (limitWindow != null)
+                {
+                    limitWindow.Add(message);
+                    return;
+                }
+
+                limitWindow = new LimitWindow(message);
+                limitWindow.Closed += (_, _) => limitWindow = null;
+                limitWindow.Show();
+            };
             viewModel.SettingsChanged += () => UpdateWebServer(viewModel);
             UpdateWebServer(viewModel);
             viewModel.SettingsChanged += () => UpdateGadget(viewModel);

@@ -8,7 +8,7 @@
         x:DataType="vm:MainWindowViewModel"
         Title="{x:Static language:Resources.GadgetTitle}"
         Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
-        SystemDecorations="None"
+        WindowDecorations="None"
         Topmost="True"
         ShowInTaskbar="False"
         CanResize="False"

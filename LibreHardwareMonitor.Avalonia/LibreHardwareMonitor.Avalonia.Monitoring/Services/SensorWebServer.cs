@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -174,13 +175,16 @@ public sealed class SensorWebServer : IDisposable
 
         // Against DNS rebinding, a website must not reach the server under a name of its own. IP addresses,
         // localhost and the name of this computer are fine.
+        // Only the computer's own domain counts, since any name that merely starts with the computer name could belong
+        // to a website.
         string host = request.Url?.Host ?? string.Empty;
         string machine = Environment.MachineName;
+        string domain = IPGlobalProperties.GetIPGlobalProperties().DomainName;
 
         return IPAddress.TryParse(host.Trim('[', ']'), out _) ||
                string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(host, machine, StringComparison.OrdinalIgnoreCase) ||
-               host.StartsWith(machine + ".", StringComparison.OrdinalIgnoreCase);
+               (!string.IsNullOrEmpty(domain) && string.Equals(host, machine + "." + domain, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>

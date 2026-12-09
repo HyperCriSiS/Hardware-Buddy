@@ -357,10 +357,7 @@ public sealed class SensorMonitor : IDisposable
                     // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
                     // slow reset does not cause the next one.
                     Interlocked.Exchange(ref _resetHardwareRequested, 0);
-                    now = Environment.TickCount64;
                 }
-
-                lastPoll = now;
 
                 // Each sensor starts over when it is read next, also one that is inactive at the moment.
                 if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
@@ -388,6 +385,8 @@ public sealed class SensorMonitor : IDisposable
                 if (nextPoll - current < 100)
                     nextPoll = current + 1000;
 
+                // The gap is measured over the wait only, so a slow poll or report is not taken for sleep.
+                lastPoll = current;
                 await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
@@ -411,12 +410,51 @@ public sealed class SensorMonitor : IDisposable
     /// <param name="hardware">The hardware device to refresh.</param>
     private static void UpdateHardware(IHardware hardware)
     {
-        hardware.Update();
+        // A device that fails, such as a USB power supply unplugged or not answering after sleep, keeps its last
+        // values; it must not end the readings and limit warnings of all others.
+        try
+        {
+            hardware.Update();
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+        }
 
         foreach (IHardware subHardware in hardware.SubHardware)
         {
             UpdateHardware(subHardware);
         }
+    }
+
+    /// <summary>
+    /// Gets the critical low limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleLow(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalLowLimit > 0 ? limits.CriticalLowLimit : null;
+    }
+
+    /// <summary>
+    /// Gets the critical high limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleHigh(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalHighLimit > 0 ? limits.CriticalHighLimit : null;
+    }
+
+    /// <summary>
+    /// Tells whether critical limits make sense together. Some devices, such as Corsair power supplies, report 0 or the
+    /// same value for both, which would put the sensor outside its limits from the start.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>True if the limits may be used.</returns>
+    private static bool IsPlausible(ICriticalSensorLimits limits)
+    {
+        return limits != null && !(limits.CriticalLowLimit >= limits.CriticalHighLimit);
     }
 
     /// <summary>
@@ -489,8 +527,8 @@ public sealed class SensorMonitor : IDisposable
                     null,
                     statistics.Average,
                     hidden,
-                    limits?.LowLimit ?? criticalLimits?.CriticalLowLimit,
-                    limits?.HighLimit ?? criticalLimits?.CriticalHighLimit,
+                    limits?.LowLimit ?? PlausibleLow(criticalLimits),
+                    limits?.HighLimit ?? PlausibleHigh(criticalLimits),
                     criticalLimits?.CriticalLowLimit,
                     criticalLimits?.CriticalHighLimit));
             }
