@@ -189,7 +189,7 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether the user hid this sensor.
+    /// Gets or sets whether this sensor is hidden, by the user or by default, and is shown only with Show hidden.
     /// </summary>
     public bool IsHidden
     {

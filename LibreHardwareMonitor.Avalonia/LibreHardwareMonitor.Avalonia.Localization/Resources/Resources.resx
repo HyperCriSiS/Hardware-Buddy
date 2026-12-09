@@ -121,8 +121,29 @@
   <data name="OptionsLabel" xml:space="preserve">
     <value>Options</value>
   </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start and notification area</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Pinned sensors</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Other apps</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>More</value>
+  </data>
   <data name="WebServerEnabled" xml:space="preserve">
-    <value>Web server (data.json for other apps)</value>
+    <value>Web server</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Serves the sensor values as data.json for other apps.</value>
   </data>
   <data name="WebServerLocalOnly" xml:space="preserve">
     <value>Only from this computer</value>
@@ -131,7 +152,10 @@
     <value>The web server could not start: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Icon in the notification area (sensor values as tooltip)</value>
+    <value>Icon in the notification area</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Its tooltip shows sensor values: those chosen with a right click on a sensor, else the pinned ones.</value>
   </data>
   <data name="TrayTooltipShow" xml:space="preserve">
     <value>Show in the notification area tooltip</value>
@@ -161,7 +185,10 @@
     <value>{0:F1} °F</value>
   </data>
   <data name="GadgetEnabled" xml:space="preserve">
-    <value>Gadget with the pinned sensors, always on top</value>
+    <value>Show gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>A small window with the pinned sensors, always on top.</value>
   </data>
   <data name="GadgetTitle" xml:space="preserve">
     <value>Hardware Buddy gadget</value>
@@ -191,7 +218,10 @@
     <value>Close</value>
   </data>
   <data name="LoggingEnabled" xml:space="preserve">
-    <value>Write the pinned sensors to CSV files</value>
+    <value>CSV log</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Writes the values of the pinned sensors to CSV files.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
     <value>Open log folder</value>
@@ -271,8 +301,11 @@
   <data name="ShowHiddenSensors" xml:space="preserve">
     <value>Show hidden</value>
   </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Shows the sensors you hid and those that are hidden by default, dimmed.</value>
+  </data>
   <data name="MappingOpen" xml:space="preserve">
-    <value>Map sensors</value>
+    <value>Map sensors…</value>
   </data>
   <data name="MappingTitle" xml:space="preserve">
     <value>Map motherboard sensors</value>
@@ -402,9 +435,6 @@
   </data>
   <data name="GroupMultipliers" xml:space="preserve">
     <value>Multipliers</value>
-  </data>
-  <data name="ShowAdvanced" xml:space="preserve">
-    <value>Advanced values</value>
   </data>
   <data name="DetailsAdvanced" xml:space="preserve">
     <value>Advanced</value>
@@ -647,7 +677,7 @@
     <value>Automatic limit ({0})</value>
   </data>
   <data name="AutomaticLimitsEnabled" xml:space="preserve">
-    <value>Warn at the automatic limits of the hardware</value>
+    <value>Automatic hardware limits</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
     <value>Drives above their warning temperature (otherwise 60 °C (140 °F) for hard disks, 70 °C (158 °F) for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C (185 °F)), NVIDIA graphics cards above the reported temperature at which their hardware cuts the clock sharply, power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>

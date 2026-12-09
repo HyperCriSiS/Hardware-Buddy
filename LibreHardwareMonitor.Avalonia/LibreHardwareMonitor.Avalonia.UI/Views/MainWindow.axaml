@@ -28,18 +28,19 @@
                                            Height="80"
                                            Length="0"/>
 
-        <!-- Toolbar icons: a box with a plus and with a minus, as tree nodes show them, and an arrow that turns back. -->
+        <!-- Toolbar icons: a box with a plus and with a minus, as tree nodes show them, an arrow that turns back and three dots. -->
         <StreamGeometry x:Key="ExpandTreeIcon">F0 M2,2 H14 V14 H2 Z M3.2,3.2 V12.8 H12.8 V3.2 Z M7.4,5 H8.6 V7.4 H11 V8.6 H8.6 V11 H7.4 V8.6 H5 V7.4 H7.4 Z</StreamGeometry>
         <StreamGeometry x:Key="CollapseTreeIcon">F0 M2,2 H14 V14 H2 Z M3.2,3.2 V12.8 H12.8 V3.2 Z M5,7.4 H11 V8.6 H5 Z</StreamGeometry>
         <StreamGeometry x:Key="ResetValuesIcon">F1 M8,2.2 A5.8,5.8 0 1 1 2.2,8 H3.6 A4.4,4.4 0 1 0 8,3.6 Z M8.4,5.6 L4.6,2.9 L8.4,0.2 Z</StreamGeometry>
+        <StreamGeometry x:Key="MoreIcon">F1 M1.5,8 A1.5,1.5 0 1 0 4.5,8 A1.5,1.5 0 1 0 1.5,8 Z M6.5,8 A1.5,1.5 0 1 0 9.5,8 A1.5,1.5 0 1 0 6.5,8 Z M11.5,8 A1.5,1.5 0 1 0 14.5,8 A1.5,1.5 0 1 0 11.5,8 Z</StreamGeometry>
     </ui:DecoratedWindow.Resources>
 
     <Grid RowDefinitions="Auto,*,Auto,Auto"
           ColumnDefinitions="*,Auto">
-        <!-- The tools of the views wrap in narrow windows; Details and Options stay at the right end. -->
+        <!-- The tools of the views wrap in narrow windows; Details, Options and the commands stay at the right end. -->
         <Grid Grid.Row="0"
               Grid.ColumnSpan="2"
-              ColumnDefinitions="*,Auto,Auto"
+              ColumnDefinitions="*,Auto,Auto,Auto"
               ColumnSpacing="8"
               Margin="12,12,12,0">
             <WrapPanel ItemSpacing="8"
@@ -88,14 +89,11 @@
                         </DropDownButton.Flyout>
                     </DropDownButton>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal"
-                            Spacing="8"
-                            IsVisible="{Binding IsSensorViewVisible}">
-                    <ToggleButton Content="{x:Static language:Resources.ShowAdvanced}"
-                                  IsChecked="{Binding ShowAdvanced}"/>
-                    <ToggleButton Content="{x:Static language:Resources.ShowHiddenSensors}"
-                                  IsChecked="{Binding ShowHidden}"/>
-                </StackPanel>
+                <ToggleButton Content="{x:Static language:Resources.ShowHiddenSensors}"
+                              ToolTip.Tip="{x:Static language:Resources.ShowHiddenSensorsHint}"
+                              AutomationProperties.HelpText="{x:Static language:Resources.ShowHiddenSensorsHint}"
+                              IsVisible="{Binding IsSensorViewVisible}"
+                              IsChecked="{Binding ShowHidden}"/>
                 <StackPanel Orientation="Horizontal"
                             Spacing="4"
                             IsVisible="{Binding IsSensorViewVisible}">
@@ -136,98 +134,144 @@
                     Content="{x:Static language:Resources.OptionsLabel}">
                 <Button.Flyout>
                     <Flyout Placement="BottomEdgeAlignedRight">
-                        <StackPanel Spacing="8"
+                        <!-- Sections from general to specific. Longer explanations of an option are in its tooltip, and screen readers read them as help text. -->
+                        <StackPanel Spacing="16"
                                     MaxWidth="360">
-                            <StackPanel Orientation="Horizontal"
-                                        Spacing="8">
-                                <TextBlock VerticalAlignment="Center"
-                                           Text="{x:Static language:Resources.ThemeLabel}"/>
-                                <ComboBox AutomationProperties.Name="{x:Static language:Resources.ThemeLabel}"
-                                          DisplayMemberBinding="{Binding Name}"
-                                          ItemsSource="{Binding Themes}"
-                                          SelectedItem="{Binding SelectedTheme}"/>
+                            <StackPanel.Styles>
+                                <Style Selector="TextBlock.heading">
+                                    <Setter Property="FontWeight"
+                                            Value="SemiBold"/>
+                                    <Setter Property="AutomationProperties.HeadingLevel"
+                                            Value="2"/>
+                                </Style>
+                            </StackPanel.Styles>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading"
+                                           Text="{x:Static language:Resources.OptionsAppearance}"/>
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="8">
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{x:Static language:Resources.ThemeLabel}"/>
+                                    <ComboBox AutomationProperties.Name="{x:Static language:Resources.ThemeLabel}"
+                                              DisplayMemberBinding="{Binding Name}"
+                                              ItemsSource="{Binding Themes}"
+                                              SelectedItem="{Binding SelectedTheme}"/>
+                                </StackPanel>
+                                <CheckBox Content="{x:Static language:Resources.UseFahrenheit}"
+                                          IsChecked="{Binding UseFahrenheit}"/>
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="8">
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{x:Static language:Resources.StartViewLabel}"/>
+                                    <ComboBox AutomationProperties.Name="{x:Static language:Resources.StartViewLabel}"
+                                              DisplayMemberBinding="{Binding Name}"
+                                              ItemsSource="{Binding StartViews}"
+                                              SelectedItem="{Binding SelectedStartView}"/>
+                                </StackPanel>
                             </StackPanel>
-                            <CheckBox Content="{x:Static language:Resources.UseFahrenheit}"
-                                      IsChecked="{Binding UseFahrenheit}"/>
-                            <CheckBox Content="{x:Static language:Resources.TrayIconEnabled}"
-                                      IsChecked="{Binding IsTrayIconEnabled}"/>
-                            <CheckBox Margin="24,0,0,0"
-                                      Content="{x:Static language:Resources.MinimizeToTray}"
-                                      IsEnabled="{Binding IsTrayIconEnabled}"
-                                      IsChecked="{Binding IsMinimizeToTray}"/>
-                            <CheckBox Content="{x:Static language:Resources.MinimizeOnClose}"
-                                      IsChecked="{Binding IsMinimizeOnClose}"/>
-                            <!-- Longer explanations of an option are in its tooltip, and screen readers read them as help text. -->
-                            <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
-                                      ToolTip.Tip="{x:Static language:Resources.StartWithWindowsHint}"
-                                      AutomationProperties.HelpText="{x:Static language:Resources.StartWithWindowsHint}"
-                                      IsVisible="{OnPlatform False, Windows=True}"
-                                      Loaded="OnStartWithWindowsLoaded"
-                                      Click="OnStartWithWindowsClick"/>
-                            <CheckBox Content="{x:Static language:Resources.StartMinimized}"
-                                      IsChecked="{Binding StartMinimized}"/>
-                            <StackPanel Orientation="Horizontal"
-                                        Spacing="8">
-                                <TextBlock VerticalAlignment="Center"
-                                           Text="{x:Static language:Resources.StartViewLabel}"/>
-                                <ComboBox AutomationProperties.Name="{x:Static language:Resources.StartViewLabel}"
-                                          DisplayMemberBinding="{Binding Name}"
-                                          ItemsSource="{Binding StartViews}"
-                                          SelectedItem="{Binding SelectedStartView}"/>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading"
+                                           Text="{x:Static language:Resources.OptionsStart}"/>
+                                <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
+                                          ToolTip.Tip="{x:Static language:Resources.StartWithWindowsHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.StartWithWindowsHint}"
+                                          IsVisible="{OnPlatform False, Windows=True}"
+                                          Loaded="OnStartWithWindowsLoaded"
+                                          Click="OnStartWithWindowsClick"/>
+                                <CheckBox Content="{x:Static language:Resources.StartMinimized}"
+                                          IsChecked="{Binding StartMinimized}"/>
+                                <CheckBox Content="{x:Static language:Resources.MinimizeOnClose}"
+                                          IsChecked="{Binding IsMinimizeOnClose}"/>
+                                <CheckBox Content="{x:Static language:Resources.TrayIconEnabled}"
+                                          ToolTip.Tip="{x:Static language:Resources.TrayIconHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.TrayIconHint}"
+                                          IsChecked="{Binding IsTrayIconEnabled}"/>
+                                <CheckBox Margin="24,0,0,0"
+                                          Content="{x:Static language:Resources.MinimizeToTray}"
+                                          IsEnabled="{Binding IsTrayIconEnabled}"
+                                          IsChecked="{Binding IsMinimizeToTray}"/>
                             </StackPanel>
-                            <CheckBox Content="{x:Static language:Resources.AutomaticLimitsEnabled}"
-                                      ToolTip.Tip="{x:Static language:Resources.AutomaticLimitsHint}"
-                                      AutomationProperties.HelpText="{x:Static language:Resources.AutomaticLimitsHint}"
-                                      IsChecked="{Binding IsAutomaticLimitEnabled}"/>
-                            <CheckBox Content="{x:Static language:Resources.GadgetEnabled}"
-                                      IsChecked="{Binding IsGadgetVisible}"/>
-                            <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
-                                      IsChecked="{Binding IsLoggingEnabled}"/>
-                            <WrapPanel Margin="24,0,0,0">
-                                <Button Margin="0,0,8,4"
-                                        Content="{x:Static language:Resources.LoggingOpenFolder}"
-                                        IsEnabled="{Binding IsLoggingEnabled}"
-                                        Click="OnOpenLogFolderClick"/>
-                                <Button Margin="0,0,8,4"
-                                        Content="{x:Static language:Resources.LoggingChooseFolder}"
-                                        Click="OnChooseLogFolderClick"/>
-                                <Button Margin="0,0,0,4"
-                                        Content="{x:Static language:Resources.LoggingDefaultFolder}"
-                                        IsVisible="{Binding HasCustomLogDirectory}"
-                                        Click="OnDefaultLogFolderClick"/>
-                            </WrapPanel>
-                            <SelectableTextBlock Margin="24,0,0,0"
-                                                 Opacity="0.7"
-                                                 TextWrapping="Wrap"
-                                                 Text="{Binding CurrentLogDirectory}"/>
-                            <CheckBox Content="{x:Static language:Resources.WebServerEnabled}"
-                                      IsChecked="{Binding IsWebServerEnabled}"/>
-                            <CheckBox Margin="24,0,0,0"
-                                      Content="{x:Static language:Resources.WebServerLocalOnly}"
-                                      IsChecked="{Binding IsWebServerLocalOnly}"/>
-                            <SelectableTextBlock Margin="24,0,0,0"
-                                                 Opacity="0.7"
-                                                 TextWrapping="Wrap"
-                                                 IsVisible="{Binding IsWebServerEnabled}"
-                                                 Text="{Binding WebServerStatus}"/>
-                            <Separator/>
-                            <WrapPanel ItemSpacing="8"
-                                       LineSpacing="8">
-                                <Button Content="{x:Static language:Resources.MappingOpen}"
-                                        Click="OnMappingClick"/>
-                                <Button Content="{x:Static language:Resources.ReportOpen}"
-                                        Click="OnReportClick"/>
-                                <Button Content="{x:Static language:Resources.ResetHardware}"
-                                        ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"
-                                        AutomationProperties.HelpText="{x:Static language:Resources.ResetHardwareHint}"
-                                        Click="OnResetHardwareClick"/>
-                                <Button Content="{x:Static language:Resources.AboutOpen}"
-                                        Click="OnAboutClick"/>
-                                <Button Content="{x:Static language:Resources.TrayExit}"
-                                        Click="OnExitClick"/>
-                            </WrapPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading"
+                                           Text="{x:Static language:Resources.OptionsPinned}"/>
+                                <CheckBox Content="{x:Static language:Resources.GadgetEnabled}"
+                                          ToolTip.Tip="{x:Static language:Resources.GadgetHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.GadgetHint}"
+                                          IsChecked="{Binding IsGadgetVisible}"/>
+                                <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
+                                          ToolTip.Tip="{x:Static language:Resources.LoggingHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.LoggingHint}"
+                                          IsChecked="{Binding IsLoggingEnabled}"/>
+                                <!-- The tooltip of the first button names the folder, also while logging is off. -->
+                                <WrapPanel Margin="24,0,0,0"
+                                           ItemSpacing="8"
+                                           LineSpacing="8">
+                                    <Button Content="{x:Static language:Resources.LoggingOpenFolder}"
+                                            ToolTip.Tip="{Binding CurrentLogDirectory}"
+                                            ToolTip.ShowOnDisabled="True"
+                                            AutomationProperties.HelpText="{Binding CurrentLogDirectory}"
+                                            IsEnabled="{Binding IsLoggingEnabled}"
+                                            Click="OnOpenLogFolderClick"/>
+                                    <Button Content="{x:Static language:Resources.LoggingChooseFolder}"
+                                            Click="OnChooseLogFolderClick"/>
+                                    <Button Content="{x:Static language:Resources.LoggingDefaultFolder}"
+                                            IsVisible="{Binding HasCustomLogDirectory}"
+                                            Click="OnDefaultLogFolderClick"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading"
+                                           Text="{x:Static language:Resources.OptionsWarnings}"/>
+                                <CheckBox Content="{x:Static language:Resources.AutomaticLimitsEnabled}"
+                                          ToolTip.Tip="{x:Static language:Resources.AutomaticLimitsHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.AutomaticLimitsHint}"
+                                          IsChecked="{Binding IsAutomaticLimitEnabled}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="heading"
+                                           Text="{x:Static language:Resources.OptionsOtherApps}"/>
+                                <CheckBox Content="{x:Static language:Resources.WebServerEnabled}"
+                                          ToolTip.Tip="{x:Static language:Resources.WebServerHint}"
+                                          AutomationProperties.HelpText="{x:Static language:Resources.WebServerHint}"
+                                          IsChecked="{Binding IsWebServerEnabled}"/>
+                                <CheckBox Margin="24,0,0,0"
+                                          Content="{x:Static language:Resources.WebServerLocalOnly}"
+                                          IsChecked="{Binding IsWebServerLocalOnly}"/>
+                                <SelectableTextBlock Margin="24,0,0,0"
+                                                     Opacity="0.7"
+                                                     TextWrapping="Wrap"
+                                                     IsVisible="{Binding IsWebServerEnabled}"
+                                                     Text="{Binding WebServerStatus}"/>
+                            </StackPanel>
                         </StackPanel>
                     </Flyout>
+                </Button.Flyout>
+            </Button>
+            <!-- Commands that are not settings. -->
+            <Button Grid.Column="3"
+                    VerticalAlignment="Top"
+                    Padding="8"
+                    ToolTip.Tip="{x:Static language:Resources.MoreLabel}"
+                    AutomationProperties.Name="{x:Static language:Resources.MoreLabel}">
+                <PathIcon Width="14"
+                          Height="14"
+                          Data="{StaticResource MoreIcon}"/>
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuItem Header="{x:Static language:Resources.MappingOpen}"
+                                  Click="OnMappingClick"/>
+                        <MenuItem Header="{x:Static language:Resources.ReportOpen}"
+                                  Click="OnReportClick"/>
+                        <MenuItem Header="{x:Static language:Resources.ResetHardware}"
+                                  ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.ResetHardwareHint}"
+                                  Click="OnResetHardwareClick"/>
+                        <Separator/>
+                        <MenuItem Header="{x:Static language:Resources.AboutOpen}"
+                                  Click="OnAboutClick"/>
+                        <MenuItem Header="{x:Static language:Resources.TrayExit}"
+                                  Click="OnExitClick"/>
+                    </MenuFlyout>
                 </Button.Flyout>
             </Button>
         </Grid>
