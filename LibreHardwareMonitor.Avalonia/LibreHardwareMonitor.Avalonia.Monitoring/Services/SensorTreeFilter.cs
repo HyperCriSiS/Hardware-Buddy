@@ -110,7 +110,8 @@ public static class SensorTreeFilter
             node.LowLimit,
             node.HighLimit,
             node.CriticalLowLimit,
-            node.CriticalHighLimit);
+            node.CriticalHighLimit,
+            node.IsTemperatureDifference);
     }
 
     /// <summary>

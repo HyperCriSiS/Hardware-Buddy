@@ -41,6 +41,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _logDirectory;
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
+    private readonly HashSet<string> _trayTooltipSensors = new();
     private bool _isMinimizeToTray;
     private bool _isMinimizeOnClose;
     private bool _startMinimized;
@@ -211,6 +212,8 @@ public sealed class MainWindowViewModel : ObservableObject
         IsGadgetVisible = settings.IsGadgetVisible;
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
+        _trayTooltipSensors.Clear();
+        _trayTooltipSensors.UnionWith(settings.TrayTooltipSensors ?? []);
         IsMinimizeToTray = settings.IsMinimizeToTray;
         IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
@@ -293,6 +296,7 @@ public sealed class MainWindowViewModel : ObservableObject
             ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
+            TrayTooltipSensors = _trayTooltipSensors.Order(StringComparer.Ordinal).ToList(),
             IsMinimizeToTray = IsMinimizeToTray,
             IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
@@ -634,8 +638,8 @@ public sealed class MainWindowViewModel : ObservableObject
             SelectedHistory = values;
             SelectedHistoryRange = string.Format(CultureInfo.CurrentCulture,
                 LanguageResources.HistoryRangeFormat,
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min()),
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max()));
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min(), node.Snapshot.IsTemperatureDifference),
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max(), node.Snapshot.IsTemperatureDifference));
         }
         else
         {
@@ -1021,7 +1025,7 @@ public sealed class MainWindowViewModel : ObservableObject
             return string.Empty;
 
         if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-            limit = limit * 1.8f + 32;
+            limit = limit * 1.8f + (node.Snapshot.IsTemperatureDifference ? 0 : 32);
 
         return limit.ToString("0.###", CultureInfo.CurrentCulture);
     }
@@ -1046,7 +1050,7 @@ public sealed class MainWindowViewModel : ObservableObject
         else if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float limit) && float.IsFinite(limit))
         {
             if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-                limit = (limit - 32) / 1.8f;
+                limit = (limit - (node.Snapshot.IsTemperatureDifference ? 0 : 32)) / 1.8f;
 
             limits[node.Identifier] = limit;
         }
@@ -1071,20 +1075,20 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <returns>The limits as text, or null.</returns>
     public static string GetAutomaticLimitText(SensorTreeNodeViewModel node)
     {
-        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot.SensorType, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
+        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
     }
 
     /// <summary>
     /// Formats a lower and an upper limit, such as "below 10.8 V, above 13.2 V".
     /// </summary>
-    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="sensor">The sensor.</param>
     /// <param name="lowLimit">The lower limit in the unit of the raw value, if any.</param>
     /// <param name="highLimit">The upper limit in the unit of the raw value, if any.</param>
     /// <returns>The limits as text, or null if there are none.</returns>
-    private static string GetLimitText(LibreHardwareMonitor.Hardware.SensorType? sensorType, float? lowLimit, float? highLimit)
+    private static string GetLimitText(SensorTreeNodeSnapshot sensor, float? lowLimit, float? highLimit)
     {
-        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensorType, lowValue) : null;
-        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensorType, highValue) : null;
+        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensor, lowValue) : null;
+        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, highValue) : null;
 
         return low == null || high == null ? low ?? high : low + ", " + high;
     }
@@ -1117,12 +1121,12 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Formats a limit with its direction, such as "above 70 °C".
     /// </summary>
     /// <param name="format">The format with the direction.</param>
-    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="sensor">The sensor.</param>
     /// <param name="limit">The limit in the unit of the raw value.</param>
     /// <returns>The formatted limit.</returns>
-    private static string FormatLimit(string format, LibreHardwareMonitor.Hardware.SensorType? sensorType, float limit)
+    private static string FormatLimit(string format, SensorTreeNodeSnapshot sensor, float limit)
     {
-        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensorType, limit));
+        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensor.SensorType, limit, sensor.IsTemperatureDifference));
     }
 
     /// <summary>
@@ -1135,6 +1139,11 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         List<string> warnings = [];
         List<string> newWarnings = [];
+
+        // A sensor that is gone, such as an unplugged drive, starts over and warns again when it is back. One that only
+        // missed a reading keeps its state, or a device that fails now and then would warn again and again.
+        foreach (string identifier in _outsideLimit.Keys.Where(identifier => !sensors.ContainsKey(identifier)).ToList())
+            _outsideLimit.Remove(identifier);
 
         foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {
@@ -1151,10 +1160,10 @@ public sealed class MainWindowViewModel : ObservableObject
                 string warning = string.Format(CultureInfo.CurrentCulture,
                     LanguageResources.LimitItemFormat,
                     hardware + " " + sensor.Name,
-                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value),
+                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value, sensor.IsTemperatureDifference),
                     above
-                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor.SensorType, high.Value)
-                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor.SensorType, low.Value));
+                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, high.Value)
+                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor, low.Value));
 
                 warnings.Add(warning);
                 if (!_outsideLimit.TryGetValue(identifier, out bool wasAbove) || wasAbove != above)
@@ -1165,9 +1174,10 @@ public sealed class MainWindowViewModel : ObservableObject
             }
             else if (_outsideLimit.TryGetValue(identifier, out bool crossedAbove))
             {
-                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again.
+                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again. A limit
+                // of 0 has no margin, so a value back at it is enough.
                 float? crossed = crossedAbove ? high : low;
-                if (crossed is not { } limit || (crossedAbove ? value < limit - Math.Abs(limit) * 0.03f : value > limit + Math.Abs(limit) * 0.03f))
+                if (crossed is not { } limit || (crossedAbove ? value <= limit - Math.Abs(limit) * 0.03f : value >= limit + Math.Abs(limit) * 0.03f))
                     _outsideLimit.Remove(identifier);
             }
         }
@@ -1225,7 +1235,7 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether an icon in the notification area shows the pinned sensors.
+    /// Gets or sets whether an icon in the notification area shows sensor values in its tooltip.
     /// </summary>
     public bool IsTrayIconEnabled
     {
@@ -1270,15 +1280,58 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets a short text with the values of the pinned sensors, for the tooltip of the notification area icon.
+    /// Gets whether the tooltip of the notification area icon is set to show every one of the given sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors.</param>
+    /// <returns>True if each sensor is chosen for the tooltip.</returns>
+    public bool IsInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.All(node => _trayTooltipSensors.Contains(node.Identifier));
+    }
+
+    /// <summary>
+    /// Chooses sensors for the tooltip of the notification area icon or removes them. Without any chosen sensor the
+    /// tooltip shows the pinned sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors; other nodes are left out.</param>
+    /// <param name="isShown">True to show the sensors in the tooltip, false to remove them.</param>
+    public void SetInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes, bool isShown)
+    {
+        foreach (SensorTreeNodeViewModel node in nodes.Where(node => node.Kind == SensorTreeNodeKind.Sensor))
+        {
+            if (isShown)
+                _trayTooltipSensors.Add(node.Identifier);
+            else
+                _trayTooltipSensors.Remove(node.Identifier);
+        }
+
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets a short text with sensor values for the tooltip of the notification area icon, one line per sensor: the
+    /// sensors chosen for it in the order of the hardware, or else the pinned sensors in the order of the dashboard.
+    /// Sensors that are not present are left out.
     /// </summary>
     /// <param name="maxLength">The maximum length; Windows cuts tooltips of notification icons at 127 characters.</param>
-    /// <returns>The text, or the application name if nothing is pinned.</returns>
+    /// <returns>The text, or the application name if there is no value to show.</returns>
     public string GetTrayText(int maxLength = 127)
     {
-        string text = Tiles.Count == 0
-            ? LanguageResources.ApplicationTitle
-            : string.Join("\n", Tiles.Select(tile => tile.Name + ": " + tile.Value));
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        IEnumerable<string> identifiers = _trayTooltipSensors.Count > 0
+            ? sensors.Keys.Where(_trayTooltipSensors.Contains)
+            : Tiles.Select(tile => tile.Identifier).Where(sensors.ContainsKey);
+        List<string> lines = identifiers.Select(identifier => sensors[identifier].Sensor)
+            .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value))
+            .ToList();
+
+        if (lines.Count == 0)
+            return LanguageResources.ApplicationTitle;
+
+        // Only whole lines, so no value is cut, and an ellipsis tells that more sensors are chosen than fit.
+        string text = string.Join("\n", lines);
+        for (int count = lines.Count - 1; text.Length > maxLength && count > 0; count--)
+            text = string.Join("\n", lines.Take(count)) + "\n\u2026";
 
         return text.Length <= maxLength ? text : text.Substring(0, maxLength - 1) + "\u2026";
     }
@@ -1789,11 +1842,11 @@ public sealed class MainWindowViewModel : ObservableObject
                 details.Add(new DetailViewModel(LanguageResources.DetailIdentifier, node.Identifier));
 
                 // The limits the hardware reports: the one the automatic warning uses and the critical one if it differs.
-                if (GetLimitText(node.SensorType, node.LowLimit, node.HighLimit) is { } limit)
+                if (GetLimitText(node, node.LowLimit, node.HighLimit) is { } limit)
                     details.Add(new DetailViewModel(LanguageResources.DetailAutomaticLimit, limit));
 
                 if ((node.CriticalLowLimit != node.LowLimit || node.CriticalHighLimit != node.HighLimit) &&
-                    GetLimitText(node.SensorType, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
+                    GetLimitText(node, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
                     details.Add(new DetailViewModel(LanguageResources.DetailCriticalLimit, criticalLimit));
 
                 break;

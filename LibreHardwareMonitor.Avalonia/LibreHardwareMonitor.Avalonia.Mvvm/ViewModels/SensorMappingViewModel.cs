@@ -148,7 +148,7 @@ public sealed class SensorMappingViewModel : ObservableObject
                                  suggestion.HardwareName + ": " + suggestion.Name,
                                  GetDescription(suggestion.Kind),
                                  suggestion.Rise.HasValue
-                                     ? string.Format(CultureInfo.CurrentCulture, LanguageResources.MappingRiseFormat, suggestion.Rise.Value)
+                                     ? string.Format(CultureInfo.CurrentCulture, LanguageResources.MappingRiseFormat, Formatting.SensorValueFormatter.Format(LibreHardwareMonitor.Hardware.SensorType.Temperature, suggestion.Rise.Value, true))
                                      : string.Empty,
                                  string.IsNullOrEmpty(suggestion.SameValueAs)
                                      ? string.Empty

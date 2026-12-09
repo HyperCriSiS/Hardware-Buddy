@@ -131,7 +131,13 @@
     <value>Der Webserver konnte nicht starten: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Symbol im Infobereich (angeheftete Sensoren als Tooltip)</value>
+    <value>Symbol im Infobereich (Sensorwerte als Tooltip)</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Im Tooltip des Infobereichs zeigen</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Der Tooltip des Symbols im Infobereich zeigt die hier gewählten Sensoren, sonst die angehefteten. Windows zeigt bis zu 127 Zeichen, etwa fünf Werte; kürzere Namen lassen mehr Platz.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>In den Infobereich minimieren</value>
@@ -320,7 +326,7 @@
     <value>Nicht beurteilbar, weil die CPU-Temperatur nicht genug gestiegen ist.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Anstieg unter Last: {0:F1} °C</value>
+    <value>Anstieg unter Last: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Zeigt denselben Wert wie {0}</value>
@@ -644,7 +650,7 @@
     <value>Bei automatischen Grenzwerten der Hardware warnen</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C bei Festplatten, 70 °C bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
+    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C (140 °F) bei Festplatten, 70 °C (158 °F) bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C (185 °F)), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART-Werte</value>

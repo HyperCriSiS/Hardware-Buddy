@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -174,13 +175,24 @@ public sealed class SensorWebServer : IDisposable
 
         // Against DNS rebinding, a website must not reach the server under a name of its own. IP addresses,
         // localhost and the name of this computer are fine.
+        // Only the domains this computer belongs to count: its own, those its network adapters got, for example from
+        // the router, and .local for mDNS. Any name that merely starts with the computer name could belong to a website.
         string host = request.Url?.Host ?? string.Empty;
-        string machine = Environment.MachineName;
+        if (IPAddress.TryParse(host.Trim('[', ']'), out _) || string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase))
+            return true;
 
-        return IPAddress.TryParse(host.Trim('[', ']'), out _) ||
-               string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(host, machine, StringComparison.OrdinalIgnoreCase) ||
-               host.StartsWith(machine + ".", StringComparison.OrdinalIgnoreCase);
+        string[] names = [Environment.MachineName, Dns.GetHostName()];
+        if (names.Any(name => string.Equals(host, name, StringComparison.OrdinalIgnoreCase)))
+            return true;
+
+        IEnumerable<string> domains = NetworkInterface.GetAllNetworkInterfaces()
+                                                      .Where(adapter => adapter.OperationalStatus == OperationalStatus.Up)
+                                                      .Select(adapter => adapter.GetIPProperties().DnsSuffix)
+                                                      .Append(IPGlobalProperties.GetIPGlobalProperties().DomainName)
+                                                      .Append("local")
+                                                      .Where(domain => !string.IsNullOrEmpty(domain));
+
+        return names.Any(name => domains.Any(domain => string.Equals(host, name + "." + domain, StringComparison.OrdinalIgnoreCase)));
     }
 
     /// <summary>

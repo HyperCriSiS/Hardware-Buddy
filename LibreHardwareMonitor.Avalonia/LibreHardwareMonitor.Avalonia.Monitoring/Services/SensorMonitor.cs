@@ -104,6 +104,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConditionalWeakTable<ISensor, RunningStatistics> _statistics = new();
 
     /// <summary>
+    /// The devices whose last update failed, by identifier. Their sensors show no value.
+    /// </summary>
+    private readonly HashSet<string> _failedHardware = new();
+
+    /// <summary>
     /// Whether the minimum, maximum and average were reset. The minimum and maximum then come from the readings of the
     /// monitor instead of the hardware library, which keeps them since the hardware was opened.
     /// </summary>
@@ -357,10 +362,9 @@ public sealed class SensorMonitor : IDisposable
                     // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
                     // slow reset does not cause the next one.
                     Interlocked.Exchange(ref _resetHardwareRequested, 0);
-                    now = Environment.TickCount64;
                 }
 
-                lastPoll = now;
+                long pollStart = Environment.TickCount64;
 
                 // Each sensor starts over when it is read next, also one that is inactive at the moment.
                 if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
@@ -388,6 +392,12 @@ public sealed class SensorMonitor : IDisposable
                 if (nextPoll - current < 100)
                     nextPoll = current + 1000;
 
+                // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
+                // into a poll makes that poll far longer than any report takes, and asks for the reset as well.
+                if (current - pollStart > ResumeGap.TotalMilliseconds)
+                    Interlocked.Exchange(ref _resetHardwareRequested, 1);
+
+                lastPoll = current;
                 await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
@@ -409,14 +419,69 @@ public sealed class SensorMonitor : IDisposable
     /// Refreshes a hardware device and all its child devices.
     /// </summary>
     /// <param name="hardware">The hardware device to refresh.</param>
-    private static void UpdateHardware(IHardware hardware)
+    private void UpdateHardware(IHardware hardware)
     {
-        hardware.Update();
+        // A device that fails, such as a USB power supply unplugged or not answering after sleep, keeps its last
+        // values; it must not end the readings and limit warnings of all others. Its sensors show no value until it
+        // works again, so neither the tree nor a limit warning relies on a stale reading.
+        try
+        {
+            hardware.Update();
+            _failedHardware.Remove(hardware.Identifier.ToString());
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            _failedHardware.Add(hardware.Identifier.ToString());
+        }
 
         foreach (IHardware subHardware in hardware.SubHardware)
         {
             UpdateHardware(subHardware);
         }
+    }
+
+    /// <summary>
+    /// Tells whether a temperature sensor reports a difference rather than a temperature, by the name the hardware
+    /// library gives it, which renames do not change.
+    /// </summary>
+    /// <param name="sensor">The sensor.</param>
+    /// <returns>True for a temperature difference.</returns>
+    private static bool IsTemperatureDifference(ISensor sensor)
+    {
+        return sensor.SensorType == SensorType.Temperature &&
+               (sensor.DefaultName.EndsWith("Distance to TjMax", StringComparison.Ordinal) ||
+                sensor.DefaultName.Equals("Temperature Sensor Resolution", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Gets the critical low limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleLow(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalLowLimit > 0 ? limits.CriticalLowLimit : null;
+    }
+
+    /// <summary>
+    /// Gets the critical high limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleHigh(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalHighLimit > 0 ? limits.CriticalHighLimit : null;
+    }
+
+    /// <summary>
+    /// Tells whether critical limits make sense together. Some devices, such as Corsair power supplies, report 0 or the
+    /// same value for both, which would put the sensor outside its limits from the start.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>True if the limits may be used.</returns>
+    private static bool IsPlausible(ICriticalSensorLimits limits)
+    {
+        return limits != null && !(limits.CriticalLowLimit >= limits.CriticalHighLimit);
     }
 
     /// <summary>
@@ -469,7 +534,7 @@ public sealed class SensorMonitor : IDisposable
                 ISensorLimits limits = sensor as ISensorLimits;
                 ICriticalSensorLimits criticalLimits = sensor as ICriticalSensorLimits;
 
-                float? value = sensor.Value;
+                float? value = _failedHardware.Contains(hardware.Identifier.ToString()) ? null : sensor.Value;
                 RunningStatistics statistics = _statistics.GetOrCreateValue(sensor);
                 statistics.Add(value);
 
@@ -489,10 +554,11 @@ public sealed class SensorMonitor : IDisposable
                     null,
                     statistics.Average,
                     hidden,
-                    limits?.LowLimit ?? criticalLimits?.CriticalLowLimit,
-                    limits?.HighLimit ?? criticalLimits?.CriticalHighLimit,
+                    limits?.LowLimit ?? PlausibleLow(criticalLimits),
+                    limits?.HighLimit ?? PlausibleHigh(criticalLimits),
                     criticalLimits?.CriticalLowLimit,
-                    criticalLimits?.CriticalHighLimit));
+                    criticalLimits?.CriticalHighLimit,
+                    IsTemperatureDifference(sensor)));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,

@@ -13,6 +13,7 @@ using Avalonia.Threading;
 using BlackSharp.UI.Avalonia.Controls;
 using BlackSharp.UI.Avalonia.TreeDataGrid;
 using BlackSharp.UI.Avalonia.TreeDataGrid.Selection;
+using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 using LibreHardwareMonitor.Avalonia.UI.MockData;
@@ -775,15 +776,17 @@ public sealed partial class MainWindow : DecoratedWindow
 
     /// <summary>
     /// Shows in the context menu which limits the hardware of the selected sensor reports and whether the sensor warns
-    /// at them. Sensors whose hardware reports none do not show the item.
+    /// at them, and whether the selected sensors are in the tooltip of the notification area icon. Sensors whose
+    /// hardware reports no limits do not show the limit item.
     /// </summary>
     /// <param name="sender">The context menu.</param>
     /// <param name="e">The opening event.</param>
     private void OnTreeContextMenuOpening(object sender, CancelEventArgs e)
     {
-        if (sender is ContextMenu menu &&
-            menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "AutomaticLimitItem") is { } automaticItem &&
-            DataContext is MainWindowViewModel viewModel)
+        if (sender is not ContextMenu menu || DataContext is not MainWindowViewModel viewModel)
+            return;
+
+        if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "AutomaticLimitItem") is { } automaticItem)
         {
             string limits = MainWindowViewModel.GetAutomaticLimitText(viewModel.SelectedNode);
 
@@ -793,6 +796,25 @@ public sealed partial class MainWindow : DecoratedWindow
             automaticItem.IsChecked = viewModel.IsAutomaticLimitOn(viewModel.SelectedNode);
             automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;
         }
+
+        if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "TrayTooltipItem") is { } trayItem)
+        {
+            // Offered for sensors only, since all sensors of a device would not fit in the tooltip.
+            trayItem.IsVisible = _selectedNodes.Count > 0 && _selectedNodes.All(node => node.Kind == SensorTreeNodeKind.Sensor);
+            trayItem.IsChecked = viewModel.IsInTrayTooltip(_selectedNodes);
+            trayItem.IsEnabled = viewModel.IsTrayIconEnabled;
+        }
+    }
+
+    /// <summary>
+    /// Adds the selected sensors to the tooltip of the notification area icon, or removes them if all are in it.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private void OnTrayTooltipClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.SetInTrayTooltip(_selectedNodes, !viewModel.IsInTrayTooltip(_selectedNodes));
     }
 
     /// <summary>

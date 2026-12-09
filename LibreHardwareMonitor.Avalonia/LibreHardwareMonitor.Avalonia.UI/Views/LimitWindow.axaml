@@ -6,7 +6,7 @@
         xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
         Title="{x:Static language:Resources.ApplicationTitle}"
         Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
-        SystemDecorations="None"
+        WindowDecorations="None"
         Topmost="True"
         ShowInTaskbar="False"
         ShowActivated="False"

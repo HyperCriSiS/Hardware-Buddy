@@ -131,7 +131,13 @@
     <value>The web server could not start: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Icon in the notification area (pinned sensors as tooltip)</value>
+    <value>Icon in the notification area (sensor values as tooltip)</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Show in the notification area tooltip</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>The tooltip of the notification area icon shows the sensors chosen here, else the pinned ones. Windows shows up to 127 characters, about five values; shorter names fit more.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>Minimize to the notification area</value>
@@ -320,7 +326,7 @@
     <value>Cannot be judged, because the CPU temperature did not rise enough.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Rise under load: {0:F1} °C</value>
+    <value>Rise under load: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Reads the same as {0}</value>
@@ -644,7 +650,7 @@
     <value>Warn at the automatic limits of the hardware</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Drives above their warning temperature (otherwise 60 °C for hard disks, 70 °C for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C), NVIDIA graphics cards above the reported temperature at which their hardware cuts the clock sharply, power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>
+    <value>Drives above their warning temperature (otherwise 60 °C (140 °F) for hard disks, 70 °C (158 °F) for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C (185 °F)), NVIDIA graphics cards above the reported temperature at which their hardware cuts the clock sharply, power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART values</value>

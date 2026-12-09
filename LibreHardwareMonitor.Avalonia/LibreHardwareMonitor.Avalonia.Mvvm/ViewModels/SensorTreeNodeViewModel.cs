@@ -218,10 +218,10 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
 
         if (Kind == SensorTreeNodeKind.Sensor)
         {
-            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value);
-            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min);
-            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max);
-            Average = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Average);
+            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value, snapshot.IsTemperatureDifference);
+            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min, snapshot.IsTemperatureDifference);
+            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max, snapshot.IsTemperatureDifference);
+            Average = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Average, snapshot.IsTemperatureDifference);
         }
         else
         {
