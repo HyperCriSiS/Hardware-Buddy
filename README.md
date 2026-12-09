@@ -44,27 +44,27 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to show it in the tooltip of the notification area icon, to set a limit with **Warn above** or **Warn below**, or to rename or hide it, and right-click a column header to choose the columns. **Group by** and **Sort by** show the current choice and change it, **Advanced values** and **Show hidden** switch on and off, and the buttons with icons expand or collapse the whole tree and reset min, max and average. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
+Right-click a sensor to pin it to the dashboard, to show it in the tooltip of the notification area icon, to set a limit with **Warn above** or **Warn below**, or to rename or hide it, and right-click a column header to choose the columns. **Group by** and **Sort by** show the current choice and change it, **Show hidden** switches on and off and also shows the sensors that are hidden by default, and the buttons with icons expand or collapse the whole tree and reset min, max and average. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, and the **⋯** menu at the right end **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
 ## ⚙️ Configuration
 
-The settings below are in **Options** and are kept between sessions.
+The settings below are in **Options**, in its sections from Appearance to Other apps, and are kept between sessions. Hover an option for its explanation.
 
 | Option | Default | Effect |
 |---|---|---|
 | Theme | Golden Times | Golden Times, or Classic, which follows the light or dark mode of Windows |
-| Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
-| Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
-| Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
+| Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
+| Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
+| Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
+| Minimize on close | off | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there; **Exit** ends the app |
 | Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
-| Minimize on close | off | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there; **Exit** ends the app |
-| Gadget with the pinned sensors | off | A small window with the pinned sensors that stays on top |
-| Warn at the automatic limits of the hardware | on | Warns when a sensor crosses a limit its hardware reports |
-| Write the pinned sensors to CSV files | off | One line per second, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
+| Show gadget | off | A small window with the pinned sensors that stays on top |
+| CSV log | off | Writes the pinned sensors once per second, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
+| Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
 | Web server | off | Serves `data.json` on port 8085, only to this computer while **Only from this computer** is on |
 
 ## 🔀 Differences from upstream
@@ -75,22 +75,22 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 
 | Feature | What it does |
 |---|---|
-| Toolbar | Sensors and Dashboard switch, filter box, Group by and Sort by with the current choice on the button, Advanced values and Show hidden to switch on and off, buttons with icons for Expand all, Collapse all and Reset min, max and average, then Details and Options; in narrow windows it wraps onto more rows |
+| Toolbar | Sensors and Dashboard switch, filter box, Group by and Sort by with the current choice on the button, Show hidden to switch on and off, buttons with icons for Expand all, Collapse all and Reset min, max and average, then Details, Options with the settings in sections, and the ⋯ menu with Map sensors, Create report, Reload hardware, About and Exit; in narrow windows it wraps onto more rows |
 | Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
 | Sorting | By name, highest or lowest value, highest maximum or highest average, or per group with a click on the column captions of a category row, or of a device row when grouped by sensor type |
 | Average column | The average of each sensor since the start |
 | Columns | Show or hide the Value, Min, Max and Average columns with a right click on a column header; the tree keeps the width you give a column |
 | Reset and reload | Reset min, max and average starts these three values of every sensor over at the current reading. Reload hardware opens all devices again, for example after you connected one, and starts them over as well |
-| Hide and rename | Hide sensors and show them again with Show hidden; rename sensors and devices, with Default name to go back |
-| Advanced values | Sensors and details that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Advanced values |
+| Hide and rename | Hide sensors; Show hidden shows them dimmed, and Show in the context menu brings them back. Rename sensors and devices, with Default name to go back |
+| Hidden by default | Sensors that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Show hidden; details such as the PCIe link maximum are listed under Advanced in the details |
 | Expand and collapse | Expand all and Collapse all in the toolbar for the whole tree, Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
 | Fan duty cycle | Each fan with a matching control shows it as Duty cycle below its speed; other controls stay under Controls |
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
 | Notification area | An icon with sensor values as tooltip, those you choose in the context menu or else the pinned ones, as many whole lines as fit in the 127 characters Windows shows; a menu to show or hide the window and to exit, and minimizing to the notification area |
-| Minimize on close | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there, and the app keeps running; Exit at the end of Options ends it |
-| About | Under Options: the version, the copyright and links to the project and to the license, which open in the browser without administrator rights |
+| Minimize on close | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there, and the app keeps running; Exit in the ⋯ menu ends it |
+| About | In the ⋯ menu: the version, the copyright and links to the project and to the license, which open in the browser without administrator rights |
 | Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits. The details of a sensor show its automatic limit and, where it differs, its critical limit |
 | Drive health | A verdict of good, caution or critical from the SMART values, with the reasons in plain words; transfer errors count as a cable matter, not against the drive |
 | SMART window | Each SMART value with its unit and a description. A daily history in `Documents\LibreHardwareMonitor\SmartHistory` shows how far each value moved in 30 days and, for NVMe drives, estimates the years left; a drive that is not rated good raises a warning |
