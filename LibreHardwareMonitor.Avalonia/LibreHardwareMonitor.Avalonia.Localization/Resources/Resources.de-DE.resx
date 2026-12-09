@@ -647,7 +647,7 @@
     <value>Bei automatischen Grenzwerten der Hardware warnen</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
-    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C bei Festplatten, 70 °C bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
+    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C (140 °F) bei Festplatten, 70 °C (158 °F) bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C (185 °F)), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART-Werte</value>

@@ -78,7 +78,9 @@
 ### Fixed
 
 - The anonymized hardware report also removes the raw SMBIOS table, which held the serial numbers and the UUID of the computer, board and memory modules as Base64.
-- A device that fails to update, such as a USB power supply unplugged or not answering after sleep, no longer stops the readings and warnings of all other devices.
+- A device that fails to update, such as a USB power supply unplugged or not answering after sleep, no longer stops the readings and warnings of all other devices. Its sensors show no value until it works again.
+- In Fahrenheit, temperature differences such as Distance to TjMax and the resolution of memory thermal sensors convert without the 32 degree offset, and the hint of the automatic limits names its temperatures in Fahrenheit as well.
+- The Windows Forms web server no longer fails on the health sensors of storage pools.
 - Critical limits a device reports are used for automatic warnings only when they make sense: a limit of 0, or a low limit not below the high one, counts as not reported.
 - A limit of 0 warns again after the value came back to 0, and a sensor that disappears, such as an unplugged drive, warns again when it returns outside its limit.
 - Warnings in a row are added to the open warning window instead of opening windows on top of each other.

@@ -104,6 +104,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConditionalWeakTable<ISensor, RunningStatistics> _statistics = new();
 
     /// <summary>
+    /// The devices whose last update failed, by identifier. Their sensors show no value.
+    /// </summary>
+    private readonly HashSet<string> _failedHardware = new();
+
+    /// <summary>
     /// Whether the minimum, maximum and average were reset. The minimum and maximum then come from the readings of the
     /// monitor instead of the hardware library, which keeps them since the hardware was opened.
     /// </summary>
@@ -414,22 +419,38 @@ public sealed class SensorMonitor : IDisposable
     /// Refreshes a hardware device and all its child devices.
     /// </summary>
     /// <param name="hardware">The hardware device to refresh.</param>
-    private static void UpdateHardware(IHardware hardware)
+    private void UpdateHardware(IHardware hardware)
     {
         // A device that fails, such as a USB power supply unplugged or not answering after sleep, keeps its last
-        // values; it must not end the readings and limit warnings of all others.
+        // values; it must not end the readings and limit warnings of all others. Its sensors show no value until it
+        // works again, so neither the tree nor a limit warning relies on a stale reading.
         try
         {
             hardware.Update();
+            _failedHardware.Remove(hardware.Identifier.ToString());
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
+            _failedHardware.Add(hardware.Identifier.ToString());
         }
 
         foreach (IHardware subHardware in hardware.SubHardware)
         {
             UpdateHardware(subHardware);
         }
+    }
+
+    /// <summary>
+    /// Tells whether a temperature sensor reports a difference rather than a temperature, by its name in the hardware
+    /// library, which renames do not change.
+    /// </summary>
+    /// <param name="sensor">The sensor.</param>
+    /// <returns>True for a temperature difference.</returns>
+    private static bool IsTemperatureDifference(ISensor sensor)
+    {
+        return sensor.SensorType == SensorType.Temperature &&
+               (sensor.Name.EndsWith("Distance to TjMax", StringComparison.Ordinal) ||
+                sensor.Name.Equals("Temperature Sensor Resolution", StringComparison.Ordinal));
     }
 
     /// <summary>
@@ -513,7 +534,7 @@ public sealed class SensorMonitor : IDisposable
                 ISensorLimits limits = sensor as ISensorLimits;
                 ICriticalSensorLimits criticalLimits = sensor as ICriticalSensorLimits;
 
-                float? value = sensor.Value;
+                float? value = _failedHardware.Contains(hardware.Identifier.ToString()) ? null : sensor.Value;
                 RunningStatistics statistics = _statistics.GetOrCreateValue(sensor);
                 statistics.Add(value);
 
@@ -536,7 +557,8 @@ public sealed class SensorMonitor : IDisposable
                     limits?.LowLimit ?? PlausibleLow(criticalLimits),
                     limits?.HighLimit ?? PlausibleHigh(criticalLimits),
                     criticalLimits?.CriticalLowLimit,
-                    criticalLimits?.CriticalHighLimit));
+                    criticalLimits?.CriticalHighLimit,
+                    IsTemperatureDifference(sensor)));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,

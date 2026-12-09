@@ -634,8 +634,8 @@ public sealed class MainWindowViewModel : ObservableObject
             SelectedHistory = values;
             SelectedHistoryRange = string.Format(CultureInfo.CurrentCulture,
                 LanguageResources.HistoryRangeFormat,
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min()),
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max()));
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min(), node.Snapshot.IsTemperatureDifference),
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max(), node.Snapshot.IsTemperatureDifference));
         }
         else
         {
@@ -1021,7 +1021,7 @@ public sealed class MainWindowViewModel : ObservableObject
             return string.Empty;
 
         if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-            limit = limit * 1.8f + 32;
+            limit = limit * 1.8f + (node.Snapshot.IsTemperatureDifference ? 0 : 32);
 
         return limit.ToString("0.###", CultureInfo.CurrentCulture);
     }
@@ -1046,7 +1046,7 @@ public sealed class MainWindowViewModel : ObservableObject
         else if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float limit) && float.IsFinite(limit))
         {
             if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-                limit = (limit - 32) / 1.8f;
+                limit = (limit - (node.Snapshot.IsTemperatureDifference ? 0 : 32)) / 1.8f;
 
             limits[node.Identifier] = limit;
         }
@@ -1071,20 +1071,20 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <returns>The limits as text, or null.</returns>
     public static string GetAutomaticLimitText(SensorTreeNodeViewModel node)
     {
-        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot.SensorType, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
+        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
     }
 
     /// <summary>
     /// Formats a lower and an upper limit, such as "below 10.8 V, above 13.2 V".
     /// </summary>
-    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="sensor">The sensor.</param>
     /// <param name="lowLimit">The lower limit in the unit of the raw value, if any.</param>
     /// <param name="highLimit">The upper limit in the unit of the raw value, if any.</param>
     /// <returns>The limits as text, or null if there are none.</returns>
-    private static string GetLimitText(LibreHardwareMonitor.Hardware.SensorType? sensorType, float? lowLimit, float? highLimit)
+    private static string GetLimitText(SensorTreeNodeSnapshot sensor, float? lowLimit, float? highLimit)
     {
-        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensorType, lowValue) : null;
-        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensorType, highValue) : null;
+        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensor, lowValue) : null;
+        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, highValue) : null;
 
         return low == null || high == null ? low ?? high : low + ", " + high;
     }
@@ -1117,12 +1117,12 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Formats a limit with its direction, such as "above 70 °C".
     /// </summary>
     /// <param name="format">The format with the direction.</param>
-    /// <param name="sensorType">The measurement type of the sensor.</param>
+    /// <param name="sensor">The sensor.</param>
     /// <param name="limit">The limit in the unit of the raw value.</param>
     /// <returns>The formatted limit.</returns>
-    private static string FormatLimit(string format, LibreHardwareMonitor.Hardware.SensorType? sensorType, float limit)
+    private static string FormatLimit(string format, SensorTreeNodeSnapshot sensor, float limit)
     {
-        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensorType, limit));
+        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensor.SensorType, limit, sensor.IsTemperatureDifference));
     }
 
     /// <summary>
@@ -1156,10 +1156,10 @@ public sealed class MainWindowViewModel : ObservableObject
                 string warning = string.Format(CultureInfo.CurrentCulture,
                     LanguageResources.LimitItemFormat,
                     hardware + " " + sensor.Name,
-                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value),
+                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value, sensor.IsTemperatureDifference),
                     above
-                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor.SensorType, high.Value)
-                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor.SensorType, low.Value));
+                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, high.Value)
+                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor, low.Value));
 
                 warnings.Add(warning);
                 if (!_outsideLimit.TryGetValue(identifier, out bool wasAbove) || wasAbove != above)
@@ -1795,11 +1795,11 @@ public sealed class MainWindowViewModel : ObservableObject
                 details.Add(new DetailViewModel(LanguageResources.DetailIdentifier, node.Identifier));
 
                 // The limits the hardware reports: the one the automatic warning uses and the critical one if it differs.
-                if (GetLimitText(node.SensorType, node.LowLimit, node.HighLimit) is { } limit)
+                if (GetLimitText(node, node.LowLimit, node.HighLimit) is { } limit)
                     details.Add(new DetailViewModel(LanguageResources.DetailAutomaticLimit, limit));
 
                 if ((node.CriticalLowLimit != node.LowLimit || node.CriticalHighLimit != node.HighLimit) &&
-                    GetLimitText(node.SensorType, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
+                    GetLimitText(node, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
                     details.Add(new DetailViewModel(LanguageResources.DetailCriticalLimit, criticalLimit));
 
                 break;

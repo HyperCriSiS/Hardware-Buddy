@@ -88,7 +88,7 @@ public sealed class DashboardTileViewModel : ObservableObject
 
         Name = sensor.Name;
         HardwareName = hardwareName;
-        Value = SensorValueFormatter.Format(sensor.SensorType, sensor.Value);
+        Value = SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference);
 
         if (sensor.Value is { } value && !float.IsNaN(value))
         {
