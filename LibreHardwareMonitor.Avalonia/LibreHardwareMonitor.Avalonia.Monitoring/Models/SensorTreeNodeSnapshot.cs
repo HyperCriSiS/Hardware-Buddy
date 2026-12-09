@@ -28,6 +28,7 @@ public sealed class SensorTreeNodeSnapshot
     /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it or its standard specifies it, if any.</param>
     /// <param name="criticalLowLimit">The critical value the sensor must stay above, as its hardware reports it, if any.</param>
     /// <param name="criticalHighLimit">The critical value the sensor must stay below, as its hardware reports it, if any.</param>
+    /// <param name="isTemperatureDifference">Whether the temperature is a difference, such as the distance to TjMax, which converts to Fahrenheit without the offset.</param>
     public SensorTreeNodeSnapshot(string identifier,
         string name,
         SensorTreeNodeKind kind,
@@ -43,7 +44,8 @@ public sealed class SensorTreeNodeSnapshot
         float? lowLimit = null,
         float? highLimit = null,
         float? criticalLowLimit = null,
-        float? criticalHighLimit = null)
+        float? criticalHighLimit = null,
+        bool isTemperatureDifference = false)
     {
         Identifier = identifier;
         Name = name;
@@ -61,7 +63,14 @@ public sealed class SensorTreeNodeSnapshot
         HighLimit = highLimit;
         CriticalLowLimit = criticalLowLimit;
         CriticalHighLimit = criticalHighLimit;
+        IsTemperatureDifference = isTemperatureDifference;
     }
+
+    /// <summary>
+    /// Gets whether the temperature is a difference, such as the distance to TjMax, which converts to Fahrenheit
+    /// without the offset.
+    /// </summary>
+    public bool IsTemperatureDifference { get; }
 
     /// <summary>
     /// Gets the stable tree node identifier.

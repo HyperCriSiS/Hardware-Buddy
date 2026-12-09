@@ -106,7 +106,7 @@ public static class HardwareSummary
                                NamedByKind.Contains(sensor.SensorType.Value) && hardware.HardwareType != HardwareType.Storage && rows.Count(other => other.SensorType == sensor.SensorType) == 1
                                    ? LanguageResources.ResourceManager.GetString("Summary" + sensor.SensorType.Value, LanguageResources.Culture)
                                    : sensor.Name,
-                               SensorValueFormatter.Format(sensor.SensorType, sensor.Value)))
+                               SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference)))
                    .ToList();
     }
 

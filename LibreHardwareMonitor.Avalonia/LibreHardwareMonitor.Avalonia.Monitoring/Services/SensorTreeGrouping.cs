@@ -195,6 +195,7 @@ public static class SensorTreeGrouping
             node.LowLimit,
             node.HighLimit,
             node.CriticalLowLimit,
-            node.CriticalHighLimit);
+            node.CriticalHighLimit,
+            node.IsTemperatureDifference);
     }
 }

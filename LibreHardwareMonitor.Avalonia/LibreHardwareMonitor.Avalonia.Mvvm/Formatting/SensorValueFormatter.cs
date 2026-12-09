@@ -21,8 +21,9 @@ public static class SensorValueFormatter
     /// </summary>
     /// <param name="sensorType">The sensor measurement type.</param>
     /// <param name="value">The value to format, when available.</param>
+    /// <param name="isTemperatureDifference">Whether a temperature is a difference, which converts to Fahrenheit without the offset.</param>
     /// <returns>The localized sensor value text.</returns>
-    public static string Format(SensorType? sensorType, float? value)
+    public static string Format(SensorType? sensorType, float? value, bool isTemperatureDifference = false)
     {
         if (!sensorType.HasValue)
             return string.Empty;
@@ -59,7 +60,7 @@ public static class SensorValueFormatter
             case SensorType.Current: format = LanguageResources.ValueCurrentFormat; break;
             case SensorType.Power: format = LanguageResources.ValuePowerFormat; break;
             case SensorType.Clock: format = LanguageResources.ValueClockFormat; break;
-            case SensorType.Temperature when UseFahrenheit: return string.Format(CultureInfo.CurrentCulture, LanguageResources.ValueTemperatureFahrenheitFormat, (value.Value * 1.8) + 32);
+            case SensorType.Temperature when UseFahrenheit: return string.Format(CultureInfo.CurrentCulture, LanguageResources.ValueTemperatureFahrenheitFormat, value.Value * 1.8 + (isTemperatureDifference ? 0 : 32));
             case SensorType.Temperature: format = LanguageResources.ValueTemperatureFormat; break;
             case SensorType.Load:
             case SensorType.Control:

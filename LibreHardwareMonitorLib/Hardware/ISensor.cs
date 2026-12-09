@@ -99,6 +99,11 @@ public interface ISensor : IElement
     /// </summary>
     string Name { get; set; }
 
+    /// <summary>
+    /// Gets the name the library gives the sensor, which a rename does not change.
+    /// </summary>
+    string DefaultName { get; }
+
     IReadOnlyList<IParameter> Parameters { get; }
 
     /// <summary>

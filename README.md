@@ -119,6 +119,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Kinds | Network adapters as physical, virtual or filter driver, drives as SSD, HDD, removable or virtual |
 | NVIDIA | PCIe link generation and width as sensors, hidden by default, and the PCIe link maximum and the power limits as properties |
 | Limits | Drives, memory modules with a thermal sensor and NVIDIA cards report limits for warnings: drives their warning temperature, else their critical one, else 60 °C for hard disks and 70 °C for SSDs; memory modules the limit programmed into them or the JEDEC limit of 85 °C; NVIDIA cards the temperature at which they cut their clock sharply |
+| Sensor names | `ISensor.DefaultName`, the name the library gives a sensor, which a rename does not change |
 | MSI MPG Ai1300TS PCIE5 | Rail currents, the twelve 12V-2x6 pin currents, output power, efficiency, temperature and fan of this power supply |
 | Gigabyte boards | Named voltages with their scaling, temperatures, fans and fan controls for 592 more boards, from A320 and B350 up to X870, B850, Z890 and B860, taken from the it87 driver fork |
 | ASUS boards | The embedded controller sensors of 29 more boards, as the Linux driver asus-ec-sensors knows them, and the Super I/O sensors of the ROG STRIX X570-E GAMING |
