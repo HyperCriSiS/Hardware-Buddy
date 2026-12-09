@@ -44,7 +44,7 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
+Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it, and right-click a column header to choose the columns. **Group by** and **Sort by** show the current choice and change it, **Advanced values** and **Show hidden** switch on and off, and the buttons with icons expand or collapse the whole tree and reset min, max and average. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
@@ -75,15 +75,15 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 
 | Feature | What it does |
 |---|---|
-| Toolbar | Sensors and Dashboard switch, filter box, View, Details and Options in one row; View holds Group by, Sort by, Columns, Advanced values and Show hidden, plus Reset min, max and average, Expand all and Collapse all |
+| Toolbar | Sensors and Dashboard switch, filter box, Group by and Sort by with the current choice on the button, Advanced values and Show hidden to switch on and off, buttons with icons for Expand all, Collapse all and Reset min, max and average, then Details and Options; in narrow windows it wraps onto more rows |
 | Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
 | Sorting | By name, highest or lowest value, highest maximum or highest average, or per group with a click on the column captions of a category row, or of a device row when grouped by sensor type |
 | Average column | The average of each sensor since the start |
-| Columns | Show or hide the Value, Min, Max and Average columns; the tree keeps the width you give a column |
+| Columns | Show or hide the Value, Min, Max and Average columns with a right click on a column header; the tree keeps the width you give a column |
 | Reset and reload | Reset min, max and average starts these three values of every sensor over at the current reading. Reload hardware opens all devices again, for example after you connected one, and starts them over as well |
 | Hide and rename | Hide sensors and show them again with Show hidden; rename sensors and devices, with Default name to go back |
 | Advanced values | Sensors and details that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Advanced values |
-| Expand and collapse | Expand all and Collapse all in View for the whole tree, Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
+| Expand and collapse | Expand all and Collapse all in the toolbar for the whole tree, Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
 | Fan duty cycle | Each fan with a matching control shows it as Duty cycle below its speed; other controls stay under Controls |
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
