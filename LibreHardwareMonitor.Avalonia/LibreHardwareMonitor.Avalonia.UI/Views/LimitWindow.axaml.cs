@@ -52,7 +52,9 @@ public sealed partial class LimitWindow : Window
     /// <param name="message">The text of the warning.</param>
     public void Add(string message)
     {
-        _message.Text += Environment.NewLine + message;
+        // The latest warnings only, so the window never grows past the screen.
+        string[] lines = (_message.Text + Environment.NewLine + message).Split(Environment.NewLine);
+        _message.Text = string.Join(Environment.NewLine, lines.TakeLast(6));
         _close?.Dispose();
         _close = DispatcherTimer.RunOnce(Close, TimeSpan.FromSeconds(15));
     }

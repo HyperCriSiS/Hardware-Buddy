@@ -1136,12 +1136,10 @@ public sealed class MainWindowViewModel : ObservableObject
         List<string> warnings = [];
         List<string> newWarnings = [];
 
-        // A sensor without a value, or gone, such as an unplugged drive, starts over and warns again when it is back.
-        foreach (string identifier in _outsideLimit.Keys.ToList())
-        {
-            if (!sensors.TryGetValue(identifier, out var entry) || entry.Sensor.Value == null)
-                _outsideLimit.Remove(identifier);
-        }
+        // A sensor that is gone, such as an unplugged drive, starts over and warns again when it is back. One that only
+        // missed a reading keeps its state, or a device that fails now and then would warn again and again.
+        foreach (string identifier in _outsideLimit.Keys.Where(identifier => !sensors.ContainsKey(identifier)).ToList())
+            _outsideLimit.Remove(identifier);
 
         foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {

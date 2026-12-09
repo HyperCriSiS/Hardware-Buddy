@@ -83,7 +83,7 @@
 - A limit of 0 warns again after the value came back to 0, and a sensor that disappears, such as an unplugged drive, warns again when it returns outside its limit.
 - Warnings in a row are added to the open warning window instead of opening windows on top of each other.
 - A slow poll, such as one that creates a report, is no longer taken for sleep, which reopened every device.
-- The web server, when open to the network, accepts only the computer name with its own domain, not every name that starts with it.
+- The web server, when open to the network, accepts the computer name alone or with a domain the computer belongs to (its own, one its network adapters got, or .local), no longer every name that starts with it.
 - Closing the window ends the app also while the gadget or a warning window is open. Before, the app kept running with only these windows, and a click on the notification area icon failed, as the main window was gone.
 - The window comes back from the notification area as it was before it went there: maximized only if it was maximized, and with Start minimized every time, not only the first time.
 - Windows opened from the main window, such as SMART or the report, come back with it from the notification area instead of staying hidden until the app ends, and a report finished while the window is there no longer ends the app. With a dialog open the window goes to the taskbar instead, so the dialog stays open.

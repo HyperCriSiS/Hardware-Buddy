@@ -359,6 +359,8 @@ public sealed class SensorMonitor : IDisposable
                     Interlocked.Exchange(ref _resetHardwareRequested, 0);
                 }
 
+                long pollStart = Environment.TickCount64;
+
                 // Each sensor starts over when it is read next, also one that is inactive at the moment.
                 if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
                 {
@@ -385,7 +387,11 @@ public sealed class SensorMonitor : IDisposable
                 if (nextPoll - current < 100)
                     nextPoll = current + 1000;
 
-                // The gap is measured over the wait only, so a slow poll or report is not taken for sleep.
+                // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
+                // into a poll makes that poll far longer than any report takes, and asks for the reset as well.
+                if (current - pollStart > ResumeGap.TotalMilliseconds)
+                    Interlocked.Exchange(ref _resetHardwareRequested, 1);
+
                 lastPoll = current;
                 await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
