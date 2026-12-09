@@ -121,9 +121,6 @@
   <data name="OptionsLabel" xml:space="preserve">
     <value>Options</value>
   </data>
-  <data name="ViewLabel" xml:space="preserve">
-    <value>View</value>
-  </data>
   <data name="WebServerEnabled" xml:space="preserve">
     <value>Web server (data.json for other apps)</value>
   </data>
@@ -1056,9 +1053,6 @@
   </data>
   <data name="ResetHardwareHint" xml:space="preserve">
     <value>Opens all devices again, for example after you connected one. Min, max and average start over.</value>
-  </data>
-  <data name="ColumnsLabel" xml:space="preserve">
-    <value>Columns</value>
   </data>
   <data name="DetailAutomaticLimit" xml:space="preserve">
     <value>Automatic limit</value>
