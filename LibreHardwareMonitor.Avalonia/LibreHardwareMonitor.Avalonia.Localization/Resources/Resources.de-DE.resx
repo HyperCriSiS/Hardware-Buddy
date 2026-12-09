@@ -134,7 +134,13 @@
     <value>Der Webserver konnte nicht starten: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Symbol im Infobereich (angeheftete Sensoren als Tooltip)</value>
+    <value>Symbol im Infobereich (Sensorwerte als Tooltip)</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Im Tooltip des Infobereichs zeigen</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Der Tooltip des Symbols im Infobereich zeigt die hier gewählten Sensoren, sonst die angehefteten. Windows zeigt bis zu 127 Zeichen, etwa fünf Werte; kürzere Namen lassen mehr Platz.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>In den Infobereich minimieren</value>

@@ -134,7 +134,13 @@
     <value>The web server could not start: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Icon in the notification area (pinned sensors as tooltip)</value>
+    <value>Icon in the notification area (sensor values as tooltip)</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Show in the notification area tooltip</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>The tooltip of the notification area icon shows the sensors chosen here, else the pinned ones. Windows shows up to 127 characters, about five values; shorter names fit more.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>Minimize to the notification area</value>

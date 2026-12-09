@@ -308,6 +308,11 @@
                               Click="OnPinClick"/>
                     <MenuItem Header="{x:Static language:Resources.DashboardUnpin}"
                               Click="OnUnpinClick"/>
+                    <MenuItem Name="TrayTooltipItem"
+                              Header="{x:Static language:Resources.TrayTooltipShow}"
+                              ToolTip.Tip="{x:Static language:Resources.TrayTooltipHint}"
+                              ToggleType="CheckBox"
+                              Click="OnTrayTooltipClick"/>
                     <Separator/>
                     <MenuItem Header="{x:Static language:Resources.LimitSet}"
                               Click="OnLimitClick"/>
