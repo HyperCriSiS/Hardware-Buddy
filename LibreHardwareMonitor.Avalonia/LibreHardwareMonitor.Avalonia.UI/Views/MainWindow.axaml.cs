@@ -797,6 +797,10 @@ public sealed partial class MainWindow : DecoratedWindow
             automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;
         }
 
+        // Show brings back sensors the user hid; sensors that are hidden by default stay hidden.
+        if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "ShowItem") is { } showItem)
+            showItem.IsEnabled = viewModel.IsAnyHidden(_selectedNodes);
+
         if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "TrayTooltipItem") is { } trayItem)
         {
             // Offered for sensors only, since all sensors of a device would not fit in the tooltip.

@@ -64,8 +64,14 @@
                 <StackPanel Orientation="Horizontal"
                             Spacing="8"
                             IsVisible="{Binding IsSensorViewVisible}">
-                    <DropDownButton x:Name="GroupingButton"
-                                    AutomationProperties.Name="{x:Static language:Resources.GroupingLabel}">
+                    <!-- Screen readers hear the label and the current choice, as the button shows them. -->
+                    <DropDownButton x:Name="GroupingButton">
+                        <AutomationProperties.Name>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Source="{x:Static language:Resources.GroupingLabel}"/>
+                                <Binding Path="SelectedGrouping.Name"/>
+                            </MultiBinding>
+                        </AutomationProperties.Name>
                         <StackPanel Orientation="Horizontal"
                                     Spacing="4">
                             <TextBlock Opacity="0.7"
@@ -76,8 +82,13 @@
                             <MenuFlyout Placement="BottomEdgeAlignedLeft"/>
                         </DropDownButton.Flyout>
                     </DropDownButton>
-                    <DropDownButton x:Name="SortButton"
-                                    AutomationProperties.Name="{x:Static language:Resources.SortLabel}">
+                    <DropDownButton x:Name="SortButton">
+                        <AutomationProperties.Name>
+                            <MultiBinding StringFormat="{}{0} {1}">
+                                <Binding Source="{x:Static language:Resources.SortLabel}"/>
+                                <Binding Path="SelectedSortOrder.Name"/>
+                            </MultiBinding>
+                        </AutomationProperties.Name>
                         <StackPanel Orientation="Horizontal"
                                     Spacing="4">
                             <TextBlock Opacity="0.7"
@@ -359,7 +370,8 @@
                     <MenuItem Header="{x:Static language:Resources.HideSensors}"
                               InputGesture="Delete"
                               Click="OnHideClick"/>
-                    <MenuItem Header="{x:Static language:Resources.ShowSensors}"
+                    <MenuItem Name="ShowItem"
+                              Header="{x:Static language:Resources.ShowSensors}"
                               Click="OnShowClick"/>
                     <Separator/>
                     <MenuItem Header="{x:Static language:Resources.DashboardPin}"

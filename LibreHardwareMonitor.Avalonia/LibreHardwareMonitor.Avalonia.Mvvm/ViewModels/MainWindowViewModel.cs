@@ -509,6 +509,17 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets whether the user hid one of the given sensors or a sensor below the given nodes, so that Show brings one back.
+    /// Sensors that are hidden by default stay hidden.
+    /// </summary>
+    /// <param name="nodes">The selected nodes.</param>
+    /// <returns>True if a sensor among them is hidden by the user.</returns>
+    public bool IsAnyHidden(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.SelectMany(GetSensorIdentifiers).Any(_hiddenSensors.Contains);
+    }
+
+    /// <summary>
     /// Gets the identifiers of a sensor or of all sensors below a node.
     /// </summary>
     /// <param name="node">The node to search.</param>
