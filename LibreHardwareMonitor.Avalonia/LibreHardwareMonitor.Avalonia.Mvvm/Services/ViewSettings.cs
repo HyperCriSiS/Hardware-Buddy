@@ -115,9 +115,15 @@ public sealed class ViewSettings
     public List<string> PinnedSensors { get; set; } = [];
 
     /// <summary>
-    /// Gets or sets whether an icon in the notification area shows the pinned sensors.
+    /// Gets or sets whether an icon in the notification area shows sensor values in its tooltip.
     /// </summary>
     public bool IsTrayIconEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the identifiers of the sensors that the tooltip of the notification area icon shows. Without any,
+    /// it shows the pinned sensors.
+    /// </summary>
+    public List<string> TrayTooltipSensors { get; set; } = [];
 
     /// <summary>
     /// Gets or sets whether minimizing hides the window to the notification area.

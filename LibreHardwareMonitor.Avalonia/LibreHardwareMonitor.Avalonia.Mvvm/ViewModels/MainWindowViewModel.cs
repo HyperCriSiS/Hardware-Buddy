@@ -41,6 +41,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _logDirectory;
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
+    private readonly HashSet<string> _trayTooltipSensors = new();
     private bool _isMinimizeToTray;
     private bool _isMinimizeOnClose;
     private bool _startMinimized;
@@ -211,6 +212,8 @@ public sealed class MainWindowViewModel : ObservableObject
         IsGadgetVisible = settings.IsGadgetVisible;
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
+        _trayTooltipSensors.Clear();
+        _trayTooltipSensors.UnionWith(settings.TrayTooltipSensors ?? []);
         IsMinimizeToTray = settings.IsMinimizeToTray;
         IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
@@ -293,6 +296,7 @@ public sealed class MainWindowViewModel : ObservableObject
             ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
+            TrayTooltipSensors = _trayTooltipSensors.Order(StringComparer.Ordinal).ToList(),
             IsMinimizeToTray = IsMinimizeToTray,
             IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
@@ -1225,7 +1229,7 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether an icon in the notification area shows the pinned sensors.
+    /// Gets or sets whether an icon in the notification area shows sensor values in its tooltip.
     /// </summary>
     public bool IsTrayIconEnabled
     {
@@ -1270,15 +1274,58 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets a short text with the values of the pinned sensors, for the tooltip of the notification area icon.
+    /// Gets whether the tooltip of the notification area icon is set to show every one of the given sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors.</param>
+    /// <returns>True if each sensor is chosen for the tooltip.</returns>
+    public bool IsInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.All(node => _trayTooltipSensors.Contains(node.Identifier));
+    }
+
+    /// <summary>
+    /// Chooses sensors for the tooltip of the notification area icon or removes them. Without any chosen sensor the
+    /// tooltip shows the pinned sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors; other nodes are left out.</param>
+    /// <param name="isShown">True to show the sensors in the tooltip, false to remove them.</param>
+    public void SetInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes, bool isShown)
+    {
+        foreach (SensorTreeNodeViewModel node in nodes.Where(node => node.Kind == SensorTreeNodeKind.Sensor))
+        {
+            if (isShown)
+                _trayTooltipSensors.Add(node.Identifier);
+            else
+                _trayTooltipSensors.Remove(node.Identifier);
+        }
+
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets a short text with sensor values for the tooltip of the notification area icon, one line per sensor: the
+    /// sensors chosen for it in the order of the hardware, or else the pinned sensors in the order of the dashboard.
+    /// Sensors that are not present are left out.
     /// </summary>
     /// <param name="maxLength">The maximum length; Windows cuts tooltips of notification icons at 127 characters.</param>
-    /// <returns>The text, or the application name if nothing is pinned.</returns>
+    /// <returns>The text, or the application name if there is no value to show.</returns>
     public string GetTrayText(int maxLength = 127)
     {
-        string text = Tiles.Count == 0
-            ? LanguageResources.ApplicationTitle
-            : string.Join("\n", Tiles.Select(tile => tile.Name + ": " + tile.Value));
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        IEnumerable<string> identifiers = _trayTooltipSensors.Count > 0
+            ? sensors.Keys.Where(_trayTooltipSensors.Contains)
+            : Tiles.Select(tile => tile.Identifier).Where(sensors.ContainsKey);
+        List<string> lines = identifiers.Select(identifier => sensors[identifier].Sensor)
+            .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value))
+            .ToList();
+
+        if (lines.Count == 0)
+            return LanguageResources.ApplicationTitle;
+
+        // Only whole lines, so no value is cut, and an ellipsis tells that more sensors are chosen than fit.
+        string text = string.Join("\n", lines);
+        for (int count = lines.Count - 1; text.Length > maxLength && count > 0; count--)
+            text = string.Join("\n", lines.Take(count)) + "\n\u2026";
 
         return text.Length <= maxLength ? text : text.Substring(0, maxLength - 1) + "\u2026";
     }

@@ -22,7 +22,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 - Reads motherboards, Intel and AMD processors, NVIDIA, AMD and Intel graphics cards, memory, drives, network adapters, power supplies, batteries, fan and pump controllers and power monitors through the LibreHardwareMonitor library
 - Sensor tree with value, minimum, maximum and average, grouped by hardware or by sensor type, to sort, filter, rename and hide
 - Details pane with a summary of each device, its properties and the last five minutes of the selected sensor
-- Dashboard with tiles of pinned sensors, a gadget that stays on top and an icon in the notification area
+- Dashboard with tiles of pinned sensors, a gadget that stays on top and an icon in the notification area whose tooltip shows the sensors you choose
 - Warnings above and below limits of your own and at the limits the hardware reports
 - Health verdict for drives from their SMART values, with a SMART window and a daily history
 - Memory window with the timings in use on AMD Ryzen, Threadripper and EPYC CPUs and the build and rated profiles of DDR4 and DDR5 modules
@@ -44,7 +44,7 @@ To update, replace the files in that folder. Settings and logs are kept elsewher
 
 ![Hardware Buddy with the sensor tree and the details pane](docs/images/sensors.png)
 
-Right-click a sensor to pin it to the dashboard, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
+Right-click a sensor to pin it to the dashboard, to show it in the tooltip of the notification area icon, to set a limit with **Warn above** or **Warn below**, or to rename or hide it. **View** holds the grouping, the sort order, the columns, the advanced values and the hidden sensors, and it resets min, max and average or expands and collapses the whole tree. **Details** shows the pane on the right; on memory modules and on AMD CPUs that report their memory timings it offers **Memory details**, on drives **SMART values**. **Options** holds the settings below, **Map sensors**, **Create report**, **Reload hardware**, **About** and **Exit**.
 
 ![The dashboard with pinned sensors](docs/images/dashboard.png)
 
@@ -59,7 +59,7 @@ The settings below are in **Options** and are kept between sessions.
 | Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
-| Icon in the notification area | on | Shows the pinned sensors as tooltip |
+| Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
 | Minimize on close | off | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there; **Exit** ends the app |
 | Gadget with the pinned sensors | off | A small window with the pinned sensors that stays on top |
@@ -88,7 +88,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
-| Notification area | An icon with the pinned sensors as tooltip, a menu to show or hide the window and to exit, and minimizing to the notification area |
+| Notification area | An icon with sensor values as tooltip, those you choose in the context menu or else the pinned ones, as many whole lines as fit in the 127 characters Windows shows; a menu to show or hide the window and to exit, and minimizing to the notification area |
 | Minimize on close | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there, and the app keeps running; Exit at the end of Options ends it |
 | About | Under Options: the version, the copyright and links to the project and to the license, which open in the browser without administrator rights |
 | Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits. The details of a sensor show its automatic limit and, where it differs, its critical limit |
@@ -104,7 +104,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
 | Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0 |
 | Golden Times | A second design and the default: dark blue-gray surfaces with gold as the accent. The upstream look stays available as Classic |
-| Settings | The view, the pinned sensors, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
+| Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library
 
