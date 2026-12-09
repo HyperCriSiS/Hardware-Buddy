@@ -224,10 +224,10 @@
     <value>Writes the values of the pinned sensors to CSV files.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
-    <value>Open log folder</value>
+    <value>Open folder</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Choose log folder</value>
+    <value>Choose folder</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Use default folder</value>

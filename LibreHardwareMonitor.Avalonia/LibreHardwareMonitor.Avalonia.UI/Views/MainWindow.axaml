@@ -247,14 +247,14 @@
                     </Flyout>
                 </Button.Flyout>
             </Button>
-            <!-- Commands that are not settings. -->
+            <!-- Commands that are not settings. With the padding of a text button, the icon box of a line of text keeps it as high as Options. -->
             <Button Grid.Column="3"
                     VerticalAlignment="Top"
-                    Padding="8"
                     ToolTip.Tip="{x:Static language:Resources.MoreLabel}"
                     AutomationProperties.Name="{x:Static language:Resources.MoreLabel}">
                 <PathIcon Width="14"
                           Height="14"
+                          Margin="1"
                           Data="{StaticResource MoreIcon}"/>
                 <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedRight">

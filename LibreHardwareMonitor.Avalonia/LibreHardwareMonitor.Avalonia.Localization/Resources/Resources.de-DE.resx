@@ -224,10 +224,10 @@
     <value>Schreibt die Werte der angehefteten Sensoren in CSV-Dateien.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
-    <value>Protokollordner öffnen</value>
+    <value>Ordner öffnen</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Protokollordner wählen</value>
+    <value>Ordner wählen</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Standardordner verwenden</value>
