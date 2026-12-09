@@ -441,16 +441,16 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
-    /// Tells whether a temperature sensor reports a difference rather than a temperature, by its name in the hardware
-    /// library, which renames do not change.
+    /// Tells whether a temperature sensor reports a difference rather than a temperature, by the name the hardware
+    /// library gives it, which renames do not change.
     /// </summary>
     /// <param name="sensor">The sensor.</param>
     /// <returns>True for a temperature difference.</returns>
     private static bool IsTemperatureDifference(ISensor sensor)
     {
         return sensor.SensorType == SensorType.Temperature &&
-               (sensor.Name.EndsWith("Distance to TjMax", StringComparison.Ordinal) ||
-                sensor.Name.Equals("Temperature Sensor Resolution", StringComparison.Ordinal));
+               (sensor.DefaultName.EndsWith("Distance to TjMax", StringComparison.Ordinal) ||
+                sensor.DefaultName.Equals("Temperature Sensor Resolution", StringComparison.Ordinal));
     }
 
     /// <summary>

@@ -323,7 +323,7 @@
     <value>Cannot be judged, because the CPU temperature did not rise enough.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Rise under load: {0:F1} °C</value>
+    <value>Rise under load: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Reads the same as {0}</value>

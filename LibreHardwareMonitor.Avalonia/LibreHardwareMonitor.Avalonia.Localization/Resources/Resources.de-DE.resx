@@ -323,7 +323,7 @@
     <value>Nicht beurteilbar, weil die CPU-Temperatur nicht genug gestiegen ist.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Anstieg unter Last: {0:F1} °C</value>
+    <value>Anstieg unter Last: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Zeigt denselben Wert wie {0}</value>

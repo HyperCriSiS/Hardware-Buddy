@@ -89,6 +89,8 @@ internal class Sensor : ISensor
 
     public float? Min { get; private set; }
 
+    public string DefaultName => _defaultName;
+
     public string Name
     {
         get { return _name; }
