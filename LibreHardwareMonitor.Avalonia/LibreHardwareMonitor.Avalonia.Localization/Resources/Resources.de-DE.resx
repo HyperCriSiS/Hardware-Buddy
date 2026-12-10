@@ -121,11 +121,29 @@
   <data name="OptionsLabel" xml:space="preserve">
     <value>Optionen</value>
   </data>
-  <data name="ViewLabel" xml:space="preserve">
-    <value>Ansicht</value>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start und Infobereich</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Angeheftete Sensoren</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warnungen</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Andere Programme</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Mehr</value>
   </data>
   <data name="WebServerEnabled" xml:space="preserve">
-    <value>Webserver (data.json für andere Programme)</value>
+    <value>Webserver</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Stellt die Sensorwerte als data.json für andere Programme bereit.</value>
   </data>
   <data name="WebServerLocalOnly" xml:space="preserve">
     <value>Nur von diesem Computer</value>
@@ -134,7 +152,10 @@
     <value>Der Webserver konnte nicht starten: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Symbol im Infobereich (Sensorwerte als Tooltip)</value>
+    <value>Symbol im Infobereich</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Sein Tooltip zeigt Sensorwerte: die per Rechtsklick auf einen Sensor gewählten, sonst die angehefteten.</value>
   </data>
   <data name="TrayTooltipShow" xml:space="preserve">
     <value>Im Tooltip des Infobereichs zeigen</value>
@@ -164,7 +185,10 @@
     <value>{0:F1} °F</value>
   </data>
   <data name="GadgetEnabled" xml:space="preserve">
-    <value>Gadget mit den angehefteten Sensoren, immer im Vordergrund</value>
+    <value>Gadget zeigen</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Ein kleines Fenster mit den angehefteten Sensoren, immer im Vordergrund.</value>
   </data>
   <data name="GadgetTitle" xml:space="preserve">
     <value>Hardware-Buddy-Gadget</value>
@@ -194,13 +218,16 @@
     <value>Schließen</value>
   </data>
   <data name="LoggingEnabled" xml:space="preserve">
-    <value>Angeheftete Sensoren in CSV-Dateien protokollieren</value>
+    <value>CSV-Protokoll</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Schreibt die Werte der angehefteten Sensoren in CSV-Dateien.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
-    <value>Protokollordner öffnen</value>
+    <value>Ordner öffnen</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Protokollordner wählen</value>
+    <value>Ordner wählen</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Standardordner verwenden</value>
@@ -274,8 +301,11 @@
   <data name="ShowHiddenSensors" xml:space="preserve">
     <value>Ausgeblendete zeigen</value>
   </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Zeigt die Sensoren, die du ausgeblendet hast, und die standardmäßig ausgeblendeten, etwas blasser.</value>
+  </data>
   <data name="MappingOpen" xml:space="preserve">
-    <value>Sensoren zuordnen</value>
+    <value>Sensoren zuordnen…</value>
   </data>
   <data name="MappingTitle" xml:space="preserve">
     <value>Board-Sensoren zuordnen</value>
@@ -405,9 +435,6 @@
   </data>
   <data name="GroupMultipliers" xml:space="preserve">
     <value>Multiplikatoren</value>
-  </data>
-  <data name="ShowAdvanced" xml:space="preserve">
-    <value>Erweiterte Werte</value>
   </data>
   <data name="DetailsAdvanced" xml:space="preserve">
     <value>Erweitert</value>
@@ -650,7 +677,7 @@
     <value>Automatischer Grenzwert ({0})</value>
   </data>
   <data name="AutomaticLimitsEnabled" xml:space="preserve">
-    <value>Bei automatischen Grenzwerten der Hardware warnen</value>
+    <value>Automatische Hardware-Grenzwerte</value>
   </data>
   <data name="AutomaticLimitsHint" xml:space="preserve">
     <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C (140 °F) bei Festplatten, 70 °C (158 °F) bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C (185 °F)), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
@@ -1062,9 +1089,6 @@
   </data>
   <data name="ResetHardwareHint" xml:space="preserve">
     <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast. Min, Max und Durchschnitt beginnen dabei neu.</value>
-  </data>
-  <data name="ColumnsLabel" xml:space="preserve">
-    <value>Spalten</value>
   </data>
   <data name="DetailAutomaticLimit" xml:space="preserve">
     <value>Automatischer Grenzwert</value>

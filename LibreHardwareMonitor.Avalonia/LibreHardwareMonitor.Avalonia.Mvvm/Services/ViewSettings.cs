@@ -75,7 +75,7 @@ public sealed class ViewSettings
     public bool ShowHidden { get; set; }
 
     /// <summary>
-    /// Gets or sets whether advanced values are shown.
+    /// Gets or sets whether the former switch Advanced values was on. Show hidden took it over: it is read to turn Show hidden on once and saved as false.
     /// </summary>
     public bool ShowAdvanced { get; set; }
 

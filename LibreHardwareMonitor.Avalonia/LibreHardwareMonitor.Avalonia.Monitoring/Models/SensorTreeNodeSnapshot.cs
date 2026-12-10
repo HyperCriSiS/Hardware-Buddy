@@ -23,7 +23,7 @@ public sealed class SensorTreeNodeSnapshot
     /// <param name="children">The child nodes.</param>
     /// <param name="properties">The static hardware properties, if applicable.</param>
     /// <param name="average">The average sensor value since monitoring started, if applicable.</param>
-    /// <param name="isAdvanced">Whether the sensor is hidden by default and shown only with the advanced values.</param>
+    /// <param name="isAdvanced">Whether the sensor is hidden by default and shown only with Show hidden.</param>
     /// <param name="lowLimit">The value the sensor should stay above, as its hardware reports it or its standard specifies it, if any.</param>
     /// <param name="highLimit">The value the sensor should stay below, as its hardware reports it or its standard specifies it, if any.</param>
     /// <param name="criticalLowLimit">The critical value the sensor must stay above, as its hardware reports it, if any.</param>
@@ -118,7 +118,7 @@ public sealed class SensorTreeNodeSnapshot
     public float? Average { get; }
 
     /// <summary>
-    /// Gets whether the sensor is hidden by default and shown only with the advanced values.
+    /// Gets whether the sensor is hidden by default and shown only with Show hidden.
     /// </summary>
     public bool IsAdvanced { get; }
 

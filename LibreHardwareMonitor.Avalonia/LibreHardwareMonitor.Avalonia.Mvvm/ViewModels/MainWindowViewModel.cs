@@ -54,7 +54,6 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _filterText = string.Empty;
     private readonly HashSet<string> _hiddenSensors = new();
     private bool _showHidden;
-    private bool _showAdvanced;
     private readonly Dictionary<string, SensorSortOrder> _groupSortOrders = new();
     private SensorSortOption _selectedSortOrder;
     private string _status = LanguageResources.StatusSearching;
@@ -69,6 +68,7 @@ public sealed class MainWindowViewModel : ObservableObject
     // below the lower limit.
     private readonly Dictionary<string, bool> _outsideLimit = new();
     private readonly Dictionary<string, bool> _expandedNodes = new();
+    private bool _isAnyCollapsed;
 
     /// <summary>
     /// Initializes the main window with sensors grouped by hardware.
@@ -128,6 +128,25 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             node.SetExpandedRecursive(isExpanded);
         }
+
+        UpdateIsAnyCollapsed();
+    }
+
+    /// <summary>
+    /// Expands the whole tree if any node is collapsed, otherwise collapses it.
+    /// </summary>
+    public void ToggleTreeExpanded()
+    {
+        SetTreeExpanded(IsAnyCollapsed);
+    }
+
+    /// <summary>
+    /// Gets whether any node of the tree is collapsed. The tree notices nodes the user expands or collapses with the next readings.
+    /// </summary>
+    public bool IsAnyCollapsed
+    {
+        get { return _isAnyCollapsed; }
+        private set { SetProperty(ref _isAnyCollapsed, value); }
     }
 
     /// <summary>
@@ -196,8 +215,8 @@ public sealed class MainWindowViewModel : ObservableObject
 
         SelectedGrouping = Groupings.FirstOrDefault(option => option.Grouping == settings.Grouping) ?? Groupings[0];
         SelectedSortOrder = SortOrders.FirstOrDefault(option => option.SortOrder == settings.SortOrder) ?? SortOrders[0];
-        ShowHidden = settings.ShowHidden;
-        ShowAdvanced = settings.ShowAdvanced;
+        // Show hidden took over the former switch Advanced values, so a stored Advanced values turns it on once.
+        ShowHidden = settings.ShowHidden || settings.ShowAdvanced;
         IsDetailsVisible = settings.IsDetailsVisible;
         DetailsWidth = settings.DetailsWidth is > 0 and < 10000 ? settings.DetailsWidth : MainWindowDefaults.DetailsWidth;
         WebServerPort = settings.WebServerPort is > 0 and < 65536 ? settings.WebServerPort : 8085;
@@ -281,7 +300,6 @@ public sealed class MainWindowViewModel : ObservableObject
             Grouping = SelectedGrouping.Grouping,
             SortOrder = SelectedSortOrder.SortOrder,
             ShowHidden = ShowHidden,
-            ShowAdvanced = ShowAdvanced,
             IsDetailsVisible = IsDetailsVisible,
             DetailsWidth = DetailsWidth,
             IsWebServerEnabled = IsWebServerEnabled,
@@ -444,28 +462,12 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether advanced values are shown: sensors that are hidden by default and advanced details.
-    /// </summary>
-    public bool ShowAdvanced
-    {
-        get { return _showAdvanced; }
-        set
-        {
-            if (SetProperty(ref _showAdvanced, value))
-            {
-                UpdateTree();
-                SettingsChanged?.Invoke();
-            }
-        }
-    }
-
-    /// <summary>
-    /// Property name prefixes of details that are shown only with the advanced values.
+    /// Property name prefixes of the details that are listed last, under their own heading.
     /// </summary>
     private static readonly string[] AdvancedPropertyPrefixes = ["PCIe ", "Throttle ", "Advanced "];
 
     /// <summary>
-    /// Gets or sets whether hidden sensors are shown.
+    /// Gets or sets whether hidden sensors are shown: those the user hid and those that are hidden by default.
     /// </summary>
     public bool ShowHidden
     {
@@ -527,6 +529,17 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets whether the user hid one of the given sensors or a sensor below the given nodes, so that Show brings one back.
+    /// Sensors that are hidden by default stay hidden.
+    /// </summary>
+    /// <param name="nodes">The selected nodes.</param>
+    /// <returns>True if a sensor among them is hidden by the user.</returns>
+    public bool IsAnyHidden(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.SelectMany(GetSensorIdentifiers).Any(_hiddenSensors.Contains);
+    }
+
+    /// <summary>
     /// Gets the identifiers of a sensor or of all sensors below a node.
     /// </summary>
     /// <param name="node">The node to search.</param>
@@ -546,7 +559,7 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         foreach (SensorTreeNodeViewModel node in nodes)
         {
-            node.IsHidden = node.Kind == SensorTreeNodeKind.Sensor && _hiddenSensors.Contains(node.Identifier);
+            node.IsHidden = node.Kind == SensorTreeNodeKind.Sensor && (_hiddenSensors.Contains(node.Identifier) || node.Snapshot is { IsAdvanced: true });
             MarkHidden(node.Children);
         }
     }
@@ -1669,7 +1682,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             IReadOnlyList<SensorTreeNodeSnapshot> roots = SensorTreeGrouping.GetRoots(_snapshot, SelectedGrouping.Grouping);
 
-            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, SelectedSortOrder.SortOrder, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowAdvanced));
+            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, SelectedSortOrder.SortOrder, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowHidden));
             MarkHidden(Hardware);
             SetCaptions(Hardware);
             UpdateDetails();
@@ -1677,7 +1690,17 @@ public sealed class MainWindowViewModel : ObservableObject
 
             if (SyncExpansion(Hardware))
                 SettingsChanged?.Invoke();
+
+            UpdateIsAnyCollapsed();
         }
+    }
+
+    /// <summary>
+    /// Updates whether any node of the tree is collapsed.
+    /// </summary>
+    private void UpdateIsAnyCollapsed()
+    {
+        IsAnyCollapsed = Hardware.Any(node => !node.IsFullyExpanded());
     }
 
     /// <summary>
@@ -1861,10 +1884,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
             details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
 
-            if (ShowAdvanced)
-            {
-                details.AddRange(node.Properties.Where(IsAdvanced).Select((property, index) => new DetailViewModel(property.Key, property.Value, index == 0)));
-            }
+            details.AddRange(node.Properties.Where(IsAdvanced).Select((property, index) => new DetailViewModel(property.Key, property.Value, index == 0)));
         }
     }
 }

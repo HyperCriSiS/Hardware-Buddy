@@ -91,6 +91,8 @@ public sealed partial class MainWindow : DecoratedWindow
         });
 
         SetUpColumns(viewModel);
+        SetUpChoices(this.FindControl<DropDownButton>("GroupingButton"), viewModel.Groupings, () => viewModel.SelectedGrouping, choice => viewModel.SelectedGrouping = choice);
+        SetUpChoices(this.FindControl<DropDownButton>("SortButton"), viewModel.SortOrders, () => viewModel.SelectedSortOrder, choice => viewModel.SelectedSortOrder = choice);
 
         // Minimizing after the window opened also hides it to the notification area when that option is on. Showing the
         // window from there raises Opened again, so only the first opening minimizes it.
@@ -623,25 +625,40 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Expands the whole tree.
+    /// Fills the menu of a toolbar button with choices. Opening the menu marks the current choice, and a click chooses one.
     /// </summary>
-    /// <param name="sender">The button.</param>
-    /// <param name="e">The click event.</param>
-    private void OnExpandTreeClick(object sender, RoutedEventArgs e)
+    /// <param name="button">The button.</param>
+    /// <param name="choices">The choices, shown by their names.</param>
+    /// <param name="current">Gets the current choice.</param>
+    /// <param name="choose">Chooses a choice.</param>
+    private static void SetUpChoices<T>(DropDownButton button, IEnumerable<T> choices, Func<T> current, Action<T> choose)
     {
-        if (DataContext is MainWindowViewModel viewModel)
-            viewModel.SetTreeExpanded(true);
+        // The menu shows the items it has when it opens first, so they are added beforehand.
+        MenuFlyout menu = (MenuFlyout)button.Flyout;
+
+        foreach (T choice in choices)
+        {
+            MenuItem item = new() { Header = choice.ToString(), Tag = choice, ToggleType = MenuItemToggleType.Radio };
+            item.Click += (_, _) => choose(choice);
+            menu.Items.Add(item);
+        }
+
+        menu.Opening += (_, _) =>
+        {
+            foreach (MenuItem item in menu.Items.OfType<MenuItem>())
+                item.IsChecked = Equals(item.Tag, current());
+        };
     }
 
     /// <summary>
-    /// Collapses the whole tree.
+    /// Expands the whole tree if any node is collapsed, otherwise collapses it.
     /// </summary>
     /// <param name="sender">The button.</param>
     /// <param name="e">The click event.</param>
-    private void OnCollapseTreeClick(object sender, RoutedEventArgs e)
+    private void OnToggleTreeClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel viewModel)
-            viewModel.SetTreeExpanded(false);
+            viewModel.ToggleTreeExpanded();
     }
 
     /// <summary>
@@ -768,6 +785,10 @@ public sealed partial class MainWindow : DecoratedWindow
             automaticItem.IsChecked = viewModel.IsAutomaticLimitOn(viewModel.SelectedNode);
             automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;
         }
+
+        // Show brings back sensors the user hid; sensors that are hidden by default stay hidden.
+        if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "ShowItem") is { } showItem)
+            showItem.IsEnabled = viewModel.IsAnyHidden(_selectedNodes);
 
         if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => item.Name == "TrayTooltipItem") is { } trayItem)
         {
