@@ -3,7 +3,6 @@
 <ui:DecoratedWindow x:Class="LibreHardwareMonitor.Avalonia.UI.Views.MainWindow"
                     xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:LibreHardwareMonitor.Avalonia.UI.Controls"
                     xmlns:converters="using:LibreHardwareMonitor.Avalonia.UI.Converters"
                     xmlns:data="using:BlackSharp.UI.Avalonia.Data"
                     xmlns:global="using:LibreHardwareMonitor.Avalonia.UI.Application"
@@ -38,15 +37,6 @@
     </ui:DecoratedWindow.Resources>
 
     <ui:DecoratedWindow.Styles>
-        <!-- While the title bar is short of room, Group by and Sort by show only the current choice and name the rest in their tooltip. -->
-        <Style Selector="controls|TitleBarPanel:compact TextBlock.choiceLabel">
-            <Setter Property="IsVisible"
-                    Value="False"/>
-        </Style>
-        <Style Selector="controls|TitleBarPanel:compact DropDownButton">
-            <Setter Property="ToolTip.Tip"
-                    Value="{Binding $self.(AutomationProperties.Name)}"/>
-        </Style>
         <!-- One button expands the whole tree while any node is collapsed and collapses it otherwise. -->
         <Style Selector="Button.treeExpander">
             <Setter Property="ToolTip.Tip"
@@ -70,41 +60,45 @@
         </Style>
     </ui:DecoratedWindow.Styles>
 
-    <!-- The content reaches up into the title bar of the window, which is 40 high, so the tools share its line. Where the content
-         leaves the title bar empty, the window takes the pointer: dragging there moves the window and a double click maximizes it. -->
-    <Grid Margin="0,-40,0,0"
-          RowDefinitions="Auto,*,Auto,Auto"
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
           ColumnDefinitions="*,Auto">
-        <!-- The window keeps the left end of the title bar for its icon and title and the right end for its caption buttons. -->
-        <controls:TitleBarPanel Grid.ColumnSpan="2"
-                                TitleBarHeight="40"
-                                TitleBarStart="137"
-                                TitleBarEnd="139"
-                                Spacing="12">
-            <!-- The views and the filter, in the middle of the window; the filter gets narrower when room is short. -->
-            <Grid MinWidth="260"
-                  MaxWidth="360"
-                  ColumnDefinitions="Auto,*"
-                  ColumnSpacing="8">
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
-                                 CornerRadius="4,0,0,4"
-                                 Content="{x:Static language:Resources.SensorsLabel}"
-                                 IsChecked="{Binding IsSensorViewVisible}"/>
-                    <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
-                                 CornerRadius="0,4,4,0"
-                                 Content="{x:Static language:Resources.DashboardLabel}"
-                                 IsChecked="{Binding IsDashboardVisible}"/>
-                </StackPanel>
-                <TextBox Grid.Column="1"
-                         AutomationProperties.Name="{x:Static language:Resources.FilterPlaceholder}"
-                         PlaceholderText="{x:Static language:Resources.FilterPlaceholder}"
-                         Text="{Binding FilterText}"/>
-            </Grid>
-            <!-- The tools of the sensor tree. Group by and Sort by show the current choice and list all choices. -->
+        <!-- The views and the filter sit in the middle of the title bar of the window, which is 40 high. The window keeps the left end
+             of the title bar for its icon and title and the right end for its caption buttons. Where the title bar stays free, dragging
+             moves the window and a double click maximizes it. The filter gets narrower when room is short. -->
+        <Grid Grid.ColumnSpan="2"
+              Height="40"
+              Margin="149,-40,151,0"
+              VerticalAlignment="Top"
+              MinWidth="260"
+              MaxWidth="360"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="8">
             <StackPanel Orientation="Horizontal"
-                        Spacing="8"
-                        IsVisible="{Binding IsSensorViewVisible}">
+                        VerticalAlignment="Center">
+                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
+                             CornerRadius="4,0,0,4"
+                             Content="{x:Static language:Resources.SensorsLabel}"
+                             IsChecked="{Binding IsSensorViewVisible}"/>
+                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
+                             CornerRadius="0,4,4,0"
+                             Content="{x:Static language:Resources.DashboardLabel}"
+                             IsChecked="{Binding IsDashboardVisible}"/>
+            </StackPanel>
+            <TextBox Grid.Column="1"
+                     VerticalAlignment="Center"
+                     AutomationProperties.Name="{x:Static language:Resources.FilterPlaceholder}"
+                     PlaceholderText="{x:Static language:Resources.FilterPlaceholder}"
+                     Text="{Binding FilterText}"/>
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="8"
+              Margin="12,12,12,0">
+            <!-- The tools of the sensor tree wrap in narrow windows. Group by and Sort by show the current choice and list all choices. -->
+            <WrapPanel ItemSpacing="8"
+                       LineSpacing="8"
+                       IsVisible="{Binding IsSensorViewVisible}">
                 <!-- Screen readers hear the label and the current choice, as the button shows them. -->
                 <DropDownButton x:Name="GroupingButton">
                     <AutomationProperties.Name>
@@ -115,8 +109,7 @@
                     </AutomationProperties.Name>
                     <StackPanel Orientation="Horizontal"
                                 Spacing="4">
-                        <TextBlock Classes="choiceLabel"
-                                   Opacity="0.7"
+                        <TextBlock Opacity="0.7"
                                    Text="{x:Static language:Resources.GroupingLabel}"/>
                         <TextBlock Text="{Binding SelectedGrouping.Name}"/>
                     </StackPanel>
@@ -133,8 +126,7 @@
                     </AutomationProperties.Name>
                     <StackPanel Orientation="Horizontal"
                                 Spacing="4">
-                        <TextBlock Classes="choiceLabel"
-                                   Opacity="0.7"
+                        <TextBlock Opacity="0.7"
                                    Text="{x:Static language:Resources.SortLabel}"/>
                         <TextBlock Text="{Binding SelectedSortOrder.Name}"/>
                     </StackPanel>
@@ -177,10 +169,12 @@
                                   Data="{StaticResource ResetValuesIcon}"/>
                     </Button>
                 </StackPanel>
-            </StackPanel>
-            <!-- The details pane, the settings and the commands, as high as the filter and the icon buttons. -->
-            <StackPanel Orientation="Horizontal"
+            </WrapPanel>
+            <!-- The details pane, the settings and the commands, as high as the icon buttons. -->
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
                         Spacing="8"
+                        VerticalAlignment="Top"
                         MinHeight="32">
                 <ToggleButton Content="{x:Static language:Resources.DetailsLabel}"
                               IsVisible="{Binding IsSensorViewVisible}"
@@ -328,7 +322,7 @@
                     </Button.Flyout>
                 </Button>
             </StackPanel>
-        </controls:TitleBarPanel>
+        </Grid>
 
         <ScrollViewer Grid.Row="1"
                       Margin="12"
