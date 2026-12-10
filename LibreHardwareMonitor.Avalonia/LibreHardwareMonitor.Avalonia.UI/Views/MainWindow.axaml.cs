@@ -651,25 +651,14 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Expands the whole tree.
+    /// Expands the whole tree if any node is collapsed, otherwise collapses it.
     /// </summary>
     /// <param name="sender">The button.</param>
     /// <param name="e">The click event.</param>
-    private void OnExpandTreeClick(object sender, RoutedEventArgs e)
+    private void OnToggleTreeClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel viewModel)
-            viewModel.SetTreeExpanded(true);
-    }
-
-    /// <summary>
-    /// Collapses the whole tree.
-    /// </summary>
-    /// <param name="sender">The button.</param>
-    /// <param name="e">The click event.</param>
-    private void OnCollapseTreeClick(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is MainWindowViewModel viewModel)
-            viewModel.SetTreeExpanded(false);
+            viewModel.ToggleTreeExpanded();
     }
 
     /// <summary>

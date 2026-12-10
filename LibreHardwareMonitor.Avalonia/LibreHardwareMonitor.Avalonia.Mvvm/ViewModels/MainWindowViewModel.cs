@@ -68,6 +68,7 @@ public sealed class MainWindowViewModel : ObservableObject
     // below the lower limit.
     private readonly Dictionary<string, bool> _outsideLimit = new();
     private readonly Dictionary<string, bool> _expandedNodes = new();
+    private bool _isAnyCollapsed;
 
     /// <summary>
     /// Initializes the main window with sensors grouped by hardware.
@@ -127,6 +128,25 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             node.SetExpandedRecursive(isExpanded);
         }
+
+        UpdateIsAnyCollapsed();
+    }
+
+    /// <summary>
+    /// Expands the whole tree if any node is collapsed, otherwise collapses it.
+    /// </summary>
+    public void ToggleTreeExpanded()
+    {
+        SetTreeExpanded(IsAnyCollapsed);
+    }
+
+    /// <summary>
+    /// Gets whether any node of the tree is collapsed. The tree notices nodes the user expands or collapses with the next readings.
+    /// </summary>
+    public bool IsAnyCollapsed
+    {
+        get { return _isAnyCollapsed; }
+        private set { SetProperty(ref _isAnyCollapsed, value); }
     }
 
     /// <summary>
@@ -1670,7 +1690,17 @@ public sealed class MainWindowViewModel : ObservableObject
 
             if (SyncExpansion(Hardware))
                 SettingsChanged?.Invoke();
+
+            UpdateIsAnyCollapsed();
         }
+    }
+
+    /// <summary>
+    /// Updates whether any node of the tree is collapsed.
+    /// </summary>
+    private void UpdateIsAnyCollapsed()
+    {
+        IsAnyCollapsed = Hardware.Any(node => !node.IsFullyExpanded());
     }
 
     /// <summary>

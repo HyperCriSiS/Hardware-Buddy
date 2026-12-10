@@ -159,12 +159,16 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     /// </summary>
     public void ToggleExpandedRecursive()
     {
-        SetExpandedRecursive(!IsFullyExpanded(this));
+        SetExpandedRecursive(!IsFullyExpanded());
+    }
 
-        static bool IsFullyExpanded(SensorTreeNodeViewModel node)
-        {
-            return node.Children.Count == 0 || node.IsExpanded && node.Children.All(IsFullyExpanded);
-        }
+    /// <summary>
+    /// Gets whether the node and everything below it are expanded.
+    /// </summary>
+    /// <returns>True if no node with children is collapsed, the node itself included.</returns>
+    public bool IsFullyExpanded()
+    {
+        return Children.Count == 0 || IsExpanded && Children.All(child => child.IsFullyExpanded());
     }
 
     /// <summary>
