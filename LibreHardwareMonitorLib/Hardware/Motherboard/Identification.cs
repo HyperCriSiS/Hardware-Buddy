@@ -113,6 +113,8 @@ internal class Identification
         {
             case var _ when name.Equals("TUF GAMING B850-BTF WIFI W", StringComparison.OrdinalIgnoreCase):
                 return Model.TUF_GAMING_B850_BTF_WIFI_W;
+            case var _ when name.Equals("TUF GAMING A620M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_A620M_PLUS;
             case var _ when name.Equals("TUF GAMING B850M-PLUS II", StringComparison.OrdinalIgnoreCase):
                 return Model.TUF_GAMING_B850M_PLUS_II;
             case var _ when name.Equals("TUF GAMING X870-PRO WIFI7 W NEO", StringComparison.OrdinalIgnoreCase):
@@ -544,7 +546,10 @@ internal class Identification
                 return Model.X570_AORUS_ULTRA;
             case var _ when name.Equals("X570 GAMING X", StringComparison.OrdinalIgnoreCase):
                 return Model.X570_GAMING_X;
+            // The variant without Wi-Fi and the Brazilian one use the same board.
             case var _ when name.Equals("TUF GAMING X570-PLUS (WI-FI)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("TUF GAMING X570-PLUS", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("TUF GAMING X570-PLUS_BR", StringComparison.OrdinalIgnoreCase):
                 return Model.TUF_GAMING_X570_PLUS_WIFI;
             case var _ when name.Equals("TUF GAMING B550M-PLUS (WI-FI)", StringComparison.OrdinalIgnoreCase):
                 return Model.TUF_GAMING_B550M_PLUS_WIFI;

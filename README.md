@@ -145,6 +145,8 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 
 ### Fixed
 
+- ROG Strix X670E-A/E/F: Vcore no longer doubled, CPU Termination no longer halved.
+- TUF GAMING X570-PLUS and X570-PLUS_BR use the sensor names of the Wi-Fi model, with chipset temperature and fan.
 - AMD Zen CPUs group their SMT threads by core.
 - AMD core clocks fall back to the P0 clock and APERF/MPERF when the current P-state reads 0, and missing AMD clocks and multipliers and missing network loads show as unavailable instead of NaN.
 - The effective clocks of AMD Ryzen CPUs no longer record a minimum of 0 MHz from the first reading.
@@ -191,6 +193,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 | Restoring the default name of a sensor or device removes the custom name from the settings (adapted: library part only) | [2605](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2605) | ageorge95 |
 | Do not report an ITE chip that is detected right after as an unknown Winbond, Nuvoton or Fintek chip | [2660](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2660) | gameshack |
 | Add the PM table 0x00620205 of Granite Ridge desktop CPUs: power, current, voltage and temperature sensors from the SMU | [2653](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2653) | ElSerda |
+| Support the ASUS TUF GAMING A620M-PLUS | [2671](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2671) | fernandoaugusto21 |
 
 ### Project
 
