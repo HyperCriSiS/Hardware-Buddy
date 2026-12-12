@@ -41,7 +41,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _logDirectory;
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
-    private readonly HashSet<string> _trayTooltipSensors = new();
+    private readonly List<string> _trayTooltipSensors = new();
     private bool _isMinimizeToTray;
     private bool _isMinimizeOnClose;
     private bool _startMinimized;
@@ -232,7 +232,7 @@ public sealed class MainWindowViewModel : ObservableObject
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
         _trayTooltipSensors.Clear();
-        _trayTooltipSensors.UnionWith(settings.TrayTooltipSensors ?? []);
+        _trayTooltipSensors.AddRange((settings.TrayTooltipSensors ?? []).Distinct());
         IsMinimizeToTray = settings.IsMinimizeToTray;
         IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
@@ -314,7 +314,7 @@ public sealed class MainWindowViewModel : ObservableObject
             ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
-            TrayTooltipSensors = _trayTooltipSensors.Order(StringComparer.Ordinal).ToList(),
+            TrayTooltipSensors = new List<string>(_trayTooltipSensors),
             IsMinimizeToTray = IsMinimizeToTray,
             IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
@@ -1312,18 +1312,63 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         foreach (SensorTreeNodeViewModel node in nodes.Where(node => node.Kind == SensorTreeNodeKind.Sensor))
         {
-            if (isShown)
-                _trayTooltipSensors.Add(node.Identifier);
-            else
+            if (!isShown)
                 _trayTooltipSensors.Remove(node.Identifier);
+            else if (!_trayTooltipSensors.Contains(node.Identifier))
+                _trayTooltipSensors.Add(node.Identifier);
         }
 
         SettingsChanged?.Invoke();
     }
 
     /// <summary>
+    /// Gets the sensors chosen for the tooltip of the notification area icon, in the order the tooltip shows them.
+    /// Sensors that are not present keep their identifier as name.
+    /// </summary>
+    /// <returns>The chosen sensors.</returns>
+    public IReadOnlyList<TrayTooltipSensor> GetTrayTooltipSensors()
+    {
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        return _trayTooltipSensors.Select(identifier => sensors.TryGetValue(identifier, out (SensorTreeNodeSnapshot Sensor, string Hardware) found)
+                ? new TrayTooltipSensor(identifier, found.Sensor.Name, found.Hardware)
+                : new TrayTooltipSensor(identifier, identifier, null))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Moves a sensor of the tooltip of the notification area icon one place up or down.
+    /// </summary>
+    /// <param name="identifier">The sensor.</param>
+    /// <param name="offset">-1 to move it up, 1 to move it down.</param>
+    public void MoveInTrayTooltip(string identifier, int offset)
+    {
+        int index = _trayTooltipSensors.IndexOf(identifier);
+        int target = index + offset;
+        if (index < 0 || target < 0 || target >= _trayTooltipSensors.Count)
+            return;
+
+        (_trayTooltipSensors[index], _trayTooltipSensors[target]) = (_trayTooltipSensors[target], _trayTooltipSensors[index]);
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Removes sensors from the tooltip of the notification area icon. Without any chosen sensor the tooltip shows the
+    /// pinned sensors.
+    /// </summary>
+    /// <param name="identifiers">The sensors; all of them when null.</param>
+    public void RemoveFromTrayTooltip(IEnumerable<string> identifiers)
+    {
+        if (identifiers == null)
+            _trayTooltipSensors.Clear();
+        else
+            _trayTooltipSensors.RemoveAll(identifiers.Contains);
+
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
     /// Gets a short text with sensor values for the tooltip of the notification area icon, one line per sensor: the
-    /// sensors chosen for it in the order of the hardware, or else the pinned sensors in the order of the dashboard.
+    /// sensors chosen for it in the chosen order, or else the pinned sensors in the order of the dashboard.
     /// Sensors that are not present are left out.
     /// </summary>
     /// <param name="maxLength">The maximum length; Windows cuts tooltips of notification icons at 127 characters.</param>
@@ -1332,7 +1377,7 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
         IEnumerable<string> identifiers = _trayTooltipSensors.Count > 0
-            ? sensors.Keys.Where(_trayTooltipSensors.Contains)
+            ? _trayTooltipSensors.Where(sensors.ContainsKey)
             : Tiles.Select(tile => tile.Identifier).Where(sensors.ContainsKey);
         List<string> lines = identifiers.Select(identifier => sensors[identifier].Sensor)
             .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value))

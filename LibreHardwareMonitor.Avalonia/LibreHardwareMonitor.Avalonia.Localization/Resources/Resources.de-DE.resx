@@ -1126,4 +1126,34 @@
   <data name="AboutClose" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensoren im Tooltip…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Zeigt die Sensoren im Tooltip des Infobereich-Symbols, um sie zu sortieren oder zu entfernen.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensoren im Tooltip des Infobereichs</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Kein Sensor gewählt, daher zeigt der Tooltip die angehefteten Sensoren. Zum Hinzufügen einen Sensor in der Liste mit der rechten Maustaste anklicken und „Im Tooltip des Infobereichs zeigen“ wählen.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Nicht vorhanden</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Alle entfernen</value>
+  </data>
 </root>

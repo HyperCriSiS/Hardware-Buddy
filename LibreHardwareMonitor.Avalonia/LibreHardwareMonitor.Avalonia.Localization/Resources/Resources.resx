@@ -1126,4 +1126,34 @@
   <data name="AboutClose" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensors in the tooltip…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Shows the sensors in the tooltip of the notification area icon, to sort or remove them.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensors in the notification area tooltip</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor list and choose Show in the notification area tooltip.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Not present</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Remove all</value>
+  </data>
 </root>

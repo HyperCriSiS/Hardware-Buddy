@@ -60,7 +60,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
 | Minimize on close | off | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there; **Exit** ends the app |
-| Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones |
+| Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones; **Sensors in the tooltip** sorts or removes them, with a preview |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
 | Show gadget | off | A small window with the pinned sensors that stays on top |
 | CSV log | off | Writes the pinned sensors once per second, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
@@ -88,7 +88,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last minute as a line |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
-| Notification area | An icon with sensor values as tooltip, those you choose in the context menu or else the pinned ones, as many whole lines as fit in the 127 characters Windows shows; a menu to show or hide the window and to exit, and minimizing to the notification area |
+| Notification area | An icon with sensor values as tooltip, those you choose in the context menu, in an order you set in Options, or else the pinned ones, as many whole lines as fit in the 127 characters Windows shows; a menu to show or hide the window and to exit, and minimizing to the notification area |
 | Minimize on close | The close button and Alt+F4 minimize the window instead, into the notification area when minimizing goes there, and the app keeps running; Exit in the ⋯ menu ends it |
 | About | In the ⋯ menu: the version, the copyright and links to the project and to the license, which open in the browser without administrator rights |
 | Warnings | Warn above and Warn below for every sensor except data amounts, throughput, durations and health states, and automatic limits where the hardware reports one, such as drives, memory modules, NVIDIA cards and Corsair power supplies. A small window in the corner of the screen and the status bar name the sensors outside their limits. The details of a sensor show its automatic limit and, where it differs, its critical limit |
