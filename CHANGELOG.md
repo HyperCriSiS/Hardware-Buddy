@@ -80,6 +80,8 @@
 
 ### Fixed
 
+- The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).
+- The TUF GAMING X570-PLUS without Wi-Fi and the Brazilian TUF GAMING X570-PLUS_BR get the sensors of the Wi-Fi model: named voltages, the CPU, motherboard and chipset temperatures and the chipset fan, instead of the generic list, whose other temperatures and voltages are no longer shown (upstream issue 2684; the chipset input is not yet confirmed on these boards).
 - The anonymized hardware report also removes the raw SMBIOS table, which held the serial numbers and the UUID of the computer, board and memory modules as Base64.
 - A device that fails to update, such as a USB power supply unplugged or not answering after sleep, no longer stops the readings and warnings of all other devices. Its sensors show no value until it works again.
 - In Fahrenheit, temperature differences such as Distance to TjMax and the resolution of memory thermal sensors convert without the 32 degree offset, as does the rise under load in the sensor mapping, which no longer stays in Celsius. Limits of your own for these sensors that were entered in Fahrenheit before should be entered again. The hint of the automatic limits names its temperatures in Fahrenheit as well.
@@ -154,3 +156,4 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Restoring the default name of a sensor or device removes the custom name from the settings instead of storing the default, so later default names show (adapted: library part only, the app's rename dialog already restores the default) | 2605 | ageorge95 |
 | Do not report an ITE chip that is detected right after as an unknown Winbond, Nuvoton or Fintek chip | 2660 | gameshack |
 | Add the PM table 0x00620205 of Granite Ridge desktop CPUs (Ryzen 9 9950X3D): power, current, voltage and temperature sensors from the SMU | 2653 | ElSerda |
+| Support the ASUS TUF GAMING A620M-PLUS: Vcore, +5V, +3.3V, +12V, CPU and motherboard temperature and the fans, checked against ASUS AI Suite | 2671 | fernandoaugusto21 |
