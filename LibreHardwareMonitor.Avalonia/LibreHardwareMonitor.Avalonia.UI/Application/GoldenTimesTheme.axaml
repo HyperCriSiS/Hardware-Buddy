@@ -1,6 +1,6 @@
 ﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
 
-<!-- The Golden Times design: the dark Fluent theme in blue-gray tones. Gold is the accent color: it marks what is selected, focused or switched on, the history line and progress bars. -->
+<!-- The Golden Times design: the Fluent theme in blue-gray tones, anthracite when dark and warm off-white when light. Gold is the accent color: it marks what is selected, focused or switched on, the history line and progress bars. On light surfaces it is a darker gold, so that it stays readable. The brushes for each mode are in GoldenTimesBrushes.axaml. -->
 <FluentTheme xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <FluentTheme.Palettes>
@@ -18,26 +18,19 @@
                                BaseLow="#33B2BFCE"
                                ListLow="#19B2BFCE"
                                ListMedium="#33B2BFCE"/>
+        <ColorPaletteResources x:Key="Light"
+                               Accent="#8A6D34"
+                               AltHigh="#FAF8F4"
+                               RegionColor="#F6F3ED"
+                               ChromeLow="#EFEBE3"
+                               ChromeMedium="#E8E3D9"
+                               ChromeMediumLow="#F2EEE7"
+                               BaseHigh="#1B2129"
+                               BaseMediumHigh="#CC1B2129"
+                               BaseMedium="#99394656"
+                               BaseMediumLow="#66394656"
+                               BaseLow="#33394656"
+                               ListLow="#19394656"
+                               ListMedium="#33394656"/>
     </FluentTheme.Palettes>
-
-    <FluentTheme.Resources>
-        <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#B49A64"/>
-        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#78643E"/>
-
-        <!-- Switched on buttons get a dark gold fill with a gold line and text instead of a bright gold area. -->
-        <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#2B2419"/>
-        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#352C1E"/>
-        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#231D14"/>
-        <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#78643E"/>
-        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#78643E"/>
-        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#78643E"/>
-        <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#B49A64"/>
-        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#C9B27F"/>
-        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#B49A64"/>
-
-        <!-- A dark check mark stays readable on the gold box. -->
-        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#0F1217"/>
-        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#0F1217"/>
-        <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#0F1217"/>
-    </FluentTheme.Resources>
 </FluentTheme>

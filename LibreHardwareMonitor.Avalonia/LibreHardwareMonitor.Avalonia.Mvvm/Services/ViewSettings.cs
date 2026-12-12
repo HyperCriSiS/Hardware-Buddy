@@ -49,9 +49,30 @@ public enum AppTheme
     Classic,
 
     /// <summary>
-    /// Dark blue-gray with gold accents.
+    /// Blue-gray with gold accents.
     /// </summary>
     GoldenTimes
+}
+
+/// <summary>
+/// Whether the design is shown light or dark.
+/// </summary>
+public enum AppThemeMode
+{
+    /// <summary>
+    /// Light or dark like the system.
+    /// </summary>
+    System,
+
+    /// <summary>
+    /// Always light.
+    /// </summary>
+    Light,
+
+    /// <summary>
+    /// Always dark.
+    /// </summary>
+    Dark
 }
 
 /// <summary>
@@ -103,6 +124,26 @@ public sealed class ViewSettings
     /// Gets or sets the design of the program.
     /// </summary>
     public AppTheme Theme { get; set; } = AppTheme.GoldenTimes;
+
+    /// <summary>
+    /// Gets or sets whether the design is shown light, dark or like the system.
+    /// </summary>
+    public AppThemeMode ThemeMode { get; set; }
+
+    /// <summary>
+    /// Gets or sets the font family of the program, or null for the default.
+    /// </summary>
+    public string FontFamily { get; set; }
+
+    /// <summary>
+    /// Gets or sets the font size of the program, or 0 for the default.
+    /// </summary>
+    public double FontSize { get; set; }
+
+    /// <summary>
+    /// Gets or sets the time between two readings of the sensors in milliseconds.
+    /// </summary>
+    public int PollInterval { get; set; } = 1000;
 
     /// <summary>
     /// Gets or sets whether the main window starts minimized.
