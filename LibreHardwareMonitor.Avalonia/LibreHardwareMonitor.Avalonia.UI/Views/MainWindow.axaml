@@ -239,6 +239,12 @@
                                               Content="{x:Static language:Resources.MinimizeToTray}"
                                               IsEnabled="{Binding IsTrayIconEnabled}"
                                               IsChecked="{Binding IsMinimizeToTray}"/>
+                                    <Button Margin="24,0,0,0"
+                                            Content="{x:Static language:Resources.TrayTooltipListOpen}"
+                                            ToolTip.Tip="{x:Static language:Resources.TrayTooltipListHint}"
+                                            AutomationProperties.HelpText="{x:Static language:Resources.TrayTooltipListHint}"
+                                            IsEnabled="{Binding IsTrayIconEnabled}"
+                                            Click="OnTrayTooltipListClick"/>
                                 </StackPanel>
                                 <StackPanel Spacing="8">
                                     <TextBlock Classes="heading"
