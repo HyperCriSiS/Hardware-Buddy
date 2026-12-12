@@ -36,9 +36,12 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 
 1. Install [PawnIO](https://pawnio.eu) and the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/Hardware-Buddy/releases), for most PCs the `win-x64` one. The releases are test builds of `master`.
-3. Unpack it into a folder that only administrators can change, such as `C:\Program Files\Hardware Buddy`, and start `LibreHardwareMonitor.Avalonia.exe`.
+3. Unpack it into any folder and start `LibreHardwareMonitor.Avalonia.exe`.
 
 To update, replace the files in that folder. Settings and logs are kept elsewhere.
+
+> [!TIP]
+> If you turn on **Start with Windows**, the app starts with administrator rights at every sign-in without asking. A folder that only administrators can change, such as `C:\Program Files\Hardware Buddy`, then keeps other programs from swapping the file for their own.
 
 ## 🚀 Usage
 
