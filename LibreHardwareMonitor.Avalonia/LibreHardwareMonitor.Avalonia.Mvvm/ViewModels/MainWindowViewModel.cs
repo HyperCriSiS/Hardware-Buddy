@@ -251,7 +251,8 @@ public sealed class MainWindowViewModel : ObservableObject
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
         SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
         SelectedThemeMode = ThemeModes.FirstOrDefault(choice => choice.Value == settings.ThemeMode) ?? ThemeModes[0];
-        FontFamily = string.IsNullOrWhiteSpace(settings.FontFamily) ? null : settings.FontFamily;
+        // A font that is no longer installed falls back to the default, as the font choice shows it.
+        FontFamily = FontFamilies.Any(choice => choice.Value == settings.FontFamily) ? settings.FontFamily : null;
         SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
         SelectedPollInterval = PollIntervals.FirstOrDefault(choice => choice.Value == settings.PollInterval) ?? PollIntervals[1];
         StartMinimized = settings.StartMinimized;

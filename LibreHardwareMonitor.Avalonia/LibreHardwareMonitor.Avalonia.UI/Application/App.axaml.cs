@@ -41,6 +41,7 @@ public sealed partial class App : AvaloniaApplication
     private string _defaultFontFamily;
     private double _defaultFontSize;
     private Style _fontStyle;
+    private (string Family, double Size) _font;
     private double _defaultControlFontSize;
     private FluentTheme _classicTheme;
     private FluentTheme _goldenTimesTheme;
@@ -120,6 +121,12 @@ public sealed partial class App : AvaloniaApplication
 
         if (Global.FontManager.GlobalFontSize != size)
             Global.FontManager.GlobalFontSize = size;
+
+        // The settings change for many other reasons, and restyling every window each time would be visible.
+        if ((viewModel.FontFamily, viewModel.SelectedFontSize.Value) == _font)
+            return;
+
+        _font = (viewModel.FontFamily, viewModel.SelectedFontSize.Value);
 
         // Buttons, boxes and other text inherit the font of their window. Check boxes and radio buttons take it from the
         // Fluent resources, their size in proportion to the rest. Without a choice everything keeps its own font.
