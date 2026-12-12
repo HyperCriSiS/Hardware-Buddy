@@ -548,6 +548,15 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Opens the list of the sensors in the tooltip of the notification area icon.
+    /// </summary>
+    private void OnTrayTooltipListClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            new TrayTooltipWindow(viewModel).ShowDialog(this);
+    }
+
+    /// <summary>
     /// Ends the app, also when closing the window only minimizes it.
     /// </summary>
     private void OnExitClick(object sender, RoutedEventArgs e)
