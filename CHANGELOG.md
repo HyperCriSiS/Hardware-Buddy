@@ -81,7 +81,7 @@
 ### Fixed
 
 - The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).
-- The TUF GAMING X570-PLUS without Wi-Fi and the Brazilian TUF GAMING X570-PLUS_BR get the sensor names, the chipset temperature and the chipset fan of the Wi-Fi model instead of generic names (upstream issue 2684; the chipset input is not yet confirmed on these boards).
+- The TUF GAMING X570-PLUS without Wi-Fi and the Brazilian TUF GAMING X570-PLUS_BR get the sensors of the Wi-Fi model: named voltages, the CPU, motherboard and chipset temperatures and the chipset fan, instead of the generic list, whose other temperatures and voltages are no longer shown (upstream issue 2684; the chipset input is not yet confirmed on these boards).
 - The anonymized hardware report also removes the raw SMBIOS table, which held the serial numbers and the UUID of the computer, board and memory modules as Base64.
 - A device that fails to update, such as a USB power supply unplugged or not answering after sleep, no longer stops the readings and warnings of all other devices. Its sensors show no value until it works again.
 - In Fahrenheit, temperature differences such as Distance to TjMax and the resolution of memory thermal sensors convert without the 32 degree offset, as does the rise under load in the sensor mapping, which no longer stays in Celsius. Limits of your own for these sensors that were entered in Fahrenheit before should be entered again. The hint of the automatic limits names its temperatures in Fahrenheit as well.

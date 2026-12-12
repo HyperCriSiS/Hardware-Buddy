@@ -4983,6 +4983,16 @@ f	Fan #4	3
 f	Fan #5	4
 f	Fan #6	5
 f	Fan #7	6
+f	Fan #8	7
+f	Fan #9	8
+f	Fan #10	9
+f	Fan #11	10
+f	Fan #12	11
+f	Fan #13	12
+f	Fan #14	13
+f	Fan #15	14
+f	Fan #16	15
+f	Fan #17	16
 c	Chassis Fan #1	0
 c	CPU Fan	1
 c	Chassis Fan #2	2
@@ -4990,6 +5000,7 @@ c	Fan #4	3
 c	Fan #5	4
 c	Fan #6	5
 c	Fan #7	6
+c	Fan #8	7
 board	IT8613E,IT8620E,IT8625E,IT8628E,IT8631E,IT8638E,IT8655E,IT8665E,IT8686E,IT8688E,IT8689E,IT8696E,IT8721F,IT8728F,IT8771E,IT8772E	ASUS	0,1	TUF_GAMING_B450_PLUS_II
 v	Vcore	0	0	1	0	0
 v	Vccp2	1	0	1	0	0
