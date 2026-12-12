@@ -26,11 +26,16 @@
                        Text="{x:Static language:Resources.ApplicationTitle}"/>
         </StackPanel>
         <TextBlock x:Name="VersionText"/>
+        <TextBlock Text="{x:Static language:Resources.AboutAuthor}"/>
         <TextBlock Text="{x:Static language:Resources.AboutCopyright}"/>
         <HyperlinkButton Margin="0,8,0,0"
                          Padding="0"
                          Content="{x:Static language:Resources.AboutProject}"
                          Tag="https://github.com/HyperCriSiS/Hardware-Buddy"
+                         Click="OnLinkClick"/>
+        <HyperlinkButton Padding="0"
+                         Content="{x:Static language:Resources.AboutUpstream}"
+                         Tag="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
                          Click="OnLinkClick"/>
         <HyperlinkButton Padding="0"
                          Content="{x:Static language:Resources.AboutLicense}"

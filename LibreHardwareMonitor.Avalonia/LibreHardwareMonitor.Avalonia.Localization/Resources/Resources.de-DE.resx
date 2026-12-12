@@ -1109,7 +1109,13 @@
     <value>Version {0}</value>
   </data>
   <data name="AboutCopyright" xml:space="preserve">
-    <value>Copyright © LibreHardwareMonitor und Mitwirkende</value>
+    <value>Basiert auf LibreHardwareMonitor, © LibreHardwareMonitor und Mitwirkende</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor auf GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
   </data>
   <data name="AboutProject" xml:space="preserve">
     <value>Projektseite</value>
