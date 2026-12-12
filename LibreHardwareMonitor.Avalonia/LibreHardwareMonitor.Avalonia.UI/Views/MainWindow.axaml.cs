@@ -527,6 +527,15 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Offers the sensor mapping assistant only while the board has temperature sensors without a name.
+    /// </summary>
+    private void OnMoreOpening(object sender, EventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            this.FindControl<MenuItem>("MappingItem").IsVisible = viewModel.HasUnnamedBoardSensors;
+    }
+
+    /// <summary>
     /// Opens the sensor mapping assistant.
     /// </summary>
     /// <param name="sender">The button.</param>

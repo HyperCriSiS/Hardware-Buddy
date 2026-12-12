@@ -311,7 +311,7 @@
     <value>Map motherboard sensors</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Measures the motherboard temperatures for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each sensor measures. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
+    <value>Meant for boards whose temperature sensors have no names, only "Temperature #1" and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Start</value>
@@ -338,13 +338,13 @@
     <value>Done. These are suggestions from one measurement, not certainties.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>No motherboard temperatures found. Start the application as administrator.</value>
+    <value>No motherboard temperature without a name found. Either all have names already, or the application runs without administrator rights.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Probably not connected: the readings are implausible.</value>
   </data>
   <data name="MappingConstant" xml:space="preserve">
-    <value>Did not change at all. Possibly unconnected or a fixed value.</value>
+    <value>Did not change at all, neither at idle nor under load. An input with nothing connected often reads such a fixed value; a sensor far from the CPU rarely stays this still.</value>
   </data>
   <data name="MappingFollowsCpu" xml:space="preserve">
     <value>Rose almost like the CPU: probably the CPU socket or a CPU temperature input.</value>

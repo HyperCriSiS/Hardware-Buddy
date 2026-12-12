@@ -310,8 +310,10 @@
                               Margin="1"
                               Data="{StaticResource MoreIcon}"/>
                     <Button.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuItem Header="{x:Static language:Resources.MappingOpen}"
+                        <MenuFlyout Placement="BottomEdgeAlignedRight"
+                                    Opening="OnMoreOpening">
+                            <MenuItem Name="MappingItem"
+                                      Header="{x:Static language:Resources.MappingOpen}"
                                       Click="OnMappingClick"/>
                             <MenuItem Header="{x:Static language:Resources.ReportOpen}"
                                       Click="OnReportClick"/>

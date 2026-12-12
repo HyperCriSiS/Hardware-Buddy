@@ -100,7 +100,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | CSV log | The pinned sensors once per second, with a new file per day or when the pinned sensors change |
 | Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085, with data sizes scaled to their unit |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
-| Sensor mapping | Map sensors measures the motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
+| Sensor mapping | For boards whose temperatures have no names: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
 | Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0 |
 | Golden Times | A second design and the default: dark blue-gray surfaces with gold as the accent. The upstream look stays available as Classic |

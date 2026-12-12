@@ -200,6 +200,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public SensorMappingViewModel Mapping { get; } = new();
 
     /// <summary>
+    /// Gets whether the board has temperature sensors without a name, the only ones the sensor mapping assistant judges.
+    /// </summary>
+    public bool HasUnnamedBoardSensors => SensorMappingAnalyzer.HasUnnamedSensors(_snapshot);
+
+    /// <summary>
     /// Occurs when a view choice that is kept between sessions changes.
     /// </summary>
     public event Action SettingsChanged;

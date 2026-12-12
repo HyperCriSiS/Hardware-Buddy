@@ -311,7 +311,7 @@
     <value>Board-Sensoren zuordnen</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Misst die Board-Temperaturen 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder Sensor misst. Schließe vorher andere fordernde Programme. Die Board-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
+    <value>Gedacht für Boards, deren Temperaturfühler keine Namen haben, nur „Temperature #1“ und so weiter. Benannte Fühler bleiben außen vor. Misst diese Fühler 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder misst: nahe der CPU, nahe den Spannungswandlern oder abseits der CPU, was er nicht weiter unterscheiden kann. Schließe vorher andere fordernde Programme. Die Board-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Starten</value>
@@ -338,13 +338,13 @@
     <value>Fertig. Das sind Vorschläge aus einer Messung, keine Gewissheiten.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>Keine Board-Temperaturen gefunden. Starte die Anwendung als Administrator.</value>
+    <value>Keine Board-Temperatur ohne Namen gefunden. Entweder haben alle schon einen Namen, oder die Anwendung läuft ohne Administratorrechte.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Vermutlich nicht angeschlossen: Die Werte sind unplausibel.</value>
   </data>
   <data name="MappingConstant" xml:space="preserve">
-    <value>Hat sich gar nicht verändert. Möglicherweise unbelegt oder ein fester Wert.</value>
+    <value>Hat sich gar nicht verändert, weder im Leerlauf noch unter Last. Ein Eingang ohne Fühler liefert oft so einen festen Wert; ein Fühler abseits der CPU bleibt selten so ruhig.</value>
   </data>
   <data name="MappingFollowsCpu" xml:space="preserve">
     <value>Stieg fast wie die CPU: vermutlich CPU-Sockel oder ein CPU-Temperatureingang.</value>
