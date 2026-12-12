@@ -1,0 +1,49 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<!-- The brushes of the Golden Times design that differ between light and dark. The app adds them to its own resources while
+     the design is in use, so that they win over the brushes of the Fluent theme. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#B49A64"/>
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#78643E"/>
+
+            <!-- Switched on buttons get a dark gold fill with a gold line and text instead of a bright gold area. -->
+            <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#2B2419"/>
+            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#352C1E"/>
+            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#231D14"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#78643E"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#78643E"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#78643E"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#B49A64"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#C9B27F"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#B49A64"/>
+
+            <!-- A dark check mark stays readable on the gold box. -->
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#0F1217"/>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#0F1217"/>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#0F1217"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#8A6D34"/>
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#E3D3AE"/>
+
+            <!-- Switched on buttons get a pale gold fill with a gold line and dark gold text. -->
+            <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#F1E8D4"/>
+            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#EADDC2"/>
+            <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#E3D3B1"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#B49A64"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#B49A64"/>
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#B49A64"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#6E5527"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#5C461F"/>
+            <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#6E5527"/>
+
+            <!-- A white check mark on the dark gold box. -->
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

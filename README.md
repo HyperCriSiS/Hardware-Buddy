@@ -30,7 +30,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 - Sensor mapping assistant and board files to name the sensors of a motherboard
 - Hardware report for support requests, with serial numbers and names removed
 - Start with Windows, start minimized, temperatures in °F, English and German
-- Two designs: Golden Times and Classic
+- Two designs, Golden Times and Classic, each light, dark or like Windows, with a font of your choice
 
 ## 📦 Installation
 
@@ -54,8 +54,11 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 
 | Option | Default | Effect |
 |---|---|---|
-| Theme | Golden Times | Golden Times, or Classic, which follows the light or dark mode of Windows |
+| Theme | Golden Times | Golden Times, or Classic, the upstream look |
+| Color mode | Like Windows | Shows the design light or dark, or like the mode of Windows |
+| Font | Default | A font and a font size for the whole program |
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
+| Update every | 1 s | How often the sensors are read, from 0.5 to 5 seconds. The history in the details pane always covers 5 minutes |
 | Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
@@ -63,7 +66,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones; **Sensors in the tooltip** sorts or removes them, with a preview |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
 | Show gadget | off | A small window with the pinned sensors that stays on top |
-| CSV log | off | Writes the pinned sensors once per second, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
+| CSV log | off | Writes the pinned sensors at every update, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
 | Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
 | Web server | off | Serves `data.json` on port 8085, only to this computer while **Only from this computer** is on |
 
@@ -97,13 +100,14 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Memory window | The timings in use with a description of each, and every DDR4 and DDR5 module with its build and rated profiles; the CPU details keep one line such as DDR4-3600 16-20-20-36 1T |
 | Start options | Start view, Start minimized and Start with Windows |
 | Fahrenheit | Temperatures in °F in the tree, the details, the dashboard and the tooltip |
-| CSV log | The pinned sensors once per second, with a new file per day or when the pinned sensors change |
+| CSV log | The pinned sensors at every update, with a new file per day or when the pinned sensors change |
 | Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085, with data sizes scaled to their unit |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
 | Sensor mapping | For boards whose temperatures have no names: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
 | Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0 |
-| Golden Times | A second design and the default: dark blue-gray surfaces with gold as the accent. The upstream look stays available as Classic |
+| Font | A font and a font size for the whole program |
+| Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library
@@ -132,7 +136,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 |---|---|---|
 | Name and icon | LibreHardwareMonitor | Hardware Buddy, with a chip icon of its own; the program file, settings, logs and the autostart task keep their names |
 | Administrator rights | The Avalonia app starts without them | The app asks for them at the start, since many sensors need them |
-| Update timing | One second plus the time the update takes | Every second on a fixed schedule |
+| Update timing | One second plus the time the update takes | Every second, or every 0.5 to 5 seconds as chosen, on a fixed schedule |
 | Factor group | Factors | Multipliers on a CPU, Counts and ratios elsewhere |
 | Unnamed Nuvoton temperatures | Temperature #3 | Temperature #3 (AUXTIN0), with the input of the chip |
 | GPU engines | Engines of the same type share one name | They are numbered |

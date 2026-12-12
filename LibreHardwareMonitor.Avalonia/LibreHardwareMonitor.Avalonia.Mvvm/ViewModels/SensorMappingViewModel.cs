@@ -14,18 +14,20 @@ namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 public sealed class SensorMappingViewModel : ObservableObject
 {
     /// <summary>
-    /// Number of snapshots recorded at idle. Snapshots arrive once per second.
+    /// How long the recording runs at idle. It is timed by the snapshots, so it does not depend on the update interval.
     /// </summary>
-    public const int IdleSnapshots = 20;
+    private static readonly TimeSpan IdleDuration = TimeSpan.FromSeconds(20);
 
     /// <summary>
-    /// Number of snapshots recorded under CPU load.
+    /// How long the recording runs under CPU load.
     /// </summary>
-    public const int LoadSnapshots = 60;
+    private static readonly TimeSpan LoadDuration = TimeSpan.FromSeconds(60);
 
     private readonly List<SensorTreeSnapshot> _idle = [];
     private readonly List<SensorTreeSnapshot> _load = [];
     private CancellationTokenSource _stress;
+    private DateTime _idleStart;
+    private DateTime? _loadStart;
     private bool _isRunning;
     private double _progress;
     private string _status = LanguageResources.MappingIntroduction;
@@ -79,6 +81,7 @@ public sealed class SensorMappingViewModel : ObservableObject
 
         _idle.Clear();
         _load.Clear();
+        _loadStart = null;
         Results = [];
         Progress = 0;
         Status = LanguageResources.MappingIdle;
@@ -110,12 +113,16 @@ public sealed class SensorMappingViewModel : ObservableObject
             return;
         }
 
-        if (_idle.Count < IdleSnapshots)
+        if (_loadStart is not { } loadStart)
         {
+            if (_idle.Count == 0)
+                _idleStart = snapshot.Updated;
+
             _idle.Add(snapshot);
 
-            if (_idle.Count == IdleSnapshots)
+            if (snapshot.Updated - _idleStart >= IdleDuration)
             {
+                _loadStart = snapshot.Updated;
                 StartStress();
                 Status = LanguageResources.MappingLoad;
             }
@@ -124,7 +131,7 @@ public sealed class SensorMappingViewModel : ObservableObject
         {
             _load.Add(snapshot);
 
-            if (_load.Count == LoadSnapshots)
+            if (snapshot.Updated - loadStart >= LoadDuration)
             {
                 StopStress();
                 IsRunning = false;
@@ -132,7 +139,7 @@ public sealed class SensorMappingViewModel : ObservableObject
             }
         }
 
-        Progress = 100.0 * (_idle.Count + _load.Count) / (IdleSnapshots + LoadSnapshots);
+        Progress = Math.Min(100.0, 100.0 * (snapshot.Updated - _idleStart) / (IdleDuration + LoadDuration));
     }
 
     /// <summary>

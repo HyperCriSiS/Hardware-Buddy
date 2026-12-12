@@ -3,10 +3,12 @@
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
+using BlackSharp.UI.Avalonia.Global;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Monitoring.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
@@ -35,8 +37,14 @@ public sealed partial class App : AvaloniaApplication
     private volatile SensorTreeSnapshot _lastSnapshot;
     private (bool Enabled, bool LocalOnly, int Port) _webServerConfiguration;
     private AppTheme _theme;
+    private AppThemeMode _themeMode;
+    private string _defaultFontFamily;
+    private double _defaultFontSize;
+    private Style _fontStyle;
+    private double _defaultControlFontSize;
     private FluentTheme _classicTheme;
     private FluentTheme _goldenTimesTheme;
+    private ResourceDictionary _goldenTimesBrushes;
 
     /// <summary>
     /// Loads the application styles and resources.
@@ -55,20 +63,26 @@ public sealed partial class App : AvaloniaApplication
         {
             Global.FontManager = new FontService();
         }
+
+        _defaultFontFamily = Global.FontManager.GlobalFontFamily;
+        _defaultFontSize = Global.FontManager.GlobalFontSize;
+        _defaultControlFontSize = this.TryGetResource("ControlContentThemeFontSize", ThemeVariant.Default, out object controlSize) && controlSize is double value ? value : 14;
     }
 
     /// <summary>
-    /// Switches between the Classic design, which follows the light or dark mode of the system, and the dark Golden Times design.
+    /// Switches between the Classic and the Golden Times design, each light, dark or like the system.
     /// </summary>
     /// <param name="viewModel">The main window state with the chosen design.</param>
     private void UpdateTheme(MainWindowViewModel viewModel)
     {
         AppTheme theme = viewModel.SelectedTheme.Theme;
-        if (theme == _theme)
+        AppThemeMode mode = viewModel.SelectedThemeMode.Value;
+        if (theme == _theme && mode == _themeMode)
             return;
 
         // Fluent keeps the brushes it has built, so each design has its own instance of the theme, created once.
         _theme = theme;
+        _themeMode = mode;
         FluentTheme current = Styles.OfType<FluentTheme>().First();
         _classicTheme ??= current;
         Styles[Styles.IndexOf(current)] = theme == AppTheme.GoldenTimes
@@ -76,8 +90,55 @@ public sealed partial class App : AvaloniaApplication
             : _classicTheme;
 
         // Open popups and the rows of the tree look up their brushes again only when light and dark change.
-        RequestedThemeVariant = ThemeVariant.Light;
-        RequestedThemeVariant = theme == AppTheme.GoldenTimes ? ThemeVariant.Dark : ThemeVariant.Default;
+        // Its brushes for light and dark must win over those of the theme, so they go into the app resources.
+        _goldenTimesBrushes ??= (ResourceDictionary)AvaloniaXamlLoader.Load(new Uri("avares://LibreHardwareMonitor.Avalonia.UI/Application/GoldenTimesBrushes.axaml"));
+        Resources.MergedDictionaries.Remove(_goldenTimesBrushes);
+        if (theme == AppTheme.GoldenTimes)
+            Resources.MergedDictionaries.Add(_goldenTimesBrushes);
+
+        ThemeVariant variant = mode switch
+        {
+            AppThemeMode.Light => ThemeVariant.Light,
+            AppThemeMode.Dark => ThemeVariant.Dark,
+            _ => ThemeVariant.Default
+        };
+        RequestedThemeVariant = variant == ThemeVariant.Light ? ThemeVariant.Dark : ThemeVariant.Light;
+        RequestedThemeVariant = variant;
+    }
+
+    /// <summary>
+    /// Applies the chosen font family and size, or the defaults.
+    /// </summary>
+    /// <param name="viewModel">The main window state with the chosen font.</param>
+    private void UpdateFont(MainWindowViewModel viewModel)
+    {
+        string family = viewModel.FontFamily ?? _defaultFontFamily;
+        double size = viewModel.SelectedFontSize.Value > 0 ? viewModel.SelectedFontSize.Value : _defaultFontSize;
+
+        if (Global.FontManager.GlobalFontFamily != family)
+            Global.FontManager.GlobalFontFamily = family;
+
+        if (Global.FontManager.GlobalFontSize != size)
+            Global.FontManager.GlobalFontSize = size;
+
+        // Buttons, boxes and other text inherit the font of their window. Check boxes and radio buttons take it from the
+        // Fluent resources, their size in proportion to the rest. Without a choice everything keeps its own font.
+        if (_fontStyle != null)
+            Styles.Remove(_fontStyle);
+
+        _fontStyle = null;
+        Resources.Remove("ContentControlThemeFontFamily");
+        Resources.Remove("ControlContentThemeFontSize");
+        if (viewModel.FontFamily == null && viewModel.SelectedFontSize.Value <= 0)
+            return;
+
+        Resources["ContentControlThemeFontFamily"] = GlobalFontSettings.Current.FontFamily;
+        Resources["ControlContentThemeFontSize"] = _defaultControlFontSize * size / _defaultFontSize;
+
+        _fontStyle = new Style(selector => selector.Is<Window>());
+        _fontStyle.Setters.Add(new Setter(TemplatedControl.FontFamilyProperty, GlobalFontSettings.Current.FontFamily));
+        _fontStyle.Setters.Add(new Setter(TemplatedControl.FontSizeProperty, size));
+        Styles.Add(_fontStyle);
     }
 
     /// <summary>
@@ -213,10 +274,13 @@ public sealed partial class App : AvaloniaApplication
                 "LibreHardwareMonitor",
                 "LibreHardwareMonitor.Avalonia.json");
 
+            viewModel.SetFontFamilies(Global.FontManager.GetSystemFontFamilies());
             viewModel.ApplySettings(ViewSettings.Load(settingsPath));
             viewModel.SettingsChanged += () => viewModel.GetSettings().Save(settingsPath);
             viewModel.SettingsChanged += () => UpdateTheme(viewModel);
             UpdateTheme(viewModel);
+            viewModel.SettingsChanged += () => UpdateFont(viewModel);
+            UpdateFont(viewModel);
 
             // Without PawnIO the CPU, motherboard and memory sensors stay empty without any other hint.
             viewModel.HardwareWarning = !PawnIo.PawnIo.IsInstalled
@@ -233,6 +297,8 @@ public sealed partial class App : AvaloniaApplication
                 "LibreHardwareMonitor",
                 "LibreHardwareMonitor.Avalonia.Sensors.json")),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Boards"));
+            _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
+            viewModel.SettingsChanged += () => _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
             viewModel.RenameRequested += _monitor.Rename;
             viewModel.ResetValuesRequested += _monitor.ResetValues;
             viewModel.ResetHardwareRequested += _monitor.ResetHardware;

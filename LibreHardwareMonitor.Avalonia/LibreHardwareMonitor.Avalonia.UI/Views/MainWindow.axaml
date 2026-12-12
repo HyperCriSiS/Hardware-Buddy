@@ -206,6 +206,31 @@
                                                   ItemsSource="{Binding Themes}"
                                                   SelectedItem="{Binding SelectedTheme}"/>
                                     </StackPanel>
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="8">
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="{x:Static language:Resources.ThemeModeLabel}"/>
+                                        <ComboBox AutomationProperties.Name="{x:Static language:Resources.ThemeModeLabel}"
+                                                  DisplayMemberBinding="{Binding Name}"
+                                                  ItemsSource="{Binding ThemeModes}"
+                                                  SelectedItem="{Binding SelectedThemeMode}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="8">
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="{x:Static language:Resources.FontLabel}"/>
+                                        <ComboBox AutomationProperties.Name="{x:Static language:Resources.FontLabel}"
+                                                  MaxWidth="200"
+                                                  MaxDropDownHeight="400"
+                                                  DisplayMemberBinding="{Binding Name}"
+                                                  ItemsSource="{Binding FontFamilies}"
+                                                  SelectedItem="{Binding SelectedFontFamily}"/>
+                                        <ComboBox AutomationProperties.Name="{x:Static language:Resources.FontSizeLabel}"
+                                                  ToolTip.Tip="{x:Static language:Resources.FontSizeLabel}"
+                                                  DisplayMemberBinding="{Binding Name}"
+                                                  ItemsSource="{Binding FontSizes}"
+                                                  SelectedItem="{Binding SelectedFontSize}"/>
+                                    </StackPanel>
                                     <CheckBox Content="{x:Static language:Resources.UseFahrenheit}"
                                               IsChecked="{Binding UseFahrenheit}"/>
                                     <StackPanel Orientation="Horizontal"
@@ -216,6 +241,21 @@
                                                   DisplayMemberBinding="{Binding Name}"
                                                   ItemsSource="{Binding StartViews}"
                                                   SelectedItem="{Binding SelectedStartView}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Spacing="8">
+                                    <TextBlock Classes="heading"
+                                               Text="{x:Static language:Resources.OptionsMeasurement}"/>
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="8">
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Text="{x:Static language:Resources.PollIntervalLabel}"/>
+                                        <ComboBox AutomationProperties.Name="{x:Static language:Resources.PollIntervalLabel}"
+                                                  ToolTip.Tip="{x:Static language:Resources.PollIntervalHint}"
+                                                  AutomationProperties.HelpText="{x:Static language:Resources.PollIntervalHint}"
+                                                  DisplayMemberBinding="{Binding Name}"
+                                                  ItemsSource="{Binding PollIntervals}"
+                                                  SelectedItem="{Binding SelectedPollInterval}"/>
                                     </StackPanel>
                                 </StackPanel>
                                 <StackPanel Spacing="8">
@@ -652,12 +692,13 @@
                 PointerMoved="OnDetailsSplitterMoved"
                 PointerReleased="OnDetailsSplitterReleased"/>
 
-        <!-- A scroll bar that stays visible takes its own column instead of covering the values. -->
+        <!-- A scroll bar that stays visible takes its own column instead of covering the values, with a gap to them. -->
         <ScrollViewer x:Name="DetailsPane"
                       Grid.Row="1"
                       Grid.Column="1"
                       Width="340"
                       Margin="0,12,12,12"
+                      Padding="0,0,8,0"
                       AllowAutoHide="False"
                       IsVisible="{Binding IsDetailsPaneVisible}">
             <StackPanel>

@@ -114,6 +114,17 @@ public sealed class SensorMonitor : IDisposable
     /// </summary>
     private bool _valuesReset;
 
+    private volatile int _pollInterval = 1000;
+
+    /// <summary>
+    /// Gets or sets the time between two readings in milliseconds, from 250 to 10000. A change applies from the next reading.
+    /// </summary>
+    public int PollInterval
+    {
+        get { return _pollInterval; }
+        set { _pollInterval = Math.Clamp(value, 250, 10000); }
+    }
+
     /// <summary>
     /// Tracks the running polling task so monitoring starts only once.
     /// </summary>
@@ -384,13 +395,14 @@ public sealed class SensorMonitor : IDisposable
                 SnapshotAvailable?.Invoke(CreateSnapshot());
                 _settings?.SaveIfChanged();
 
-                // A reading starts every second on a fixed schedule, so neither the update time nor the delay adds up.
-                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full second
+                // A reading starts every interval on a fixed schedule, so neither the update time nor the delay adds up.
+                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full interval
                 // later, so rates are not computed over a few milliseconds.
-                nextPoll += 1000;
+                int interval = _pollInterval;
+                nextPoll += interval;
                 long current = Environment.TickCount64;
-                if (nextPoll - current < 100)
-                    nextPoll = current + 1000;
+                if (nextPoll - current < interval / 10)
+                    nextPoll = current + interval;
 
                 // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
                 // into a poll makes that poll far longer than any report takes, and asks for the reset as well.

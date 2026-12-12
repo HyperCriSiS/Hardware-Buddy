@@ -1156,4 +1156,37 @@
   <data name="TrayTooltipRemoveAll" xml:space="preserve">
     <value>Remove all</value>
   </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Color mode</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Like Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Measurement</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Update every</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>How often the sensors are read. Shorter intervals react faster and cost a little more CPU time. The history in the details pane always covers the last 5 minutes.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
 </root>

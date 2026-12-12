@@ -47,6 +47,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _startMinimized;
     private StartViewOption _selectedStartView = null!;
     private ThemeOption _selectedTheme = null!;
+    private Choice<AppThemeMode> _selectedThemeMode = null!;
+    private Choice<double> _selectedFontSize = null!;
+    private Choice<int> _selectedPollInterval = null!;
+    private string _fontFamily;
+    private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
     private string _webServerStatus = string.Empty;
@@ -83,6 +88,9 @@ public sealed class MainWindowViewModel : ObservableObject
         _selectedGrouping = Groupings[0];
         _selectedStartView = StartViews[0];
         _selectedTheme = Themes[0];
+        _selectedThemeMode = ThemeModes[0];
+        _selectedFontSize = FontSizes[0];
+        _selectedPollInterval = PollIntervals[1];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -242,6 +250,10 @@ public sealed class MainWindowViewModel : ObservableObject
         IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
         SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
+        SelectedThemeMode = ThemeModes.FirstOrDefault(choice => choice.Value == settings.ThemeMode) ?? ThemeModes[0];
+        FontFamily = string.IsNullOrWhiteSpace(settings.FontFamily) ? null : settings.FontFamily;
+        SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
+        SelectedPollInterval = PollIntervals.FirstOrDefault(choice => choice.Value == settings.PollInterval) ?? PollIntervals[1];
         StartMinimized = settings.StartMinimized;
         IsDashboardVisible = settings.StartView switch
         {
@@ -327,6 +339,10 @@ public sealed class MainWindowViewModel : ObservableObject
             IsDashboardVisible = IsDashboardVisible,
             StartView = SelectedStartView.View,
             Theme = SelectedTheme.Theme,
+            ThemeMode = SelectedThemeMode.Value,
+            FontFamily = FontFamily,
+            FontSize = SelectedFontSize.Value,
+            PollInterval = SelectedPollInterval.Value,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
@@ -594,9 +610,9 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// The number of readings kept per sensor for the history in the details pane, one per poll.
+    /// The number of readings kept per sensor for the history in the details pane, one per poll, so that it covers 5 minutes.
     /// </summary>
-    public const int SensorHistoryLength = 300;
+    private int SensorHistoryLength => 300_000 / SelectedPollInterval.Value;
 
     /// <summary>
     /// Gets the recent readings of the selected sensor, oldest first, or an empty list if no sensor is selected.
@@ -633,7 +649,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
                 history.Enqueue(value);
 
-                if (history.Count > SensorHistoryLength)
+                while (history.Count > SensorHistoryLength)
                     history.Dequeue();
             }
 
@@ -914,6 +930,131 @@ public sealed class MainWindowViewModel : ObservableObject
         set
         {
             if (value != null && SetProperty(ref _selectedTheme, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for showing the design light or dark.
+    /// </summary>
+    public IReadOnlyList<Choice<AppThemeMode>> ThemeModes { get; } =
+    [
+        new(AppThemeMode.System, LanguageResources.ThemeModeSystem),
+        new(AppThemeMode.Light, LanguageResources.ThemeModeLight),
+        new(AppThemeMode.Dark, LanguageResources.ThemeModeDark)
+    ];
+
+    /// <summary>
+    /// Gets or sets whether the design is shown light, dark or like the system.
+    /// </summary>
+    public Choice<AppThemeMode> SelectedThemeMode
+    {
+        get { return _selectedThemeMode; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedThemeMode, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the font family: the default, then the installed fonts.
+    /// </summary>
+    public IReadOnlyList<Choice<string>> FontFamilies
+    {
+        get { return _fontFamilies; }
+        private set
+        {
+            if (SetProperty(ref _fontFamilies, value))
+            {
+                OnPropertyChanged(nameof(SelectedFontFamily));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Offers the installed fonts for the font choice.
+    /// </summary>
+    /// <param name="families">The names of the installed font families.</param>
+    public void SetFontFamilies(IEnumerable<string> families)
+    {
+        FontFamilies = [new(null, LanguageResources.FontDefault), .. families.Select(family => new Choice<string>(family, family))];
+    }
+
+    /// <summary>
+    /// Gets or sets the font family of the program, or null for the default.
+    /// </summary>
+    public string FontFamily
+    {
+        get { return _fontFamily; }
+        set
+        {
+            if (SetProperty(ref _fontFamily, value))
+            {
+                OnPropertyChanged(nameof(SelectedFontFamily));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the entry of the font choice. A stored font that is no longer installed shows as the default.
+    /// </summary>
+    public Choice<string> SelectedFontFamily
+    {
+        get { return FontFamilies.FirstOrDefault(choice => choice.Value == FontFamily) ?? FontFamilies[0]; }
+        set
+        {
+            if (value != null)
+            {
+                FontFamily = value.Value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the font size.
+    /// </summary>
+    public IReadOnlyList<Choice<double>> FontSizes { get; } =
+    [
+        new(0, LanguageResources.FontDefault),
+        .. new double[] { 12, 13, 14, 15, 16, 18 }.Select(size => new Choice<double>(size, size.ToString(CultureInfo.CurrentCulture)))
+    ];
+
+    /// <summary>
+    /// Gets or sets the font size of the program.
+    /// </summary>
+    public Choice<double> SelectedFontSize
+    {
+        get { return _selectedFontSize; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedFontSize, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the time between two readings of the sensors.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> PollIntervals { get; } =
+        new[] { 500, 1000, 2000, 3000, 5000 }.Select(interval => new Choice<int>(interval, string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, interval / 1000.0))).ToList();
+
+    /// <summary>
+    /// Gets or sets the time between two readings of the sensors.
+    /// </summary>
+    public Choice<int> SelectedPollInterval
+    {
+        get { return _selectedPollInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedPollInterval, value))
             {
                 SettingsChanged?.Invoke();
             }
