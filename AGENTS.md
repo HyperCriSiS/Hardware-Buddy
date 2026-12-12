@@ -33,6 +33,6 @@ A change counts as checked only when:
 
 | Upstream | Kind | Intake | Release |
 |---|---|---|---|
-| LibreHardwareMonitor/LibreHardwareMonitor | Fork source | None. Upstream commits are reviewed by hand and adopted one at a time through pull requests, never merged wholesale | Manual |
+| LibreHardwareMonitor/LibreHardwareMonitor | Fork source | `.github/workflows/upstream.yml`, Mondays and on demand: lists upstream `master` commits after the one in `.github/upstream-reviewed` in one issue labeled `upstream-review`, grouped by area, and closes it when nothing is left. Commits are reviewed by hand and adopted one at a time through pull requests, never merged wholesale. After a review, the marker file moves to the newest reviewed commit | Manual |
 
 - Agent run: none, since releases are made by hand.
