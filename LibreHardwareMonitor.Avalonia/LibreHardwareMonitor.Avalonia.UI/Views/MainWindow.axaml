@@ -552,7 +552,7 @@
                 <StackPanel Margin="0,0,0,12"
                             IsVisible="{Binding SelectedHistoryRange, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                     <TextBlock FontWeight="SemiBold"
-                               Text="{x:Static language:Resources.HistoryLabel}"/>
+                               Text="{Binding HistoryTitle}"/>
                     <Border Margin="0,4,0,2"
                             Padding="0,4"
                             BorderThickness="0,0,0,1"

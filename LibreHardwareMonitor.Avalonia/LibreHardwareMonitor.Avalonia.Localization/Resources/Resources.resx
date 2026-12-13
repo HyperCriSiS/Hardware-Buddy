@@ -172,9 +172,6 @@
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
   </data>
-  <data name="HistoryLabel" xml:space="preserve">
-    <value>History (last 5 minutes)</value>
-  </data>
   <data name="HistoryRangeFormat" xml:space="preserve">
     <value>Lowest {0}, highest {1}</value>
   </data>
@@ -1184,7 +1181,7 @@
     <value>Update every</value>
   </data>
   <data name="PollIntervalHint" xml:space="preserve">
-    <value>How often the sensors are read. Shorter intervals react faster and cost a little more CPU time. The history in the details pane always covers the last 5 minutes.</value>
+    <value>How often the sensors are read. Shorter intervals react faster and cost a little more CPU time.</value>
   </data>
   <data name="SecondsFormat" xml:space="preserve">
     <value>{0} s</value>
@@ -1416,5 +1413,20 @@
   </data>
   <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
     <value>Sensor type, A to Z</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>History (last {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>History covers</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>How far back the history in the details pane reaches. A longer time keeps more readings in memory.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
   </data>
 </root>

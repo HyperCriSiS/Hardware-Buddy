@@ -146,6 +146,11 @@ public sealed class ViewSettings
     public int PollInterval { get; set; } = 1000;
 
     /// <summary>
+    /// Gets or sets the time window of the history in the details pane, in minutes.
+    /// </summary>
+    public int HistoryWindow { get; set; } = 5;
+
+    /// <summary>
     /// Gets or sets whether the main window starts minimized.
     /// </summary>
     public bool StartMinimized { get; set; }

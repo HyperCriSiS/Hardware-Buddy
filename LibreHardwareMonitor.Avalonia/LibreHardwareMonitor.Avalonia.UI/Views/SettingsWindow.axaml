@@ -196,17 +196,29 @@
                     <StackPanel Spacing="12">
                         <TextBlock Classes="page"
                                    Text="{x:Static language:Resources.OptionsMeasurement}"/>
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="16">
+                        <Grid ColumnDefinitions="Auto,16,Auto"
+                              RowDefinitions="Auto,8,Auto">
                             <TextBlock Classes="label"
                                        Text="{x:Static language:Resources.PollIntervalLabel}"/>
-                            <ComboBox AutomationProperties.Name="{x:Static language:Resources.PollIntervalLabel}"
+                            <ComboBox Grid.Column="2"
+                                      AutomationProperties.Name="{x:Static language:Resources.PollIntervalLabel}"
                                       ToolTip.Tip="{x:Static language:Resources.PollIntervalHint}"
                                       AutomationProperties.HelpText="{x:Static language:Resources.PollIntervalHint}"
                                       DisplayMemberBinding="{Binding Name}"
                                       ItemsSource="{Binding PollIntervals}"
                                       SelectedItem="{Binding SelectedPollInterval}"/>
-                        </StackPanel>
+                            <TextBlock Grid.Row="2"
+                                       Classes="label"
+                                       Text="{x:Static language:Resources.HistoryWindowLabel}"/>
+                            <ComboBox Grid.Row="2"
+                                      Grid.Column="2"
+                                      AutomationProperties.Name="{x:Static language:Resources.HistoryWindowLabel}"
+                                      ToolTip.Tip="{x:Static language:Resources.HistoryWindowHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.HistoryWindowHint}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding HistoryWindows}"
+                                      SelectedItem="{Binding SelectedHistoryWindow}"/>
+                        </Grid>
                         <TextBlock Margin="0,12,0,0"
                                    FontWeight="SemiBold"
                                    Text="{x:Static language:Resources.HardwareLabel}"

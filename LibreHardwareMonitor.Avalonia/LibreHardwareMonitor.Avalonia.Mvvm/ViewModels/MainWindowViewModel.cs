@@ -51,6 +51,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _excludeUsbDrives;
     private Choice<double> _selectedFontSize = null!;
     private Choice<int> _selectedPollInterval = null!;
+    private Choice<int> _selectedHistoryWindow = null!;
     private string _fontFamily;
     private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
@@ -107,6 +108,7 @@ public sealed class MainWindowViewModel : ObservableObject
         ];
         _selectedFontSize = FontSizes[0];
         _selectedPollInterval = PollIntervals[1];
+        _selectedHistoryWindow = HistoryWindows[1];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -285,6 +287,7 @@ public sealed class MainWindowViewModel : ObservableObject
         FontFamily = FontFamilies.Any(choice => choice.Value == settings.FontFamily) ? settings.FontFamily : null;
         SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
         SelectedPollInterval = PollIntervals.FirstOrDefault(choice => choice.Value == settings.PollInterval) ?? PollIntervals[1];
+        SelectedHistoryWindow = HistoryWindows.FirstOrDefault(choice => choice.Value == settings.HistoryWindow) ?? HistoryWindows[1];
         StartMinimized = settings.StartMinimized;
         IsDashboardVisible = settings.StartView switch
         {
@@ -378,6 +381,7 @@ public sealed class MainWindowViewModel : ObservableObject
             FontFamily = FontFamily,
             FontSize = SelectedFontSize.Value,
             PollInterval = SelectedPollInterval.Value,
+            HistoryWindow = SelectedHistoryWindow.Value,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
@@ -648,9 +652,15 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// The number of readings kept per sensor for the history in the details pane, one per poll, so that it covers 5 minutes.
+    /// The number of readings kept per sensor for the history in the details pane, one per poll, so that it covers the
+    /// chosen time window.
     /// </summary>
-    private int SensorHistoryLength => 300_000 / SelectedPollInterval.Value;
+    private int SensorHistoryLength => SelectedHistoryWindow.Value * 60_000 / SelectedPollInterval.Value;
+
+    /// <summary>
+    /// Gets the caption of the history in the details pane with its time window.
+    /// </summary>
+    public string HistoryTitle => string.Format(CultureInfo.CurrentCulture, LanguageResources.HistoryLabelFormat, SelectedHistoryWindow.Name);
 
     /// <summary>
     /// Gets the recent readings of the selected sensor, oldest first, or an empty list if no sensor is selected.
@@ -1125,6 +1135,31 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     public IReadOnlyList<Choice<int>> PollIntervals { get; } =
         new[] { 500, 1000, 2000, 3000, 5000 }.Select(interval => new Choice<int>(interval, string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, interval / 1000.0))).ToList();
+
+    /// <summary>
+    /// Gets the choices for the time window of the history in the details pane, in minutes.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> HistoryWindows { get; } =
+        new[] { 1, 5, 10, 30, 60 }.Select(minutes => new Choice<int>(minutes, minutes < 60
+                                                                               ? string.Format(CultureInfo.CurrentCulture, LanguageResources.MinutesFormat, minutes)
+                                                                               : string.Format(CultureInfo.CurrentCulture, LanguageResources.HoursFormat, minutes / 60))).ToList();
+
+    /// <summary>
+    /// Gets or sets the time window of the history in the details pane. A shorter window drops the older readings with
+    /// the next update; a longer one fills up from now on.
+    /// </summary>
+    public Choice<int> SelectedHistoryWindow
+    {
+        get { return _selectedHistoryWindow; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedHistoryWindow, value))
+            {
+                OnPropertyChanged(nameof(HistoryTitle));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
 
     /// <summary>
     /// Gets or sets the time between two readings of the sensors.
