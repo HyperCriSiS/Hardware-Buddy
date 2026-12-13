@@ -35,7 +35,7 @@ public sealed partial class App : AvaloniaApplication
     private GadgetWindow _gadget;
     private TrayIcon _trayIcon;
     private volatile SensorTreeSnapshot _lastSnapshot;
-    private (bool Enabled, bool LocalOnly, int Port) _webServerConfiguration;
+    private (bool Enabled, bool LocalOnly, int Port, string UserName, string PasswordHash) _webServerConfiguration;
     private AppTheme _theme;
     private AppThemeMode _themeMode;
     private string _defaultFontFamily;
@@ -300,7 +300,11 @@ public sealed partial class App : AvaloniaApplication
     /// <param name="viewModel">The main window state with the web server settings.</param>
     private void UpdateWebServer(MainWindowViewModel viewModel)
     {
-        (bool Enabled, bool LocalOnly, int Port) wanted = (viewModel.IsWebServerEnabled, viewModel.IsWebServerLocalOnly, viewModel.WebServerPort);
+        // Sign-in counts only with a user name and a password; until both are set, the server refuses every request.
+        bool signIn = viewModel.IsWebServerSignInEnabled;
+        (bool Enabled, bool LocalOnly, int Port, string UserName, string PasswordHash) wanted =
+            (viewModel.IsWebServerEnabled, viewModel.IsWebServerLocalOnly, viewModel.WebServerPort,
+             signIn ? viewModel.WebServerUserName : null, signIn ? viewModel.WebServerPasswordHash ?? string.Empty : null);
         if (wanted == _webServerConfiguration)
             return;
 
@@ -316,8 +320,10 @@ public sealed partial class App : AvaloniaApplication
 
         try
         {
-            _webServer = new SensorWebServer(wanted.Port, wanted.LocalOnly, _lastSnapshot);
-            viewModel.WebServerStatus = _webServer.DataAddress;
+            _webServer = new SensorWebServer(wanted.Port, wanted.LocalOnly, _lastSnapshot, wanted.UserName, wanted.PasswordHash);
+            viewModel.WebServerStatus = signIn && (string.IsNullOrEmpty(wanted.UserName) || string.IsNullOrEmpty(wanted.PasswordHash))
+                                            ? LanguageResources.WebServerSignInIncomplete
+                                            : _webServer.DataAddress;
         }
         catch (Exception exception)
         {

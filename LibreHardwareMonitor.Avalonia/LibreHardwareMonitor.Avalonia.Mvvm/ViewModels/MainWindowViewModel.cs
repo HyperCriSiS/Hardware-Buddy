@@ -55,6 +55,9 @@ public sealed class MainWindowViewModel : ObservableObject
     private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
+    private bool _isWebServerSignInEnabled;
+    private string _webServerUserName = string.Empty;
+    private string _webServerPasswordHash;
     private string _webServerStatus = string.Empty;
     private bool _isDashboardVisible;
     private string _filterText = string.Empty;
@@ -264,6 +267,9 @@ public sealed class MainWindowViewModel : ObservableObject
         DetailsWidth = settings.DetailsWidth is > 0 and < 10000 ? settings.DetailsWidth : MainWindowDefaults.DetailsWidth;
         WebServerPort = settings.WebServerPort is > 0 and < 65536 ? settings.WebServerPort : 8085;
         IsWebServerLocalOnly = settings.IsWebServerLocalOnly;
+        WebServerUserName = settings.WebServerUserName ?? string.Empty;
+        _webServerPasswordHash = settings.WebServerPasswordHash;
+        IsWebServerSignInEnabled = settings.IsWebServerSignInEnabled;
         IsWebServerEnabled = settings.IsWebServerEnabled;
         IsLoggingEnabled = settings.IsLoggingEnabled;
         LogDirectory = settings.LogDirectory;
@@ -371,6 +377,9 @@ public sealed class MainWindowViewModel : ObservableObject
             IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
             WebServerPort = WebServerPort,
+            IsWebServerSignInEnabled = IsWebServerSignInEnabled,
+            WebServerUserName = WebServerUserName,
+            WebServerPasswordHash = _webServerPasswordHash,
             IsDashboardVisible = IsDashboardVisible,
             StartView = SelectedStartView.View,
             Theme = SelectedTheme.Theme,
@@ -1865,6 +1874,56 @@ public sealed class MainWindowViewModel : ObservableObject
             if (value is > 0 and < 65536 && SetProperty(ref _webServerPort, value))
                 SettingsChanged?.Invoke();
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the web server asks for a user name and password.
+    /// </summary>
+    public bool IsWebServerSignInEnabled
+    {
+        get { return _isWebServerSignInEnabled; }
+        set
+        {
+            if (SetProperty(ref _isWebServerSignInEnabled, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the user name for the web server. A colon ends the user name in HTTP Basic sign-in, so it is left out.
+    /// </summary>
+    public string WebServerUserName
+    {
+        get { return _webServerUserName; }
+        set
+        {
+            if (SetProperty(ref _webServerUserName, value?.Replace(":", string.Empty) ?? string.Empty))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the salted hash of the web server password, or null when none is set.
+    /// </summary>
+    public string WebServerPasswordHash => _webServerPasswordHash;
+
+    /// <summary>
+    /// Gets whether a web server password is set.
+    /// </summary>
+    public bool HasWebServerPassword => !string.IsNullOrEmpty(_webServerPasswordHash);
+
+    /// <summary>
+    /// Stores a new web server password as a hash.
+    /// </summary>
+    /// <param name="password">The new password; an empty one is ignored.</param>
+    public void SetWebServerPassword(string password)
+    {
+        if (string.IsNullOrEmpty(password))
+            return;
+
+        _webServerPasswordHash = WebServerPassword.Hash(password);
+        OnPropertyChanged(nameof(HasWebServerPassword));
+        SettingsChanged?.Invoke();
     }
 
     /// <summary>
