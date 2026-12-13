@@ -8,7 +8,6 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
-using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using BlackSharp.UI.Avalonia.Controls;
 using BlackSharp.UI.Avalonia.TreeDataGrid;
@@ -147,6 +146,11 @@ public sealed partial class MainWindow : DecoratedWindow
     /// The windows opened from this one, such as SMART or the report, that went to the notification area with it.
     /// </summary>
     private IReadOnlyList<Window> _hiddenWindows = [];
+
+    /// <summary>
+    /// The open settings window, so that the options button brings it to the front instead of opening a second one.
+    /// </summary>
+    private SettingsWindow _settingsWindow;
 
     /// <summary>
     /// Hides the window to the notification area. Avalonia hides the windows opened from it as well and lets go of them,
@@ -453,80 +457,6 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Shows whether Windows starts the app, read again each time the options open, because only the scheduled task
-    /// keeps that choice.
-    /// </summary>
-    private void OnStartWithWindowsLoaded(object sender, RoutedEventArgs e)
-    {
-        if (sender is CheckBox box && OperatingSystem.IsWindows())
-        {
-            box.IsChecked = StartupTask.IsEnabled;
-        }
-    }
-
-    /// <summary>
-    /// Creates or removes the scheduled task that starts the app with Windows, and shows what is in place afterwards.
-    /// </summary>
-    private void OnStartWithWindowsClick(object sender, RoutedEventArgs e)
-    {
-        if (sender is CheckBox box && OperatingSystem.IsWindows())
-        {
-            StartupTask.IsEnabled = box.IsChecked == true;
-            box.IsChecked = StartupTask.IsEnabled;
-        }
-    }
-
-    /// <summary>
-    /// Opens the folder with the CSV logs in the file manager.
-    /// </summary>
-    private void OnOpenLogFolderClick(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MainWindowViewModel viewModel)
-            return;
-
-        try
-        {
-            Directory.CreateDirectory(viewModel.CurrentLogDirectory);
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(viewModel.CurrentLogDirectory) { UseShellExecute = true });
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-        {
-            // A chosen folder on a removed drive cannot be opened; logging tries it again with every reading.
-        }
-    }
-
-    /// <summary>
-    /// Lets the user choose the folder for the CSV logs.
-    /// </summary>
-    private async void OnChooseLogFolderClick(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MainWindowViewModel viewModel)
-            return;
-
-        IReadOnlyList<IStorageFolder> folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
-        {
-            Title = LanguageResources.LoggingChooseFolder,
-            SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(viewModel.CurrentLogDirectory)
-        });
-
-        if (folders.Count > 0 && folders[0].TryGetLocalPath() is { } path)
-        {
-            viewModel.LogDirectory = path;
-        }
-    }
-
-    /// <summary>
-    /// Writes the CSV logs to the default folder again.
-    /// </summary>
-    private void OnDefaultLogFolderClick(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is MainWindowViewModel viewModel)
-        {
-            viewModel.LogDirectory = null;
-        }
-    }
-
-    /// <summary>
     /// Offers the sensor mapping assistant only while the board has temperature sensors without a name.
     /// </summary>
     private void OnMoreOpening(object sender, EventArgs e)
@@ -557,12 +487,22 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Opens the list of the sensors in the tooltip of the notification area icon.
+    /// Opens the settings window, or brings it to the front if it is open already.
     /// </summary>
-    private void OnTrayTooltipListClick(object sender, RoutedEventArgs e)
+    private void OnOptionsClick(object sender, RoutedEventArgs e)
     {
-        if (DataContext is MainWindowViewModel viewModel)
-            new TrayTooltipWindow(viewModel).ShowDialog(this);
+        if (_settingsWindow != null)
+        {
+            _settingsWindow.Activate();
+            return;
+        }
+
+        if (DataContext is not MainWindowViewModel viewModel)
+            return;
+
+        _settingsWindow = new SettingsWindow(viewModel);
+        _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        _settingsWindow.Show(this);
     }
 
     /// <summary>
