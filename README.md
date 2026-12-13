@@ -63,7 +63,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
 | Update every | 1 s | How often the sensors are read, from 0.5 to 5 seconds. The history in the details pane always covers 5 minutes |
 | Read hardware | All | Which kinds of hardware the app opens: motherboard, CPU, memory, graphics cards, drives, network, cooling controllers (fan hubs, pumps, AIO coolers), power supplies, batteries and power monitors. Switched off hardware is not accessed at all |
-| Leave out USB drives | Off | Drives connected through USB are not read |
+| Leave out USB drives | off | Drives connected through USB are not read |
 | Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
@@ -108,11 +108,12 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | CSV log | The pinned sensors at every update, with a new file per day or when the pinned sensors change |
 | Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085 or a port of your choice, with data sizes scaled to their unit |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
-| Sensor mapping | For boards whose temperatures have no names: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
+| Sensor mapping | For boards whose temperatures have no names, and offered only while there are such temperatures: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
 | Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0, with a button that downloads the signed official setup and runs it |
 | Font | A font and a font size for the whole program |
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
+| Color mode | Light, dark or like Windows, for Golden Times and for Classic |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library
@@ -135,6 +136,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | More boards | Named sensors for eleven board models from their lm-sensors files, for the ASUS ROG STRIX B860-I GAMING WIFI, ASRock Z97 Extreme6, ASRock W790 WS R2.0 and MSI PRO Z690-A DDR4, and the temperatures of the MSI MEG Z690 Unify |
 | Board data file | Super I/O boards are described in `LibreHardwareMonitorLib/Resources/SuperIOBoards.txt` instead of code, except boards that need their own read code; a new board takes a few lines and can be matched by its product name |
 | Hardware choice | Kinds of hardware switched off in the options are not opened at all, and USB drives can be left out, without a restart |
+| Public types | `SensorType.Health` for health states, `HardwareType.StorageSpaces` for Storage Spaces pools and spaces, and `SMBios.HasIpmiDevice`, whether the board has a management controller |
 
 ### Changed behavior
 
@@ -212,6 +214,8 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - `tools/SuperIOBoardData` formats and checks the board data file and records the board configuration before and after a refactor; the pull request build runs its check. Two scripts in the same folder generated the Gigabyte and lm-sensors board data.
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files.
 - Test builds are published as pre-releases on GitHub.
+- Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in one issue, and issue and pull request templates and `AGENTS.md` describe how to contribute.
+- The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, and the new Health sensor type in its web server.
 
 ## 🛠️ Development
 
@@ -226,6 +230,7 @@ With only the .NET 10 SDK installed, add `-p:TargetFrameworks=net10.0`. Start th
 ## 🩺 Troubleshooting
 
 - **CPU, motherboard or memory sensors stay empty.** Click Install PawnIO or Update PawnIO in the status bar, or install PawnIO from pawnio.eu and restart the app. The status bar says when it is missing or outdated.
+- **Other devices cannot reach the web server.** Turn off **Only from this computer** and allow the port, 8085 by default, in an inbound rule of Windows Defender Firewall; Windows does not ask for it on its own.
 - **Windows asks for administrator rights at every start.** The app needs them. With **Start with Windows** it starts at sign-in without asking.
 - **A sensor has a wrong name or reads nonsense on your board.** Rename or hide it in the context menu, let **Map sensors** suggest names, or write a [board file](docs/board-files.md).
 - **A server board shows no memory modules.** Boards with a management controller are not searched for them, as a precaution.

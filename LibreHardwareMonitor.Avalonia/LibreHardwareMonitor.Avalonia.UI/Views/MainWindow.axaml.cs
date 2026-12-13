@@ -153,6 +153,11 @@ public sealed partial class MainWindow : DecoratedWindow
     private SettingsWindow _settingsWindow;
 
     /// <summary>
+    /// The open sensor mapping assistant, or null. Its windows would share one measurement, so there is only one.
+    /// </summary>
+    private SensorMappingWindow _mappingWindow;
+
+    /// <summary>
     /// Hides the window to the notification area. Avalonia hides the windows opened from it as well and lets go of them,
     /// so they are kept to come back with it. With a dialog open the window only minimizes, as hiding would cancel the dialog.
     /// </summary>
@@ -483,9 +488,17 @@ public sealed partial class MainWindow : DecoratedWindow
     /// <param name="e">The click event.</param>
     private void OnMappingClick(object sender, RoutedEventArgs e)
     {
+        if (_mappingWindow != null)
+        {
+            _mappingWindow.Activate();
+            return;
+        }
+
         if (DataContext is MainWindowViewModel viewModel)
         {
-            new SensorMappingWindow(viewModel).Show(this);
+            _mappingWindow = new SensorMappingWindow(viewModel);
+            _mappingWindow.Closed += (_, _) => _mappingWindow = null;
+            _mappingWindow.Show(this);
         }
     }
 

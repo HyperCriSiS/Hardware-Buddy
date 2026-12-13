@@ -96,6 +96,7 @@ public static class SensorTreeFanControls
             node.HighLimit,
             node.CriticalLowLimit,
             node.CriticalHighLimit,
-            node.IsTemperatureDifference);
+            node.IsTemperatureDifference,
+            node.DefaultName);
     }
 }

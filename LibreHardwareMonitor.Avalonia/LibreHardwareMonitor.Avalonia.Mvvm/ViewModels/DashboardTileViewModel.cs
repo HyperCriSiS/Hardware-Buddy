@@ -3,6 +3,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Mvvm.Formatting;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 
@@ -82,7 +83,7 @@ public sealed class DashboardTileViewModel : ObservableObject
     {
         if (sensor == null)
         {
-            Value = "-";
+            Value = LanguageResources.ValueUnavailable;
             return;
         }
 

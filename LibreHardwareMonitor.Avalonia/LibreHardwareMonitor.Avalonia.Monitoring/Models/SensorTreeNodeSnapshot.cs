@@ -45,7 +45,8 @@ public sealed class SensorTreeNodeSnapshot
         float? highLimit = null,
         float? criticalLowLimit = null,
         float? criticalHighLimit = null,
-        bool isTemperatureDifference = false)
+        bool isTemperatureDifference = false,
+        string defaultName = null)
     {
         Identifier = identifier;
         Name = name;
@@ -64,6 +65,7 @@ public sealed class SensorTreeNodeSnapshot
         CriticalLowLimit = criticalLowLimit;
         CriticalHighLimit = criticalHighLimit;
         IsTemperatureDifference = isTemperatureDifference;
+        DefaultName = defaultName ?? name;
     }
 
     /// <summary>
@@ -71,6 +73,11 @@ public sealed class SensorTreeNodeSnapshot
     /// without the offset.
     /// </summary>
     public bool IsTemperatureDifference { get; }
+
+    /// <summary>
+    /// Gets the name the hardware library gives the node, which a rename or a board file does not change.
+    /// </summary>
+    public string DefaultName { get; }
 
     /// <summary>
     /// Gets the stable tree node identifier.
