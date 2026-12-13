@@ -253,6 +253,21 @@ public sealed class ViewSettings
     public int WebServerPort { get; set; } = 8085;
 
     /// <summary>
+    /// Gets or sets whether the web server asks for a user name and password.
+    /// </summary>
+    public bool IsWebServerSignInEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets the user name for the web server.
+    /// </summary>
+    public string WebServerUserName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the salted hash of the web server password, never the password itself.
+    /// </summary>
+    public string WebServerPasswordHash { get; set; }
+
+    /// <summary>
     /// Gets or sets the identifiers of the hidden sensors.
     /// </summary>
     public List<string> HiddenSensors { get; set; } = [];

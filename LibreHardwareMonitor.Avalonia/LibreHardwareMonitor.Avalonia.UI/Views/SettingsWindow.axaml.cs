@@ -114,6 +114,32 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
+    private void OnSetPasswordClick(object sender, RoutedEventArgs e)
+    {
+        SetPassword();
+    }
+
+    private void OnPasswordKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter)
+            return;
+
+        SetPassword();
+        e.Handled = true;
+    }
+
+    /// <summary>
+    /// Stores the typed password as a hash and empties the box, so it is never shown again.
+    /// </summary>
+    private void SetPassword()
+    {
+        if (DataContext is MainWindowViewModel viewModel && !string.IsNullOrEmpty(PasswordBox.Text))
+        {
+            viewModel.SetWebServerPassword(PasswordBox.Text);
+            PasswordBox.Text = string.Empty;
+        }
+    }
+
     /// <summary>
     /// Opens the list of the sensors in the tooltip of the notification area icon.
     /// </summary>
