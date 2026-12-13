@@ -84,6 +84,12 @@
 
 ### Fixed
 
+- The readings no longer stop for good when opening a kind of hardware or the reset after sleep fails: the error shows in the status bar and the hardware is opened again after a few seconds. Before, only a restart of the app helped.
+- Only one copy of the app runs at a time. Starting it again brings the running window to the front, instead of a second copy that read the same hardware and overwrote the settings of the first.
+- The app no longer closes when a report cannot be created, copied or saved, for example to a file another program holds open; the report window says what went wrong. A failure of the PawnIO setup and a link that cannot be opened no longer end the app either.
+- Create report is unavailable while PawnIO installs, instead of answering only after the setup, and says why it failed when the hardware cannot be opened.
+- On exit the app finishes the last update, so a sensor renamed shortly before keeps its name and the hardware is closed properly.
+
 - The cards of the details pane no longer touch its scroll bar.
 - The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).
 - The TUF GAMING X570-PLUS without Wi-Fi and the Brazilian TUF GAMING X570-PLUS_BR get the sensors of the Wi-Fi model: named voltages, the CPU, motherboard and chipset temperatures and the chipset fan, instead of the generic list, whose other temperatures and voltages are no longer shown (upstream issue 2684; the chipset input is not yet confirmed on these boards).

@@ -1246,4 +1246,13 @@
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
     <value>Über USB angeschlossene Laufwerke werden nicht ausgelesen. Laufwerke in Thunderbolt- oder eSATA-Gehäusen schon.</value>
   </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht kopiert werden: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht erstellt werden: {0}</value>
+  </data>
 </root>
