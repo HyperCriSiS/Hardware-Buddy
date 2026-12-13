@@ -42,7 +42,7 @@ internal sealed class RAMSPDToolkitDriver : IPawnIODriver
 
         try
         {
-            var pawnIO = PawnIo.PawnIo.LoadModuleFromResource(typeof(RAMSPDToolkitDriver).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.{moduleResourceFilename}");
+            var pawnIO = KernelDriver.PawnIo.PawnIo.LoadModuleFromResource(typeof(RAMSPDToolkitDriver).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.{moduleResourceFilename}");
 
             if (pawnIO.IsLoaded)
             {
@@ -71,9 +71,9 @@ internal sealed class RAMSPDToolkitDriver : IPawnIODriver
 
     internal class PawnIOModule : IPawnIOModule, IDisposable
     {
-        private PawnIo.PawnIo _pawnIO;
+        private KernelDriver.PawnIo.PawnIo _pawnIO;
 
-        public PawnIOModule(PawnIo.PawnIo pawnIO)
+        public PawnIOModule(KernelDriver.PawnIo.PawnIo pawnIO)
         {
             _pawnIO = pawnIO;
         }

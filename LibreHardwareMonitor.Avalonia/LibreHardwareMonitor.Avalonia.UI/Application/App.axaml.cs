@@ -352,14 +352,14 @@ public sealed partial class App : AvaloniaApplication
             UpdateFont(viewModel);
 
             // Without PawnIO the CPU, motherboard and memory sensors stay empty without any other hint.
-            viewModel.HardwareWarning = !PawnIo.PawnIo.IsInstalled
+            viewModel.HardwareWarning = !LibreHardwareMonitor.KernelDriver.PawnIo.PawnIo.IsInstalled
                 ? LanguageResources.WarningPawnIoMissing
-                : PawnIo.PawnIo.Version < new Version(2, 0)
+                : LibreHardwareMonitor.KernelDriver.PawnIo.PawnIo.Version < new Version(2, 0)
                     ? LanguageResources.WarningPawnIoOutdated
                     : null;
             viewModel.PawnIoAction = viewModel.HardwareWarning is null
                 ? null
-                : PawnIo.PawnIo.IsInstalled ? LanguageResources.PawnIoUpdate : LanguageResources.PawnIoInstall;
+                : LibreHardwareMonitor.KernelDriver.PawnIo.PawnIo.IsInstalled ? LanguageResources.PawnIoUpdate : LanguageResources.PawnIoInstall;
             viewModel.InstallPawnIoRequested += () => InstallPawnIo(viewModel);
 
             // The gadget and warning windows close with the main window instead of keeping the app running without it.

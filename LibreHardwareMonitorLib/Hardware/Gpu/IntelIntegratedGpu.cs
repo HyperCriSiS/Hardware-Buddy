@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Interop;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 using Microsoft.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Gpu;
@@ -23,6 +23,7 @@ internal class IntelIntegratedGpu : GenericGpu
     private readonly DateTime[] _nodeUsagePrevTick;
     private readonly long[] _nodeUsagePrevValue;
     private readonly Sensor _powerSensor;
+    private readonly GroupAffinity _powerAffinity;
     private readonly Sensor _sharedMemoryUsage;
     private readonly Sensor _gtCoresTemperature;
     private readonly Sensor _mchbarGtTemperature;
@@ -32,18 +33,18 @@ internal class IntelIntegratedGpu : GenericGpu
     private uint _lastEnergyConsumed;
     private DateTime _lastEnergyTime;
 
-    private readonly IntelMsr _pawnModule;
-    private readonly IntelMchbar _mchbar;
+    private readonly IIntelMsr _intelMsr;
+    private readonly KernelDriver.PawnIo.IntelMchbar _mchbar;
     private readonly uint _tjMax;
 
     private readonly IntelGcl.ctl_device_adapter_handle_t? _igclHandle;
 
-    public IntelIntegratedGpu(Cpu.IntelCpu intelCpu, string deviceId, D3DDisplayDevice.D3DDeviceInfo deviceInfo, ISettings settings)
+    public IntelIntegratedGpu(Cpu.IntelCpu packageCpu, string deviceId, D3DDisplayDevice.D3DDeviceInfo deviceInfo, ISettings settings)
         : base(GetName(deviceId),
                new Identifier("gpu-intel-integrated", deviceId.ToString(CultureInfo.InvariantCulture)),
                settings)
     {
-        _pawnModule = new IntelMsr();
+        _intelMsr = HardwareDriver.Instance.CreateIntelMsr();
         _deviceId = deviceId;
 
         _igclHandle = FindIgclHandle();
@@ -69,12 +70,12 @@ internal class IntelIntegratedGpu : GenericGpu
             }
         }
 
-        if (_gtCoresTemperature == null && intelCpu.HasMchbarGTThermalStatus && _pawnModule.ReadMsr(IA32_TEMPERATURE_TARGET, out uint temperatureTarget, out uint _))
+        if (_gtCoresTemperature == null && packageCpu?.HasMchbarGTThermalStatus == true && _intelMsr.ReadMsr(IA32_TEMPERATURE_TARGET, out uint temperatureTarget, out uint _))
         {
             _tjMax = (temperatureTarget >> 16) & 0xFF;
             if (_tjMax > 0)
             {
-                _mchbar = new IntelMchbar();
+                _mchbar = new KernelDriver.PawnIo.IntelMchbar();
                 if (TryReadMchbarGtTemperature(out float initialTemperature))
                 {
                     _mchbarGtTemperature = new Sensor("GPU Core", 0, SensorType.Temperature, this, settings)
@@ -106,10 +107,12 @@ internal class IntelIntegratedGpu : GenericGpu
             _sharedMemoryLimit = new Sensor("D3D Shared Memory Total", memorySensorIndex++, SensorType.Data, this, settings);
         }
 
-        if (_pawnModule.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out uint _))
+        _energyUnitMultiplier = packageCpu?.EnergyUnitsMultiplier ?? 0;
+        _powerAffinity = packageCpu?.PackageAffinity ?? GroupAffinity.Undefined;
+
+        if (_energyUnitMultiplier != 0)
         {
-            _energyUnitMultiplier = intelCpu.EnergyUnitsMultiplier;
-            if (_energyUnitMultiplier != 0)
+            if (_intelMsr.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out _, _powerAffinity))
             {
                 _lastEnergyTime = DateTime.UtcNow;
                 _lastEnergyConsumed = eax;
@@ -182,7 +185,7 @@ internal class IntelIntegratedGpu : GenericGpu
             _sharedMemoryUsage.Value = 1f * deviceInfo.GpuSharedUsed;
             ActivateSensor(_sharedMemoryUsage);
 
-            if (_powerSensor != null && _pawnModule.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out uint _))
+            if (_powerSensor != null && _intelMsr.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out _, _powerAffinity))
             {
                 DateTime time = DateTime.UtcNow;
                 float deltaTime = (float)(time - _lastEnergyTime).TotalSeconds;
@@ -214,7 +217,7 @@ internal class IntelIntegratedGpu : GenericGpu
     public override void Close()
     {
         base.Close();
-        _pawnModule.Close();
+        _intelMsr.Close();
         _mchbar?.Close();
     }
 

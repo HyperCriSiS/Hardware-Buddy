@@ -185,6 +185,7 @@ Changes taken from open pull requests of the original LibreHardwareMonitor proje
 | Add or update the MSI MAG B650 Tomahawk WiFi, ASUS ROG Crosshair VI Hero, ROG Crosshair X870E Glacial, ROG Crosshair X670E Hero and Gene, ROG Strix B850-I (adapted: the X670E thermistor kept, two Nuvoton temperatures named clearly) | 2645 | irusanov |
 | Add the Gigabyte Z890 Aorus Master | 2512 | ForgiveForGit |
 | Read the Cooler Master XG750 Plus Platinum PSU over USB | 2643 | loredavid |
+| Move hardware access behind a driver layer (adapted: PawnIO stays the only driver, without HAWK; memory modules and drives keep RAMSPDToolkit and DiskInfoToolkit) | 2666 | Blacktempel |
 | Monitor Windows Storage Spaces: pools with health, capacity, missing disks and repair progress, member disks under their pool, space details on the space's disk (adapted: shown in the Avalonia app and its web server, WinForms parts left out) | 2541 | scardus |
 | Name the second chipset temperature of the MSI X870E Carbon WiFi and Godlike (adapted: "Chipset #2" like the X870E Ace Max) | 2617 | igor-tkachev |
 | Choose the folder for the CSV logs, for example on a removable drive, or go back to the default folder (adapted: written for the Avalonia options) | 2548 | sguergachi-tdy |
