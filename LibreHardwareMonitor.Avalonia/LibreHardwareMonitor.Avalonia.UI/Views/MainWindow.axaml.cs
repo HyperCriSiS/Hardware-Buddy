@@ -691,6 +691,17 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Installs or updates PawnIO.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
+    private void OnInstallPawnIoClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.InstallPawnIo();
+    }
+
+    /// <summary>
     /// Opens all hardware again.
     /// </summary>
     /// <param name="sender">The button.</param>

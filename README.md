@@ -34,7 +34,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 
 ## 📦 Installation
 
-1. Install [PawnIO](https://pawnio.eu) and the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+1. Install the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and [PawnIO](https://pawnio.eu). The app can also install PawnIO for you, with the button in its status bar.
 2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/Hardware-Buddy/releases), for most PCs the `win-x64` one. The releases are test builds of `master`.
 3. Unpack it into any folder and start `LibreHardwareMonitor.Avalonia.exe`.
 
@@ -108,7 +108,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
 | Sensor mapping | For boards whose temperatures have no names: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |
-| Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0 |
+| Hints | A moving bar until the first readings arrive, and a warning in the status bar when PawnIO is missing or older than 2.0, with a button that downloads the signed official setup and runs it |
 | Font | A font and a font size for the whole program |
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
@@ -221,7 +221,7 @@ With only the .NET 10 SDK installed, add `-p:TargetFrameworks=net10.0`. Start th
 
 ## 🩺 Troubleshooting
 
-- **CPU, motherboard or memory sensors stay empty.** Install or update PawnIO and restart the app. The status bar says when it is missing or outdated.
+- **CPU, motherboard or memory sensors stay empty.** Click Install PawnIO or Update PawnIO in the status bar, or install PawnIO from pawnio.eu and restart the app. The status bar says when it is missing or outdated.
 - **Windows asks for administrator rights at every start.** The app needs them. With **Start with Windows** it starts at sign-in without asking.
 - **A sensor has a wrong name or reads nonsense on your board.** Rename or hide it in the context menu, let **Map sensors** suggest names, or write a [board file](docs/board-files.md).
 - **A server board shows no memory modules.** Boards with a management controller are not searched for them, as a precaution.
