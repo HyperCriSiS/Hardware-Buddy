@@ -1438,4 +1438,16 @@
   <data name="WebServerSignInIncomplete" xml:space="preserve">
     <value>Set a user name and a password. Until then the web server refuses every request.</value>
   </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>The language of the app. Like Windows uses the language of Windows if the app has it, else English. A new language applies from the next start.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Like Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>The new language applies from the next start of the app.</value>
+  </data>
 </root>

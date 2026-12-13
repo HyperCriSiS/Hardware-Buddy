@@ -90,6 +90,25 @@
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.LanguageLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.LanguageLabel}"
+                                      ToolTip.Tip="{x:Static language:Resources.LanguageHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.LanguageHint}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding Languages}"
+                                      SelectedItem="{Binding SelectedLanguage}"/>
+                        </Grid>
+                        <TextBlock Opacity="0.7"
+                                   TextWrapping="Wrap"
+                                   IsVisible="{Binding IsLanguageChanged}"
+                                   Text="{x:Static language:Resources.LanguageRestart}"/>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
                                        Text="{x:Static language:Resources.ThemeLabel}"/>
                             <ComboBox Grid.Column="1"
                                       AutomationProperties.Name="{x:Static language:Resources.ThemeLabel}"

@@ -57,6 +57,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 
 | Option | Default | Effect |
 |---|---|---|
+| Language | Like Windows | English or German, or the language of Windows if the app has it; applies from the next start |
 | Theme | Golden Times | Golden Times, or Classic, the upstream look |
 | Color mode | Like Windows | Shows the design light or dark, or like the mode of Windows |
 | Font | Default | A font and a font size for the whole program |
@@ -115,6 +116,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Font | A font and a font size for the whole program |
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Color mode | Light, dark or like Windows, for Golden Times and for Classic |
+| Language | English or German chosen in the options, instead of always the language of Windows |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library

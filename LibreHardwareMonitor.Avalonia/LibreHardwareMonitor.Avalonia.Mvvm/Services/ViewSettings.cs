@@ -131,6 +131,11 @@ public sealed class ViewSettings
     public AppThemeMode ThemeMode { get; set; }
 
     /// <summary>
+    /// Gets or sets the culture name of the language of the app, such as de-DE, or null to follow Windows.
+    /// </summary>
+    public string Language { get; set; }
+
+    /// <summary>
     /// Gets or sets the font family of the program, or null for the default.
     /// </summary>
     public string FontFamily { get; set; }
@@ -303,6 +308,12 @@ public sealed class ViewSettings
     /// default state are not listed.
     /// </summary>
     public Dictionary<string, bool> ExpandedNodes { get; set; } = [];
+
+    /// <summary>
+    /// Gets the settings file of the app.
+    /// </summary>
+    public static string DefaultPath { get; } =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LibreHardwareMonitor", "LibreHardwareMonitor.Avalonia.json");
 
     /// <summary>
     /// Loads settings from a file.

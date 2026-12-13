@@ -1438,4 +1438,16 @@
   <data name="WebServerSignInIncomplete" xml:space="preserve">
     <value>Benutzername und Kennwort festlegen. Bis dahin lehnt der Webserver jede Anfrage ab.</value>
   </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Die Sprache der App. „Wie Windows“ nimmt die Sprache von Windows, wenn die App sie hat, sonst Englisch. Eine neue Sprache gilt ab dem nächsten Start.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Wie Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Die neue Sprache gilt ab dem nächsten Start der App.</value>
+  </data>
 </root>

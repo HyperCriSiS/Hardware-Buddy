@@ -2,6 +2,7 @@
 
 using Avalonia;
 using LibreHardwareMonitor.Avalonia.Localization.Services;
+using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 using LibreHardwareMonitor.Avalonia.UI.Application;
 using LibreHardwareMonitor.Avalonia.UI.Services;
 
@@ -13,7 +14,7 @@ namespace LibreHardwareMonitor.Avalonia;
 internal static class Program
 {
     /// <summary>
-    /// Starts the application using the language selected from the operating system.
+    /// Starts the application in the language chosen in the options, or else the one of the operating system.
     /// </summary>
     /// <param name="args">The command-line arguments.</param>
     [STAThread]
@@ -23,7 +24,9 @@ internal static class Program
         if (!SingleInstance.TryClaim())
             return;
 
-        AppCulture.SetCurrent(AppCulture.GetSystemDefaultName());
+        // The texts are read once when the windows are built, so a new language applies from the next start.
+        string language = ViewSettings.Load(ViewSettings.DefaultPath).Language;
+        AppCulture.SetCurrent(AppCulture.IsSupported(language) ? language : AppCulture.GetSystemDefaultName());
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }

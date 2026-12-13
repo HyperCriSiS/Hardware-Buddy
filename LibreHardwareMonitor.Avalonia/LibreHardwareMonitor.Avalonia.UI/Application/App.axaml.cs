@@ -339,9 +339,7 @@ public sealed partial class App : AvaloniaApplication
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             MainWindowViewModel viewModel = new();
-            string settingsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "LibreHardwareMonitor",
-                "LibreHardwareMonitor.Avalonia.json");
+            string settingsPath = ViewSettings.DefaultPath;
 
             viewModel.SetFontFamilies(Global.FontManager.GetSystemFontFamilies());
             viewModel.ApplySettings(ViewSettings.Load(settingsPath));
