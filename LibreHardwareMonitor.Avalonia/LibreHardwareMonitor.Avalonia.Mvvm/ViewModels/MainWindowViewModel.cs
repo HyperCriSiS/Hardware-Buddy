@@ -51,6 +51,8 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _excludeUsbDrives;
     private Choice<double> _selectedFontSize = null!;
     private Choice<int> _selectedPollInterval = null!;
+    private Choice<string> _selectedLanguage = null!;
+    private string _startLanguage;
     private Choice<int> _selectedLogInterval = null!;
     private Choice<bool> _selectedLogFile = null!;
     private Choice<int> _selectedHistoryWindow = null!;
@@ -99,6 +101,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _selectedStartView = StartViews[0];
         _selectedTheme = Themes[0];
         _selectedThemeMode = ThemeModes[0];
+        _selectedLanguage = Languages[0];
         HardwareGroups =
         [
             new(HardwareGroup.Motherboard, LanguageResources.HardwareMotherboard, OnHardwareChanged),
@@ -297,6 +300,9 @@ public sealed class MainWindowViewModel : ObservableObject
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
         SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
         SelectedThemeMode = ThemeModes.FirstOrDefault(choice => choice.Value == settings.ThemeMode) ?? ThemeModes[0];
+        SelectedLanguage = Languages.FirstOrDefault(choice => choice.Value == settings.Language) ?? Languages[0];
+        _startLanguage = SelectedLanguage.Value;
+        OnPropertyChanged(nameof(IsLanguageChanged));
         // A font that is no longer installed falls back to the default, as the font choice shows it.
         FontFamily = FontFamilies.Any(choice => choice.Value == settings.FontFamily) ? settings.FontFamily : null;
         SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
@@ -398,6 +404,7 @@ public sealed class MainWindowViewModel : ObservableObject
             StartView = SelectedStartView.View,
             Theme = SelectedTheme.Theme,
             ThemeMode = SelectedThemeMode.Value,
+            Language = SelectedLanguage.Value,
             FontFamily = FontFamily,
             FontSize = SelectedFontSize.Value,
             PollInterval = SelectedPollInterval.Value,
@@ -1056,6 +1063,40 @@ public sealed class MainWindowViewModel : ObservableObject
         new(AppThemeMode.Light, LanguageResources.ThemeModeLight),
         new(AppThemeMode.Dark, LanguageResources.ThemeModeDark)
     ];
+
+    /// <summary>
+    /// Gets the choices for the language of the app: like Windows, or one of the languages it has texts for, each in
+    /// its own language.
+    /// </summary>
+    public IReadOnlyList<Choice<string>> Languages { get; } =
+        new[] { new Choice<string>(null, LanguageResources.LanguageSystem) }
+            .Concat(AppCulture.SupportedCultureNames.Select(name =>
+            {
+                CultureInfo culture = CultureInfo.GetCultureInfo(name);
+                return new Choice<string>(name, culture.TextInfo.ToTitleCase(culture.Parent.NativeName));
+            }))
+            .ToList();
+
+    /// <summary>
+    /// Gets or sets the language of the app, which applies from the next start.
+    /// </summary>
+    public Choice<string> SelectedLanguage
+    {
+        get { return _selectedLanguage; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLanguage, value))
+            {
+                OnPropertyChanged(nameof(IsLanguageChanged));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets whether another language was chosen than the app started with, so a restart is needed to see it.
+    /// </summary>
+    public bool IsLanguageChanged => _selectedLanguage.Value != _startLanguage;
 
     /// <summary>
     /// Gets or sets whether the design is shown light, dark or like the system.
