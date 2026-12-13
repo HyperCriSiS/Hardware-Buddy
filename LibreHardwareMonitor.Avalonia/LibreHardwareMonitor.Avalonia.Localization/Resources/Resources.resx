@@ -1204,4 +1204,46 @@
   <data name="WarningPawnIoRestart" xml:space="preserve">
     <value>PawnIO is installed. Restart Windows so that all sensors appear.</value>
   </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Read hardware</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware that is switched off is not opened at all, for example when another program controls it or a device misbehaves. Cooling controllers are fan hubs, pumps, flow sensors, RGB controllers and AIO coolers connected through USB. The change applies with the next update.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Graphics cards</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Cooling controllers</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Power supplies</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batteries</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Power monitors</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Leave out USB drives</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Drives connected through USB are not read. Drives in Thunderbolt or eSATA enclosures still are.</value>
+  </data>
 </root>

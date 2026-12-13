@@ -257,6 +257,28 @@
                                                   ItemsSource="{Binding PollIntervals}"
                                                   SelectedItem="{Binding SelectedPollInterval}"/>
                                     </StackPanel>
+                                    <TextBlock Text="{x:Static language:Resources.HardwareLabel}"
+                                               ToolTip.Tip="{x:Static language:Resources.HardwareHint}"/>
+                                    <ItemsControl ItemsSource="{Binding HardwareGroups}"
+                                                  ToolTip.Tip="{x:Static language:Resources.HardwareHint}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="2"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:HardwareGroupOption">
+                                                <CheckBox Content="{Binding Name}"
+                                                          AutomationProperties.HelpText="{x:Static language:Resources.HardwareHint}"
+                                                          IsChecked="{Binding IsEnabled}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <CheckBox Content="{x:Static language:Resources.ExcludeUsbDrives}"
+                                              ToolTip.Tip="{x:Static language:Resources.ExcludeUsbDrivesHint}"
+                                              AutomationProperties.HelpText="{x:Static language:Resources.ExcludeUsbDrivesHint}"
+                                              IsEnabled="{Binding HardwareGroups[4].IsEnabled}"
+                                              IsChecked="{Binding ExcludeUsbDrives}"/>
                                 </StackPanel>
                                 <StackPanel Spacing="8">
                                     <TextBlock Classes="heading"

@@ -62,6 +62,8 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Font | Default | A font and a font size for the whole program |
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
 | Update every | 1 s | How often the sensors are read, from 0.5 to 5 seconds. The history in the details pane always covers 5 minutes |
+| Read hardware | All | Which kinds of hardware the app opens: motherboard, CPU, memory, graphics cards, drives, network, cooling controllers (fan hubs, pumps, AIO coolers), power supplies, batteries and power monitors. Switched off hardware is not accessed at all |
+| Leave out USB drives | Off | Drives connected through USB are not read |
 | Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
 | Start minimized | off | Starts minimized, in the notification area when minimizing goes there |
@@ -132,6 +134,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | ASUS boards | The embedded controller sensors of 29 more boards, as the Linux driver asus-ec-sensors knows them, and the Super I/O sensors of the ROG STRIX X570-E GAMING |
 | More boards | Named sensors for eleven board models from their lm-sensors files, for the ASUS ROG STRIX B860-I GAMING WIFI, ASRock Z97 Extreme6, ASRock W790 WS R2.0 and MSI PRO Z690-A DDR4, and the temperatures of the MSI MEG Z690 Unify |
 | Board data file | Super I/O boards are described in `LibreHardwareMonitorLib/Resources/SuperIOBoards.txt` instead of code, except boards that need their own read code; a new board takes a few lines and can be matched by its product name |
+| Hardware choice | Kinds of hardware switched off in the options are not opened at all, and USB drives can be left out, without a restart |
 
 ### Changed behavior
 

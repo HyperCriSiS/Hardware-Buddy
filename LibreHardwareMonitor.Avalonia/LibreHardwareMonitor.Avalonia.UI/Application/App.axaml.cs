@@ -344,6 +344,8 @@ public sealed partial class App : AvaloniaApplication
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Boards"));
             _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
             viewModel.SettingsChanged += () => _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
+            _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
+            viewModel.SettingsChanged += () => _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
             viewModel.RenameRequested += _monitor.Rename;
             viewModel.ResetValuesRequested += _monitor.ResetValues;
             viewModel.ResetHardwareRequested += _monitor.ResetHardware;

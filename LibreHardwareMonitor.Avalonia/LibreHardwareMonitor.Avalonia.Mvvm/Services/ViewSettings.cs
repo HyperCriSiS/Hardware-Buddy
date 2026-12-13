@@ -263,6 +263,16 @@ public sealed class ViewSettings
     public bool IsAutomaticLimitEnabled { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets the kinds of hardware the app leaves alone, by their names, so that new kinds keep their place.
+    /// </summary>
+    public List<string> DisabledHardware { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets whether the app leaves out drives connected through USB.
+    /// </summary>
+    public bool ExcludeUsbDrives { get; set; }
+
+    /// <summary>
     /// Gets or sets the identifiers of the sensors that do not warn at the limits of their hardware.
     /// </summary>
     public List<string> AutomaticLimitsOff { get; set; } = [];
