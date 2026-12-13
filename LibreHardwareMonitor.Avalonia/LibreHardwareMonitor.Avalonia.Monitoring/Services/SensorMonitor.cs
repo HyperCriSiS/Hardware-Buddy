@@ -417,6 +417,16 @@ public sealed class SensorMonitor : IDisposable
     public void Dispose()
     {
         _cancellation.Cancel();
+
+        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting a little keeps
+        // the process from ending in the middle of a bus access, without letting a hanging device block the exit.
+        try
+        {
+            _worker?.Wait(TimeSpan.FromSeconds(3));
+        }
+        catch (AggregateException)
+        {
+        }
     }
 
     /// <summary>
@@ -426,103 +436,127 @@ public sealed class SensorMonitor : IDisposable
     /// <returns>A task that completes when polling stops.</returns>
     private async Task RunAsync(CancellationToken cancellationToken)
     {
+        long lastPoll = Environment.TickCount64;
+        long nextPoll = lastPoll;
+        bool closed = true;
         try
         {
-            ApplyHardware();
-            _computer.Open();
-            LoadBoardDefinitions();
-
-            // A request to open the hardware again while it was opened is already fulfilled.
-            Interlocked.Exchange(ref _resetHardwareRequested, 0);
-            long lastPoll = Environment.TickCount64;
-            long nextPoll = lastPoll;
-
-            bool closed = false;
             while (!cancellationToken.IsCancellationRequested)
             {
-                if (_closeRequest is { } closeRequest)
+                try
                 {
-                    _computer.Close();
+                    if (_closeRequest is { } closeRequest)
+                    {
+                        _computer.Close();
+                        closed = true;
+                        closeRequest.TrySetResult();
+                        await Task.Delay(250, cancellationToken);
+                        continue;
+                    }
+
+                    if (closed)
+                    {
+                        ApplyHardware();
+                        _computer.Open();
+                        LoadBoardDefinitions();
+                        closed = false;
+
+                        // A request to open the hardware again while it was opened is already fulfilled.
+                        Interlocked.Exchange(ref _resetHardwareRequested, 0);
+                        lastPoll = nextPoll = Environment.TickCount64;
+                    }
+
+                    ApplyHardware();
+
+                    // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
+                    // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
+                    // can ask for the same, for example after connecting a device.
+                    bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
+                    long now = Environment.TickCount64;
+                    if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)
+                    {
+                        _computer.Reset();
+                        LoadBoardDefinitions();
+
+                        // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
+                        // slow reset does not cause the next one.
+                        Interlocked.Exchange(ref _resetHardwareRequested, 0);
+                    }
+
+                    long pollStart = Environment.TickCount64;
+
+                    // Each sensor starts over when it is read next, also one that is inactive at the moment.
+                    if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
+                    {
+                        _statistics.Clear();
+                        _valuesReset = true;
+                    }
+
+                    foreach (IHardware hardware in _computer.Hardware)
+                    {
+                        UpdateHardware(hardware);
+                        ForgetPlaceholderNames(hardware);
+                    }
+
+                    ApplyRenames();
+                    CreateReports();
+                    SnapshotAvailable?.Invoke(CreateSnapshot());
+                    _settings?.SaveIfChanged();
+
+                    // A reading starts every interval on a fixed schedule, so neither the update time nor the delay adds up.
+                    // After a poll that overran it, such as the reset after sleep, the schedule starts over a full interval
+                    // later, so rates are not computed over a few milliseconds.
+                    int interval = _pollInterval;
+                    nextPoll += interval;
+                    long current = Environment.TickCount64;
+                    if (nextPoll - current < interval / 10)
+                        nextPoll = current + interval;
+
+                    // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
+                    // into a poll makes that poll far longer than any report takes, and asks for the reset as well.
+                    if (current - pollStart > ResumeGap.TotalMilliseconds)
+                        Interlocked.Exchange(ref _resetHardwareRequested, 1);
+
+                    lastPoll = current;
+                    await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+                {
+                    // A failure outside a single device, such as opening a group or the reset after sleep, must not end
+                    // the readings for good. The hardware is opened again after a pause, which also retries the failure.
+                    ErrorOccurred?.Invoke(exception.Message);
+                    CloseQuietly();
                     closed = true;
-                    closeRequest.TrySetResult();
-                    await Task.Delay(250, cancellationToken);
-                    continue;
+                    await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
                 }
-
-                if (closed)
-                {
-                    _computer.Open();
-                    LoadBoardDefinitions();
-                    closed = false;
-                    lastPoll = nextPoll = Environment.TickCount64;
-                }
-
-                ApplyHardware();
-
-                // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
-                // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
-                // can ask for the same, for example after connecting a device.
-                bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
-                long now = Environment.TickCount64;
-                if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)
-                {
-                    _computer.Reset();
-                    LoadBoardDefinitions();
-
-                    // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
-                    // slow reset does not cause the next one.
-                    Interlocked.Exchange(ref _resetHardwareRequested, 0);
-                }
-
-                long pollStart = Environment.TickCount64;
-
-                // Each sensor starts over when it is read next, also one that is inactive at the moment.
-                if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
-                {
-                    _statistics.Clear();
-                    _valuesReset = true;
-                }
-
-                foreach (IHardware hardware in _computer.Hardware)
-                {
-                    UpdateHardware(hardware);
-                    ForgetPlaceholderNames(hardware);
-                }
-
-                ApplyRenames();
-                CreateReports();
-                SnapshotAvailable?.Invoke(CreateSnapshot());
-                _settings?.SaveIfChanged();
-
-                // A reading starts every interval on a fixed schedule, so neither the update time nor the delay adds up.
-                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full interval
-                // later, so rates are not computed over a few milliseconds.
-                int interval = _pollInterval;
-                nextPoll += interval;
-                long current = Environment.TickCount64;
-                if (nextPoll - current < interval / 10)
-                    nextPoll = current + interval;
-
-                // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
-                // into a poll makes that poll far longer than any report takes, and asks for the reset as well.
-                if (current - pollStart > ResumeGap.TotalMilliseconds)
-                    Interlocked.Exchange(ref _resetHardwareRequested, 1);
-
-                lastPoll = current;
-                await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
         }
-        catch (Exception exception)
-        {
-            ErrorOccurred?.Invoke(exception.Message);
-        }
         finally
         {
-            _computer.Close();
+            ApplyRenames();
+            CloseQuietly();
             _settings?.SaveIfChanged();
+
+            // A report asked for during the exit gets no answer anymore.
+            while (_reportRequests.TryDequeue(out TaskCompletionSource<string> request))
+                request.TrySetCanceled();
+        }
+    }
+
+    /// <summary>
+    /// Closes the hardware, ignoring a device that fails while closing.
+    /// </summary>
+    private void CloseQuietly()
+    {
+        try
+        {
+            _computer.Close();
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
         }
     }
 
