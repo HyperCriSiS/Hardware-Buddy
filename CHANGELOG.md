@@ -89,6 +89,15 @@
 - The app no longer closes when a report cannot be created, copied or saved, for example to a file another program holds open; the report window says what went wrong. A failure of the PawnIO setup and a link that cannot be opened no longer end the app either.
 - Create report is unavailable while PawnIO installs, instead of answering only after the setup, and says why it failed when the hardware cannot be opened.
 - On exit the app finishes the last update, so a sensor renamed shortly before keeps its name and the hardware is closed properly.
+- A duty cycle that was hidden, by the user or by a board file, no longer stays visible below its fan, and it can no longer be renamed there, where its row always reads Duty cycle.
+- The gadget opens at its default place when its saved position lies on a monitor that is no longer connected, instead of out of reach.
+- The notification area tooltip shows temperature differences, such as the distance to TjMax, correctly in Fahrenheit.
+- The summary in the details pane and the reference of the sensor mapping assistant find their sensors by the name the hardware gives them, so renaming a sensor such as CPU Total no longer drops it from the summary.
+- After a PawnIO setup that asks to restart Windows, the install button disappears instead of offering the same setup again. PawnIO 2.0.0 counts as up to date.
+- Settings that cannot be read, for example after going back from a newer version, are kept as LibreHardwareMonitor.Avalonia.invalid.json before the defaults replace them, so pinned sensors, limits and hidden sensors can be restored by hand.
+- A missing pinned sensor shows the same text on its dashboard tile as elsewhere, and only one sensor mapping assistant opens at a time, since two would share one measurement.
+- The CSV log gives two files started within the same second names of their own instead of appending to the first, and leaves infinite values empty like missing ones.
+- The history in the details pane starts over when the update interval changes, so it covers the last 5 minutes, and forgets sensors of hardware that was removed or switched off.
 
 - The cards of the details pane no longer touch its scroll bar.
 - The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).

@@ -58,7 +58,7 @@ public sealed class SensorCsvLogger : IDisposable
         foreach ((string _, string _, float? value) in sensors)
         {
             line.Append(',');
-            if (value is { } v && !float.IsNaN(v))
+            if (value is { } v && float.IsFinite(v))
                 line.Append(v.ToString("0.###", CultureInfo.InvariantCulture));
         }
 
@@ -82,8 +82,13 @@ public sealed class SensorCsvLogger : IDisposable
         _writer?.Dispose();
         Directory.CreateDirectory(_directory);
 
-        CurrentFile = Path.Combine(_directory, "LibreHardwareMonitor-" + time.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture) + ".csv");
-        _writer = new StreamWriter(CurrentFile, true, new UTF8Encoding(true)) { AutoFlush = true };
+        // Two starts within the same second, such as two changes of the pinned sensors, each get a file of their own.
+        string name = "LibreHardwareMonitor-" + time.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
+        CurrentFile = Path.Combine(_directory, name + ".csv");
+        for (int i = 2; File.Exists(CurrentFile); i++)
+            CurrentFile = Path.Combine(_directory, name + "-" + i.ToString(CultureInfo.InvariantCulture) + ".csv");
+
+        _writer = new StreamWriter(CurrentFile, false, new UTF8Encoding(true)) { AutoFlush = true };
         _writer.WriteLine("," + string.Join(",", sensors.Select(sensor => Quote(sensor.Identifier))));
         _writer.WriteLine("Time," + string.Join(",", sensors.Select(sensor => Quote(sensor.Name))));
     }
