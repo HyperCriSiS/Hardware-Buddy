@@ -1229,7 +1229,7 @@
     <value>Netzwerk</value>
   </data>
   <data name="HardwareController" xml:space="preserve">
-    <value>Lüfter- und Pumpensteuerungen</value>
+    <value>Lüftersteuerungen</value>
   </data>
   <data name="HardwarePsu" xml:space="preserve">
     <value>Netzteile</value>

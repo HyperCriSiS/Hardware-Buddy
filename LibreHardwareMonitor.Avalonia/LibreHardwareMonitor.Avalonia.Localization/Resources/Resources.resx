@@ -1229,7 +1229,7 @@
     <value>Network</value>
   </data>
   <data name="HardwareController" xml:space="preserve">
-    <value>Fan and pump controllers</value>
+    <value>Fan controllers</value>
   </data>
   <data name="HardwarePsu" xml:space="preserve">
     <value>Power supplies</value>
