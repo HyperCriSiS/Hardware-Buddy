@@ -307,9 +307,10 @@ public sealed class ViewSettings
         {
             // Invalid settings fall back to the defaults, which the next change saves over them. A copy keeps the pinned
             // sensors, limits and hidden sensors, for example after going back from a newer version with a new value.
+            // An earlier copy stays, since it holds the settings from before the defaults.
             try
             {
-                File.Copy(path, Path.ChangeExtension(path, ".invalid.json"), true);
+                File.Copy(path, Path.ChangeExtension(path, ".invalid.json"), false);
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
