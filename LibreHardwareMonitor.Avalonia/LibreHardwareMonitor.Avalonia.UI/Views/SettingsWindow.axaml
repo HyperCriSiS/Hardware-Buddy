@@ -1,0 +1,306 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.SettingsWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        xmlns:vm="using:LibreHardwareMonitor.Avalonia.Mvvm.ViewModels"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{x:Static language:Resources.OptionsLabel}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        CanMinimize="False"
+        ShowInTaskbar="False"
+        Width="760"
+        Height="540"
+        MinWidth="600"
+        MinHeight="400"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- Every change applies right away. Longer explanations of an option are in its tooltip, and screen readers read
+         them as help text. -->
+    <!-- The categories that are not selected stay easy to read in both modes. -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselected"
+                                     Color="#C0000000"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="TabItemHeaderForegroundUnselected"
+                                     Color="#C0FFFFFF"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TabControl">
+            <Setter Property="Padding"
+                    Value="0"/>
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="FontSize"
+                    Value="{DynamicResource ControlContentThemeFontSize}"/>
+            <Setter Property="MinHeight"
+                    Value="40"/>
+            <Setter Property="Padding"
+                    Value="16,0"/>
+            <Setter Property="Width"
+                    Value="220"/>
+        </Style>
+        <Style Selector="TextBlock.page">
+            <Setter Property="FontSize"
+                    Value="20"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="Margin"
+                    Value="0,0,0,8"/>
+            <Setter Property="AutomationProperties.HeadingLevel"
+                    Value="1"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+        </Style>
+        <Style Selector="ScrollViewer.page">
+            <Setter Property="Padding"
+                    Value="28,20,28,24"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <!-- The categories sit on a panel of their own, as wide as the tabs. -->
+        <Border Width="220"
+                HorizontalAlignment="Left"
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                BorderThickness="0,0,1,0"/>
+        <TabControl TabStripPlacement="Left"
+                    Padding="0,8,0,0">
+            <TabItem Header="{x:Static language:Resources.OptionsAppearance}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="12"
+                                Grid.IsSharedSizeScope="True">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsAppearance}"/>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.ThemeLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.ThemeLabel}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding Themes}"
+                                      SelectedItem="{Binding SelectedTheme}"/>
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.ThemeModeLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.ThemeModeLabel}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding ThemeModes}"
+                                      SelectedItem="{Binding SelectedThemeMode}"/>
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.FontLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.FontLabel}"
+                                      MinWidth="220"
+                                      MaxDropDownHeight="400"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding FontFamilies}"
+                                      SelectedItem="{Binding SelectedFontFamily}"/>
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.FontSizeLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.FontSizeLabel}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding FontSizes}"
+                                      SelectedItem="{Binding SelectedFontSize}"/>
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="label"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.StartViewLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.StartViewLabel}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding StartViews}"
+                                      SelectedItem="{Binding SelectedStartView}"/>
+                        </Grid>
+                        <CheckBox Content="{x:Static language:Resources.UseFahrenheit}"
+                                  IsChecked="{Binding UseFahrenheit}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static language:Resources.OptionsStart}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsStart}"/>
+                        <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
+                                  ToolTip.Tip="{x:Static language:Resources.StartWithWindowsHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.StartWithWindowsHint}"
+                                  IsVisible="{OnPlatform False, Windows=True}"
+                                  Loaded="OnStartWithWindowsLoaded"
+                                  Click="OnStartWithWindowsClick"/>
+                        <CheckBox Content="{x:Static language:Resources.StartMinimized}"
+                                  IsChecked="{Binding StartMinimized}"/>
+                        <CheckBox Content="{x:Static language:Resources.MinimizeOnClose}"
+                                  IsChecked="{Binding IsMinimizeOnClose}"/>
+                        <CheckBox Content="{x:Static language:Resources.TrayIconEnabled}"
+                                  ToolTip.Tip="{x:Static language:Resources.TrayIconHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.TrayIconHint}"
+                                  IsChecked="{Binding IsTrayIconEnabled}"/>
+                        <CheckBox Margin="28,0,0,0"
+                                  Content="{x:Static language:Resources.MinimizeToTray}"
+                                  IsEnabled="{Binding IsTrayIconEnabled}"
+                                  IsChecked="{Binding IsMinimizeToTray}"/>
+                        <Button Margin="28,4,0,0"
+                                Content="{x:Static language:Resources.TrayTooltipListOpen}"
+                                ToolTip.Tip="{x:Static language:Resources.TrayTooltipListHint}"
+                                AutomationProperties.HelpText="{x:Static language:Resources.TrayTooltipListHint}"
+                                IsEnabled="{Binding IsTrayIconEnabled}"
+                                Click="OnTrayTooltipListClick"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static language:Resources.OptionsMeasurement}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsMeasurement}"/>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="16">
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.PollIntervalLabel}"/>
+                            <ComboBox AutomationProperties.Name="{x:Static language:Resources.PollIntervalLabel}"
+                                      ToolTip.Tip="{x:Static language:Resources.PollIntervalHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.PollIntervalHint}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding PollIntervals}"
+                                      SelectedItem="{Binding SelectedPollInterval}"/>
+                        </StackPanel>
+                        <TextBlock Margin="0,12,0,0"
+                                   FontWeight="SemiBold"
+                                   Text="{x:Static language:Resources.HardwareLabel}"
+                                   ToolTip.Tip="{x:Static language:Resources.HardwareHint}"/>
+                        <ItemsControl ItemsSource="{Binding HardwareGroups}"
+                                      ToolTip.Tip="{x:Static language:Resources.HardwareHint}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:HardwareGroupOption">
+                                    <CheckBox Content="{Binding Name}"
+                                              AutomationProperties.HelpText="{x:Static language:Resources.HardwareHint}"
+                                              IsChecked="{Binding IsEnabled}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <CheckBox Content="{x:Static language:Resources.ExcludeUsbDrives}"
+                                  ToolTip.Tip="{x:Static language:Resources.ExcludeUsbDrivesHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.ExcludeUsbDrivesHint}"
+                                  IsEnabled="{Binding HardwareGroups[4].IsEnabled}"
+                                  IsChecked="{Binding ExcludeUsbDrives}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static language:Resources.OptionsPinned}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsPinned}"/>
+                        <CheckBox Content="{x:Static language:Resources.GadgetEnabled}"
+                                  ToolTip.Tip="{x:Static language:Resources.GadgetHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.GadgetHint}"
+                                  IsChecked="{Binding IsGadgetVisible}"/>
+                        <CheckBox Content="{x:Static language:Resources.LoggingEnabled}"
+                                  ToolTip.Tip="{x:Static language:Resources.LoggingHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.LoggingHint}"
+                                  IsChecked="{Binding IsLoggingEnabled}"/>
+                        <SelectableTextBlock Margin="28,0,0,0"
+                                             Opacity="0.7"
+                                             TextWrapping="Wrap"
+                                             Text="{Binding CurrentLogDirectory}"/>
+                        <WrapPanel Margin="28,4,0,0"
+                                   ItemSpacing="8"
+                                   LineSpacing="8">
+                            <Button Content="{x:Static language:Resources.LoggingOpenFolder}"
+                                    IsEnabled="{Binding IsLoggingEnabled}"
+                                    Click="OnOpenLogFolderClick"/>
+                            <Button Content="{x:Static language:Resources.LoggingChooseFolder}"
+                                    Click="OnChooseLogFolderClick"/>
+                            <Button Content="{x:Static language:Resources.LoggingDefaultFolder}"
+                                    IsVisible="{Binding HasCustomLogDirectory}"
+                                    Click="OnDefaultLogFolderClick"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static language:Resources.OptionsWarnings}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsWarnings}"/>
+                        <CheckBox Content="{x:Static language:Resources.AutomaticLimitsEnabled}"
+                                  ToolTip.Tip="{x:Static language:Resources.AutomaticLimitsHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.AutomaticLimitsHint}"
+                                  IsChecked="{Binding IsAutomaticLimitEnabled}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static language:Resources.OptionsOtherApps}">
+                <ScrollViewer Classes="page">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="page"
+                                   Text="{x:Static language:Resources.OptionsOtherApps}"/>
+                        <CheckBox Content="{x:Static language:Resources.WebServerEnabled}"
+                                  ToolTip.Tip="{x:Static language:Resources.WebServerHint}"
+                                  AutomationProperties.HelpText="{x:Static language:Resources.WebServerHint}"
+                                  IsChecked="{Binding IsWebServerEnabled}"/>
+                        <CheckBox Margin="28,0,0,0"
+                                  Content="{x:Static language:Resources.WebServerLocalOnly}"
+                                  IsEnabled="{Binding IsWebServerEnabled}"
+                                  IsChecked="{Binding IsWebServerLocalOnly}"/>
+                        <SelectableTextBlock Margin="28,0,0,0"
+                                             Opacity="0.7"
+                                             TextWrapping="Wrap"
+                                             IsVisible="{Binding IsWebServerEnabled}"
+                                             Text="{Binding WebServerStatus}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
