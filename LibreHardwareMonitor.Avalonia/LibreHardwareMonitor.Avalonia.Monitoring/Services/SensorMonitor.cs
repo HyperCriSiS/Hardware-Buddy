@@ -4,6 +4,7 @@ using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage;
 
 namespace LibreHardwareMonitor.Avalonia.Monitoring.Services;
 
@@ -61,6 +62,13 @@ public sealed class SensorMonitor : IDisposable
     /// 1 while a request to open all hardware again waits for the polling thread.
     /// </summary>
     private int _resetHardwareRequested;
+
+    /// <summary>
+    /// The hardware groups to leave alone and whether to leave out USB drives, as last requested, for the polling thread.
+    /// </summary>
+    private volatile HardwareRequest _hardwareRequest;
+
+    private sealed record HardwareRequest(HashSet<HardwareGroup> Disabled, bool ExcludeUsbDrives);
 
     /// <summary>
     /// A pause between two polls longer than this is treated as a resume from sleep.
@@ -177,6 +185,44 @@ public sealed class SensorMonitor : IDisposable
     public void ResetHardware()
     {
         Interlocked.Exchange(ref _resetHardwareRequested, 1);
+    }
+
+    /// <summary>
+    /// Chooses the hardware to read. The change applies with the next reading.
+    /// </summary>
+    /// <param name="disabled">The groups to leave alone.</param>
+    /// <param name="excludeUsbDrives">Whether to leave out drives connected through USB.</param>
+    public void SetHardware(IEnumerable<HardwareGroup> disabled, bool excludeUsbDrives)
+    {
+        _hardwareRequest = new HardwareRequest([.. disabled], excludeUsbDrives);
+    }
+
+    /// <summary>
+    /// Applies the last hardware choice on the polling thread, which owns the hardware.
+    /// </summary>
+    private void ApplyHardware()
+    {
+        HardwareRequest request = Interlocked.Exchange(ref _hardwareRequest, null);
+        if (request == null)
+            return;
+
+        bool Enabled(HardwareGroup group) => !request.Disabled.Contains(group);
+        _computer.IsMotherboardEnabled = Enabled(HardwareGroup.Motherboard);
+        _computer.IsCpuEnabled = Enabled(HardwareGroup.Cpu);
+        _computer.IsMemoryEnabled = Enabled(HardwareGroup.Memory);
+        _computer.IsGpuEnabled = Enabled(HardwareGroup.Gpu);
+        _computer.IsNetworkEnabled = Enabled(HardwareGroup.Network);
+        _computer.IsControllerEnabled = Enabled(HardwareGroup.Controller);
+        _computer.IsPsuEnabled = Enabled(HardwareGroup.Psu);
+        _computer.IsBatteryEnabled = Enabled(HardwareGroup.Battery);
+        _computer.IsPowerMonitorEnabled = Enabled(HardwareGroup.PowerMonitor);
+
+        // The drives are listed when the storage group opens, so a change of the USB choice opens it again.
+        bool usbChanged = StorageDevice.ExcludeUsbDevices != request.ExcludeUsbDrives;
+        StorageDevice.ExcludeUsbDevices = request.ExcludeUsbDrives;
+        if (usbChanged && _computer.IsStorageEnabled)
+            _computer.IsStorageEnabled = false;
+        _computer.IsStorageEnabled = Enabled(HardwareGroup.Storage);
     }
 
     /// <summary>
@@ -350,6 +396,7 @@ public sealed class SensorMonitor : IDisposable
     {
         try
         {
+            ApplyHardware();
             _computer.Open();
             LoadBoardDefinitions();
 
@@ -363,6 +410,7 @@ public sealed class SensorMonitor : IDisposable
                 // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
                 // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
                 // can ask for the same, for example after connecting a device.
+                ApplyHardware();
                 bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
                 long now = Environment.TickCount64;
                 if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)

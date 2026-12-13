@@ -48,6 +48,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private StartViewOption _selectedStartView = null!;
     private ThemeOption _selectedTheme = null!;
     private Choice<AppThemeMode> _selectedThemeMode = null!;
+    private bool _excludeUsbDrives;
     private Choice<double> _selectedFontSize = null!;
     private Choice<int> _selectedPollInterval = null!;
     private string _fontFamily;
@@ -91,6 +92,19 @@ public sealed class MainWindowViewModel : ObservableObject
         _selectedStartView = StartViews[0];
         _selectedTheme = Themes[0];
         _selectedThemeMode = ThemeModes[0];
+        HardwareGroups =
+        [
+            new(HardwareGroup.Motherboard, LanguageResources.HardwareMotherboard, OnHardwareChanged),
+            new(HardwareGroup.Cpu, LanguageResources.HardwareCpu, OnHardwareChanged),
+            new(HardwareGroup.Memory, LanguageResources.HardwareMemory, OnHardwareChanged),
+            new(HardwareGroup.Gpu, LanguageResources.HardwareGpu, OnHardwareChanged),
+            new(HardwareGroup.Storage, LanguageResources.HardwareStorage, OnHardwareChanged),
+            new(HardwareGroup.Network, LanguageResources.HardwareNetwork, OnHardwareChanged),
+            new(HardwareGroup.Controller, LanguageResources.HardwareController, OnHardwareChanged),
+            new(HardwareGroup.Psu, LanguageResources.HardwarePsu, OnHardwareChanged),
+            new(HardwareGroup.Battery, LanguageResources.HardwareBattery, OnHardwareChanged),
+            new(HardwareGroup.PowerMonitor, LanguageResources.HardwarePowerMonitor, OnHardwareChanged)
+        ];
         _selectedFontSize = FontSizes[0];
         _selectedPollInterval = PollIntervals[1];
         _selectedSortOrder = SortOrders[0];
@@ -314,6 +328,10 @@ public sealed class MainWindowViewModel : ObservableObject
         _automaticLimitsOff.UnionWith(settings.AutomaticLimitsOff ?? []);
         IsAutomaticLimitEnabled = settings.IsAutomaticLimitEnabled;
 
+        foreach (HardwareGroupOption option in HardwareGroups)
+            option.IsEnabled = !(settings.DisabledHardware ?? []).Contains(option.Group.ToString());
+        ExcludeUsbDrives = settings.ExcludeUsbDrives;
+
         _warnedDrives.Clear();
         foreach (KeyValuePair<string, string> drive in settings.WarnedDrives ?? [])
             _warnedDrives[drive.Key] = drive.Value;
@@ -366,6 +384,8 @@ public sealed class MainWindowViewModel : ObservableObject
             SensorLowLimits = new Dictionary<string, float>(_lowLimits),
             IsAutomaticLimitEnabled = IsAutomaticLimitEnabled,
             AutomaticLimitsOff = _automaticLimitsOff.Order(StringComparer.Ordinal).ToList(),
+            DisabledHardware = DisabledHardware.Select(group => group.ToString()).ToList(),
+            ExcludeUsbDrives = ExcludeUsbDrives,
             WarnedDrives = new Dictionary<string, string>(_warnedDrives),
             ExpandedNodes = new Dictionary<string, bool>(_expandedNodes)
         };
@@ -950,6 +970,34 @@ public sealed class MainWindowViewModel : ObservableObject
                 SettingsChanged?.Invoke();
             }
         }
+    }
+
+    /// <summary>
+    /// Gets the kinds of hardware that the options switch on or off.
+    /// </summary>
+    public IReadOnlyList<HardwareGroupOption> HardwareGroups { get; }
+
+    /// <summary>
+    /// Gets the kinds of hardware the app leaves alone.
+    /// </summary>
+    public IEnumerable<HardwareGroup> DisabledHardware => HardwareGroups.Where(option => !option.IsEnabled).Select(option => option.Group);
+
+    /// <summary>
+    /// Gets or sets whether the app leaves out drives connected through USB.
+    /// </summary>
+    public bool ExcludeUsbDrives
+    {
+        get { return _excludeUsbDrives; }
+        set
+        {
+            if (SetProperty(ref _excludeUsbDrives, value))
+                OnHardwareChanged();
+        }
+    }
+
+    private void OnHardwareChanged()
+    {
+        SettingsChanged?.Invoke();
     }
 
     /// <summary>
