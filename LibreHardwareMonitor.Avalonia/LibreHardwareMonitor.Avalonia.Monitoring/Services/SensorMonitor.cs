@@ -207,7 +207,7 @@ public sealed class SensorMonitor : IDisposable
     /// </summary>
     private void ApplyHardware()
     {
-        HardwareRequest request = Interlocked.Exchange(ref _hardwareRequest, null);
+        HardwareRequest request = _hardwareRequest;
         if (request == null)
             return;
 
@@ -235,6 +235,10 @@ public sealed class SensorMonitor : IDisposable
         if (usbChanged && _computer.IsStorageEnabled)
             _computer.IsStorageEnabled = false;
         _computer.IsStorageEnabled = Enabled(HardwareGroup.Storage);
+
+        // The choice is done only now, so that after a switch that failed the whole choice is applied again with the next
+        // attempt. A newer choice made meanwhile stays.
+        Interlocked.CompareExchange(ref _hardwareRequest, null, request);
     }
 
     /// <summary>
@@ -527,6 +531,10 @@ public sealed class SensorMonitor : IDisposable
                     ErrorOccurred?.Invoke(exception.Message);
                     CloseQuietly();
                     closed = true;
+
+                    // A report cannot be created without the hardware; the report window says why.
+                    while (_reportRequests.TryDequeue(out TaskCompletionSource<string> request))
+                        request.TrySetException(exception);
                     await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
                 }
             }
@@ -536,7 +544,10 @@ public sealed class SensorMonitor : IDisposable
         }
         finally
         {
-            ApplyRenames();
+            // Closed hardware has no sensors to take a name; the rename would only mark the default name as chosen.
+            if (!closed)
+                ApplyRenames();
+
             CloseQuietly();
             _settings?.SaveIfChanged();
 

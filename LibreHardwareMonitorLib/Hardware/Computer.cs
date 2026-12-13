@@ -520,9 +520,17 @@ public class Computer : IComputer
 
         OpCode.Open();
 
-        AddGroups();
-
+        // A group that fails while it opens would leave the groups before it open, and a second Open would add them again.
         _open = true;
+        try
+        {
+            AddGroups();
+        }
+        catch
+        {
+            Close();
+            throw;
+        }
     }
 
     private void AddGroups()

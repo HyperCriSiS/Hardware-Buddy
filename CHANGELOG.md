@@ -87,7 +87,7 @@
 - The readings no longer stop for good when opening a kind of hardware or the reset after sleep fails: the error shows in the status bar and the hardware is opened again after a few seconds. Before, only a restart of the app helped.
 - Only one copy of the app runs at a time. Starting it again brings the running window to the front, instead of a second copy that read the same hardware and overwrote the settings of the first.
 - The app no longer closes when a report cannot be created, copied or saved, for example to a file another program holds open; the report window says what went wrong. A failure of the PawnIO setup and a link that cannot be opened no longer end the app either.
-- Create report is unavailable while PawnIO installs, instead of answering only after the setup.
+- Create report is unavailable while PawnIO installs, instead of answering only after the setup, and says why it failed when the hardware cannot be opened.
 - On exit the app finishes the last update, so a sensor renamed shortly before keeps its name and the hardware is closed properly.
 
 - The cards of the details pane no longer touch its scroll bar.
