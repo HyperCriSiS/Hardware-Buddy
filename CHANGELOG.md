@@ -84,6 +84,7 @@
 
 ### Fixed
 
+- Grouped by sensor type, the types come in a fixed order, the most watched first: temperatures, load, clocks, fans, controls, power, voltages, currents and the rest. Group by also offers Sensor type, A to Z, which orders them by name in the language of the app.
 - The readings no longer stop for good when opening a kind of hardware or the reset after sleep fails: the error shows in the status bar and the hardware is opened again after a few seconds. Before, only a restart of the app helped.
 - Only one copy of the app runs at a time. Starting it again brings the running window to the front, instead of a second copy that read the same hardware and overwrote the settings of the first.
 - The app no longer closes when a report cannot be created, copied or saved, for example to a file another program holds open; the report window says what went wrong. A failure of the PawnIO setup and a link that cannot be opened no longer end the app either.

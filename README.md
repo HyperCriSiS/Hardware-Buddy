@@ -84,7 +84,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Feature | What it does |
 |---|---|
 | Title bar and toolbar | Sensors and Dashboard switch and filter box in the middle of the title bar; in the toolbar below Group by and Sort by with the current choice on the button, icon buttons with tooltips for Show hidden, Expand or collapse all and Reset min, max and average, then Details, Options with the settings in sections, and the ⋯ menu with Map sensors, Create report, Reload hardware, About and Exit; in narrow windows the toolbar wraps onto more rows |
-| Grouping | By hardware or by sensor type. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
+| Grouping | By hardware or by sensor type, the types with the most watched first or from A to Z. Network adapters, drives and memory are gathered in groups, the adapters by kind (physical, virtual, filter and system drivers) and the drives by kind (SSD, HDD, storage pools, removable, virtual, other) |
 | Sorting | By name, highest or lowest value, highest maximum or highest average, or per group with a click on the column captions of a category row, or of a device row when grouped by sensor type |
 | Average column | The average of each sensor since the start |
 | Columns | Show or hide the Value, Min, Max and Average columns with a right click on a column header; the tree keeps the width you give a column |

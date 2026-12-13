@@ -28,22 +28,51 @@ public static class SensorTreeGrouping
         }
 
         return snapshot.Roots
-                       .Select(root => WithChildren(root, root.Identifier, GroupBySensorType(root)))
+                       .Select(root => WithChildren(root, root.Identifier, GroupBySensorType(root, grouping == SensorGrouping.SensorTypeAlphabetical)))
                        .ToList();
     }
+
+    /// <summary>
+    /// The measurement types in the order they are shown when grouped by sensor type, the most watched first. Types not
+    /// listed follow in the order of the hardware library.
+    /// </summary>
+    private static readonly SensorType[] TypeOrder =
+    [
+        SensorType.Temperature,
+        SensorType.Load,
+        SensorType.Clock,
+        SensorType.Fan,
+        SensorType.Control,
+        SensorType.Power,
+        SensorType.Voltage,
+        SensorType.Current,
+        SensorType.Frequency,
+        SensorType.Factor,
+        SensorType.Energy,
+        SensorType.Level,
+        SensorType.Health,
+        SensorType.Data,
+        SensorType.Throughput,
+        SensorType.Flow
+    ];
 
     /// <summary>
     /// Creates one category for each measurement type, containing the hardware that provides it.
     /// </summary>
     /// <param name="root">The root node grouped by hardware.</param>
+    /// <param name="alphabetical">Whether the types are in alphabetical order of their names instead of the most watched first.</param>
     /// <returns>The category nodes ordered by measurement type.</returns>
-    private static IReadOnlyList<SensorTreeNodeSnapshot> GroupBySensorType(SensorTreeNodeSnapshot root)
+    private static IReadOnlyList<SensorTreeNodeSnapshot> GroupBySensorType(SensorTreeNodeSnapshot root, bool alphabetical)
     {
         SortedDictionary<SensorType, List<SensorTreeNodeSnapshot>> hardwareByType = new();
 
         Collect(root, hardwareByType);
 
-        return hardwareByType.Select(group => new SensorTreeNodeSnapshot("type/" + group.Key,
+        IEnumerable<KeyValuePair<SensorType, List<SensorTreeNodeSnapshot>>> ordered = alphabetical
+            ? hardwareByType.OrderBy(group => SensorCategoryName.GetName(group.Key), StringComparer.CurrentCultureIgnoreCase)
+            : hardwareByType.OrderBy(group => Array.IndexOf(TypeOrder, group.Key) is var index and >= 0 ? index : TypeOrder.Length + (int)group.Key);
+
+        return ordered.Select(group => new SensorTreeNodeSnapshot("type/" + group.Key,
                                                   SensorCategoryName.GetName(group.Key),
                                                   SensorTreeNodeKind.Category,
                                                   null,

@@ -1414,4 +1414,7 @@
   <data name="StartupTaskDescription" xml:space="preserve">
     <value>Starts Hardware Buddy when you sign in to Windows.</value>
   </data>
+  <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
+    <value>Sensor type, A to Z</value>
+  </data>
 </root>
