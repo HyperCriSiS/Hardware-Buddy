@@ -172,9 +172,6 @@
   <data name="TrayExit" xml:space="preserve">
     <value>Beenden</value>
   </data>
-  <data name="HistoryLabel" xml:space="preserve">
-    <value>Verlauf (letzte 5 Minuten)</value>
-  </data>
   <data name="HistoryRangeFormat" xml:space="preserve">
     <value>Niedrigster {0}, höchster {1}</value>
   </data>
@@ -1184,7 +1181,7 @@
     <value>Aktualisieren alle</value>
   </data>
   <data name="PollIntervalHint" xml:space="preserve">
-    <value>Wie oft die Sensoren gelesen werden. Kürzere Abstände reagieren schneller und kosten etwas mehr CPU-Zeit. Der Verlauf im Detailbereich zeigt immer die letzten 5 Minuten.</value>
+    <value>Wie oft die Sensoren gelesen werden. Kürzere Abstände reagieren schneller und kosten etwas mehr CPU-Zeit.</value>
   </data>
   <data name="SecondsFormat" xml:space="preserve">
     <value>{0} s</value>
@@ -1416,6 +1413,21 @@
   </data>
   <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
     <value>Sensortyp, A bis Z</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Verlauf (letzte {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Verlauf zeigt</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Wie weit der Verlauf im Detailbereich zurückreicht. Eine längere Zeit hält mehr Messwerte im Speicher.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
   </data>
   <data name="WebServerSignIn" xml:space="preserve">
     <value>Anmeldung verlangen</value>
