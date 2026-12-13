@@ -1414,6 +1414,27 @@
   <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
     <value>Sensor type, A to Z</value>
   </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Write every</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>The least time between two lines of the CSV log. Each line holds the reading of that moment. Every reading writes a line at each update.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Every reading</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>New file</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Every day starts a new CSV file, or one file holds everything from the start of the app until it ends. A change of the pinned sensors always starts a new file.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Per session</value>
+  </data>
   <data name="HistoryLabelFormat" xml:space="preserve">
     <value>History (last {0})</value>
   </data>
