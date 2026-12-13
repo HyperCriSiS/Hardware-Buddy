@@ -197,7 +197,7 @@
                         <TextBlock Classes="page"
                                    Text="{x:Static language:Resources.OptionsMeasurement}"/>
                         <Grid ColumnDefinitions="Auto,16,Auto"
-                              RowDefinitions="Auto,8,Auto">
+                              RowDefinitions="Auto,8,Auto,8,Auto">
                             <TextBlock Classes="label"
                                        Text="{x:Static language:Resources.PollIntervalLabel}"/>
                             <ComboBox Grid.Column="2"
@@ -218,6 +218,17 @@
                                       DisplayMemberBinding="{Binding Name}"
                                       ItemsSource="{Binding HistoryWindows}"
                                       SelectedItem="{Binding SelectedHistoryWindow}"/>
+                            <TextBlock Grid.Row="4"
+                                       Classes="label"
+                                       Text="{x:Static language:Resources.SmartIntervalLabel}"/>
+                            <ComboBox Grid.Row="4"
+                                      Grid.Column="2"
+                                      AutomationProperties.Name="{x:Static language:Resources.SmartIntervalLabel}"
+                                      ToolTip.Tip="{x:Static language:Resources.SmartIntervalHint}"
+                                      AutomationProperties.HelpText="{x:Static language:Resources.SmartIntervalHint}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding SmartIntervals}"
+                                      SelectedItem="{Binding SelectedSmartInterval}"/>
                         </Grid>
                         <TextBlock Margin="0,12,0,0"
                                    FontWeight="SemiBold"

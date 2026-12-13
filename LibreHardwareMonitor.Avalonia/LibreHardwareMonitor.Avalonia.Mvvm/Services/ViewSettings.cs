@@ -149,6 +149,9 @@ public sealed class ViewSettings
     /// Gets or sets the time window of the history in the details pane, in minutes.
     /// </summary>
     public int HistoryWindow { get; set; } = 5;
+    /// Gets or sets after how many updates drives are asked for their SMART data again; 1 asks at every update.
+    /// </summary>
+    public int SmartInterval { get; set; } = 1;
 
     /// <summary>
     /// Gets or sets whether the main window starts minimized.
