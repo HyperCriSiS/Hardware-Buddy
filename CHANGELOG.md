@@ -4,6 +4,7 @@
 
 ### Added
 
+- Read drive data (Options, Measurement): drives can be asked for their SMART data only every 10th, 25th, 50th or 100th update instead of at every one, like Throttle Disk S.M.A.R.T. Updates in LibreHardwareMonitor's Windows Forms app. This lowers the load on drives that answer slowly; the temperature of most drives then updates as often.
 - Require sign-in for the web server (Options, Other apps): clients must send a user name and password by HTTP Basic authentication, as in LibreHardwareMonitor's Windows Forms app. The settings file keeps only a salted PBKDF2 hash of the password, and until both a user name and a password are set the server refuses every request. Both travel unencrypted over HTTP, so the hint suggests a password of its own.
 - Options open in a window of their own instead of a drop-down panel: categories on the left (Appearance, Start and notification area, Measurement, Pinned sensors, Warnings, Other apps) and room for each option on the right. Every change still applies right away, so the window can stay open beside the sensors, and the Options button brings it back to the front. The folder of the CSV log is shown as text.
 - Read hardware (Options, Measurement): switch off kinds of hardware the app should not open at all, such as drives, network adapters or cooling controllers (fan hubs, pumps, AIO coolers), for example when another program controls them or a device misbehaves, and Leave out USB drives. The change applies with the next update, without a restart.

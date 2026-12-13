@@ -51,6 +51,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _excludeUsbDrives;
     private Choice<double> _selectedFontSize = null!;
     private Choice<int> _selectedPollInterval = null!;
+    private Choice<int> _selectedSmartInterval = null!;
     private string _fontFamily;
     private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
@@ -110,6 +111,7 @@ public sealed class MainWindowViewModel : ObservableObject
         ];
         _selectedFontSize = FontSizes[0];
         _selectedPollInterval = PollIntervals[1];
+        _selectedSmartInterval = SmartIntervals[0];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -291,6 +293,7 @@ public sealed class MainWindowViewModel : ObservableObject
         FontFamily = FontFamilies.Any(choice => choice.Value == settings.FontFamily) ? settings.FontFamily : null;
         SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
         SelectedPollInterval = PollIntervals.FirstOrDefault(choice => choice.Value == settings.PollInterval) ?? PollIntervals[1];
+        SelectedSmartInterval = SmartIntervals.FirstOrDefault(choice => choice.Value == settings.SmartInterval) ?? SmartIntervals[0];
         StartMinimized = settings.StartMinimized;
         IsDashboardVisible = settings.StartView switch
         {
@@ -387,6 +390,7 @@ public sealed class MainWindowViewModel : ObservableObject
             FontFamily = FontFamily,
             FontSize = SelectedFontSize.Value,
             PollInterval = SelectedPollInterval.Value,
+            SmartInterval = SelectedSmartInterval.Value,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
@@ -1134,6 +1138,28 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     public IReadOnlyList<Choice<int>> PollIntervals { get; } =
         new[] { 500, 1000, 2000, 3000, 5000 }.Select(interval => new Choice<int>(interval, string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, interval / 1000.0))).ToList();
+
+    /// <summary>
+    /// Gets the choices for how often drives are asked for their SMART data, in updates: every update or every 10th,
+    /// 25th, 50th or 100th.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> SmartIntervals { get; } =
+        new[] { 1, 10, 25, 50, 100 }.Select(updates => new Choice<int>(updates, updates == 1
+                                                                                ? LanguageResources.SmartIntervalEveryUpdate
+                                                                                : string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartIntervalFormat, updates))).ToList();
+
+    /// <summary>
+    /// Gets or sets how often drives are asked for their SMART data.
+    /// </summary>
+    public Choice<int> SelectedSmartInterval
+    {
+        get { return _selectedSmartInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedSmartInterval, value))
+                SettingsChanged?.Invoke();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the time between two readings of the sensors.
