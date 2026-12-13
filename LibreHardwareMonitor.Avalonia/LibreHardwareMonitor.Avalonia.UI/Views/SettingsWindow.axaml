@@ -322,7 +322,7 @@
                                        Text="{x:Static language:Resources.WebServerUserName}"/>
                             <TextBox Grid.Column="2"
                                      AutomationProperties.Name="{x:Static language:Resources.WebServerUserName}"
-                                     Text="{Binding WebServerUserName, UpdateSourceTrigger=LostFocus}"/>
+                                     Text="{Binding WebServerUserName}"/>
                             <TextBlock Grid.Row="2"
                                        VerticalAlignment="Center"
                                        Text="{x:Static language:Resources.WebServerPassword}"/>

@@ -24,11 +24,14 @@ public sealed class SensorWebServer : IDisposable
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
     };
 
+    // One password check at a time, so wrong guesses from the network cannot take more than one CPU core.
+    private static readonly SemaphoreSlim VerifyLock = new(1, 1);
+
     private readonly HttpListener _listener = new();
     private readonly bool _localOnly;
     private readonly string _userName;
     private readonly string _passwordHash;
-    private string _acceptedPassword;
+    private byte[] _acceptedCredentials;
     private SensorTreeSnapshot _snapshot;
 
     /// <summary>
@@ -150,7 +153,7 @@ public sealed class SensorWebServer : IDisposable
             return;
         }
 
-        if (!IsSignedIn(request))
+        if (!await IsSignedInAsync(request))
         {
             response.StatusCode = 401;
             response.AddHeader("WWW-Authenticate", "Basic realm=\"Hardware Buddy\", charset=\"UTF-8\"");
@@ -215,7 +218,7 @@ public sealed class SensorWebServer : IDisposable
     /// </summary>
     /// <param name="request">The request with its Authorization header.</param>
     /// <returns>True if no sign-in is needed or the user name and password match.</returns>
-    private bool IsSignedIn(HttpListenerRequest request)
+    private async Task<bool> IsSignedInAsync(HttpListenerRequest request)
     {
         if (_userName == null)
             return true;
@@ -236,19 +239,33 @@ public sealed class SensorWebServer : IDisposable
         }
 
         int colon = credentials.IndexOf(':');
-        if (colon < 0 || !string.Equals(credentials[..colon], _userName, StringComparison.Ordinal))
+        if (colon < 0)
             return false;
 
-        // Hashing takes some milliseconds on purpose, so a client that polls every second does it only once.
-        string password = credentials[(colon + 1)..];
-        string accepted = Volatile.Read(ref _acceptedPassword);
-        if (accepted != null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(accepted)))
+        // Hashing takes a moment on purpose, so a client that polls every second does it only once. Only a hash of the
+        // accepted sign-in stays in memory.
+        byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(credentials));
+        byte[] accepted = Volatile.Read(ref _acceptedCredentials);
+        if (accepted != null && CryptographicOperations.FixedTimeEquals(digest, accepted))
             return true;
 
-        if (!WebServerPassword.Verify(password, _passwordHash))
+        // The password is checked even for a wrong user name, so the time of the answer does not tell whether the name was right.
+        bool userMatches = CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(credentials[..colon]), Encoding.UTF8.GetBytes(_userName));
+        bool passwordMatches;
+        await VerifyLock.WaitAsync();
+        try
+        {
+            passwordMatches = WebServerPassword.Verify(credentials[(colon + 1)..], _passwordHash);
+        }
+        finally
+        {
+            VerifyLock.Release();
+        }
+
+        if (!(userMatches & passwordMatches))
             return false;
 
-        Volatile.Write(ref _acceptedPassword, password);
+        Volatile.Write(ref _acceptedCredentials, digest);
         return true;
     }
 

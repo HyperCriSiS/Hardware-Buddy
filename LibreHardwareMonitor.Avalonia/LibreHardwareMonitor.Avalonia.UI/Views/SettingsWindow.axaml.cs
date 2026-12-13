@@ -114,9 +114,6 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
-    /// <summary>
-    /// Opens the list of the sensors in the tooltip of the notification area icon.
-    /// </summary>
     private void OnSetPasswordClick(object sender, RoutedEventArgs e)
     {
         SetPassword();
@@ -143,6 +140,9 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
+    /// <summary>
+    /// Opens the list of the sensors in the tooltip of the notification area icon.
+    /// </summary>
     private void OnTrayTooltipListClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel viewModel)

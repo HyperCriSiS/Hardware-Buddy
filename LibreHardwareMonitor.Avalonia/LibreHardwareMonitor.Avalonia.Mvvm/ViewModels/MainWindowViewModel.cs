@@ -1890,14 +1890,14 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets the user name for the web server.
+    /// Gets or sets the user name for the web server. A colon ends the user name in HTTP Basic sign-in, so it is left out.
     /// </summary>
     public string WebServerUserName
     {
         get { return _webServerUserName; }
         set
         {
-            if (SetProperty(ref _webServerUserName, value?.Trim() ?? string.Empty))
+            if (SetProperty(ref _webServerUserName, value?.Replace(":", string.Empty) ?? string.Empty))
                 SettingsChanged?.Invoke();
         }
     }
