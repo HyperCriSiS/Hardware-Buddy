@@ -48,8 +48,8 @@ public static partial class SensorMappingAnalyzer
 
         (SensorTreeNodeSnapshot Sensor, SensorTreeNodeSnapshot Hardware, SensorTreeNodeSnapshot Board) reference =
             temperatures.Where(t => t.Hardware.HardwareType == HardwareType.Cpu)
-                        .OrderByDescending(t => t.Sensor.Name.Contains("Tctl", StringComparison.OrdinalIgnoreCase) ||
-                                                t.Sensor.Name.Contains("Package", StringComparison.OrdinalIgnoreCase))
+                        .OrderByDescending(t => t.Sensor.DefaultName.Contains("Tctl", StringComparison.OrdinalIgnoreCase) ||
+                                                t.Sensor.DefaultName.Contains("Package", StringComparison.OrdinalIgnoreCase))
                         .FirstOrDefault();
 
         float? referenceRise = reference.Sensor == null ? null : Rise(series[reference.Sensor.Identifier], idle.Count);

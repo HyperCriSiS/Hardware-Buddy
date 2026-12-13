@@ -303,9 +303,21 @@ public sealed class ViewSettings
                 return JsonSerializer.Deserialize(File.ReadAllText(path), ViewSettingsJsonContext.Default.ViewSettings) ?? new ViewSettings();
             }
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
+        catch (JsonException)
         {
-            // Invalid or unreadable settings fall back to the defaults.
+            // Invalid settings fall back to the defaults, which the next change saves over them. A copy keeps the pinned
+            // sensors, limits and hidden sensors, for example after going back from a newer version with a new value.
+            try
+            {
+                File.Copy(path, Path.ChangeExtension(path, ".invalid.json"), true);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // Unreadable settings fall back to the defaults.
         }
 
         return new ViewSettings();

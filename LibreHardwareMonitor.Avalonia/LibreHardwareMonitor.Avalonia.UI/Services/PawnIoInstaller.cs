@@ -84,7 +84,7 @@ internal static class PawnIoInstaller
             }
 
             // The setup ends with 183 when the same version is installed already, so the installed version decides.
-            return InstalledVersion() >= new Version(2, 0, 0, 0) ? PawnIoInstallResult.Installed : PawnIoInstallResult.Failed;
+            return InstalledVersion() >= new Version(2, 0) ? PawnIoInstallResult.Installed : PawnIoInstallResult.Failed;
         }
         catch (Exception exception) when (exception is HttpRequestException or IOException or UnauthorizedAccessException or
                                               Win32Exception or OperationCanceledException or CryptographicException)

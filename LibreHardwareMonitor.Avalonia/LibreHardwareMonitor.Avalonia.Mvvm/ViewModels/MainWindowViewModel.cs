@@ -195,10 +195,11 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets whether a node can be renamed.
     /// </summary>
     /// <param name="node">The node to check.</param>
-    /// <returns>True for sensors and hardware.</returns>
+    /// <returns>True for sensors and hardware, except the duty cycle shown below a fan, whose row keeps that name.</returns>
     public static bool CanRename(SensorTreeNodeViewModel node)
     {
-        return node?.Kind is SensorTreeNodeKind.Sensor or SensorTreeNodeKind.Hardware;
+        return node?.Kind is SensorTreeNodeKind.Sensor or SensorTreeNodeKind.Hardware &&
+               !(node.Identifier.Contains("/control/", StringComparison.Ordinal) && node.Name == LanguageResources.FanDutyCycle);
     }
 
     /// <summary>
@@ -673,8 +674,13 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     private void RecordHistories(SensorTreeSnapshot snapshot)
     {
+        HashSet<string> present = [];
+
         void Record(SensorTreeNodeSnapshot node)
         {
+            if (node.Kind == SensorTreeNodeKind.Sensor)
+                present.Add(node.Identifier);
+
             if (node.Kind == SensorTreeNodeKind.Sensor && node.Value is { } value && !float.IsNaN(value))
             {
                 if (!_histories.TryGetValue(node.Identifier, out Queue<float> history))
@@ -695,6 +701,10 @@ public sealed class MainWindowViewModel : ObservableObject
 
         foreach (SensorTreeNodeSnapshot root in snapshot.Roots)
             Record(root);
+
+        // Hardware that was removed or switched off keeps no history.
+        foreach (string identifier in _histories.Keys.Where(identifier => !present.Contains(identifier)).ToList())
+            _histories.Remove(identifier);
     }
 
     /// <summary>
@@ -1120,6 +1130,8 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             if (value != null && SetProperty(ref _selectedPollInterval, value))
             {
+                // Readings taken at another interval would stretch or squeeze the last 5 minutes of the history.
+                _histories.Clear();
                 SettingsChanged?.Invoke();
             }
         }
@@ -1590,7 +1602,7 @@ public sealed class MainWindowViewModel : ObservableObject
             ? _trayTooltipSensors.Where(sensors.ContainsKey)
             : Tiles.Select(tile => tile.Identifier).Where(sensors.ContainsKey);
         List<string> lines = identifiers.Select(identifier => sensors[identifier].Sensor)
-            .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value))
+            .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference))
             .ToList();
 
         if (lines.Count == 0)

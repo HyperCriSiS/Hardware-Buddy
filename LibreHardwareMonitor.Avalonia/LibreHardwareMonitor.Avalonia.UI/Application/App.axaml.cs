@@ -130,7 +130,8 @@ public sealed partial class App : AvaloniaApplication
             viewModel.IsInstallingPawnIo = false;
         }
 
-        if (result == PawnIoInstallResult.Installed)
+        // After a setup that asks for a restart, installing again would not help.
+        if (result != PawnIoInstallResult.Failed)
             viewModel.PawnIoAction = null;
 
         viewModel.HardwareWarning = result switch
@@ -326,7 +327,7 @@ public sealed partial class App : AvaloniaApplication
             // Without PawnIO the CPU, motherboard and memory sensors stay empty without any other hint.
             viewModel.HardwareWarning = !PawnIo.PawnIo.IsInstalled
                 ? LanguageResources.WarningPawnIoMissing
-                : PawnIo.PawnIo.Version < new Version(2, 0, 0, 0)
+                : PawnIo.PawnIo.Version < new Version(2, 0)
                     ? LanguageResources.WarningPawnIoOutdated
                     : null;
             viewModel.PawnIoAction = viewModel.HardwareWarning is null

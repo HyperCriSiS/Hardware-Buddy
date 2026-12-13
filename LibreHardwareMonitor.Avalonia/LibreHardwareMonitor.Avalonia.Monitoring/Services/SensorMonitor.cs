@@ -669,7 +669,8 @@ public sealed class SensorMonitor : IDisposable
                     limits?.HighLimit ?? PlausibleHigh(criticalLimits),
                     criticalLimits?.CriticalLowLimit,
                     criticalLimits?.CriticalHighLimit,
-                    IsTemperatureDifference(sensor)));
+                    IsTemperatureDifference(sensor),
+                    sensor.DefaultName));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,
