@@ -74,10 +74,10 @@
     <value>Max</value>
   </data>
   <data name="WarningPawnIoMissing" xml:space="preserve">
-    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Speichersensoren leer. Installiere es von pawnio.eu und starte die App neu.</value>
+    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Speichersensoren leer.</value>
   </data>
   <data name="WarningPawnIoOutdated" xml:space="preserve">
-    <value>PawnIO ist veraltet, daher können einige Sensoren leer bleiben. Aktualisiere es von pawnio.eu und starte die App neu.</value>
+    <value>PawnIO ist veraltet, daher können einige Sensoren leer bleiben.</value>
   </data>
   <data name="SensorsLabel" xml:space="preserve">
     <value>Sensoren</value>
@@ -1188,5 +1188,17 @@
   </data>
   <data name="SecondsFormat" xml:space="preserve">
     <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO installieren</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO aktualisieren</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Lädt das offizielle Setup von github.com/namazso/PawnIO.Setup, prüft, dass namazso es signiert hat, und führt es aus. Die Sensoren erscheinen ohne Neustart.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO konnte nicht installiert werden, daher bleiben CPU-, Mainboard- und Speichersensoren leer. Installiere es von pawnio.eu und starte die App neu.</value>
   </data>
 </root>

@@ -695,6 +695,12 @@ public sealed partial class MainWindow : DecoratedWindow
     /// </summary>
     /// <param name="sender">The button.</param>
     /// <param name="e">The click event.</param>
+    private void OnInstallPawnIoClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.InstallPawnIo();
+    }
+
     private void OnResetHardwareClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel viewModel)

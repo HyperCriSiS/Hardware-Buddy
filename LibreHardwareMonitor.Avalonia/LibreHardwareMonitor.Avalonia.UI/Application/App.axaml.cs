@@ -111,6 +111,27 @@ public sealed partial class App : AvaloniaApplication
     /// Applies the chosen font family and size, or the defaults.
     /// </summary>
     /// <param name="viewModel">The main window state with the chosen font.</param>
+    /// <summary>
+    /// Installs or updates PawnIO and opens the hardware again, so that its sensors appear without a restart.
+    /// </summary>
+    private async void InstallPawnIo(MainWindowViewModel viewModel)
+    {
+        viewModel.IsInstallingPawnIo = true;
+        bool installed = OperatingSystem.IsWindows() && await PawnIoInstaller.InstallAsync();
+        viewModel.IsInstallingPawnIo = false;
+
+        if (installed)
+        {
+            viewModel.HardwareWarning = null;
+            viewModel.PawnIoAction = null;
+            _monitor?.ResetHardware();
+        }
+        else
+        {
+            viewModel.HardwareWarning = LanguageResources.WarningPawnIoInstallFailed;
+        }
+    }
+
     private void UpdateFont(MainWindowViewModel viewModel)
     {
         string family = viewModel.FontFamily ?? _defaultFontFamily;
@@ -295,6 +316,10 @@ public sealed partial class App : AvaloniaApplication
                 : PawnIo.PawnIo.Version < new Version(2, 0, 0, 0)
                     ? LanguageResources.WarningPawnIoOutdated
                     : null;
+            viewModel.PawnIoAction = viewModel.HardwareWarning is null
+                ? null
+                : PawnIo.PawnIo.IsInstalled ? LanguageResources.PawnIoUpdate : LanguageResources.PawnIoInstall;
+            viewModel.InstallPawnIoRequested += () => InstallPawnIo(viewModel);
 
             // The gadget and warning windows close with the main window instead of keeping the app running without it.
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;

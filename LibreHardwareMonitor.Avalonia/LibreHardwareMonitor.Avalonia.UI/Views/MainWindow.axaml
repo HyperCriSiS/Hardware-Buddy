@@ -815,10 +815,21 @@
                 BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
                 BorderThickness="0,1,0,0">
             <StackPanel Spacing="4">
-                <TextBlock FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           IsVisible="{Binding HardwareWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                           Text="{Binding HardwareWarning}"/>
+                <DockPanel IsVisible="{Binding HardwareWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <Button DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Content="{Binding PawnIoAction}"
+                            IsVisible="{Binding PawnIoAction, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                            IsEnabled="{Binding !IsInstallingPawnIo}"
+                            ToolTip.Tip="{x:Static language:Resources.PawnIoInstallHint}"
+                            AutomationProperties.HelpText="{x:Static language:Resources.PawnIoInstallHint}"
+                            Click="OnInstallPawnIoClick"/>
+                    <TextBlock FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               Text="{Binding HardwareWarning}"/>
+                </DockPanel>
                 <TextBlock FontWeight="SemiBold"
                            TextWrapping="Wrap"
                            IsVisible="{Binding LimitWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"

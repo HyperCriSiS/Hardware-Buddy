@@ -64,6 +64,8 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _status = LanguageResources.StatusSearching;
     private bool _isLoading = true;
     private string _hardwareWarning;
+    private string _pawnIoAction;
+    private bool _isInstallingPawnIo;
     private string _limitWarning;
     private readonly Dictionary<string, float> _limits = new();
     private readonly Dictionary<string, float> _lowLimits = new();
@@ -111,6 +113,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action ResetHardwareRequested;
 
     /// <summary>
+    /// Occurs when the user asks to install or update PawnIO.
+    /// </summary>
+    public event Action InstallPawnIoRequested;
+
+    /// <summary>
     /// Resets the minimum, maximum and average values of all sensors.
     /// </summary>
     public void ResetValues()
@@ -124,6 +131,14 @@ public sealed class MainWindowViewModel : ObservableObject
     public void ResetHardware()
     {
         ResetHardwareRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Installs or updates PawnIO.
+    /// </summary>
+    public void InstallPawnIo()
+    {
+        InstallPawnIoRequested?.Invoke();
     }
 
     /// <summary>
@@ -1829,6 +1844,24 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         get { return _hardwareWarning; }
         set { SetProperty(ref _hardwareWarning, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets the caption of the button that installs or updates PawnIO, or null to hide it.
+    /// </summary>
+    public string PawnIoAction
+    {
+        get { return _pawnIoAction; }
+        set { SetProperty(ref _pawnIoAction, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the PawnIO setup is being downloaded or runs.
+    /// </summary>
+    public bool IsInstallingPawnIo
+    {
+        get { return _isInstallingPawnIo; }
+        set { SetProperty(ref _isInstallingPawnIo, value); }
     }
 
     /// <summary>
