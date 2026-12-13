@@ -691,7 +691,7 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
-    /// Opens all hardware again.
+    /// Installs or updates PawnIO.
     /// </summary>
     /// <param name="sender">The button.</param>
     /// <param name="e">The click event.</param>
@@ -701,6 +701,11 @@ public sealed partial class MainWindow : DecoratedWindow
             viewModel.InstallPawnIo();
     }
 
+    /// <summary>
+    /// Opens all hardware again.
+    /// </summary>
+    /// <param name="sender">The button.</param>
+    /// <param name="e">The click event.</param>
     private void OnResetHardwareClick(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainWindowViewModel viewModel)
