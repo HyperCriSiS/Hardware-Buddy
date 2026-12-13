@@ -21,6 +21,13 @@ public sealed partial class TrayTooltipWindow : Window
     public TrayTooltipWindow()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // The window grows with its list, but not past the screen; the list scrolls instead.
+        Opened += (_, _) =>
+        {
+            if (Screens.ScreenFromWindow(this) is { } screen)
+                MaxHeight = screen.WorkingArea.Height / screen.Scaling * 0.9;
+        };
     }
 
     /// <summary>

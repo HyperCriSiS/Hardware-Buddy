@@ -748,11 +748,12 @@ public sealed partial class MainWindow : DecoratedWindow
             string text = viewModel.GetLimitText(node, low);
             string title = (low ? LanguageResources.LimitLowTitle : LanguageResources.LimitTitle) + ": " + node.Name;
 
-            do
+            string message = null;
+            while ((text = await new RenameWindow(text, title, LanguageResources.LimitNone, message).ShowDialog<string>(this)) != null &&
+                   !viewModel.SetLimit(node, text, low))
             {
-                text = await new RenameWindow(text, title, LanguageResources.LimitNone).ShowDialog<string>(this);
+                message = LanguageResources.LimitInvalid;
             }
-            while (text != null && !viewModel.SetLimit(node, text, low));
         }
     }
 
@@ -777,6 +778,16 @@ public sealed partial class MainWindow : DecoratedWindow
             automaticItem.Header = string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitAutomaticFormat, limits);
             automaticItem.IsChecked = viewModel.IsAutomaticLimitOn(viewModel.SelectedNode);
             automaticItem.IsEnabled = viewModel.IsAutomaticLimitEnabled;
+        }
+
+        // Renaming and limits work on one row; limits only on sensors that measure something a limit makes sense for.
+        bool single = _selectedNodes.Count <= 1;
+        foreach (MenuItem item in menu.Items.OfType<MenuItem>())
+        {
+            if (item.Name == "RenameItem")
+                item.IsEnabled = single && MainWindowViewModel.CanRename(viewModel.SelectedNode);
+            else if (item.Name is "LimitItem" or "LowLimitItem")
+                item.IsEnabled = single && MainWindowViewModel.CanSetLimit(viewModel.SelectedNode);
         }
 
         // Show brings back sensors the user hid; sensors that are hidden by default stay hidden.

@@ -73,7 +73,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Show gadget | off | A small window with the pinned sensors that stays on top |
 | CSV log | off | Writes the pinned sensors at every update, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
 | Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
-| Web server | off | Serves `data.json` on port 8085, only to this computer while **Only from this computer** is on |
+| Web server | off | Serves `data.json` on port 8085 or the port set below it, only to this computer while **Only from this computer** is on |
 
 ## 🔀 Differences from upstream
 
@@ -106,7 +106,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Start options | Start view, Start minimized and Start with Windows |
 | Fahrenheit | Temperatures in °F in the tree, the details, the dashboard and the tooltip |
 | CSV log | The pinned sensors at every update, with a new file per day or when the pinned sensors change |
-| Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085, with data sizes scaled to their unit |
+| Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085 or a port of your choice, with data sizes scaled to their unit |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
 | Sensor mapping | For boards whose temperatures have no names, and offered only while there are such temperatures: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |
 | Board files | JSON files in `Documents\LibreHardwareMonitor\Boards` name or hide the sensors of a motherboard; your own renames win. See [docs/board-files.md](docs/board-files.md) |

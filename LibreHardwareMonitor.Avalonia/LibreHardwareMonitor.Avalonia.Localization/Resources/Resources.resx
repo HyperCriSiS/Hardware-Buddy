@@ -116,7 +116,7 @@
     <value>Remove from dashboard</value>
   </data>
   <data name="DashboardEmpty" xml:space="preserve">
-    <value>Nothing pinned yet. Right-click a sensor in the tree and choose "Pin to dashboard".</value>
+    <value>Nothing pinned yet. Right-click a sensor in the tree and choose “Pin to dashboard”.</value>
   </data>
   <data name="OptionsLabel" xml:space="preserve">
     <value>Options</value>
@@ -206,7 +206,7 @@
     <value>Hardware report</value>
   </data>
   <data name="ReportHint" xml:space="preserve">
-    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Please check it before you share it.</value>
+    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Names you gave sensors or devices stay in it. Please check it before you share it.</value>
   </data>
   <data name="ReportCopy" xml:space="preserve">
     <value>Copy</value>
@@ -227,13 +227,13 @@
     <value>Open folder</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Choose folder</value>
+    <value>Choose folder…</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Use default folder</value>
   </data>
   <data name="StatusSearching" xml:space="preserve">
-    <value>Searching for sensors...</value>
+    <value>Searching for sensors…</value>
   </data>
   <data name="LoadingHardware" xml:space="preserve">
     <value>Detecting hardware…</value>
@@ -311,7 +311,7 @@
     <value>Map motherboard sensors</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Meant for boards whose temperature sensors have no names, only "Temperature #1" and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
+    <value>Meant for motherboards whose temperature sensors have no names, only “Temperature #1” and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Start</value>
@@ -320,10 +320,10 @@
     <value>Cancel</value>
   </data>
   <data name="MappingIdle" xml:space="preserve">
-    <value>Measuring at idle...</value>
+    <value>Measuring at idle…</value>
   </data>
   <data name="MappingLoad" xml:space="preserve">
-    <value>Measuring under full CPU load...</value>
+    <value>Measuring under full CPU load…</value>
   </data>
   <data name="MappingCanceled" xml:space="preserve">
     <value>Canceled. The CPU load has been stopped.</value>
@@ -338,7 +338,7 @@
     <value>Done. These are suggestions from one measurement, not certainties.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>No motherboard temperature without a name found. Either all have names already, or the application runs without administrator rights.</value>
+    <value>No motherboard temperature without a name found. Either all have names already, or the app runs without administrator rights.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Probably not connected: the readings are implausible.</value>
@@ -365,7 +365,7 @@
     <value>Reads the same as {0}</value>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Rename</value>
+    <value>Rename…</value>
   </data>
   <data name="RenameTitle" xml:space="preserve">
     <value>Rename</value>
@@ -494,13 +494,13 @@
     <value>Timings</value>
   </data>
   <data name="GroupNoise" xml:space="preserve">
-    <value>Noise Levels</value>
+    <value>Noise levels</value>
   </data>
   <data name="GroupConductivities" xml:space="preserve">
     <value>Conductivities</value>
   </data>
   <data name="GroupHumidity" xml:space="preserve">
-    <value>Humidity Levels</value>
+    <value>Humidity levels</value>
   </data>
   <data name="GroupHealth" xml:space="preserve">
     <value>Health</value>
@@ -1136,7 +1136,7 @@
     <value>Sensors in the notification area tooltip</value>
   </data>
   <data name="TrayTooltipListEmpty" xml:space="preserve">
-    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor list and choose Show in the notification area tooltip.</value>
+    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor tree and choose “Show in the notification area tooltip”.</value>
   </data>
   <data name="TrayTooltipListPreview" xml:space="preserve">
     <value>Preview</value>
@@ -1254,5 +1254,164 @@
   </data>
   <data name="ReportFailedFormat" xml:space="preserve">
     <value>The report could not be created: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS date</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS vendor</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS version</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bus type</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chip density</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chip width</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controller vendor</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM manufacturer</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Drive type</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Driver branch</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Driver date</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Driver description</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Driver provider</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Driver version</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Health status</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Host reads</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Host writes</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Interface type</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC profile</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Manufacturing date</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Matching device ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Memory type</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Module manufacturer</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Module type</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Operational status</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Over-current protection</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe link maximum</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Part number</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Power limit default</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Power limit</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Preferred cores</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsystem ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Enter a number, or choose No limit.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>The port other apps connect to, 8085 by default. Change it if another program uses that port.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Starts Hardware Buddy when you sign in to Windows.</value>
   </data>
 </root>

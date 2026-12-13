@@ -15,7 +15,7 @@
         <StackPanel Margin="0,0,16,0">
             <TextBlock x:Name="TimingsTitle"
                        Margin="0,0,0,4"
-                       FontSize="16"
+                       FontSize="{DynamicResource FontSizeHeading}"
                        FontWeight="SemiBold"
                        Text="{x:Static language:Resources.MemoryTimingsTitle}"/>
             <TextBlock x:Name="TimingsHint"
@@ -29,7 +29,7 @@
                   ColumnDefinitions="Auto,Auto,*"/>
             <TextBlock x:Name="ModulesTitle"
                        Margin="0,0,0,12"
-                       FontSize="16"
+                       FontSize="{DynamicResource FontSizeHeading}"
                        FontWeight="SemiBold"
                        Text="{x:Static language:Resources.MemoryModulesTitle}"/>
             <Grid x:Name="Modules"

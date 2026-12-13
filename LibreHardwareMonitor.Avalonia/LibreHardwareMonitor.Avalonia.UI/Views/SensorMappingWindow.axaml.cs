@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using BlackSharp.UI.Avalonia.Controls;
@@ -19,6 +20,13 @@ public sealed partial class SensorMappingWindow : DecoratedWindow
     public SensorMappingWindow()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
 
         // Closing the window must never leave the CPU under load.
         Closed += (_, _) => (DataContext as SensorMappingViewModel)?.Cancel();

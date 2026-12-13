@@ -3,6 +3,7 @@
 using System.Runtime.Versioning;
 using System.Security.Principal;
 using System.Xml.Linq;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Services;
 
@@ -52,7 +53,7 @@ internal static class StartupTask
                     // The numbers are those of the Task Scheduler scripting interface.
                     dynamic service = Connect();
                     dynamic definition = service.NewTask(0);
-                    definition.RegistrationInfo.Description = "Starts Hardware Buddy when you sign in to Windows.";
+                    definition.RegistrationInfo.Description = LanguageResources.StartupTaskDescription;
                     definition.Triggers.Create(9).UserId = WindowsIdentity.GetCurrent().User.Value; // At sign-in of this user.
                     definition.Settings.DisallowStartIfOnBatteries = false;
                     definition.Settings.StopIfGoingOnBatteries = false;

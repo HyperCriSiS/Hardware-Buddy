@@ -98,6 +98,15 @@
 - A missing pinned sensor shows the same text on its dashboard tile as elsewhere, and only one sensor mapping assistant opens at a time, since two would share one measurement.
 - The CSV log gives two files started within the same second names of their own instead of appending to the first, and leaves infinite values empty like missing ones.
 - The history in the details pane starts over when the update interval changes, so it covers the last 5 minutes, and forgets sensors of hardware that was removed or switched off.
+- Collapse all, from the toolbar or the button on the computer row, keeps the computer open and collapses its devices and groups, instead of leaving only the computer row.
+- The context menu of the tree disables what does nothing for the selection: Rename and the limits on several rows, Rename on categories and groups, and limits where none applies. A limit that is not a number is asked again with a note saying so.
+- Headings and other text with a size of its own, such as dashboard values and window titles, grow and shrink with the chosen font size.
+- The gadget and the list of tooltip sensors scroll instead of growing past the screen.
+- Escape closes Options, SMART, memory details and the sensor mapping assistant like the other dialogs, and dashboard tiles can be reached with the keyboard and opened with the context menu key.
+- The Category row in the details pane names the category the tree shows, such as Multipliers on a CPU.
+- Property names in the details pane, such as Driver version or Drive type, and kind values such as Physical or SSD are translated.
+- Consistent wording in German and English: Arbeitsspeicher for memory, Mainboard for motherboard, Sensor instead of Fühler, the same verbs for showing, typographic quotes and ellipses, and an ellipsis on Rename and Choose folder, which open a dialog. The report hint says that names you gave stay in it.
+- Start view moved to Start and notification area, Open folder works while logging is off, the web server port can be set, and the autostart task description follows the app language.
 
 - The cards of the details pane no longer touch its scroll bar.
 - The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).

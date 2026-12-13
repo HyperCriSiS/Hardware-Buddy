@@ -20,6 +20,20 @@ public sealed partial class GadgetWindow : Window
     public GadgetWindow()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
+
+        // The window grows with its list, but not past the screen; the list scrolls instead.
+        Opened += (_, _) =>
+        {
+            if (Screens.ScreenFromWindow(this) is { } screen)
+                MaxHeight = screen.WorkingArea.Height / screen.Scaling * 0.9;
+        };
     }
 
     /// <summary>
