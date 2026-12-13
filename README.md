@@ -74,7 +74,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Icon in the notification area | on | Shows sensor values as tooltip: the sensors chosen with **Show in the notification area tooltip** in their context menu, else the pinned ones; **Sensors in the tooltip** sorts or removes them, with a preview |
 | Minimize to the notification area | off | Minimizing hides the window in the notification area |
 | Show gadget | off | A small window with the pinned sensors that stays on top |
-| CSV log | off | Writes the pinned sensors at every update, with a new file per day or when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
+| CSV log | off | Writes the pinned sensors at every update or every 5 s to 1 h, with a new file per day or per session and when the pinned sensors change, in `Documents\LibreHardwareMonitor\Logs` or a folder of your choice |
 | Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
 | Web server | off | Serves `data.json` on port 8085 or the port set below it, only to this computer while **Only from this computer** is on |
 | Require sign-in | off | The web server answers only clients that send this user name and password (HTTP Basic); the password is stored as a hash |
@@ -109,7 +109,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Memory window | The timings in use with a description of each, and every DDR4 and DDR5 module with its build and rated profiles; the CPU details keep one line such as DDR4-3600 16-20-20-36 1T |
 | Start options | Start view, Start minimized and Start with Windows |
 | Fahrenheit | Temperatures in °F in the tree, the details, the dashboard and the tooltip |
-| CSV log | The pinned sensors at every update, with a new file per day or when the pinned sensors change |
+| CSV log | The pinned sensors at every update or every 5 s to 1 h, with a new file per day or per session and when the pinned sensors change |
 | Web server | A read-only `data.json` in the format of LibreHardwareMonitor's Windows Forms app on port 8085 or a port of your choice, with data sizes scaled to their unit and an optional sign-in by user name and password |
 | Hardware report | Shown for review first, then copied or saved; serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed |
 | Sensor mapping | For boards whose temperatures have no names, and offered only while there are such temperatures: Map sensors measures the unnamed motherboard temperatures at idle and under full CPU load, suggests what each one is, and renames or hides it right away |

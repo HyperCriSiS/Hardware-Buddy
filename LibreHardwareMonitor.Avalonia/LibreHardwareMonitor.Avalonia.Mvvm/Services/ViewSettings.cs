@@ -236,6 +236,16 @@ public sealed class ViewSettings
     public bool IsLoggingEnabled { get; set; }
 
     /// <summary>
+    /// Gets or sets the least time between two lines of the CSV log in seconds; zero writes every reading.
+    /// </summary>
+    public int LogInterval { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the CSV log starts a new file every day; otherwise one file per session.
+    /// </summary>
+    public bool LogFilePerDay { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets the folder for the CSV files, or null for the default folder.
     /// </summary>
     public string LogDirectory { get; set; }
