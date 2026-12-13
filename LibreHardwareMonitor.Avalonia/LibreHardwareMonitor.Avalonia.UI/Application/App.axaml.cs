@@ -371,6 +371,8 @@ public sealed partial class App : AvaloniaApplication
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LibreHardwareMonitor", "Boards"));
             _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
             viewModel.SettingsChanged += () => _monitor.PollInterval = viewModel.SelectedPollInterval.Value;
+            LibreHardwareMonitor.Hardware.Storage.StorageDevice.SmartUpdateCycleCount = (uint)viewModel.SelectedSmartInterval.Value;
+            viewModel.SettingsChanged += () => LibreHardwareMonitor.Hardware.Storage.StorageDevice.SmartUpdateCycleCount = (uint)viewModel.SelectedSmartInterval.Value;
             _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
             viewModel.SettingsChanged += () => _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
             viewModel.RenameRequested += _monitor.Rename;

@@ -151,6 +151,11 @@ public sealed class ViewSettings
     public int PollInterval { get; set; } = 1000;
 
     /// <summary>
+    /// Gets or sets after how many updates drives are asked for their SMART data again; 1 asks at every update.
+    /// </summary>
+    public int SmartInterval { get; set; } = 1;
+
+    /// <summary>
     /// Gets or sets whether the main window starts minimized.
     /// </summary>
     public bool StartMinimized { get; set; }
