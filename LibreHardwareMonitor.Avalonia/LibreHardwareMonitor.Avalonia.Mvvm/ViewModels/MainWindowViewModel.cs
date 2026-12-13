@@ -978,6 +978,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public IReadOnlyList<HardwareGroupOption> HardwareGroups { get; }
 
     /// <summary>
+    /// Gets the choice for the drives, on which leaving out USB drives depends.
+    /// </summary>
+    public HardwareGroupOption StorageGroup => HardwareGroups.First(option => option.Group == HardwareGroup.Storage);
+
+    /// <summary>
     /// Gets the kinds of hardware the app leaves alone.
     /// </summary>
     public IEnumerable<HardwareGroup> DisabledHardware => HardwareGroups.Where(option => !option.IsEnabled).Select(option => option.Group);
@@ -1837,12 +1842,16 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets the TCP port of the web server.
+    /// Gets or sets the TCP port of the web server, from 1 to 65535.
     /// </summary>
     public int WebServerPort
     {
         get { return _webServerPort; }
-        private set { SetProperty(ref _webServerPort, value); }
+        set
+        {
+            if (value is > 0 and < 65536 && SetProperty(ref _webServerPort, value))
+                SettingsChanged?.Invoke();
+        }
     }
 
     /// <summary>

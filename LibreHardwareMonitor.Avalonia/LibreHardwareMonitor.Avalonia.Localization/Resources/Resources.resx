@@ -116,7 +116,7 @@
     <value>Remove from dashboard</value>
   </data>
   <data name="DashboardEmpty" xml:space="preserve">
-    <value>Nothing pinned yet. Right-click a sensor in the tree and choose "Pin to dashboard".</value>
+    <value>Nothing pinned yet. Right-click a sensor in the tree and choose “Pin to dashboard”.</value>
   </data>
   <data name="OptionsLabel" xml:space="preserve">
     <value>Options</value>
@@ -206,7 +206,7 @@
     <value>Hardware report</value>
   </data>
   <data name="ReportHint" xml:space="preserve">
-    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Please check it before you share it.</value>
+    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Names you gave sensors or devices stay in it. Please check it before you share it.</value>
   </data>
   <data name="ReportCopy" xml:space="preserve">
     <value>Copy</value>
@@ -227,13 +227,13 @@
     <value>Open folder</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Choose folder</value>
+    <value>Choose folder…</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Use default folder</value>
   </data>
   <data name="StatusSearching" xml:space="preserve">
-    <value>Searching for sensors...</value>
+    <value>Searching for sensors…</value>
   </data>
   <data name="LoadingHardware" xml:space="preserve">
     <value>Detecting hardware…</value>
@@ -311,7 +311,7 @@
     <value>Map motherboard sensors</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Meant for boards whose temperature sensors have no names, only "Temperature #1" and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
+    <value>Meant for motherboards whose temperature sensors have no names, only “Temperature #1” and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Start</value>
@@ -320,10 +320,10 @@
     <value>Cancel</value>
   </data>
   <data name="MappingIdle" xml:space="preserve">
-    <value>Measuring at idle...</value>
+    <value>Measuring at idle…</value>
   </data>
   <data name="MappingLoad" xml:space="preserve">
-    <value>Measuring under full CPU load...</value>
+    <value>Measuring under full CPU load…</value>
   </data>
   <data name="MappingCanceled" xml:space="preserve">
     <value>Canceled. The CPU load has been stopped.</value>
@@ -338,7 +338,7 @@
     <value>Done. These are suggestions from one measurement, not certainties.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>No motherboard temperature without a name found. Either all have names already, or the application runs without administrator rights.</value>
+    <value>No motherboard temperature without a name found. Either all have names already, or the app runs without administrator rights.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Probably not connected: the readings are implausible.</value>
@@ -365,7 +365,7 @@
     <value>Reads the same as {0}</value>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Rename</value>
+    <value>Rename…</value>
   </data>
   <data name="RenameTitle" xml:space="preserve">
     <value>Rename</value>
@@ -494,13 +494,13 @@
     <value>Timings</value>
   </data>
   <data name="GroupNoise" xml:space="preserve">
-    <value>Noise Levels</value>
+    <value>Noise levels</value>
   </data>
   <data name="GroupConductivities" xml:space="preserve">
     <value>Conductivities</value>
   </data>
   <data name="GroupHumidity" xml:space="preserve">
-    <value>Humidity Levels</value>
+    <value>Humidity levels</value>
   </data>
   <data name="GroupHealth" xml:space="preserve">
     <value>Health</value>
@@ -1136,7 +1136,7 @@
     <value>Sensors in the notification area tooltip</value>
   </data>
   <data name="TrayTooltipListEmpty" xml:space="preserve">
-    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor list and choose Show in the notification area tooltip.</value>
+    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor tree and choose “Show in the notification area tooltip”.</value>
   </data>
   <data name="TrayTooltipListPreview" xml:space="preserve">
     <value>Preview</value>
@@ -1395,5 +1395,14 @@
   </data>
   <data name="LimitInvalid" xml:space="preserve">
     <value>Enter a number, or choose No limit.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>The port other apps connect to, 8085 by default. Change it if another program uses that port.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Starts Hardware Buddy when you sign in to Windows.</value>
   </data>
 </root>

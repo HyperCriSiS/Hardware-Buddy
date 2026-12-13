@@ -138,19 +138,6 @@
                                       ItemsSource="{Binding FontSizes}"
                                       SelectedItem="{Binding SelectedFontSize}"/>
                         </Grid>
-                        <Grid ColumnSpacing="16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition SharedSizeGroup="label"/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Classes="label"
-                                       Text="{x:Static language:Resources.StartViewLabel}"/>
-                            <ComboBox Grid.Column="1"
-                                      AutomationProperties.Name="{x:Static language:Resources.StartViewLabel}"
-                                      DisplayMemberBinding="{Binding Name}"
-                                      ItemsSource="{Binding StartViews}"
-                                      SelectedItem="{Binding SelectedStartView}"/>
-                        </Grid>
                         <CheckBox Content="{x:Static language:Resources.UseFahrenheit}"
                                   IsChecked="{Binding UseFahrenheit}"/>
                     </StackPanel>
@@ -162,6 +149,20 @@
                     <StackPanel Spacing="8">
                         <TextBlock Classes="page"
                                    Text="{x:Static language:Resources.OptionsStart}"/>
+                        <Grid ColumnSpacing="16"
+                              Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Classes="label"
+                                       Text="{x:Static language:Resources.StartViewLabel}"/>
+                            <ComboBox Grid.Column="1"
+                                      AutomationProperties.Name="{x:Static language:Resources.StartViewLabel}"
+                                      DisplayMemberBinding="{Binding Name}"
+                                      ItemsSource="{Binding StartViews}"
+                                      SelectedItem="{Binding SelectedStartView}"/>
+                        </Grid>
                         <CheckBox Content="{x:Static language:Resources.StartWithWindows}"
                                   ToolTip.Tip="{x:Static language:Resources.StartWithWindowsHint}"
                                   AutomationProperties.HelpText="{x:Static language:Resources.StartWithWindowsHint}"
@@ -228,7 +229,7 @@
                         <CheckBox Content="{x:Static language:Resources.ExcludeUsbDrives}"
                                   ToolTip.Tip="{x:Static language:Resources.ExcludeUsbDrivesHint}"
                                   AutomationProperties.HelpText="{x:Static language:Resources.ExcludeUsbDrivesHint}"
-                                  IsEnabled="{Binding HardwareGroups[4].IsEnabled}"
+                                  IsEnabled="{Binding StorageGroup.IsEnabled}"
                                   IsChecked="{Binding ExcludeUsbDrives}"/>
                     </StackPanel>
                 </ScrollViewer>
@@ -255,7 +256,6 @@
                                    ItemSpacing="8"
                                    LineSpacing="8">
                             <Button Content="{x:Static language:Resources.LoggingOpenFolder}"
-                                    IsEnabled="{Binding IsLoggingEnabled}"
                                     Click="OnOpenLogFolderClick"/>
                             <Button Content="{x:Static language:Resources.LoggingChooseFolder}"
                                     Click="OnChooseLogFolderClick"/>
@@ -293,6 +293,21 @@
                                   Content="{x:Static language:Resources.WebServerLocalOnly}"
                                   IsEnabled="{Binding IsWebServerEnabled}"
                                   IsChecked="{Binding IsWebServerLocalOnly}"/>
+                        <StackPanel Margin="28,0,0,0"
+                                    Orientation="Horizontal"
+                                    Spacing="12">
+                            <TextBlock VerticalAlignment="Center"
+                                       Text="{x:Static language:Resources.WebServerPortLabel}"/>
+                            <NumericUpDown Width="140"
+                                           Minimum="1"
+                                           Maximum="65535"
+                                           Increment="1"
+                                           FormatString="0"
+                                           AutomationProperties.Name="{x:Static language:Resources.WebServerPortLabel}"
+                                           ToolTip.Tip="{x:Static language:Resources.WebServerPortHint}"
+                                           IsEnabled="{Binding IsWebServerEnabled}"
+                                           Value="{Binding WebServerPort}"/>
+                        </StackPanel>
                         <SelectableTextBlock Margin="28,0,0,0"
                                              Opacity="0.7"
                                              TextWrapping="Wrap"

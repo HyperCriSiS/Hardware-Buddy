@@ -74,7 +74,7 @@
     <value>Max</value>
   </data>
   <data name="WarningPawnIoMissing" xml:space="preserve">
-    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Speichersensoren leer.</value>
+    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Arbeitsspeichersensoren leer.</value>
   </data>
   <data name="WarningPawnIoOutdated" xml:space="preserve">
     <value>PawnIO ist veraltet, daher können einige Sensoren leer bleiben.</value>
@@ -116,7 +116,7 @@
     <value>Vom Dashboard entfernen</value>
   </data>
   <data name="DashboardEmpty" xml:space="preserve">
-    <value>Noch nichts angeheftet. Rechtsklick auf einen Sensor im Baum und "An Dashboard anheften" wählen.</value>
+    <value>Noch nichts angeheftet. Rechtsklick auf einen Sensor im Baum und „An Dashboard anheften“ wählen.</value>
   </data>
   <data name="OptionsLabel" xml:space="preserve">
     <value>Optionen</value>
@@ -158,7 +158,7 @@
     <value>Sein Tooltip zeigt Sensorwerte: die per Rechtsklick auf einen Sensor gewählten, sonst die angehefteten.</value>
   </data>
   <data name="TrayTooltipShow" xml:space="preserve">
-    <value>Im Tooltip des Infobereichs zeigen</value>
+    <value>Im Tooltip des Infobereichs anzeigen</value>
   </data>
   <data name="TrayTooltipHint" xml:space="preserve">
     <value>Der Tooltip des Symbols im Infobereich zeigt die hier gewählten Sensoren, sonst die angehefteten. Windows zeigt bis zu 127 Zeichen, etwa fünf Werte; kürzere Namen lassen mehr Platz.</value>
@@ -185,7 +185,7 @@
     <value>{0:F1} °F</value>
   </data>
   <data name="GadgetEnabled" xml:space="preserve">
-    <value>Gadget zeigen</value>
+    <value>Gadget anzeigen</value>
   </data>
   <data name="GadgetHint" xml:space="preserve">
     <value>Ein kleines Fenster mit den angehefteten Sensoren, immer im Vordergrund.</value>
@@ -197,7 +197,7 @@
     <value>Gadget schließen</value>
   </data>
   <data name="GadgetEmpty" xml:space="preserve">
-    <value>Sensoren im Baum anheften, um sie hier zu zeigen.</value>
+    <value>Sensoren im Baum anheften, um sie hier anzuzeigen.</value>
   </data>
   <data name="ReportOpen" xml:space="preserve">
     <value>Bericht erstellen…</value>
@@ -206,7 +206,7 @@
     <value>Hardware-Bericht</value>
   </data>
   <data name="ReportHint" xml:space="preserve">
-    <value>Dieser Bericht hilft, deine Hardware zu unterstützen. Seriennummern, Inventarnummern, UUIDs, MAC-Adressen, Rechnername und Benutzername sind entfernt. Bitte prüfe ihn, bevor du ihn weitergibst.</value>
+    <value>Dieser Bericht hilft, deine Hardware zu unterstützen. Seriennummern, Inventarnummern, UUIDs, MAC-Adressen, Rechnername und Benutzername sind entfernt. Namen, die du Sensoren oder Geräten gegeben hast, bleiben enthalten. Bitte prüfe ihn, bevor du ihn weitergibst.</value>
   </data>
   <data name="ReportCopy" xml:space="preserve">
     <value>Kopieren</value>
@@ -227,16 +227,16 @@
     <value>Ordner öffnen</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Ordner wählen</value>
+    <value>Ordner wählen…</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Standardordner verwenden</value>
   </data>
   <data name="StatusSearching" xml:space="preserve">
-    <value>Sensoren werden gesucht...</value>
+    <value>Sensoren werden gesucht…</value>
   </data>
   <data name="LoadingHardware" xml:space="preserve">
-    <value>Hardware wird erkannt …</value>
+    <value>Hardware wird erkannt…</value>
   </data>
   <data name="StatusUpdatedFormat" xml:space="preserve">
     <value>Aktualisiert {0}</value>
@@ -299,7 +299,7 @@
     <value>Einblenden</value>
   </data>
   <data name="ShowHiddenSensors" xml:space="preserve">
-    <value>Ausgeblendete zeigen</value>
+    <value>Ausgeblendete anzeigen</value>
   </data>
   <data name="ShowHiddenSensorsHint" xml:space="preserve">
     <value>Zeigt die Sensoren, die du ausgeblendet hast, und die standardmäßig ausgeblendeten, etwas blasser.</value>
@@ -308,10 +308,10 @@
     <value>Sensoren zuordnen…</value>
   </data>
   <data name="MappingTitle" xml:space="preserve">
-    <value>Board-Sensoren zuordnen</value>
+    <value>Mainboard-Sensoren zuordnen</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Gedacht für Boards, deren Temperaturfühler keine Namen haben, nur „Temperature #1“ und so weiter. Benannte Fühler bleiben außen vor. Misst diese Fühler 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder misst: nahe der CPU, nahe den Spannungswandlern oder abseits der CPU, was er nicht weiter unterscheiden kann. Schließe vorher andere fordernde Programme. Die Board-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
+    <value>Gedacht für Mainboards, deren Temperatursensoren keine Namen haben, nur „Temperature #1“ und so weiter. Benannte Sensoren bleiben außen vor. Misst diese Sensoren 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder misst: nahe der CPU, nahe den Spannungswandlern oder abseits der CPU, was er nicht weiter unterscheiden kann. Schließe vorher andere fordernde Programme. Die Mainboard-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Starten</value>
@@ -320,10 +320,10 @@
     <value>Abbrechen</value>
   </data>
   <data name="MappingIdle" xml:space="preserve">
-    <value>Messe im Leerlauf ...</value>
+    <value>Messe im Leerlauf…</value>
   </data>
   <data name="MappingLoad" xml:space="preserve">
-    <value>Messe unter voller CPU-Last ...</value>
+    <value>Messe unter voller CPU-Last…</value>
   </data>
   <data name="MappingCanceled" xml:space="preserve">
     <value>Abgebrochen. Die CPU-Last ist beendet.</value>
@@ -338,13 +338,13 @@
     <value>Fertig. Das sind Vorschläge aus einer Messung, keine Gewissheiten.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>Keine Board-Temperatur ohne Namen gefunden. Entweder haben alle schon einen Namen, oder die Anwendung läuft ohne Administratorrechte.</value>
+    <value>Keine Mainboard-Temperatur ohne Namen gefunden. Entweder haben alle schon einen Namen, oder die App läuft ohne Administratorrechte.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Vermutlich nicht angeschlossen: Die Werte sind unplausibel.</value>
   </data>
   <data name="MappingConstant" xml:space="preserve">
-    <value>Hat sich gar nicht verändert, weder im Leerlauf noch unter Last. Ein Eingang ohne Fühler liefert oft so einen festen Wert; ein Fühler abseits der CPU bleibt selten so ruhig.</value>
+    <value>Hat sich gar nicht verändert, weder im Leerlauf noch unter Last. Ein Eingang ohne angeschlossenen Sensor liefert oft so einen festen Wert; ein Sensor abseits der CPU bleibt selten so ruhig.</value>
   </data>
   <data name="MappingFollowsCpu" xml:space="preserve">
     <value>Stieg fast wie die CPU: vermutlich CPU-Sockel oder ein CPU-Temperatureingang.</value>
@@ -353,7 +353,7 @@
     <value>Erwärmte sich deutlich mit der CPU-Last: vermutlich in der Nähe der Spannungswandler (VRM) oder des Sockels.</value>
   </data>
   <data name="MappingIndependentOfCpu" xml:space="preserve">
-    <value>Reagierte kaum auf CPU-Last: vermutlich Chipsatz, PCIe-Steckplatz, Board- oder Gehäuseluft oder ein externer Fühler.</value>
+    <value>Reagierte kaum auf CPU-Last: vermutlich Chipsatz, PCIe-Steckplatz, Mainboard- oder Gehäuseluft oder ein externer Sensor.</value>
   </data>
   <data name="MappingUnknown" xml:space="preserve">
     <value>Nicht beurteilbar, weil die CPU-Temperatur nicht genug gestiegen ist.</value>
@@ -365,7 +365,7 @@
     <value>Zeigt denselben Wert wie {0}</value>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Umbenennen</value>
+    <value>Umbenennen…</value>
   </data>
   <data name="RenameTitle" xml:space="preserve">
     <value>Umbenennen</value>
@@ -407,7 +407,7 @@
     <value>Virtuell</value>
   </data>
   <data name="KindFilter" xml:space="preserve">
-    <value>Filter und Systemtreiber</value>
+    <value>Filter- und Systemtreiber</value>
   </data>
   <data name="KindSsd" xml:space="preserve">
     <value>SSD</value>
@@ -923,13 +923,13 @@
     <value>{0} ({1})</value>
   </data>
   <data name="MemoryOpen" xml:space="preserve">
-    <value>Speicher-Details</value>
+    <value>Arbeitsspeicher-Details</value>
   </data>
   <data name="MemoryTitle" xml:space="preserve">
     <value>Arbeitsspeicher</value>
   </data>
   <data name="MemorySummary" xml:space="preserve">
-    <value>Speicher-Timings</value>
+    <value>Arbeitsspeicher-Timings</value>
   </data>
   <data name="MemoryTimingsTitle" xml:space="preserve">
     <value>Aktive Timings</value>
@@ -1136,7 +1136,7 @@
     <value>Sensoren im Tooltip des Infobereichs</value>
   </data>
   <data name="TrayTooltipListEmpty" xml:space="preserve">
-    <value>Kein Sensor gewählt, daher zeigt der Tooltip die angehefteten Sensoren. Zum Hinzufügen einen Sensor in der Liste mit der rechten Maustaste anklicken und „Im Tooltip des Infobereichs zeigen“ wählen.</value>
+    <value>Kein Sensor gewählt, daher zeigt der Tooltip die angehefteten Sensoren. Zum Hinzufügen einen Sensor im Baum mit der rechten Maustaste anklicken und „Im Tooltip des Infobereichs anzeigen“ wählen.</value>
   </data>
   <data name="TrayTooltipListPreview" xml:space="preserve">
     <value>Vorschau</value>
@@ -1395,5 +1395,14 @@
   </data>
   <data name="LimitInvalid" xml:space="preserve">
     <value>Gib eine Zahl ein oder wähle „Kein Grenzwert“.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Der Port, mit dem sich andere Programme verbinden, standardmäßig 8085. Ändere ihn, wenn ein anderes Programm diesen Port nutzt.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Startet Hardware Buddy, wenn du dich bei Windows anmeldest.</value>
   </data>
 </root>

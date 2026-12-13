@@ -84,6 +84,15 @@
 
 ### Fixed
 
+- The context menu of the tree disables what does nothing for the selection: Rename and the limits on several rows, Rename on categories and groups, and limits where none applies. A limit that is not a number is asked again with a note saying so.
+- Headings and other text with a size of its own, such as dashboard values and window titles, grow and shrink with the chosen font size.
+- The gadget and the list of tooltip sensors scroll instead of growing past the screen.
+- Escape closes Options, SMART, memory details and the sensor mapping assistant like the other dialogs, and dashboard tiles can be reached with the keyboard and opened with the context menu key.
+- The Category row in the details pane names the category the tree shows, such as Multipliers on a CPU.
+- Property names in the details pane, such as Driver version or Drive type, and kind values such as Physical or SSD are translated.
+- Consistent wording in German and English: Arbeitsspeicher for memory, Mainboard for motherboard, Sensor instead of Fühler, the same verbs for showing, typographic quotes and ellipses, and an ellipsis on Rename and Choose folder, which open a dialog. The report hint says that names you gave stay in it.
+- Start view moved to Start and notification area, Open folder works while logging is off, the web server port can be set, and the autostart task description follows the app language.
+
 - The cards of the details pane no longer touch its scroll bar.
 - The ROG Strix X670E-A, X670E-E and X670E-F show Vcore without doubling it and CPU Termination at twice the raw value, as the NCT6799D scales these inputs (upstream issue 2683; measured on the Crosshair X670E Hero, which uses the same chip, not yet on a Strix).
 - The TUF GAMING X570-PLUS without Wi-Fi and the Brazilian TUF GAMING X570-PLUS_BR get the sensors of the Wi-Fi model: named voltages, the CPU, motherboard and chipset temperatures and the chipset fan, instead of the generic list, whose other temperatures and voltages are no longer shown (upstream issue 2684; the chipset input is not yet confirmed on these boards).
