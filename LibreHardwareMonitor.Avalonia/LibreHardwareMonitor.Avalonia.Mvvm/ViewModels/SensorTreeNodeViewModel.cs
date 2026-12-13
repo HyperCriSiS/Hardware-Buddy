@@ -148,9 +148,10 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
             child.SetExpandedRecursive(isExpanded);
         }
 
+        // The computer stays open, since collapsing it would hide the only entry there is; its devices and groups collapse.
         if (Children.Count > 0)
         {
-            IsExpanded = isExpanded;
+            IsExpanded = isExpanded || Kind == SensorTreeNodeKind.Computer;
         }
     }
 

@@ -84,6 +84,7 @@
 
 ### Fixed
 
+- Collapse all, from the toolbar or the button on the computer row, keeps the computer open and collapses its devices and groups, instead of leaving only the computer row.
 - The context menu of the tree disables what does nothing for the selection: Rename and the limits on several rows, Rename on categories and groups, and limits where none applies. A limit that is not a number is asked again with a note saying so.
 - Headings and other text with a size of its own, such as dashboard values and window titles, grow and shrink with the chosen font size.
 - The gadget and the list of tooltip sensors scroll instead of growing past the screen.
