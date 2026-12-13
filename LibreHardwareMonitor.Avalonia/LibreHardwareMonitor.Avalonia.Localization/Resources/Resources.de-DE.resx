@@ -1417,4 +1417,31 @@
   <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
     <value>Sensortyp, A bis Z</value>
   </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Schreiben alle</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Der kürzeste Abstand zwischen zwei Zeilen im CSV-Protokoll. Jede Zeile enthält die Werte dieses Moments. „Bei jeder Messung“ schreibt bei jeder Aktualisierung eine Zeile.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Bei jeder Messung</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Neue Datei</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Jeden Tag beginnt eine neue CSV-Datei, oder eine Datei hält alles vom Start der App bis zu ihrem Ende. Ändern sich die angehefteten Sensoren, beginnt immer eine neue Datei.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Jeden Tag</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Pro Sitzung</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
 </root>

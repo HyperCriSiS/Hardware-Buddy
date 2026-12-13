@@ -279,6 +279,8 @@ public sealed partial class App : AvaloniaApplication
         try
         {
             _logger ??= new SensorCsvLogger(viewModel.CurrentLogDirectory);
+            _logger.Interval = TimeSpan.FromSeconds(viewModel.SelectedLogInterval.Value);
+            _logger.NewFilePerDay = viewModel.SelectedLogFile.Value;
             _logger.Write(time, viewModel.GetPinnedReadings());
         }
         catch (IOException)

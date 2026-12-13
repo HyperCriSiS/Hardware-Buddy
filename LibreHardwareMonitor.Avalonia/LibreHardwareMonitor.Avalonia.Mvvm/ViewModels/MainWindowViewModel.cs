@@ -51,6 +51,8 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _excludeUsbDrives;
     private Choice<double> _selectedFontSize = null!;
     private Choice<int> _selectedPollInterval = null!;
+    private Choice<int> _selectedLogInterval = null!;
+    private Choice<bool> _selectedLogFile = null!;
     private string _fontFamily;
     private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
@@ -107,6 +109,8 @@ public sealed class MainWindowViewModel : ObservableObject
         ];
         _selectedFontSize = FontSizes[0];
         _selectedPollInterval = PollIntervals[1];
+        _selectedLogInterval = LogIntervals[0];
+        _selectedLogFile = LogFiles[0];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -265,6 +269,8 @@ public sealed class MainWindowViewModel : ObservableObject
         WebServerPort = settings.WebServerPort is > 0 and < 65536 ? settings.WebServerPort : 8085;
         IsWebServerLocalOnly = settings.IsWebServerLocalOnly;
         IsWebServerEnabled = settings.IsWebServerEnabled;
+        SelectedLogInterval = LogIntervals.FirstOrDefault(choice => choice.Value == settings.LogInterval) ?? LogIntervals[0];
+        SelectedLogFile = LogFiles.First(choice => choice.Value == settings.LogFilePerDay);
         IsLoggingEnabled = settings.IsLoggingEnabled;
         LogDirectory = settings.LogDirectory;
         GadgetPosition = settings.GadgetPosition is [int x, int y] ? (x, y) : null;
@@ -356,6 +362,8 @@ public sealed class MainWindowViewModel : ObservableObject
             DetailsWidth = DetailsWidth,
             IsWebServerEnabled = IsWebServerEnabled,
             IsLoggingEnabled = IsLoggingEnabled,
+            LogInterval = SelectedLogInterval.Value,
+            LogFilePerDay = SelectedLogFile.Value,
             LogDirectory = LogDirectory,
             IsGadgetVisible = IsGadgetVisible,
             GadgetPosition = GadgetPosition is { } position ? [position.X, position.Y] : null,
@@ -1125,6 +1133,50 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     public IReadOnlyList<Choice<int>> PollIntervals { get; } =
         new[] { 500, 1000, 2000, 3000, 5000 }.Select(interval => new Choice<int>(interval, string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, interval / 1000.0))).ToList();
+
+    /// <summary>
+    /// Gets the choices for the least time between two lines of the CSV log, in seconds; zero writes every reading.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> LogIntervals { get; } =
+        new[] { 0, 5, 10, 30, 60, 300, 600, 1800, 3600 }.Select(seconds => new Choice<int>(seconds, seconds switch
+        {
+            0 => LanguageResources.LogIntervalEveryReading,
+            < 60 => string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, seconds),
+            < 3600 => string.Format(CultureInfo.CurrentCulture, LanguageResources.MinutesFormat, seconds / 60),
+            _ => string.Format(CultureInfo.CurrentCulture, LanguageResources.HoursFormat, seconds / 3600)
+        })).ToList();
+
+    /// <summary>
+    /// Gets or sets the least time between two lines of the CSV log.
+    /// </summary>
+    public Choice<int> SelectedLogInterval
+    {
+        get { return _selectedLogInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLogInterval, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for when the CSV log starts a new file: every day or once per session.
+    /// </summary>
+    public IReadOnlyList<Choice<bool>> LogFiles { get; } =
+        [new(true, LanguageResources.LogFilePerDay), new(false, LanguageResources.LogFilePerSession)];
+
+    /// <summary>
+    /// Gets or sets when the CSV log starts a new file.
+    /// </summary>
+    public Choice<bool> SelectedLogFile
+    {
+        get { return _selectedLogFile; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLogFile, value))
+                SettingsChanged?.Invoke();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the time between two readings of the sensors.
