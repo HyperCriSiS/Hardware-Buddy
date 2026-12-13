@@ -1417,4 +1417,25 @@
   <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
     <value>Sensortyp, A bis Z</value>
   </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Anmeldung verlangen</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Clients müssen diesen Benutzernamen und dieses Kennwort senden. Beides geht unverschlüsselt über HTTP, also ein eigenes Kennwort verwenden.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Kennwort</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Festlegen</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Ein Kennwort ist festgelegt.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Benutzername und Kennwort festlegen. Bis dahin lehnt der Webserver jede Anfrage ab.</value>
+  </data>
 </root>

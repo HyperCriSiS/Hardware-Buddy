@@ -3,6 +3,7 @@
 using System.Globalization;
 using System.Net;
 using System.Net.NetworkInformation;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -25,6 +26,9 @@ public sealed class SensorWebServer : IDisposable
 
     private readonly HttpListener _listener = new();
     private readonly bool _localOnly;
+    private readonly string _userName;
+    private readonly string _passwordHash;
+    private string _acceptedPassword;
     private SensorTreeSnapshot _snapshot;
 
     /// <summary>
@@ -33,10 +37,14 @@ public sealed class SensorWebServer : IDisposable
     /// <param name="port">The TCP port.</param>
     /// <param name="localOnly">True to accept only requests from this computer.</param>
     /// <param name="snapshot">The latest readings, so the first requests already get data, or null.</param>
-    public SensorWebServer(int port, bool localOnly, SensorTreeSnapshot snapshot = null)
+    /// <param name="userName">The user name clients must send, or null to answer without sign-in.</param>
+    /// <param name="passwordHash">The hash of the password from <see cref="WebServerPassword.Hash" />, used with a user name.</param>
+    public SensorWebServer(int port, bool localOnly, SensorTreeSnapshot snapshot = null, string userName = null, string passwordHash = null)
     {
         _localOnly = localOnly;
         _snapshot = snapshot;
+        _userName = userName;
+        _passwordHash = passwordHash;
         _listener.Prefixes.Add(localOnly ? $"http://localhost:{port}/" : $"http://+:{port}/");
 
         try
@@ -128,8 +136,8 @@ public sealed class SensorWebServer : IDisposable
     }
 
     /// <summary>
-    /// Writes data.json, or 403 for requests that are not allowed, 404 for any other path and 405 for methods other
-    /// than GET.
+    /// Writes data.json, or 403 for requests that are not allowed, 401 for a wrong sign-in, 404 for any other path and
+    /// 405 for methods other than GET.
     /// </summary>
     private async Task WriteResponseAsync(HttpListenerContext context)
     {
@@ -139,6 +147,13 @@ public sealed class SensorWebServer : IDisposable
         if (!IsAllowed(request))
         {
             response.StatusCode = 403;
+            return;
+        }
+
+        if (!IsSignedIn(request))
+        {
+            response.StatusCode = 401;
+            response.AddHeader("WWW-Authenticate", "Basic realm=\"Hardware Buddy\", charset=\"UTF-8\"");
             return;
         }
 
@@ -193,6 +208,48 @@ public sealed class SensorWebServer : IDisposable
                                                       .Where(domain => !string.IsNullOrEmpty(domain));
 
         return names.Any(name => domains.Any(domain => string.Equals(host, name + "." + domain, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    /// <summary>
+    /// Checks the Basic sign-in of a request when the server asks for one.
+    /// </summary>
+    /// <param name="request">The request with its Authorization header.</param>
+    /// <returns>True if no sign-in is needed or the user name and password match.</returns>
+    private bool IsSignedIn(HttpListenerRequest request)
+    {
+        if (_userName == null)
+            return true;
+
+        // An empty user name means the sign-in is not set up yet, so nobody gets in.
+        string header = request.Headers["Authorization"];
+        if (_userName.Length == 0 || header == null || !header.StartsWith("Basic ", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        string credentials;
+        try
+        {
+            credentials = Encoding.UTF8.GetString(Convert.FromBase64String(header[6..].Trim()));
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+
+        int colon = credentials.IndexOf(':');
+        if (colon < 0 || !string.Equals(credentials[..colon], _userName, StringComparison.Ordinal))
+            return false;
+
+        // Hashing takes some milliseconds on purpose, so a client that polls every second does it only once.
+        string password = credentials[(colon + 1)..];
+        string accepted = Volatile.Read(ref _acceptedPassword);
+        if (accepted != null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(accepted)))
+            return true;
+
+        if (!WebServerPassword.Verify(password, _passwordHash))
+            return false;
+
+        Volatile.Write(ref _acceptedPassword, password);
+        return true;
     }
 
     /// <summary>
