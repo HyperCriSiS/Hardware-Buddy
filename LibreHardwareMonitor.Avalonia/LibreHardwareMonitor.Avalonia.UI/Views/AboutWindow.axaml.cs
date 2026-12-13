@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using System.Diagnostics;
+using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 using Avalonia.Controls;
@@ -34,7 +35,14 @@ public sealed partial class AboutWindow : Window
     private void OnLinkClick(object sender, RoutedEventArgs e)
     {
         string explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
-        Process.Start(explorer, (string)((Control)sender).Tag)?.Dispose();
+        try
+        {
+            Process.Start(explorer, (string)((Control)sender).Tag)?.Dispose();
+        }
+        catch (Win32Exception)
+        {
+            // Without Explorer the link cannot be opened; the address stays visible as the link text.
+        }
     }
 
     /// <summary>

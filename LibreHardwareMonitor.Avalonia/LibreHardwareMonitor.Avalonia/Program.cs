@@ -3,6 +3,7 @@
 using Avalonia;
 using LibreHardwareMonitor.Avalonia.Localization.Services;
 using LibreHardwareMonitor.Avalonia.UI.Application;
+using LibreHardwareMonitor.Avalonia.UI.Services;
 
 namespace LibreHardwareMonitor.Avalonia;
 
@@ -18,6 +19,10 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        // A second copy would read the same hardware and overwrite the settings of the first; it shows the first instead.
+        if (!SingleInstance.TryClaim())
+            return;
+
         AppCulture.SetCurrent(AppCulture.GetSystemDefaultName());
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

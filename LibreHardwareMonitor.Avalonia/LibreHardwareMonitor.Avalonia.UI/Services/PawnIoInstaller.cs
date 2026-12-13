@@ -115,7 +115,8 @@ internal static class PawnIoInstaller
     }
 
     /// <summary>
-    /// Checks that the file carries a valid Authenticode signature whose signer has the given name.
+    /// Checks that the file carries a valid Authenticode signature whose signer has the given name and whose certificates
+    /// are not revoked.
     /// </summary>
     private static bool IsSignedBy(string path, string signer)
     {
@@ -128,6 +129,7 @@ internal static class PawnIoInstaller
             {
                 Size = (uint)Marshal.SizeOf<WinTrustData>(),
                 UiChoice = 2, // WTD_UI_NONE
+                RevocationChecks = 1, // WTD_REVOKE_WHOLECHAIN: a revoked certificate of the signer or its issuer fails
                 UnionChoice = 1, // WTD_CHOICE_FILE
                 File = filePointer
             };
