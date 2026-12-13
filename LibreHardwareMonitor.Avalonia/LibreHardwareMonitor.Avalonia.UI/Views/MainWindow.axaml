@@ -231,6 +231,9 @@
                         <DataTemplate x:DataType="vm:DashboardTileViewModel">
                             <Border Width="220"
                                     Padding="12"
+                                    Focusable="True"
+                                    IsTabStop="True"
+                                    AutomationProperties.Name="{Binding Name}"
                                     CornerRadius="6"
                                     BorderThickness="1"
                                     BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
@@ -247,7 +250,7 @@
                                     <TextBlock Opacity="0.7"
                                                TextTrimming="CharacterEllipsis"
                                                Text="{Binding HardwareName}"/>
-                                    <TextBlock FontSize="26"
+                                    <TextBlock FontSize="{DynamicResource FontSizeDashboardValue}"
                                                Text="{Binding Value}"/>
                                     <Polyline Height="36"
                                               Width="196"
@@ -289,7 +292,8 @@
                     <MenuItem Header="{x:Static language:Resources.CollapseAll}"
                               Click="OnCollapseAllClick"/>
                     <Separator/>
-                    <MenuItem Header="{x:Static language:Resources.Rename}"
+                    <MenuItem Name="RenameItem"
+                              Header="{x:Static language:Resources.Rename}"
                               InputGesture="F2"
                               Click="OnRenameClick"/>
                     <MenuItem Header="{x:Static language:Resources.HideSensors}"
@@ -309,9 +313,11 @@
                               ToggleType="CheckBox"
                               Click="OnTrayTooltipClick"/>
                     <Separator/>
-                    <MenuItem Header="{x:Static language:Resources.LimitSet}"
+                    <MenuItem Name="LimitItem"
+                              Header="{x:Static language:Resources.LimitSet}"
                               Click="OnLimitClick"/>
-                    <MenuItem Header="{x:Static language:Resources.LimitLowSet}"
+                    <MenuItem Name="LowLimitItem"
+                              Header="{x:Static language:Resources.LimitLowSet}"
                               Click="OnLowLimitClick"/>
                     <MenuItem Name="AutomaticLimitItem"
                               ToggleType="CheckBox"
@@ -354,7 +360,7 @@
                     <Setter Property="BorderThickness" Value="0"/>
                     <Setter Property="Padding" Value="6,0,10,0"/>
                     <Setter Property="Opacity" Value="0.6"/>
-                    <Setter Property="FontSize" Value="11"/>
+                    <Setter Property="FontSize" Value="{DynamicResource FontSizeHint}"/>
                 </Style>
                 <Style Selector="primitives|TreeDataGridTextCell">
                     <Setter Property="Padding" Value="6,2,10,2"/>

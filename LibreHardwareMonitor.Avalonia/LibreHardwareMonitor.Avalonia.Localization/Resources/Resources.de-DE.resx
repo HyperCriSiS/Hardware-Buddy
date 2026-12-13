@@ -1246,4 +1246,154 @@
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
     <value>Über USB angeschlossene Laufwerke werden nicht ausgelesen. Laufwerke in Thunderbolt- oder eSATA-Gehäusen schon.</value>
   </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS-Datum</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-Hersteller</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-Version</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bustyp</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapazität</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chipdichte</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chipbreite</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controller-Hersteller</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-Hersteller</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Geräte-ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Laufwerkstyp</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Treiberzweig</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Treiberdatum</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Treiberbeschreibung</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Treiberanbieter</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Treiberversion</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Integritätsstatus</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Vom Host gelesen</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Vom Host geschrieben</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Schnittstelle</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-Profil</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Herstellungsdatum</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Passende Geräte-ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Speichertyp</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modulhersteller</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Modultyp</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Betriebsstatus</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Überstromschutz</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-Verbindung maximal</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Teilenummer</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Standard-Leistungsgrenze</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Leistungsgrenze</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Bevorzugte Kerne</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsystem-ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Anbieter</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Gib eine Zahl ein oder wähle „Kein Grenzwert“.</value>
+  </data>
 </root>

@@ -2121,6 +2121,30 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets the name of the category a sensor is shown in, which can depend on its hardware, such as Multipliers on a CPU.
+    /// </summary>
+    /// <param name="identifier">The identifier of the sensor.</param>
+    /// <returns>The category name, or null if the sensor is not in the latest readings.</returns>
+    private string FindCategoryName(string identifier)
+    {
+        static string Find(IEnumerable<SensorTreeNodeSnapshot> nodes, string identifier)
+        {
+            foreach (SensorTreeNodeSnapshot node in nodes)
+            {
+                if (node.Kind == SensorTreeNodeKind.Category && node.Children.Any(child => child.Identifier == identifier))
+                    return node.Name;
+
+                if (Find(node.Children, identifier) is { } name)
+                    return name;
+            }
+
+            return null;
+        }
+
+        return _snapshot == null ? null : Find(_snapshot.Roots, identifier);
+    }
+
+    /// <summary>
     /// Adds the details of a node.
     /// </summary>
     /// <param name="details">The list to fill.</param>
@@ -2134,7 +2158,7 @@ public sealed class MainWindowViewModel : ObservableObject
                 break;
             case SensorTreeNodeKind.Sensor:
                 details.Add(new DetailViewModel(LanguageResources.DetailSensor, node.Name));
-                details.Add(new DetailViewModel(LanguageResources.DetailCategory, SensorCategoryName.GetName(node.SensorType.Value)));
+                details.Add(new DetailViewModel(LanguageResources.DetailCategory, FindCategoryName(node.Identifier) ?? SensorCategoryName.GetName(node.SensorType.Value)));
                 details.Add(new DetailViewModel(LanguageResources.DetailIdentifier, node.Identifier));
 
                 // The limits the hardware reports: the one the automatic warning uses and the critical one if it differs.
@@ -2155,7 +2179,7 @@ public sealed class MainWindowViewModel : ObservableObject
             if (MemoryTable.GetSummary(node.Properties) is { } memory)
                 details.Add(new DetailViewModel(LanguageResources.MemorySummary, memory));
 
-            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
+            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(PropertyText.GetName(property.Key), PropertyText.GetValue(property.Key, property.Value))));
 
             details.AddRange(node.Properties.Where(IsAdvanced).Select((property, index) => new DetailViewModel(property.Key, property.Value, index == 0)));
         }

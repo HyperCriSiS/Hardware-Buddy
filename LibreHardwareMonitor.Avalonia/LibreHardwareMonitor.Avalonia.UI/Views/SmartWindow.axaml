@@ -22,7 +22,7 @@
                          Height="14"
                          VerticalAlignment="Center"
                          Fill="{Binding Color}"/>
-                <TextBlock FontSize="16"
+                <TextBlock FontSize="{DynamicResource FontSizeHeading}"
                            FontWeight="SemiBold"
                            Text="{Binding Title}"/>
             </StackPanel>

@@ -1246,4 +1246,154 @@
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
     <value>Drives connected through USB are not read. Drives in Thunderbolt or eSATA enclosures still are.</value>
   </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS date</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS vendor</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS version</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bus type</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chip density</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chip width</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controller vendor</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM manufacturer</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Drive type</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Driver branch</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Driver date</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Driver description</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Driver provider</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Driver version</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Health status</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Host reads</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Host writes</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Interface type</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC profile</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Manufacturing date</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Matching device ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Memory type</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Module manufacturer</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Module type</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Operational status</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Over-current protection</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe link maximum</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Part number</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Power limit default</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Power limit</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Preferred cores</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsystem ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Enter a number, or choose No limit.</value>
+  </data>
 </root>

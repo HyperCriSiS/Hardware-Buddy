@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -29,6 +30,13 @@ public sealed partial class MemoryWindow : Window
     public MemoryWindow(IReadOnlyList<MemoryTimingViewModel> timings, IReadOnlyList<MemoryModuleViewModel> modules)
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
 
         Grid timingsGrid = this.FindControl<Grid>("Timings");
         Grid modulesGrid = this.FindControl<Grid>("Modules");

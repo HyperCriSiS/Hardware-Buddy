@@ -142,6 +142,19 @@ public sealed partial class App : AvaloniaApplication
     }
 
     /// <summary>
+    /// The text sizes of their own, such as headings, at the default font size, by resource key.
+    /// </summary>
+    private static readonly (string Key, double Size)[] ScaledFontSizes =
+    [
+        ("FontSizeDashboardValue", 26),
+        ("FontSizeTitle", 22),
+        ("FontSizePageHeading", 20),
+        ("FontSizeHeading", 16),
+        ("FontSizeCaption", 12),
+        ("FontSizeHint", 11)
+    ];
+
+    /// <summary>
     /// Applies the chosen font family and size, or the defaults.
     /// </summary>
     /// <param name="viewModel">The main window state with the chosen font.</param>
@@ -155,6 +168,10 @@ public sealed partial class App : AvaloniaApplication
 
         if (Global.FontManager.GlobalFontSize != size)
             Global.FontManager.GlobalFontSize = size;
+
+        // Headings and other text with a size of its own grow and shrink with the chosen size.
+        foreach ((string key, double baseSize) in ScaledFontSizes)
+            Resources[key] = baseSize * size / _defaultFontSize;
 
         // The settings change for many other reasons, and restyling every window each time would be visible.
         if ((viewModel.FontFamily, viewModel.SelectedFontSize.Value) == _font)

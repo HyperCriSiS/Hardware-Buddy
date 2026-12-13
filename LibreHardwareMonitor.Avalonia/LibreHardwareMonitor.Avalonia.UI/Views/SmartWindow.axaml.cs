@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -35,6 +36,13 @@ public sealed partial class SmartWindow : Window
     public SmartWindow(MainWindowViewModel viewModel, string identifier)
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
 
         _viewModel = viewModel;
         _identifier = identifier;

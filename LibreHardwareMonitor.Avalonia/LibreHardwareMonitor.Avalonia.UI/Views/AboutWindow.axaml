@@ -21,7 +21,7 @@
                    Height="48"
                    Source="{StaticResource LibreHardwareMonitorTitleBarIcon}"/>
             <TextBlock VerticalAlignment="Center"
-                       FontSize="22"
+                       FontSize="{DynamicResource FontSizeTitle}"
                        FontWeight="SemiBold"
                        Text="{x:Static language:Resources.ApplicationTitle}"/>
         </StackPanel>
