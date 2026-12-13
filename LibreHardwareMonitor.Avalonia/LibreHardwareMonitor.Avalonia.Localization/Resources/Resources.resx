@@ -1429,4 +1429,25 @@
   <data name="HoursFormat" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Require sign-in</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Clients must send this user name and password. They travel unencrypted over HTTP, so use a password of its own.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>A password is set.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Set a user name and a password. Until then the web server refuses every request.</value>
+  </data>
 </root>
