@@ -1438,4 +1438,16 @@
   <data name="WebServerSignInIncomplete" xml:space="preserve">
     <value>Benutzername und Kennwort festlegen. Bis dahin lehnt der Webserver jede Anfrage ab.</value>
   </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Laufwerksdaten lesen</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Wie oft Laufwerke nach ihren SMART-Daten gefragt werden, zu denen bei den meisten Laufwerken auch die Temperatur gehört. Seltener fragen entlastet Laufwerke, die langsam antworten.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Bei jeder Aktualisierung</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Alle {0} Aktualisierungen</value>
+  </data>
 </root>
