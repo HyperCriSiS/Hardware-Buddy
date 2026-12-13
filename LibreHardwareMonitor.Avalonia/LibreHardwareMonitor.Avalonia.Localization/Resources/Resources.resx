@@ -1465,4 +1465,16 @@
   <data name="WebServerSignInIncomplete" xml:space="preserve">
     <value>Set a user name and a password. Until then the web server refuses every request.</value>
   </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Read drive data</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>How often drives are asked for their SMART data, which includes the temperature of most drives. Asking less often lowers the load on drives that answer slowly.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>At every update</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Every {0} updates</value>
+  </data>
 </root>
