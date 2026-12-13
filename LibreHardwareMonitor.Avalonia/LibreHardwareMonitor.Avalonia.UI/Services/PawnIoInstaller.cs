@@ -81,11 +81,9 @@ internal static class PawnIoInstaller
                 // 3010 and 1641 are the usual codes of a setup that needs Windows to restart.
                 if (setup.ExitCode is 3010 or 1641)
                     return PawnIoInstallResult.RestartNeeded;
-
-                if (setup.ExitCode != 0)
-                    return PawnIoInstallResult.Failed;
             }
 
+            // The setup ends with 183 when the same version is installed already, so the installed version decides.
             return InstalledVersion() >= new Version(2, 0, 0, 0) ? PawnIoInstallResult.Installed : PawnIoInstallResult.Failed;
         }
         catch (Exception exception) when (exception is HttpRequestException or IOException or UnauthorizedAccessException or
