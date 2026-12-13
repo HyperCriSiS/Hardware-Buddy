@@ -398,7 +398,8 @@ public sealed class MainWindowViewModel : ObservableObject
     public IReadOnlyList<SensorGroupingOption> Groupings { get; } =
     [
         new(SensorGrouping.Hardware, LanguageResources.GroupingHardware),
-        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType)
+        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType),
+        new(SensorGrouping.SensorTypeAlphabetical, LanguageResources.GroupingSensorTypeAlphabetical)
     ];
 
     /// <summary>
