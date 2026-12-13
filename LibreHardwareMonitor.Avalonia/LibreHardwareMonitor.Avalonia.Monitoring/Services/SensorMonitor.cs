@@ -63,6 +63,11 @@ public sealed class SensorMonitor : IDisposable
     private int _resetHardwareRequested;
 
     /// <summary>
+    /// Completes once the polling thread closed the hardware, and is null while the hardware may be open.
+    /// </summary>
+    private volatile TaskCompletionSource _closeRequest;
+
+    /// <summary>
     /// A pause between two polls longer than this is treated as a resume from sleep.
     /// </summary>
     private static readonly TimeSpan ResumeGap = TimeSpan.FromSeconds(15);
@@ -177,6 +182,26 @@ public sealed class SensorMonitor : IDisposable
     public void ResetHardware()
     {
         Interlocked.Exchange(ref _resetHardwareRequested, 1);
+    }
+
+    /// <summary>
+    /// Closes all hardware and pauses the readings until <see cref="OpenHardware"/>, for example so that a driver can be
+    /// replaced while no device holds it open.
+    /// </summary>
+    /// <returns>A task that completes once the hardware is closed.</returns>
+    public Task CloseHardwareAsync()
+    {
+        TaskCompletionSource request = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _closeRequest = request;
+        return request.Task;
+    }
+
+    /// <summary>
+    /// Opens the hardware again after <see cref="CloseHardwareAsync"/>.
+    /// </summary>
+    public void OpenHardware()
+    {
+        _closeRequest = null;
     }
 
     /// <summary>
@@ -358,8 +383,26 @@ public sealed class SensorMonitor : IDisposable
             long lastPoll = Environment.TickCount64;
             long nextPoll = lastPoll;
 
+            bool closed = false;
             while (!cancellationToken.IsCancellationRequested)
             {
+                if (_closeRequest is { } closeRequest)
+                {
+                    _computer.Close();
+                    closed = true;
+                    closeRequest.TrySetResult();
+                    await Task.Delay(250, cancellationToken);
+                    continue;
+                }
+
+                if (closed)
+                {
+                    _computer.Open();
+                    LoadBoardDefinitions();
+                    closed = false;
+                    lastPoll = nextPoll = Environment.TickCount64;
+                }
+
                 // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
                 // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
                 // can ask for the same, for example after connecting a device.

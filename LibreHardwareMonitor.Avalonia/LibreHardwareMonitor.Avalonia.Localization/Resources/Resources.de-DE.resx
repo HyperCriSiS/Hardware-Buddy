@@ -1196,9 +1196,12 @@
     <value>PawnIO aktualisieren</value>
   </data>
   <data name="PawnIoInstallHint" xml:space="preserve">
-    <value>Lädt das offizielle Setup von github.com/namazso/PawnIO.Setup, prüft, dass namazso es signiert hat, und führt es aus. Die Sensoren erscheinen ohne Neustart.</value>
+    <value>Lädt das offizielle Setup von github.com/namazso/PawnIO.Setup, prüft, dass namazso es signiert hat, und führt es aus. Die Messung pausiert so lange, und die Sensoren erscheinen ohne Neustart, außer das Setup verlangt einen.</value>
   </data>
   <data name="WarningPawnIoInstallFailed" xml:space="preserve">
-    <value>PawnIO konnte nicht installiert werden, daher bleiben CPU-, Mainboard- und Speichersensoren leer. Installiere es von pawnio.eu und starte die App neu.</value>
+    <value>PawnIO konnte nicht installiert oder aktualisiert werden. Installiere es von pawnio.eu und starte die App neu.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO ist installiert. Starte Windows neu, damit alle Sensoren erscheinen.</value>
   </data>
 </root>

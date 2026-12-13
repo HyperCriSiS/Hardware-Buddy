@@ -108,30 +108,43 @@ public sealed partial class App : AvaloniaApplication
     }
 
     /// <summary>
-    /// Applies the chosen font family and size, or the defaults.
+    /// Installs or updates PawnIO. The hardware is closed meanwhile, so that no device holds the old driver open, and
+    /// opened again afterwards, so that the sensors appear without a restart.
     /// </summary>
-    /// <param name="viewModel">The main window state with the chosen font.</param>
-    /// <summary>
-    /// Installs or updates PawnIO and opens the hardware again, so that its sensors appear without a restart.
-    /// </summary>
+    /// <param name="viewModel">The main window state that shows the warning.</param>
     private async void InstallPawnIo(MainWindowViewModel viewModel)
     {
         viewModel.IsInstallingPawnIo = true;
-        bool installed = OperatingSystem.IsWindows() && await PawnIoInstaller.InstallAsync();
-        viewModel.IsInstallingPawnIo = false;
+        PawnIoInstallResult result = PawnIoInstallResult.Failed;
+        try
+        {
+            if (_monitor != null)
+                await Task.WhenAny(_monitor.CloseHardwareAsync(), Task.Delay(TimeSpan.FromSeconds(10)));
 
-        if (installed)
+            if (OperatingSystem.IsWindows())
+                result = await Task.Run(PawnIoInstaller.InstallAsync);
+        }
+        finally
         {
-            viewModel.HardwareWarning = null;
+            _monitor?.OpenHardware();
+            viewModel.IsInstallingPawnIo = false;
+        }
+
+        if (result == PawnIoInstallResult.Installed)
             viewModel.PawnIoAction = null;
-            _monitor?.ResetHardware();
-        }
-        else
+
+        viewModel.HardwareWarning = result switch
         {
-            viewModel.HardwareWarning = LanguageResources.WarningPawnIoInstallFailed;
-        }
+            PawnIoInstallResult.Installed => null,
+            PawnIoInstallResult.RestartNeeded => LanguageResources.WarningPawnIoRestart,
+            _ => LanguageResources.WarningPawnIoInstallFailed
+        };
     }
 
+    /// <summary>
+    /// Applies the chosen font family and size, or the defaults.
+    /// </summary>
+    /// <param name="viewModel">The main window state with the chosen font.</param>
     private void UpdateFont(MainWindowViewModel viewModel)
     {
         string family = viewModel.FontFamily ?? _defaultFontFamily;
