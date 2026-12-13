@@ -8,7 +8,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Cpu;
 
@@ -34,14 +34,16 @@ internal sealed class IntelCpu : GenericCpu
     private readonly Sensor[] _powerSensors;
     private readonly double _timeStampCounterMultiplier;
 
-    private readonly IntelMsr _pawnModule;
+    private readonly IIntelMsr _intelMsr;
+
+    internal GroupAffinity PackageAffinity => _cpuId[0][0].Affinity;
 
     public IntelCpu(int processorIndex, CpuId[][] cpuId, ISettings settings) : base(processorIndex, cpuId, settings)
     {
         if (Software.OperatingSystem.IsUnix)
             return;
 
-        _pawnModule = new IntelMsr();
+        _intelMsr = HardwareDriver.Instance.CreateIntelMsr();
 
         uint eax;
 
@@ -244,12 +246,12 @@ internal sealed class IntelCpu : GenericCpu
                             tjMax = GetTjMaxFromMsr();
                             break;
 
-                        case 0x8F: // Intel Xeon W5-3435X // SapphireRapids 
+                        case 0x8F: // Intel Xeon W5-3435X // SapphireRapids
                             _microArchitecture = MicroArchitecture.SapphireRapids;
                             tjMax = GetTjMaxFromMsr();
                             break;
 
-                        case 0x96: // Intel Celeron ElkhartLake 
+                        case 0x96: // Intel Celeron ElkhartLake
                             _microArchitecture = MicroArchitecture.ElkhartLake;
                             tjMax = GetTjMaxFromMsr();
                             break;
@@ -301,7 +303,7 @@ internal sealed class IntelCpu : GenericCpu
             case MicroArchitecture.Atom:
             case MicroArchitecture.Core:
             case MicroArchitecture.NetBurst:
-                if (_pawnModule.ReadMsr(IA32_PERF_STATUS, out uint _, out uint edx))
+                if (_intelMsr.ReadMsr(IA32_PERF_STATUS, out uint _, out uint edx, PackageAffinity))
                     _timeStampCounterMultiplier = ((edx >> 8) & 0x1f) + (0.5 * ((edx >> 14) & 1));
 
                 break;
@@ -331,7 +333,7 @@ internal sealed class IntelCpu : GenericCpu
             case MicroArchitecture.SapphireRapids:
             case MicroArchitecture.ElkhartLake:
             case MicroArchitecture.Tremont:
-                if (_pawnModule.ReadMsr(MSR_PLATFORM_INFO, out eax, out uint _))
+                if (_intelMsr.ReadMsr(MSR_PLATFORM_INFO, out eax, out uint _, PackageAffinity))
                     _timeStampCounterMultiplier = (eax >> 8) & 0xff;
 
                 break;
@@ -481,7 +483,7 @@ internal sealed class IntelCpu : GenericCpu
             _lastEnergyTime = new DateTime[_energyStatusMsrs.Length];
             _lastEnergyConsumed = new uint[_energyStatusMsrs.Length];
 
-            if (_pawnModule.ReadMsr(MSR_RAPL_POWER_UNIT, out eax, out uint _))
+            if (_intelMsr.ReadMsr(MSR_RAPL_POWER_UNIT, out eax, out uint _, PackageAffinity))
             {
                 EnergyUnitsMultiplier = _microArchitecture switch
                 {
@@ -498,7 +500,7 @@ internal sealed class IntelCpu : GenericCpu
                 {
                     // Energy counters exist per package, so read them on this package. On systems with several CPUs an
                     // unpinned read can come from another package and turn the difference into an absurd power.
-                    if (!_pawnModule.ReadMsr(_energyStatusMsrs[i], out eax, out uint _, _cpuId[0][0].Affinity))
+                    if (!_intelMsr.ReadMsr(_energyStatusMsrs[i], out eax, out uint _, PackageAffinity))
                         continue;
 
                     // Don't show the "GPU Graphics" sensor on windows, it will show up under the GPU instead.
@@ -518,7 +520,7 @@ internal sealed class IntelCpu : GenericCpu
             }
         }
 
-        if (_pawnModule.ReadMsr(IA32_PERF_STATUS, out eax, out uint _) && ((eax >> 32) & 0xFFFF) > 0)
+        if (_intelMsr.ReadMsr(IA32_PERF_STATUS, out eax, out uint _, PackageAffinity) && ((eax >> 32) & 0xFFFF) > 0)
         {
             _coreVoltage = new Sensor("CPU Core", 0, SensorType.Voltage, this, settings);
             ActivateSensor(_coreVoltage);
@@ -554,7 +556,7 @@ internal sealed class IntelCpu : GenericCpu
         for (int i = 0; i < _coreCount; i++)
         {
             // A TjMax of 0 means the field is not filled in, so 100 is used like for a failed read.
-            if (_pawnModule.ReadMsr(IA32_TEMPERATURE_TARGET, out uint eax, out uint _, _cpuId[i][0].Affinity) && ((eax >> 16) & 0xFF) != 0)
+            if (_intelMsr.ReadMsr(IA32_TEMPERATURE_TARGET, out uint eax, out uint _, _cpuId[i][0].Affinity) && ((eax >> 16) & 0xFF) != 0)
                 result[i] = (eax >> 16) & 0xFF;
             else
                 result[i] = 100;
@@ -579,7 +581,7 @@ internal sealed class IntelCpu : GenericCpu
     public override void Close()
     {
         base.Close();
-        _pawnModule.Close();
+        _intelMsr.Close();
     }
 
     public override void Update()
@@ -593,7 +595,7 @@ internal sealed class IntelCpu : GenericCpu
         for (int i = 0; i < _coreTemperatures?.Length; i++)
         {
             // if reading is valid
-            if (_pawnModule.ReadMsr(IA32_THERM_STATUS_MSR, out eax, out _, _cpuId[i][0].Affinity) && (eax & 0x80000000) != 0)
+            if (_intelMsr.ReadMsr(IA32_THERM_STATUS_MSR, out eax, out _, _cpuId[i][0].Affinity) && (eax & 0x80000000) != 0)
             {
                 // get the dist from tjMax from bits 22:16
                 float deltaT = (eax & 0x007F0000) >> 16;
@@ -625,7 +627,7 @@ internal sealed class IntelCpu : GenericCpu
         if (_packageTemperature != null)
         {
             // if reading is valid
-            if (_pawnModule.ReadMsr(IA32_PACKAGE_THERM_STATUS, out eax, out _, _cpuId[0][0].Affinity) && (eax & 0x80000000) != 0)
+            if (_intelMsr.ReadMsr(IA32_PACKAGE_THERM_STATUS, out eax, out _, PackageAffinity) && (eax & 0x80000000) != 0)
             {
                 // get the dist from tjMax from bits 22:16
                 float deltaT = (eax & 0x007F0000) >> 16;
@@ -645,7 +647,7 @@ internal sealed class IntelCpu : GenericCpu
             for (int i = 0; i < _coreClocks.Length; i++)
             {
                 System.Threading.Thread.Sleep(1);
-                if (_pawnModule.ReadMsr(IA32_PERF_STATUS, out eax, out _, _cpuId[i][0].Affinity))
+                if (_intelMsr.ReadMsr(IA32_PERF_STATUS, out eax, out _, _cpuId[i][0].Affinity))
                 {
                     newBusClock = TimeStampCounterFrequency / _timeStampCounterMultiplier;
                     switch (_microArchitecture)
@@ -706,7 +708,7 @@ internal sealed class IntelCpu : GenericCpu
                 if (sensor == null)
                     continue;
 
-                if (!_pawnModule.ReadMsr(_energyStatusMsrs[sensor.Index], out eax, out _, _cpuId[0][0].Affinity))
+                if (!_intelMsr.ReadMsr(_energyStatusMsrs[sensor.Index], out eax, out _, PackageAffinity))
                     continue;
 
                 DateTime time = DateTime.UtcNow;
@@ -721,12 +723,12 @@ internal sealed class IntelCpu : GenericCpu
             }
         }
 
-        if (_coreVoltage != null && _pawnModule.ReadMsr(IA32_PERF_STATUS, out eax, out uint edx))
+        if (_coreVoltage != null && _intelMsr.ReadMsr(IA32_PERF_STATUS, out eax, out uint edx, PackageAffinity))
         {
-            uint vidBits = edx & 0xFFFF;        
+            uint vidBits = edx & 0xFFFF;
             if (vidBits == 0)
                 vidBits = edx & 0xFFFF;
-        
+
             if (vidBits > 0)
             {
                 _coreVoltage.Value = vidBits / 8192.0f;
@@ -740,12 +742,12 @@ internal sealed class IntelCpu : GenericCpu
         for (int i = 0; i < _coreVIDs?.Length; i++)
         {
 
-            if (_pawnModule.ReadMsr(IA32_PERF_STATUS, out eax, out edx, _cpuId[i][0].Affinity))
+            if (_intelMsr.ReadMsr(IA32_PERF_STATUS, out eax, out edx, _cpuId[i][0].Affinity))
             {
-                uint vidBitsLoop = edx & 0xFFFF;        
+                uint vidBitsLoop = edx & 0xFFFF;
                 if (vidBitsLoop == 0)
                     vidBitsLoop = eax & 0xFFFF;
-        
+
                 if (vidBitsLoop > 0)
                 {
                     _coreVIDs[i].Value = vidBitsLoop / 8192.0f;

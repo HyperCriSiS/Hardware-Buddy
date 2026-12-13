@@ -1,4 +1,4 @@
-namespace LibreHardwareMonitor.PawnIo;
+namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
 public class IntelMchbar
 {

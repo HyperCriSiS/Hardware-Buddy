@@ -205,6 +205,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 | Add or update the MSI MAG B650 Tomahawk WiFi, ASUS ROG Crosshair VI Hero, ROG Crosshair X870E Glacial, ROG Crosshair X670E Hero and Gene and ROG Strix B850-I (adapted: the X670E thermistor kept, two Nuvoton temperatures named clearly) | [2645](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2645) | irusanov |
 | Add the Gigabyte Z890 Aorus Master | [2512](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2512) | ForgiveForGit |
 | Read the Cooler Master XG750 Plus Platinum PSU over USB | [2643](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2643) | loredavid |
+| Move hardware access behind a driver layer (adapted: PawnIO stays the only driver, without HAWK; memory modules and drives keep RAMSPDToolkit and DiskInfoToolkit) | [2666](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2666) | Blacktempel |
 | Monitor Windows Storage Spaces: pools with health, capacity, missing disks and repair progress, member disks under their pool (adapted: shown in Hardware Buddy and its web server, the Windows Forms parts left out) | [2541](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2541) | scardus |
 | Name the second chipset temperature of the MSI X870E Carbon WiFi and Godlike (adapted: "Chipset #2" like the X870E Ace Max) | [2617](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2617) | igor-tkachev |
 | Choose the folder for the CSV logs, or go back to the default folder (adapted: written for the Hardware Buddy options) | [2548](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2548) | sguergachi-tdy |
@@ -217,10 +218,10 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 
 - `tools/SensorDump` records every device with its properties and sensors and compares two recordings, to check a library change on real hardware.
 - `tools/SuperIOBoardData` formats and checks the board data file and records the board configuration before and after a refactor; the pull request build runs its check. Two scripts in the same folder generated the Gigabyte and lm-sensors board data.
-- [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files.
+- [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files, [docs/hawk-port.md](docs/hawk-port.md) what is left to adopt upstream's HAWK driver.
 - Test builds are published as pre-releases on GitHub.
 - Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in one issue, and issue and pull request templates and `AGENTS.md` describe how to contribute.
-- The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, and the new Health sensor type in its web server.
+- The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, the new Health sensor type in its web server, and the new namespace of the PawnIO class.
 
 ## 🛠️ Development
 
