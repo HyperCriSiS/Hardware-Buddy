@@ -1208,7 +1208,7 @@
     <value>Read hardware</value>
   </data>
   <data name="HardwareHint" xml:space="preserve">
-    <value>Hardware that is switched off is not opened at all, for example when another program controls it or a device misbehaves. The change applies with the next update.</value>
+    <value>Hardware that is switched off is not opened at all, for example when another program controls it or a device misbehaves. Cooling controllers are fan hubs, pumps, flow sensors, RGB controllers and AIO coolers connected through USB. The change applies with the next update.</value>
   </data>
   <data name="HardwareMotherboard" xml:space="preserve">
     <value>Motherboard</value>
@@ -1229,7 +1229,7 @@
     <value>Network</value>
   </data>
   <data name="HardwareController" xml:space="preserve">
-    <value>Fan controllers</value>
+    <value>Cooling controllers</value>
   </data>
   <data name="HardwarePsu" xml:space="preserve">
     <value>Power supplies</value>
@@ -1244,6 +1244,6 @@
     <value>Leave out USB drives</value>
   </data>
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
-    <value>Drives connected through USB are not read, so the app does not access external drives.</value>
+    <value>Drives connected through USB are not read. Drives in Thunderbolt or eSATA enclosures still are.</value>
   </data>
 </root>

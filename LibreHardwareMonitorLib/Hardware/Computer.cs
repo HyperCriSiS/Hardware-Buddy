@@ -182,8 +182,8 @@ public class Computer : IComputer
                     Add(new AmdGpuGroup(_settings));
                     Add(new NvidiaGroup(_settings));
 
-                    if (_cpuEnabled)
-                        Add(new IntelGpuGroup(GetIntelCpus(), _settings));
+                    // Discrete Intel cards need no CPU; the integrated one is read through the CPU and only with it.
+                    Add(new IntelGpuGroup(_cpuEnabled ? GetIntelCpus() : null, _settings));
                 }
                 else
                 {
@@ -541,8 +541,8 @@ public class Computer : IComputer
             Add(new AmdGpuGroup(_settings));
             Add(new NvidiaGroup(_settings));
 
-            if (_cpuEnabled)
-                Add(new IntelGpuGroup(GetIntelCpus(), _settings));
+            // Discrete Intel cards need no CPU; the integrated one is read through the CPU and only with it.
+            Add(new IntelGpuGroup(_cpuEnabled ? GetIntelCpus() : null, _settings));
         }
 
         if (_powerMonitorEnabled)

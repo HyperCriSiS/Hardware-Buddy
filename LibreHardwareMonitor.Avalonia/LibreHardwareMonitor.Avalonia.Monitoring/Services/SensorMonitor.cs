@@ -213,8 +213,15 @@ public sealed class SensorMonitor : IDisposable
 
         bool Enabled(HardwareGroup group) => !request.Disabled.Contains(group);
         _computer.IsMotherboardEnabled = Enabled(HardwareGroup.Motherboard);
-        _computer.IsCpuEnabled = Enabled(HardwareGroup.Cpu);
         _computer.IsMemoryEnabled = Enabled(HardwareGroup.Memory);
+
+        // The integrated Intel GPU is read through the CPU, so the graphics cards open again when the CPU choice changes.
+        if (_computer.IsCpuEnabled != Enabled(HardwareGroup.Cpu))
+        {
+            _computer.IsGpuEnabled = false;
+            _computer.IsCpuEnabled = Enabled(HardwareGroup.Cpu);
+        }
+
         _computer.IsGpuEnabled = Enabled(HardwareGroup.Gpu);
         _computer.IsNetworkEnabled = Enabled(HardwareGroup.Network);
         _computer.IsControllerEnabled = Enabled(HardwareGroup.Controller);

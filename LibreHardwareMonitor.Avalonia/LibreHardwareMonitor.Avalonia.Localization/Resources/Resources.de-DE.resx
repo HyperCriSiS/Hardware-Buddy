@@ -1208,7 +1208,7 @@
     <value>Hardware auslesen</value>
   </data>
   <data name="HardwareHint" xml:space="preserve">
-    <value>Abgeschaltete Hardware wird gar nicht geöffnet, etwa wenn ein anderes Programm sie steuert oder ein Gerät Probleme macht. Die Änderung gilt ab der nächsten Aktualisierung.</value>
+    <value>Abgeschaltete Hardware wird gar nicht geöffnet, etwa wenn ein anderes Programm sie steuert oder ein Gerät Probleme macht. Kühlungssteuerungen sind über USB angeschlossene Lüfterhubs, Pumpen, Durchflusssensoren, RGB-Controller und AIO-Kühler. Die Änderung gilt ab der nächsten Aktualisierung.</value>
   </data>
   <data name="HardwareMotherboard" xml:space="preserve">
     <value>Mainboard</value>
@@ -1229,7 +1229,7 @@
     <value>Netzwerk</value>
   </data>
   <data name="HardwareController" xml:space="preserve">
-    <value>Lüftersteuerungen</value>
+    <value>Kühlungssteuerungen</value>
   </data>
   <data name="HardwarePsu" xml:space="preserve">
     <value>Netzteile</value>
@@ -1244,6 +1244,6 @@
     <value>USB-Laufwerke auslassen</value>
   </data>
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
-    <value>Über USB angeschlossene Laufwerke werden nicht ausgelesen, die App greift also nicht auf externe Laufwerke zu.</value>
+    <value>Über USB angeschlossene Laufwerke werden nicht ausgelesen. Laufwerke in Thunderbolt- oder eSATA-Gehäusen schon.</value>
   </data>
 </root>

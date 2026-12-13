@@ -62,7 +62,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Font | Default | A font and a font size for the whole program |
 | Temperatures in °F | off | Shows temperatures in degrees Fahrenheit; the web server keeps Celsius |
 | Update every | 1 s | How often the sensors are read, from 0.5 to 5 seconds. The history in the details pane always covers 5 minutes |
-| Read hardware | All | Which kinds of hardware the app opens: motherboard, CPU, memory, graphics cards, drives, network, fan controllers, power supplies, batteries and power monitors. Switched off hardware is not accessed at all |
+| Read hardware | All | Which kinds of hardware the app opens: motherboard, CPU, memory, graphics cards, drives, network, cooling controllers (fan hubs, pumps, AIO coolers), power supplies, batteries and power monitors. Switched off hardware is not accessed at all |
 | Leave out USB drives | Off | Drives connected through USB are not read |
 | Start view | Last used | The view after the start: the last one used, the sensors or the dashboard |
 | Start with Windows | off | Starts the app with administrator rights at sign-in through a scheduled task, without asking. It replaces the autostart of LibreHardwareMonitor's Windows Forms app, which uses the same task |
