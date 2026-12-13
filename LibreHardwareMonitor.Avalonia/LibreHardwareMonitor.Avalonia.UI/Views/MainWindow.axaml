@@ -196,6 +196,7 @@
                                       Header="{x:Static language:Resources.MappingOpen}"
                                       Click="OnMappingClick"/>
                             <MenuItem Header="{x:Static language:Resources.ReportOpen}"
+                                      IsEnabled="{Binding !IsInstallingPawnIo}"
                                       Click="OnReportClick"/>
                             <MenuItem Header="{x:Static language:Resources.ResetHardware}"
                                       ToolTip.Tip="{x:Static language:Resources.ResetHardwareHint}"

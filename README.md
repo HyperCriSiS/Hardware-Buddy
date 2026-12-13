@@ -177,6 +177,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 - Network adapters without a link speed no longer get a utilization sensor that shows NaN or 100 %.
 - IPMI no longer fails when the board controller answers the SDR repository request with a completion code only.
 - Searching the memory modules at the start is faster, because the library asks Windows for a 1 ms timer during the search.
+- A kind of hardware that fails while the library opens it no longer leaves the kinds opened before it open, so opening again does not add them twice.
 - After the computer wakes from sleep, Hardware Buddy opens the hardware again, so fans no longer stay at 0 RPM and full duty. LibreHardwareMonitor's Windows Forms app already did this.
 - The selected sensor stays selected when hardware appears above it.
 

@@ -124,6 +124,10 @@ public sealed partial class App : AvaloniaApplication
             if (OperatingSystem.IsWindows())
                 result = await Task.Run(PawnIoInstaller.InstallAsync);
         }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            // Any other failure of the setup counts as a failed install instead of ending the app.
+        }
         finally
         {
             _monitor?.OpenHardware();
@@ -354,6 +358,7 @@ public sealed partial class App : AvaloniaApplication
             // The gadget and warning windows close with the main window instead of keeping the app running without it.
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             desktop.MainWindow = new MainWindow(viewModel);
+            SingleInstance.OnShowRequested(() => Dispatcher.UIThread.Post(() => (desktop.MainWindow as MainWindow)?.Restore()));
 
             _monitor = new SensorMonitor(new JsonSettings(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 "LibreHardwareMonitor",

@@ -446,7 +446,18 @@ public sealed partial class MainWindow : DecoratedWindow
     {
         if (DataContext is MainWindowViewModel { ReportProvider: { } provider })
         {
-            ReportWindow report = new(await provider());
+            string text;
+            try
+            {
+                text = await provider();
+            }
+            catch (Exception exception)
+            {
+                // A device may fail while it writes its part, or the app may be closing.
+                text = string.Format(CultureInfo.CurrentCulture, LanguageResources.ReportFailedFormat, exception.Message);
+            }
+
+            ReportWindow report = new(text);
 
             // The window may have gone to the notification area while the report was built; the report then comes with it.
             if (IsVisible)

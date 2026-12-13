@@ -1246,6 +1246,15 @@
   <data name="ExcludeUsbDrivesHint" xml:space="preserve">
     <value>Drives connected through USB are not read. Drives in Thunderbolt or eSATA enclosures still are.</value>
   </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>The report could not be copied: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>The report could not be saved: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>The report could not be created: {0}</value>
+  </data>
   <data name="PropertyAdapter" xml:space="preserve">
     <value>Adapter</value>
   </data>

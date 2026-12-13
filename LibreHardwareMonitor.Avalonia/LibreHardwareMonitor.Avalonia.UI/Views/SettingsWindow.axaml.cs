@@ -77,7 +77,7 @@ public sealed partial class SettingsWindow : Window
             Directory.CreateDirectory(viewModel.CurrentLogDirectory);
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(viewModel.CurrentLogDirectory) { UseShellExecute = true });
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
             // A chosen folder on a removed drive cannot be opened; logging tries it again with every reading.
         }
