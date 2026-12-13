@@ -27,3 +27,18 @@ internal class StorageDeviceSensor : Sensor
         Value = value;
     }
 }
+
+/// <summary>
+/// The temperature of a drive, with the temperatures it should stay below.
+/// </summary>
+internal sealed class StorageTemperatureSensor(string name, Hardware hardware, ISettings settings, GetStorageDeviceSensorValue getValue, float highLimit, float? criticalHighLimit)
+    : StorageDeviceSensor(name, 0, false, SensorType.Temperature, hardware, settings, getValue), ISensorLimits, ICriticalSensorLimits
+{
+    public float? HighLimit => highLimit;
+
+    public float? LowLimit => null;
+
+    public float? CriticalHighLimit => criticalHighLimit;
+
+    public float? CriticalLowLimit => null;
+}

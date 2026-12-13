@@ -22,10 +22,9 @@
                  TextWrapping="NoWrap"
                  FontFamily="Consolas, Cascadia Mono, monospace"
                  AutomationProperties.Name="{x:Static language:Resources.ReportTitle}"/>
-        <StackPanel Grid.Row="2"
-                    Margin="0,12,0,0"
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+        <StackPanel DockPanel.Dock="Right"
                     Orientation="Horizontal"
-                    HorizontalAlignment="Right"
                     Spacing="8">
             <Button Content="{x:Static language:Resources.ReportCopy}"
                     Click="OnCopyClick"/>
@@ -36,6 +35,11 @@
                     IsCancel="True"
                     Click="OnCloseClick"/>
         </StackPanel>
+        <TextBlock x:Name="StatusText"
+                   Margin="0,0,12,0"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"/>
+        </DockPanel>
     </Grid>
 
 </Window>

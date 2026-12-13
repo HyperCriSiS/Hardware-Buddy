@@ -13,7 +13,12 @@ public enum SensorGrouping
     Hardware,
 
     /// <summary>
-    /// Sensors of all hardware devices are listed below their measurement type.
+    /// Sensors of all hardware devices are listed below their measurement type, the most watched types first.
     /// </summary>
-    SensorType
+    SensorType,
+
+    /// <summary>
+    /// Sensors of all hardware devices are listed below their measurement type, the types in alphabetical order.
+    /// </summary>
+    SensorTypeAlphabetical
 }

@@ -4,6 +4,7 @@ using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage;
 
 namespace LibreHardwareMonitor.Avalonia.Monitoring.Services;
 
@@ -53,6 +54,28 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<TaskCompletionSource<string>> _reportRequests = new();
 
     /// <summary>
+    /// 1 while a reset of the minimum, maximum and average values waits for the polling thread.
+    /// </summary>
+    private int _resetValuesRequested;
+
+    /// <summary>
+    /// 1 while a request to open all hardware again waits for the polling thread.
+    /// </summary>
+    private int _resetHardwareRequested;
+
+    /// <summary>
+    /// The hardware groups to leave alone and whether to leave out USB drives, as last requested, for the polling thread.
+    /// </summary>
+    private volatile HardwareRequest _hardwareRequest;
+
+    private sealed record HardwareRequest(HashSet<HardwareGroup> Disabled, bool ExcludeUsbDrives);
+
+    /// <summary>
+    /// Completes once the polling thread closed the hardware, and is null while the hardware may be open.
+    /// </summary>
+    private volatile TaskCompletionSource _closeRequest;
+
+    /// <summary>
     /// A pause between two polls longer than this is treated as a resume from sleep.
     /// </summary>
     private static readonly TimeSpan ResumeGap = TimeSpan.FromSeconds(15);
@@ -89,9 +112,31 @@ public sealed class SensorMonitor : IDisposable
     private static readonly TimeSpan PropertiesLifetime = TimeSpan.FromMinutes(1);
 
     /// <summary>
-    /// Keeps the running averages of the sensors.
+    /// Keeps the running minimum, maximum and average of the sensors.
     /// </summary>
-    private readonly ConditionalWeakTable<ISensor, RunningAverage> _averages = new();
+    private readonly ConditionalWeakTable<ISensor, RunningStatistics> _statistics = new();
+
+    /// <summary>
+    /// The devices whose last update failed, by identifier. Their sensors show no value.
+    /// </summary>
+    private readonly HashSet<string> _failedHardware = new();
+
+    /// <summary>
+    /// Whether the minimum, maximum and average were reset. The minimum and maximum then come from the readings of the
+    /// monitor instead of the hardware library, which keeps them since the hardware was opened.
+    /// </summary>
+    private bool _valuesReset;
+
+    private volatile int _pollInterval = 1000;
+
+    /// <summary>
+    /// Gets or sets the time between two readings in milliseconds, from 250 to 10000. A change applies from the next reading.
+    /// </summary>
+    public int PollInterval
+    {
+        get { return _pollInterval; }
+        set { _pollInterval = Math.Clamp(value, 250, 10000); }
+    }
 
     /// <summary>
     /// Tracks the running polling task so monitoring starts only once.
@@ -129,6 +174,91 @@ public sealed class SensorMonitor : IDisposable
     public void Rename(string identifier, string name)
     {
         _renames.Enqueue((identifier, name?.Trim() ?? string.Empty));
+    }
+
+    /// <summary>
+    /// Resets the minimum, maximum and average of every sensor with the next reading.
+    /// </summary>
+    public void ResetValues()
+    {
+        Interlocked.Exchange(ref _resetValuesRequested, 1);
+    }
+
+    /// <summary>
+    /// Closes and opens all hardware again with the next reading, for example after a device was connected.
+    /// </summary>
+    public void ResetHardware()
+    {
+        Interlocked.Exchange(ref _resetHardwareRequested, 1);
+    }
+
+    /// <summary>
+    /// Chooses the hardware to read. The change applies with the next reading.
+    /// </summary>
+    /// <param name="disabled">The groups to leave alone.</param>
+    /// <param name="excludeUsbDrives">Whether to leave out drives connected through USB.</param>
+    public void SetHardware(IEnumerable<HardwareGroup> disabled, bool excludeUsbDrives)
+    {
+        _hardwareRequest = new HardwareRequest([.. disabled], excludeUsbDrives);
+    }
+
+    /// <summary>
+    /// Applies the last hardware choice on the polling thread, which owns the hardware.
+    /// </summary>
+    private void ApplyHardware()
+    {
+        HardwareRequest request = _hardwareRequest;
+        if (request == null)
+            return;
+
+        bool Enabled(HardwareGroup group) => !request.Disabled.Contains(group);
+        _computer.IsMotherboardEnabled = Enabled(HardwareGroup.Motherboard);
+        _computer.IsMemoryEnabled = Enabled(HardwareGroup.Memory);
+
+        // The integrated Intel GPU is read through the CPU, so the graphics cards open again when the CPU choice changes.
+        if (_computer.IsCpuEnabled != Enabled(HardwareGroup.Cpu))
+        {
+            _computer.IsGpuEnabled = false;
+            _computer.IsCpuEnabled = Enabled(HardwareGroup.Cpu);
+        }
+
+        _computer.IsGpuEnabled = Enabled(HardwareGroup.Gpu);
+        _computer.IsNetworkEnabled = Enabled(HardwareGroup.Network);
+        _computer.IsControllerEnabled = Enabled(HardwareGroup.Controller);
+        _computer.IsPsuEnabled = Enabled(HardwareGroup.Psu);
+        _computer.IsBatteryEnabled = Enabled(HardwareGroup.Battery);
+        _computer.IsPowerMonitorEnabled = Enabled(HardwareGroup.PowerMonitor);
+
+        // The drives are listed when the storage group opens, so a change of the USB choice opens it again.
+        bool usbChanged = StorageDevice.ExcludeUsbDevices != request.ExcludeUsbDrives;
+        StorageDevice.ExcludeUsbDevices = request.ExcludeUsbDrives;
+        if (usbChanged && _computer.IsStorageEnabled)
+            _computer.IsStorageEnabled = false;
+        _computer.IsStorageEnabled = Enabled(HardwareGroup.Storage);
+
+        // The choice is done only now, so that after a switch that failed the whole choice is applied again with the next
+        // attempt. A newer choice made meanwhile stays.
+        Interlocked.CompareExchange(ref _hardwareRequest, null, request);
+    }
+
+    /// <summary>
+    /// Closes all hardware and pauses the readings until <see cref="OpenHardware"/>, for example so that a driver can be
+    /// replaced while no device holds it open.
+    /// </summary>
+    /// <returns>A task that completes once the hardware is closed.</returns>
+    public Task CloseHardwareAsync()
+    {
+        TaskCompletionSource request = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _closeRequest = request;
+        return request.Task;
+    }
+
+    /// <summary>
+    /// Opens the hardware again after <see cref="CloseHardwareAsync"/>.
+    /// </summary>
+    public void OpenHardware()
+    {
+        _closeRequest = null;
     }
 
     /// <summary>
@@ -291,6 +421,16 @@ public sealed class SensorMonitor : IDisposable
     public void Dispose()
     {
         _cancellation.Cancel();
+
+        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting a little keeps
+        // the process from ending in the middle of a bus access, without letting a hanging device block the exit.
+        try
+        {
+            _worker?.Wait(TimeSpan.FromSeconds(3));
+        }
+        catch (AggregateException)
+        {
+        }
     }
 
     /// <summary>
@@ -300,59 +440,134 @@ public sealed class SensorMonitor : IDisposable
     /// <returns>A task that completes when polling stops.</returns>
     private async Task RunAsync(CancellationToken cancellationToken)
     {
+        long lastPoll = Environment.TickCount64;
+        long nextPoll = lastPoll;
+        bool closed = true;
         try
         {
-            _computer.Open();
-            LoadBoardDefinitions();
-            long lastPoll = Environment.TickCount64;
-            long nextPoll = lastPoll;
-
             while (!cancellationToken.IsCancellationRequested)
             {
-                // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
-                // lose their configuration then and report 0 RPM or full duty until they are opened again.
-                long now = Environment.TickCount64;
-                if (now - lastPoll > ResumeGap.TotalMilliseconds)
+                try
                 {
-                    _computer.Reset();
-                    LoadBoardDefinitions();
+                    if (_closeRequest is { } closeRequest)
+                    {
+                        _computer.Close();
+                        closed = true;
+                        closeRequest.TrySetResult();
+                        await Task.Delay(250, cancellationToken);
+                        continue;
+                    }
+
+                    if (closed)
+                    {
+                        ApplyHardware();
+                        _computer.Open();
+                        LoadBoardDefinitions();
+                        closed = false;
+
+                        // A request to open the hardware again while it was opened is already fulfilled.
+                        Interlocked.Exchange(ref _resetHardwareRequested, 0);
+                        lastPoll = nextPoll = Environment.TickCount64;
+                    }
+
+                    ApplyHardware();
+
+                    // The tick count keeps running during sleep, so a long gap means the system was asleep. Some chips
+                    // lose their configuration then and report 0 RPM or full duty until they are opened again. The user
+                    // can ask for the same, for example after connecting a device.
+                    bool resetRequested = Interlocked.Exchange(ref _resetHardwareRequested, 0) == 1;
+                    long now = Environment.TickCount64;
+                    if (resetRequested || now - lastPoll > ResumeGap.TotalMilliseconds)
+                    {
+                        _computer.Reset();
+                        LoadBoardDefinitions();
+
+                        // A request during the reset is fulfilled by it, and the time the reset took is no gap, so that a
+                        // slow reset does not cause the next one.
+                        Interlocked.Exchange(ref _resetHardwareRequested, 0);
+                    }
+
+                    long pollStart = Environment.TickCount64;
+
+                    // Each sensor starts over when it is read next, also one that is inactive at the moment.
+                    if (Interlocked.Exchange(ref _resetValuesRequested, 0) == 1)
+                    {
+                        _statistics.Clear();
+                        _valuesReset = true;
+                    }
+
+                    foreach (IHardware hardware in _computer.Hardware)
+                    {
+                        UpdateHardware(hardware);
+                        ForgetPlaceholderNames(hardware);
+                    }
+
+                    ApplyRenames();
+                    CreateReports();
+                    SnapshotAvailable?.Invoke(CreateSnapshot());
+                    _settings?.SaveIfChanged();
+
+                    // A reading starts every interval on a fixed schedule, so neither the update time nor the delay adds up.
+                    // After a poll that overran it, such as the reset after sleep, the schedule starts over a full interval
+                    // later, so rates are not computed over a few milliseconds.
+                    int interval = _pollInterval;
+                    nextPoll += interval;
+                    long current = Environment.TickCount64;
+                    if (nextPoll - current < interval / 10)
+                        nextPoll = current + interval;
+
+                    // The gap is measured over the wait, so a slow poll or report is not taken for sleep. Sleep that falls
+                    // into a poll makes that poll far longer than any report takes, and asks for the reset as well.
+                    if (current - pollStart > ResumeGap.TotalMilliseconds)
+                        Interlocked.Exchange(ref _resetHardwareRequested, 1);
+
+                    lastPoll = current;
+                    await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
                 }
-
-                lastPoll = now;
-
-                foreach (IHardware hardware in _computer.Hardware)
+                catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
                 {
-                    UpdateHardware(hardware);
-                    ForgetPlaceholderNames(hardware);
+                    // A failure outside a single device, such as opening a group or the reset after sleep, must not end
+                    // the readings for good. The hardware is opened again after a pause, which also retries the failure.
+                    ErrorOccurred?.Invoke(exception.Message);
+                    CloseQuietly();
+                    closed = true;
+
+                    // A report cannot be created without the hardware; the report window says why.
+                    while (_reportRequests.TryDequeue(out TaskCompletionSource<string> request))
+                        request.TrySetException(exception);
+                    await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
                 }
-
-                ApplyRenames();
-                CreateReports();
-                SnapshotAvailable?.Invoke(CreateSnapshot());
-                _settings?.SaveIfChanged();
-
-                // A reading starts every second on a fixed schedule, so neither the update time nor the delay adds up.
-                // After a poll that overran it, such as the reset after sleep, the schedule starts over a full second
-                // later, so rates are not computed over a few milliseconds.
-                nextPoll += 1000;
-                long current = Environment.TickCount64;
-                if (nextPoll - current < 100)
-                    nextPoll = current + 1000;
-
-                await Task.Delay(TimeSpan.FromMilliseconds(nextPoll - current), cancellationToken);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
         }
-        catch (Exception exception)
-        {
-            ErrorOccurred?.Invoke(exception.Message);
-        }
         finally
         {
-            _computer.Close();
+            // Closed hardware has no sensors to take a name; the rename would only mark the default name as chosen.
+            if (!closed)
+                ApplyRenames();
+
+            CloseQuietly();
             _settings?.SaveIfChanged();
+
+            // A report asked for during the exit gets no answer anymore.
+            while (_reportRequests.TryDequeue(out TaskCompletionSource<string> request))
+                request.TrySetCanceled();
+        }
+    }
+
+    /// <summary>
+    /// Closes the hardware, ignoring a device that fails while closing.
+    /// </summary>
+    private void CloseQuietly()
+    {
+        try
+        {
+            _computer.Close();
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
         }
     }
 
@@ -360,14 +575,69 @@ public sealed class SensorMonitor : IDisposable
     /// Refreshes a hardware device and all its child devices.
     /// </summary>
     /// <param name="hardware">The hardware device to refresh.</param>
-    private static void UpdateHardware(IHardware hardware)
+    private void UpdateHardware(IHardware hardware)
     {
-        hardware.Update();
+        // A device that fails, such as a USB power supply unplugged or not answering after sleep, keeps its last
+        // values; it must not end the readings and limit warnings of all others. Its sensors show no value until it
+        // works again, so neither the tree nor a limit warning relies on a stale reading.
+        try
+        {
+            hardware.Update();
+            _failedHardware.Remove(hardware.Identifier.ToString());
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            _failedHardware.Add(hardware.Identifier.ToString());
+        }
 
         foreach (IHardware subHardware in hardware.SubHardware)
         {
             UpdateHardware(subHardware);
         }
+    }
+
+    /// <summary>
+    /// Tells whether a temperature sensor reports a difference rather than a temperature, by the name the hardware
+    /// library gives it, which renames do not change.
+    /// </summary>
+    /// <param name="sensor">The sensor.</param>
+    /// <returns>True for a temperature difference.</returns>
+    private static bool IsTemperatureDifference(ISensor sensor)
+    {
+        return sensor.SensorType == SensorType.Temperature &&
+               (sensor.DefaultName.EndsWith("Distance to TjMax", StringComparison.Ordinal) ||
+                sensor.DefaultName.Equals("Temperature Sensor Resolution", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Gets the critical low limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleLow(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalLowLimit > 0 ? limits.CriticalLowLimit : null;
+    }
+
+    /// <summary>
+    /// Gets the critical high limit a device reports, if it is plausible enough to warn with.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>The limit, or null.</returns>
+    private static float? PlausibleHigh(ICriticalSensorLimits limits)
+    {
+        return IsPlausible(limits) && limits.CriticalHighLimit > 0 ? limits.CriticalHighLimit : null;
+    }
+
+    /// <summary>
+    /// Tells whether critical limits make sense together. Some devices, such as Corsair power supplies, report 0 or the
+    /// same value for both, which would put the sensor outside its limits from the start.
+    /// </summary>
+    /// <param name="limits">The critical limits, or null.</param>
+    /// <returns>True if the limits may be used.</returns>
+    private static bool IsPlausible(ICriticalSensorLimits limits)
+    {
+        return limits != null && !(limits.CriticalLowLimit >= limits.CriticalHighLimit);
     }
 
     /// <summary>
@@ -415,18 +685,37 @@ public sealed class SensorMonitor : IDisposable
             foreach (ISensor sensor in group)
             {
                 (string name, bool hidden) = GetDisplayName(sensor);
+
+                // The warning limits of the hardware, or its critical limits if it reports no warning limits.
+                ISensorLimits limits = sensor as ISensorLimits;
+                ICriticalSensorLimits criticalLimits = sensor as ICriticalSensorLimits;
+
+                float? value = _failedHardware.Contains(hardware.Identifier.ToString()) ? null : sensor.Value;
+                RunningStatistics statistics = _statistics.GetOrCreateValue(sensor);
+                statistics.Add(value);
+
+                // Only for sensors whose minimum and maximum the hardware library keeps, which it does not for an
+                // uptime, for example.
+                bool ownRange = _valuesReset && (sensor.Min.HasValue || sensor.Max.HasValue);
+
                 sensors.Add(new SensorTreeNodeSnapshot(sensor.Identifier.ToString(),
                     name,
                     SensorTreeNodeKind.Sensor,
                     null,
                     sensor.SensorType,
-                    sensor.Value,
-                    sensor.Min,
-                    sensor.Max,
+                    value,
+                    ownRange ? statistics.Min : sensor.Min,
+                    ownRange ? statistics.Max : sensor.Max,
                     Array.Empty<SensorTreeNodeSnapshot>(),
                     null,
-                    _averages.GetOrCreateValue(sensor).Add(sensor.Value),
-                    hidden));
+                    statistics.Average,
+                    hidden,
+                    limits?.LowLimit ?? PlausibleLow(criticalLimits),
+                    limits?.HighLimit ?? PlausibleHigh(criticalLimits),
+                    criticalLimits?.CriticalLowLimit,
+                    criticalLimits?.CriticalHighLimit,
+                    IsTemperatureDifference(sensor),
+                    sensor.DefaultName));
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,
@@ -458,27 +747,44 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
-    /// Averages the values of a sensor, ignoring missing values.
+    /// Keeps the minimum, maximum and average of the values of a sensor, ignoring missing and infinite values like the
+    /// hardware library does for its minimum and maximum.
     /// </summary>
-    private sealed class RunningAverage
+    private sealed class RunningStatistics
     {
         private int _count;
         private double _sum;
 
         /// <summary>
-        /// Adds a value and returns the new average.
+        /// Gets the lowest value so far, or null if none was available.
+        /// </summary>
+        public float? Min { get; private set; }
+
+        /// <summary>
+        /// Gets the highest value so far, or null if none was available.
+        /// </summary>
+        public float? Max { get; private set; }
+
+        /// <summary>
+        /// Gets the average of all values so far, or null if none was available.
+        /// </summary>
+        public float? Average => _count > 0 ? (float)(_sum / _count) : null;
+
+        /// <summary>
+        /// Adds a value.
         /// </summary>
         /// <param name="value">The value to add, if available.</param>
-        /// <returns>The average of all values added so far, or null if none was available.</returns>
-        public float? Add(float? value)
+        public void Add(float? value)
         {
-            if (value.HasValue && !float.IsNaN(value.Value))
+            if (value is not { } reading || !float.IsFinite(reading))
             {
-                _sum += value.Value;
-                _count++;
+                return;
             }
 
-            return _count > 0 ? (float)(_sum / _count) : null;
+            _sum += reading;
+            _count++;
+            Min = Math.Min(Min ?? reading, reading);
+            Max = Math.Max(Max ?? reading, reading);
         }
     }
 

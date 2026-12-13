@@ -59,7 +59,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ApplicationTitle" xml:space="preserve">
-    <value>LibreHardwareMonitor</value>
+    <value>Hardware Buddy</value>
   </data>
   <data name="ColumnSensor" xml:space="preserve">
     <value>Sensor</value>
@@ -74,10 +74,10 @@
     <value>Max</value>
   </data>
   <data name="WarningPawnIoMissing" xml:space="preserve">
-    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Speichersensoren leer. Installiere es von pawnio.eu und starte die App neu.</value>
+    <value>PawnIO ist nicht installiert, daher bleiben CPU-, Mainboard- und Arbeitsspeichersensoren leer.</value>
   </data>
   <data name="WarningPawnIoOutdated" xml:space="preserve">
-    <value>PawnIO ist veraltet, daher können einige Sensoren leer bleiben. Aktualisiere es von pawnio.eu und starte die App neu.</value>
+    <value>PawnIO ist veraltet, daher können einige Sensoren leer bleiben.</value>
   </data>
   <data name="SensorsLabel" xml:space="preserve">
     <value>Sensoren</value>
@@ -87,6 +87,21 @@
   </data>
   <data name="StartViewLast" xml:space="preserve">
     <value>Zuletzt genutzte</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Mit Windows starten</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Startet die App ohne Nachfrage mit Administratorrechten. Sie sollte in einem Ordner liegen, den nur Administratoren ändern können, etwa unter Programme.</value>
   </data>
   <data name="StartMinimized" xml:space="preserve">
     <value>Minimiert starten</value>
@@ -122,13 +137,34 @@
     <value>Vom Dashboard entfernen</value>
   </data>
   <data name="DashboardEmpty" xml:space="preserve">
-    <value>Noch nichts angeheftet. Rechtsklick auf einen Sensor im Baum und "An Dashboard anheften" wählen.</value>
+    <value>Noch nichts angeheftet. Rechtsklick auf einen Sensor im Baum und „An Dashboard anheften“ wählen.</value>
   </data>
   <data name="OptionsLabel" xml:space="preserve">
     <value>Optionen</value>
   </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start und Infobereich</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Angeheftete Sensoren</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warnungen</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Andere Programme</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
   <data name="WebServerEnabled" xml:space="preserve">
-    <value>Webserver (data.json für andere Programme)</value>
+    <value>Webserver</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Stellt die Sensorwerte als data.json für andere Programme bereit.</value>
   </data>
   <data name="WebServerLocalOnly" xml:space="preserve">
     <value>Nur von diesem Computer</value>
@@ -137,19 +173,25 @@
     <value>Der Webserver konnte nicht starten: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Symbol im Infobereich (angeheftete Sensoren als Tooltip)</value>
+    <value>Symbol im Infobereich</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Sein Tooltip zeigt Sensorwerte: die per Rechtsklick auf einen Sensor gewählten, sonst die angehefteten.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Im Tooltip des Infobereichs anzeigen</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Der Tooltip des Symbols im Infobereich zeigt die hier gewählten Sensoren, sonst die angehefteten. Windows zeigt bis zu 127 Zeichen, etwa fünf Werte; kürzere Namen lassen mehr Platz.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>In den Infobereich minimieren</value>
   </data>
-  <data name="TrayShow" xml:space="preserve">
-    <value>Anzeigen</value>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Anzeigen/Ausblenden</value>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>Beenden</value>
-  </data>
-  <data name="HistoryLabel" xml:space="preserve">
-    <value>Verlauf (letzte 5 Minuten)</value>
   </data>
   <data name="HistoryRangeFormat" xml:space="preserve">
     <value>Niedrigster {0}, höchster {1}</value>
@@ -161,16 +203,19 @@
     <value>{0:F1} °F</value>
   </data>
   <data name="GadgetEnabled" xml:space="preserve">
-    <value>Gadget mit den angehefteten Sensoren, immer im Vordergrund</value>
+    <value>Gadget anzeigen</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Ein kleines Fenster mit den angehefteten Sensoren, immer im Vordergrund.</value>
   </data>
   <data name="GadgetTitle" xml:space="preserve">
-    <value>LibreHardwareMonitor-Gadget</value>
+    <value>Hardware-Buddy-Gadget</value>
   </data>
   <data name="GadgetClose" xml:space="preserve">
     <value>Gadget schließen</value>
   </data>
   <data name="GadgetEmpty" xml:space="preserve">
-    <value>Sensoren im Baum anheften, um sie hier zu zeigen.</value>
+    <value>Sensoren im Baum anheften, um sie hier anzuzeigen.</value>
   </data>
   <data name="ReportOpen" xml:space="preserve">
     <value>Bericht erstellen…</value>
@@ -179,7 +224,7 @@
     <value>Hardware-Bericht</value>
   </data>
   <data name="ReportHint" xml:space="preserve">
-    <value>Dieser Bericht hilft, deine Hardware zu unterstützen. Seriennummern, Inventarnummern, UUIDs, MAC-Adressen, Rechnername und Benutzername sind entfernt. Bitte prüfe ihn, bevor du ihn weitergibst.</value>
+    <value>Dieser Bericht hilft, deine Hardware zu unterstützen. Seriennummern, Inventarnummern, UUIDs, MAC-Adressen, Rechnername und Benutzername sind entfernt. Namen, die du Sensoren oder Geräten gegeben hast, bleiben enthalten. Bitte prüfe ihn, bevor du ihn weitergibst.</value>
   </data>
   <data name="ReportCopy" xml:space="preserve">
     <value>Kopieren</value>
@@ -191,19 +236,25 @@
     <value>Schließen</value>
   </data>
   <data name="LoggingEnabled" xml:space="preserve">
-    <value>Angeheftete Sensoren in CSV-Dateien protokollieren</value>
+    <value>CSV-Protokoll</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Schreibt die Werte der angehefteten Sensoren in CSV-Dateien.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
-    <value>Protokollordner öffnen</value>
+    <value>Ordner öffnen</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Protokollordner wählen</value>
+    <value>Ordner wählen…</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Standardordner verwenden</value>
   </data>
   <data name="StatusSearching" xml:space="preserve">
-    <value>Sensoren werden gesucht...</value>
+    <value>Sensoren werden gesucht…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Hardware wird erkannt…</value>
   </data>
   <data name="StatusUpdatedFormat" xml:space="preserve">
     <value>Aktualisiert {0}</value>
@@ -266,16 +317,19 @@
     <value>Einblenden</value>
   </data>
   <data name="ShowHiddenSensors" xml:space="preserve">
-    <value>Ausgeblendete zeigen</value>
+    <value>Ausgeblendete anzeigen</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Zeigt die Sensoren, die du ausgeblendet hast, und die standardmäßig ausgeblendeten, etwas blasser.</value>
   </data>
   <data name="MappingOpen" xml:space="preserve">
-    <value>Sensoren zuordnen</value>
+    <value>Sensoren zuordnen…</value>
   </data>
   <data name="MappingTitle" xml:space="preserve">
-    <value>Board-Sensoren zuordnen</value>
+    <value>Mainboard-Sensoren zuordnen</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Misst die Board-Temperaturen 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder Sensor misst. Schließe vorher andere fordernde Programme. Die Board-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
+    <value>Gedacht für Mainboards, deren Temperatursensoren keine Namen haben, nur „Temperature #1“ und so weiter. Benannte Sensoren bleiben außen vor. Misst diese Sensoren 20 Sekunden im Leerlauf und danach 60 Sekunden mit voller Last auf allen CPU-Kernen. Aus der Reaktion schlägt der Assistent vor, was jeder misst: nahe der CPU, nahe den Spannungswandlern oder abseits der CPU, was er nicht weiter unterscheiden kann. Schließe vorher andere fordernde Programme. Die Mainboard-Sensoren lassen sich nur mit Administratorrechten lesen.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Starten</value>
@@ -284,10 +338,10 @@
     <value>Abbrechen</value>
   </data>
   <data name="MappingIdle" xml:space="preserve">
-    <value>Messe im Leerlauf ...</value>
+    <value>Messe im Leerlauf…</value>
   </data>
   <data name="MappingLoad" xml:space="preserve">
-    <value>Messe unter voller CPU-Last ...</value>
+    <value>Messe unter voller CPU-Last…</value>
   </data>
   <data name="MappingCanceled" xml:space="preserve">
     <value>Abgebrochen. Die CPU-Last ist beendet.</value>
@@ -302,13 +356,13 @@
     <value>Fertig. Das sind Vorschläge aus einer Messung, keine Gewissheiten.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>Keine Board-Temperaturen gefunden. Starte die Anwendung als Administrator.</value>
+    <value>Keine Mainboard-Temperatur ohne Namen gefunden. Entweder haben alle schon einen Namen, oder die App läuft ohne Administratorrechte.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Vermutlich nicht angeschlossen: Die Werte sind unplausibel.</value>
   </data>
   <data name="MappingConstant" xml:space="preserve">
-    <value>Hat sich gar nicht verändert. Möglicherweise unbelegt oder ein fester Wert.</value>
+    <value>Hat sich gar nicht verändert, weder im Leerlauf noch unter Last. Ein Eingang ohne angeschlossenen Sensor liefert oft so einen festen Wert; ein Sensor abseits der CPU bleibt selten so ruhig.</value>
   </data>
   <data name="MappingFollowsCpu" xml:space="preserve">
     <value>Stieg fast wie die CPU: vermutlich CPU-Sockel oder ein CPU-Temperatureingang.</value>
@@ -317,19 +371,19 @@
     <value>Erwärmte sich deutlich mit der CPU-Last: vermutlich in der Nähe der Spannungswandler (VRM) oder des Sockels.</value>
   </data>
   <data name="MappingIndependentOfCpu" xml:space="preserve">
-    <value>Reagierte kaum auf CPU-Last: vermutlich Chipsatz, PCIe-Steckplatz, Board- oder Gehäuseluft oder ein externer Fühler.</value>
+    <value>Reagierte kaum auf CPU-Last: vermutlich Chipsatz, PCIe-Steckplatz, Mainboard- oder Gehäuseluft oder ein externer Sensor.</value>
   </data>
   <data name="MappingUnknown" xml:space="preserve">
     <value>Nicht beurteilbar, weil die CPU-Temperatur nicht genug gestiegen ist.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Anstieg unter Last: {0:F1} °C</value>
+    <value>Anstieg unter Last: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Zeigt denselben Wert wie {0}</value>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Umbenennen</value>
+    <value>Umbenennen…</value>
   </data>
   <data name="RenameTitle" xml:space="preserve">
     <value>Umbenennen</value>
@@ -371,7 +425,7 @@
     <value>Virtuell</value>
   </data>
   <data name="KindFilter" xml:space="preserve">
-    <value>Filter und Systemtreiber</value>
+    <value>Filter- und Systemtreiber</value>
   </data>
   <data name="KindSsd" xml:space="preserve">
     <value>SSD</value>
@@ -399,9 +453,6 @@
   </data>
   <data name="GroupMultipliers" xml:space="preserve">
     <value>Multiplikatoren</value>
-  </data>
-  <data name="ShowAdvanced" xml:space="preserve">
-    <value>Erweiterte Werte</value>
   </data>
   <data name="DetailsAdvanced" xml:space="preserve">
     <value>Erweitert</value>
@@ -614,19 +665,40 @@
     <value>CPU-Lüfter</value>
   </data>
   <data name="LimitSet" xml:space="preserve">
-    <value>Warnen ab…</value>
+    <value>Warnen über…</value>
   </data>
   <data name="LimitTitle" xml:space="preserve">
-    <value>Warnen ab</value>
+    <value>Warnen über</value>
   </data>
   <data name="LimitNone" xml:space="preserve">
     <value>Kein Grenzwert</value>
   </data>
   <data name="LimitWarningFormat" xml:space="preserve">
-    <value>Über Grenzwert: {0}</value>
+    <value>Außerhalb der Grenzwerte: {0}</value>
   </data>
   <data name="LimitItemFormat" xml:space="preserve">
-    <value>{0}: {1} (Grenzwert {2})</value>
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>über {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>unter {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warnen unter…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warnen unter</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatischer Grenzwert ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatische Hardware-Grenzwerte</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Laufwerke über ihrer Warntemperatur (sonst 60 °C (140 °F) bei Festplatten, 70 °C (158 °F) bei SSDs), Arbeitsspeicher über dem Grenzwert seines Thermosensors (sonst 85 °C (185 °F)), NVIDIA-Grafikkarten über der gemeldeten Temperatur, ab der ihre Hardware den Takt stark senkt, Netzteile außerhalb ihrer kritischen Grenzwerte. Eigene Grenzwerte haben Vorrang. Ausgeblendete Sensoren und solche, die im Kontextmenü abgeschaltet sind, warnen nur bei eigenen Grenzwerten.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART-Werte</value>
@@ -869,13 +941,13 @@
     <value>{0} ({1})</value>
   </data>
   <data name="MemoryOpen" xml:space="preserve">
-    <value>Speicher-Details</value>
+    <value>Arbeitsspeicher-Details</value>
   </data>
   <data name="MemoryTitle" xml:space="preserve">
     <value>Arbeitsspeicher</value>
   </data>
   <data name="MemorySummary" xml:space="preserve">
-    <value>Speicher-Timings</value>
+    <value>Arbeitsspeicher-Timings</value>
   </data>
   <data name="MemoryTimingsTitle" xml:space="preserve">
     <value>Aktive Timings</value>
@@ -885,6 +957,12 @@
   </data>
   <data name="MemoryModulesTitle" xml:space="preserve">
     <value>Module</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Bedeutung</value>
   </data>
   <data name="MemoryDescSpeed" xml:space="preserve">
     <value>Datenrate des Speichers. Der Takt läuft mit der Hälfte: DDR4-3600 entspricht 1800 MHz Takt.</value>
@@ -930,6 +1008,9 @@
   </data>
   <data name="MemoryDescRfcFgr" xml:space="preserve">
     <value>Auffrischzeit in den Modi 2x und 4x, die doppelt oder viermal so oft und dafür jeweils kürzer auffrischen. Nur der Modus in Gebrauch zählt.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: Zyklen, die ein Same-Bank-Refresh dauert. Er frischt dieselbe Bank in jeder Bankgruppe auf, während die anderen Bänke nutzbar bleiben.</value>
   </data>
   <data name="MemoryDescRefi" xml:space="preserve">
     <value>Zyklen zwischen zwei Auffrischungen. Ein höherer Wert lässt mehr Zeit zum Lesen und Schreiben, aber der Speicher muss kühl genug bleiben, um seine Daten so lange zu halten.</value>
@@ -1011,5 +1092,428 @@
   </data>
   <data name="SummaryFan" xml:space="preserve">
     <value>Lüfter</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Alles aufklappen</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Alles zuklappen</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min, Max und Durchschnitt zurücksetzen</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Hardware neu einlesen</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Öffnet alle Geräte neu, etwa nachdem du eines angeschlossen hast. Min, Max und Durchschnitt beginnen dabei neu.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatischer Grenzwert</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritischer Grenzwert</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Beim Schließen minimieren</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Über Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Basiert auf LibreHardwareMonitor, © LibreHardwareMonitor und Mitwirkende</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor auf GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Projektseite</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lizenz: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensoren im Tooltip…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Zeigt die Sensoren im Tooltip des Infobereich-Symbols, um sie zu sortieren oder zu entfernen.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensoren im Tooltip des Infobereichs</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Kein Sensor gewählt, daher zeigt der Tooltip die angehefteten Sensoren. Zum Hinzufügen einen Sensor im Baum mit der rechten Maustaste anklicken und „Im Tooltip des Infobereichs anzeigen“ wählen.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Nicht vorhanden</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Alle entfernen</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Farbmodus</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Wie Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Schrift</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Schriftgröße</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Messung</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Aktualisieren alle</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Wie oft die Sensoren gelesen werden. Kürzere Abstände reagieren schneller und kosten etwas mehr CPU-Zeit.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO installieren</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO aktualisieren</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Lädt das offizielle Setup von github.com/namazso/PawnIO.Setup, prüft, dass namazso es signiert hat, und führt es aus. Die Messung pausiert so lange, und die Sensoren erscheinen ohne Neustart, außer das Setup verlangt einen.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO konnte nicht installiert oder aktualisiert werden. Installiere es von pawnio.eu und starte die App neu.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO ist installiert. Starte Windows neu, damit alle Sensoren erscheinen.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Hardware auslesen</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Abgeschaltete Hardware wird gar nicht geöffnet, etwa wenn ein anderes Programm sie steuert oder ein Gerät Probleme macht. Kühlungssteuerungen sind über USB angeschlossene Lüfterhubs, Pumpen, Durchflusssensoren, RGB-Controller und AIO-Kühler. Die Änderung gilt ab der nächsten Aktualisierung.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Mainboard</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Grafikkarten</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Kühlungssteuerungen</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Netzteile</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Akkus</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Strommessgeräte</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB-Laufwerke auslassen</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Über USB angeschlossene Laufwerke werden nicht ausgelesen. Laufwerke in Thunderbolt- oder eSATA-Gehäusen schon.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht kopiert werden: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Der Bericht konnte nicht erstellt werden: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS-Datum</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-Hersteller</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-Version</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bustyp</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapazität</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chipdichte</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chipbreite</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controller-Hersteller</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-Hersteller</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Geräte-ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Laufwerkstyp</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Treiberzweig</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Treiberdatum</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Treiberbeschreibung</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Treiberanbieter</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Treiberversion</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Integritätsstatus</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Vom Host gelesen</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Vom Host geschrieben</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Schnittstelle</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-Profil</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Herstellungsdatum</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Passende Geräte-ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Speichertyp</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modulhersteller</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Modultyp</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Betriebsstatus</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Überstromschutz</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-Verbindung maximal</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Teilenummer</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Standard-Leistungsgrenze</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Leistungsgrenze</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Bevorzugte Kerne</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsystem-ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Anbieter</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Gib eine Zahl ein oder wähle „Kein Grenzwert“.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Der Port, mit dem sich andere Programme verbinden, standardmäßig 8085. Ändere ihn, wenn ein anderes Programm diesen Port nutzt.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Startet Hardware Buddy, wenn du dich bei Windows anmeldest.</value>
+  </data>
+  <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
+    <value>Sensortyp, A bis Z</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Schreiben alle</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Der kürzeste Abstand zwischen zwei Zeilen im CSV-Protokoll. Jede Zeile enthält die Werte dieses Moments. „Bei jeder Messung“ schreibt bei jeder Aktualisierung eine Zeile.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Bei jeder Messung</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Neue Datei</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Jeden Tag beginnt eine neue CSV-Datei, oder eine Datei hält alles vom Start der App bis zu ihrem Ende. Ändern sich die angehefteten Sensoren, beginnt immer eine neue Datei.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Jeden Tag</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Pro Sitzung</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Verlauf (letzte {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Verlauf zeigt</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Wie weit der Verlauf im Detailbereich zurückreicht. Eine längere Zeit hält mehr Messwerte im Speicher.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Anmeldung verlangen</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Clients müssen diesen Benutzernamen und dieses Kennwort senden. Beides geht unverschlüsselt über HTTP, also ein eigenes Kennwort verwenden.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Kennwort</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Festlegen</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Ein Kennwort ist festgelegt.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Benutzername und Kennwort festlegen. Bis dahin lehnt der Webserver jede Anfrage ab.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Die Sprache der App. „Wie Windows“ nimmt die Sprache von Windows, wenn die App sie hat, sonst Englisch. Eine neue Sprache gilt ab dem nächsten Start.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Wie Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Die neue Sprache gilt ab dem nächsten Start der App.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Laufwerksdaten lesen</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Wie oft Laufwerke nach ihren SMART-Daten gefragt werden, zu denen bei den meisten Laufwerken auch die Temperatur gehört. Seltener fragen entlastet Laufwerke, die langsam antworten.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Bei jeder Aktualisierung</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Alle {0} Aktualisierungen</value>
   </data>
 </root>

@@ -59,7 +59,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ApplicationTitle" xml:space="preserve">
-    <value>LibreHardwareMonitor</value>
+    <value>Hardware Buddy</value>
   </data>
   <data name="ColumnSensor" xml:space="preserve">
     <value>Sensor</value>
@@ -74,10 +74,10 @@
     <value>Max</value>
   </data>
   <data name="WarningPawnIoMissing" xml:space="preserve">
-    <value>PawnIO is not installed, so CPU, motherboard and memory sensors stay empty. Install it from pawnio.eu and restart the app.</value>
+    <value>PawnIO is not installed, so CPU, motherboard and memory sensors stay empty.</value>
   </data>
   <data name="WarningPawnIoOutdated" xml:space="preserve">
-    <value>PawnIO is outdated, so some sensors can stay empty. Update it from pawnio.eu and restart the app.</value>
+    <value>PawnIO is outdated, so some sensors can stay empty.</value>
   </data>
   <data name="SensorsLabel" xml:space="preserve">
     <value>Sensors</value>
@@ -87,6 +87,21 @@
   </data>
   <data name="StartViewLast" xml:space="preserve">
     <value>Last used</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Starts the app with administrator rights without asking. Keep it in a folder that only administrators can change, such as Program Files.</value>
   </data>
   <data name="StartMinimized" xml:space="preserve">
     <value>Start minimized</value>
@@ -122,13 +137,34 @@
     <value>Remove from dashboard</value>
   </data>
   <data name="DashboardEmpty" xml:space="preserve">
-    <value>Nothing pinned yet. Right-click a sensor in the tree and choose "Pin to dashboard".</value>
+    <value>Nothing pinned yet. Right-click a sensor in the tree and choose “Pin to dashboard”.</value>
   </data>
   <data name="OptionsLabel" xml:space="preserve">
     <value>Options</value>
   </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start and notification area</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Pinned sensors</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Other apps</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>More</value>
+  </data>
   <data name="WebServerEnabled" xml:space="preserve">
-    <value>Web server (data.json for other apps)</value>
+    <value>Web server</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Serves the sensor values as data.json for other apps.</value>
   </data>
   <data name="WebServerLocalOnly" xml:space="preserve">
     <value>Only from this computer</value>
@@ -137,19 +173,25 @@
     <value>The web server could not start: {0}</value>
   </data>
   <data name="TrayIconEnabled" xml:space="preserve">
-    <value>Icon in the notification area (pinned sensors as tooltip)</value>
+    <value>Icon in the notification area</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Its tooltip shows sensor values: those chosen with a right click on a sensor, else the pinned ones.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Show in the notification area tooltip</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>The tooltip of the notification area icon shows the sensors chosen here, else the pinned ones. Windows shows up to 127 characters, about five values; shorter names fit more.</value>
   </data>
   <data name="MinimizeToTray" xml:space="preserve">
     <value>Minimize to the notification area</value>
   </data>
-  <data name="TrayShow" xml:space="preserve">
-    <value>Show</value>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Show/Hide</value>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
-  </data>
-  <data name="HistoryLabel" xml:space="preserve">
-    <value>History (last 5 minutes)</value>
   </data>
   <data name="HistoryRangeFormat" xml:space="preserve">
     <value>Lowest {0}, highest {1}</value>
@@ -161,10 +203,13 @@
     <value>{0:F1} °F</value>
   </data>
   <data name="GadgetEnabled" xml:space="preserve">
-    <value>Gadget with the pinned sensors, always on top</value>
+    <value>Show gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>A small window with the pinned sensors, always on top.</value>
   </data>
   <data name="GadgetTitle" xml:space="preserve">
-    <value>LibreHardwareMonitor gadget</value>
+    <value>Hardware Buddy gadget</value>
   </data>
   <data name="GadgetClose" xml:space="preserve">
     <value>Close gadget</value>
@@ -179,7 +224,7 @@
     <value>Hardware report</value>
   </data>
   <data name="ReportHint" xml:space="preserve">
-    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Please check it before you share it.</value>
+    <value>This report helps to add support for your hardware. Serial numbers, asset tags, UUIDs, MAC addresses, the computer name and the user name are removed. Names you gave sensors or devices stay in it. Please check it before you share it.</value>
   </data>
   <data name="ReportCopy" xml:space="preserve">
     <value>Copy</value>
@@ -191,19 +236,25 @@
     <value>Close</value>
   </data>
   <data name="LoggingEnabled" xml:space="preserve">
-    <value>Write the pinned sensors to CSV files</value>
+    <value>CSV log</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Writes the values of the pinned sensors to CSV files.</value>
   </data>
   <data name="LoggingOpenFolder" xml:space="preserve">
-    <value>Open log folder</value>
+    <value>Open folder</value>
   </data>
   <data name="LoggingChooseFolder" xml:space="preserve">
-    <value>Choose log folder</value>
+    <value>Choose folder…</value>
   </data>
   <data name="LoggingDefaultFolder" xml:space="preserve">
     <value>Use default folder</value>
   </data>
   <data name="StatusSearching" xml:space="preserve">
-    <value>Searching for sensors...</value>
+    <value>Searching for sensors…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Detecting hardware…</value>
   </data>
   <data name="StatusUpdatedFormat" xml:space="preserve">
     <value>Updated {0}</value>
@@ -268,14 +319,17 @@
   <data name="ShowHiddenSensors" xml:space="preserve">
     <value>Show hidden</value>
   </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Shows the sensors you hid and those that are hidden by default, dimmed.</value>
+  </data>
   <data name="MappingOpen" xml:space="preserve">
-    <value>Map sensors</value>
+    <value>Map sensors…</value>
   </data>
   <data name="MappingTitle" xml:space="preserve">
     <value>Map motherboard sensors</value>
   </data>
   <data name="MappingIntroduction" xml:space="preserve">
-    <value>Measures the motherboard temperatures for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each sensor measures. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
+    <value>Meant for motherboards whose temperature sensors have no names, only “Temperature #1” and so on. Named sensors are left out. Measures these sensors for 20 seconds at idle and then for 60 seconds with all CPU cores fully loaded. From the reaction it suggests what each one measures: near the CPU, near the voltage regulators, or away from the CPU, which it cannot tell apart further. Close other demanding programs first. Reading the motherboard sensors requires administrator rights.</value>
   </data>
   <data name="MappingStart" xml:space="preserve">
     <value>Start</value>
@@ -284,10 +338,10 @@
     <value>Cancel</value>
   </data>
   <data name="MappingIdle" xml:space="preserve">
-    <value>Measuring at idle...</value>
+    <value>Measuring at idle…</value>
   </data>
   <data name="MappingLoad" xml:space="preserve">
-    <value>Measuring under full CPU load...</value>
+    <value>Measuring under full CPU load…</value>
   </data>
   <data name="MappingCanceled" xml:space="preserve">
     <value>Canceled. The CPU load has been stopped.</value>
@@ -302,13 +356,13 @@
     <value>Done. These are suggestions from one measurement, not certainties.</value>
   </data>
   <data name="MappingNoSensors" xml:space="preserve">
-    <value>No motherboard temperatures found. Start the application as administrator.</value>
+    <value>No motherboard temperature without a name found. Either all have names already, or the app runs without administrator rights.</value>
   </data>
   <data name="MappingNotConnected" xml:space="preserve">
     <value>Probably not connected: the readings are implausible.</value>
   </data>
   <data name="MappingConstant" xml:space="preserve">
-    <value>Did not change at all. Possibly unconnected or a fixed value.</value>
+    <value>Did not change at all, neither at idle nor under load. An input with nothing connected often reads such a fixed value; a sensor far from the CPU rarely stays this still.</value>
   </data>
   <data name="MappingFollowsCpu" xml:space="preserve">
     <value>Rose almost like the CPU: probably the CPU socket or a CPU temperature input.</value>
@@ -323,13 +377,13 @@
     <value>Cannot be judged, because the CPU temperature did not rise enough.</value>
   </data>
   <data name="MappingRiseFormat" xml:space="preserve">
-    <value>Rise under load: {0:F1} °C</value>
+    <value>Rise under load: {0}</value>
   </data>
   <data name="MappingSameValueFormat" xml:space="preserve">
     <value>Reads the same as {0}</value>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Rename</value>
+    <value>Rename…</value>
   </data>
   <data name="RenameTitle" xml:space="preserve">
     <value>Rename</value>
@@ -400,9 +454,6 @@
   <data name="GroupMultipliers" xml:space="preserve">
     <value>Multipliers</value>
   </data>
-  <data name="ShowAdvanced" xml:space="preserve">
-    <value>Advanced values</value>
-  </data>
   <data name="DetailsAdvanced" xml:space="preserve">
     <value>Advanced</value>
   </data>
@@ -461,13 +512,13 @@
     <value>Timings</value>
   </data>
   <data name="GroupNoise" xml:space="preserve">
-    <value>Noise Levels</value>
+    <value>Noise levels</value>
   </data>
   <data name="GroupConductivities" xml:space="preserve">
     <value>Conductivities</value>
   </data>
   <data name="GroupHumidity" xml:space="preserve">
-    <value>Humidity Levels</value>
+    <value>Humidity levels</value>
   </data>
   <data name="GroupHealth" xml:space="preserve">
     <value>Health</value>
@@ -623,10 +674,31 @@
     <value>No limit</value>
   </data>
   <data name="LimitWarningFormat" xml:space="preserve">
-    <value>Above limit: {0}</value>
+    <value>Outside limits: {0}</value>
   </data>
   <data name="LimitItemFormat" xml:space="preserve">
-    <value>{0}: {1} (limit {2})</value>
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>above {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>below {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warn below…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warn below</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatic limit ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatic hardware limits</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Drives above their warning temperature (otherwise 60 °C (140 °F) for hard disks, 70 °C (158 °F) for SSDs), memory above the limit of its thermal sensor (otherwise 85 °C (185 °F)), NVIDIA graphics cards above the reported temperature at which their hardware cuts the clock sharply, power supplies outside their critical limits. Limits of your own take precedence. Hidden sensors, and sensors switched off in their context menu, warn only at limits of your own.</value>
   </data>
   <data name="SmartOpen" xml:space="preserve">
     <value>SMART values</value>
@@ -886,6 +958,12 @@
   <data name="MemoryModulesTitle" xml:space="preserve">
     <value>Modules</value>
   </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Meaning</value>
+  </data>
   <data name="MemoryDescSpeed" xml:space="preserve">
     <value>Data rate of the memory. The clock runs at half of it: DDR4-3600 is an 1800 MHz clock.</value>
   </data>
@@ -930,6 +1008,9 @@
   </data>
   <data name="MemoryDescRfcFgr" xml:space="preserve">
     <value>Refresh time in the 2x and 4x refresh modes, which refresh twice or four times as often for a shorter time each. Only the mode in use matters.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: cycles a same-bank refresh takes. It refreshes the same bank in every bank group while the other banks stay usable.</value>
   </data>
   <data name="MemoryDescRefi" xml:space="preserve">
     <value>Cycles between two refreshes. A higher value leaves more time for reads and writes, but the memory has to stay cool enough to keep its data that long.</value>
@@ -1011,5 +1092,428 @@
   </data>
   <data name="SummaryFan" xml:space="preserve">
     <value>Fan</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Reset min, max and average</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Reload hardware</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Opens all devices again, for example after you connected one. Min, max and average start over.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatic limit</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Critical limit</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimize on close</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Based on LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor on GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Project website</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>License: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensors in the tooltip…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Shows the sensors in the tooltip of the notification area icon, to sort or remove them.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensors in the notification area tooltip</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>No sensor is chosen, so the tooltip shows the pinned sensors. To add one, right-click it in the sensor tree and choose “Show in the notification area tooltip”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Not present</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Remove all</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Color mode</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Like Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Measurement</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Update every</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>How often the sensors are read. Shorter intervals react faster and cost a little more CPU time.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Install PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Update PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Downloads the official setup from github.com/namazso/PawnIO.Setup, checks that namazso signed it and runs it. The readings pause meanwhile, and the sensors appear without a restart unless the setup asks for one.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO could not be installed or updated. Install it from pawnio.eu and restart the app.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO is installed. Restart Windows so that all sensors appear.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Read hardware</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware that is switched off is not opened at all, for example when another program controls it or a device misbehaves. Cooling controllers are fan hubs, pumps, flow sensors, RGB controllers and AIO coolers connected through USB. The change applies with the next update.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Graphics cards</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Cooling controllers</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Power supplies</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batteries</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Power monitors</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Leave out USB drives</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Drives connected through USB are not read. Drives in Thunderbolt or eSATA enclosures still are.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>The report could not be copied: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>The report could not be saved: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>The report could not be created: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS date</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS vendor</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS version</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bus type</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chip density</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chip width</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controller vendor</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM manufacturer</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Device ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Drive type</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Driver branch</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Driver date</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Driver description</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Driver provider</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Driver version</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Health status</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Host reads</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Host writes</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Interface type</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC profile</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Manufacturing date</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Matching device ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Memory type</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Module manufacturer</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Module type</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Operational status</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Over-current protection</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe link maximum</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Part number</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Power limit default</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Power limit</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Preferred cores</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsystem ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Enter a number, or choose No limit.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>The port other apps connect to, 8085 by default. Change it if another program uses that port.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Starts Hardware Buddy when you sign in to Windows.</value>
+  </data>
+  <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
+    <value>Sensor type, A to Z</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Write every</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>The least time between two lines of the CSV log. Each line holds the reading of that moment. Every reading writes a line at each update.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Every reading</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>New file</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Every day starts a new CSV file, or one file holds everything from the start of the app until it ends. A change of the pinned sensors always starts a new file.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Per session</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>History (last {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>History covers</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>How far back the history in the details pane reaches. A longer time keeps more readings in memory.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Require sign-in</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Clients must send this user name and password. They travel unencrypted over HTTP, so use a password of its own.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>A password is set.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Set a user name and a password. Until then the web server refuses every request.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>The language of the app. Like Windows uses the language of Windows if the app has it, else English. A new language applies from the next start.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Like Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>The new language applies from the next start of the app.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Read drive data</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>How often drives are asked for their SMART data, which includes the temperature of most drives. Asking less often lowers the load on drives that answer slowly.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>At every update</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Every {0} updates</value>
   </data>
 </root>

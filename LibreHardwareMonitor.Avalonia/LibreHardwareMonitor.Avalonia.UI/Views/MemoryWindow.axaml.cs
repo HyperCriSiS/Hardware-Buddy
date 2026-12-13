@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
-using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
 
@@ -30,6 +31,13 @@ public sealed partial class MemoryWindow : Window
     {
         AvaloniaXamlLoader.Load(this);
 
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
+
         Grid timingsGrid = this.FindControl<Grid>("Timings");
         Grid modulesGrid = this.FindControl<Grid>("Modules");
 
@@ -37,6 +45,8 @@ public sealed partial class MemoryWindow : Window
             this.FindControl<Control>(name).IsVisible = timings.Count > 0;
 
         this.FindControl<Control>("ModulesTitle").IsVisible = modules.Count > 0;
+
+        AddLine(timingsGrid, true, LanguageResources.MemoryColumnTiming, LanguageResources.ColumnValue, LanguageResources.MemoryColumnDescription);
 
         foreach (MemoryTimingViewModel timing in timings)
             AddLine(timingsGrid, false, timing.Name, timing.Value, timing.Description);
@@ -51,31 +61,15 @@ public sealed partial class MemoryWindow : Window
     }
 
     /// <summary>
-    /// Adds one line to a table. A heading spans all columns.
+    /// Adds one line to a table. A header with one cell spans all columns.
     /// </summary>
-    private static void AddLine(Grid table, bool isHeading, params string[] cells)
+    private static void AddLine(Grid table, bool isHeader, params string[] cells)
     {
-        int line = table.RowDefinitions.Count;
-        table.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-
-        for (int column = 0; column < cells.Length; column++)
+        TableLines.Add(table, isHeader, cells.Select((text, column) => new TextBlock
         {
-            bool isLast = column == cells.Length - 1;
-            TextBlock text = new()
-            {
-                Text = cells[column],
-                Margin = new Thickness(0, isHeading && line > 0 ? 12 : 0, isLast ? 0 : 20, 8),
-                FontWeight = isHeading || column == 1 ? FontWeight.SemiBold : FontWeight.Normal,
-                Opacity = isHeading || column < 2 ? 1 : 0.75,
-                TextWrapping = isLast ? TextWrapping.Wrap : TextWrapping.NoWrap
-            };
-
-            Grid.SetRow(text, line);
-            Grid.SetColumn(text, column);
-            if (isHeading)
-                Grid.SetColumnSpan(text, table.ColumnDefinitions.Count);
-
-            table.Children.Add(text);
-        }
+            Text = text,
+            FontWeight = isHeader || column == 1 ? FontWeight.SemiBold : FontWeight.Normal,
+            Opacity = isHeader || column < 2 ? 1 : 0.75
+        }).ToArray());
     }
 }

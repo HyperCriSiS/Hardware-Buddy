@@ -41,26 +41,52 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _logDirectory;
     private bool _isGadgetVisible;
     private bool _isTrayIconEnabled = true;
+    private readonly List<string> _trayTooltipSensors = new();
     private bool _isMinimizeToTray;
+    private bool _isMinimizeOnClose;
     private bool _startMinimized;
     private readonly List<string> _categories = [];
     private StartViewOption _selectedStartView = null!;
+    private ThemeOption _selectedTheme = null!;
+    private Choice<AppThemeMode> _selectedThemeMode = null!;
+    private bool _excludeUsbDrives;
+    private Choice<double> _selectedFontSize = null!;
+    private Choice<int> _selectedPollInterval = null!;
+    private Choice<string> _selectedLanguage = null!;
+    private string _startLanguage;
+    private Choice<int> _selectedLogInterval = null!;
+    private Choice<bool> _selectedLogFile = null!;
+    private Choice<int> _selectedHistoryWindow = null!;
+    private Choice<int> _selectedSmartInterval = null!;
+    private string _fontFamily;
+    private IReadOnlyList<Choice<string>> _fontFamilies = [new(null, LanguageResources.FontDefault)];
     private bool _isWebServerLocalOnly = true;
     private int _webServerPort = 8085;
+    private bool _isWebServerSignInEnabled;
+    private string _webServerUserName = string.Empty;
+    private string _webServerPasswordHash;
     private string _webServerStatus = string.Empty;
     private bool _isDashboardVisible;
     private string _filterText = string.Empty;
     private readonly HashSet<string> _hiddenSensors = new();
     private bool _showHidden;
-    private bool _showAdvanced;
     private readonly Dictionary<string, SensorSortOrder> _groupSortOrders = new();
     private SensorSortOption _selectedSortOrder;
     private string _status = LanguageResources.StatusSearching;
+    private bool _isLoading = true;
     private string _hardwareWarning;
+    private string _pawnIoAction;
+    private bool _isInstallingPawnIo;
     private string _limitWarning;
     private readonly Dictionary<string, float> _limits = new();
-    private readonly HashSet<string> _aboveLimit = new();
+    private readonly Dictionary<string, float> _lowLimits = new();
+    private bool _isAutomaticLimitEnabled = true;
+    private readonly HashSet<string> _automaticLimitsOff = new();
+    // The sensors that warned and are not yet clearly back within their limits: true above the upper limit, false
+    // below the lower limit.
+    private readonly Dictionary<string, bool> _outsideLimit = new();
     private readonly Dictionary<string, bool> _expandedNodes = new();
+    private bool _isAnyCollapsed;
 
     /// <summary>
     /// Initializes the main window with sensors grouped by hardware.
@@ -74,6 +100,28 @@ public sealed class MainWindowViewModel : ObservableObject
 
         _selectedGrouping = Groupings[0];
         _selectedStartView = StartViews[0];
+        _selectedTheme = Themes[0];
+        _selectedThemeMode = ThemeModes[0];
+        _selectedLanguage = Languages[0];
+        HardwareGroups =
+        [
+            new(HardwareGroup.Motherboard, LanguageResources.HardwareMotherboard, OnHardwareChanged),
+            new(HardwareGroup.Cpu, LanguageResources.HardwareCpu, OnHardwareChanged),
+            new(HardwareGroup.Memory, LanguageResources.HardwareMemory, OnHardwareChanged),
+            new(HardwareGroup.Gpu, LanguageResources.HardwareGpu, OnHardwareChanged),
+            new(HardwareGroup.Storage, LanguageResources.HardwareStorage, OnHardwareChanged),
+            new(HardwareGroup.Network, LanguageResources.HardwareNetwork, OnHardwareChanged),
+            new(HardwareGroup.Controller, LanguageResources.HardwareController, OnHardwareChanged),
+            new(HardwareGroup.Psu, LanguageResources.HardwarePsu, OnHardwareChanged),
+            new(HardwareGroup.Battery, LanguageResources.HardwareBattery, OnHardwareChanged),
+            new(HardwareGroup.PowerMonitor, LanguageResources.HardwarePowerMonitor, OnHardwareChanged)
+        ];
+        _selectedFontSize = FontSizes[0];
+        _selectedPollInterval = PollIntervals[1];
+        _selectedLogInterval = LogIntervals[0];
+        _selectedLogFile = LogFiles[0];
+        _selectedHistoryWindow = HistoryWindows[1];
+        _selectedSmartInterval = SmartIntervals[0];
         _selectedSortOrder = SortOrders[0];
     }
 
@@ -84,6 +132,76 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action<string, string> RenameRequested;
 
     /// <summary>
+    /// Occurs when the user resets the minimum, maximum and average values of all sensors.
+    /// </summary>
+    public event Action ResetValuesRequested;
+
+    /// <summary>
+    /// Occurs when the user asks to open all hardware again.
+    /// </summary>
+    public event Action ResetHardwareRequested;
+
+    /// <summary>
+    /// Occurs when the user asks to install or update PawnIO.
+    /// </summary>
+    public event Action InstallPawnIoRequested;
+
+    /// <summary>
+    /// Resets the minimum, maximum and average values of all sensors.
+    /// </summary>
+    public void ResetValues()
+    {
+        ResetValuesRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Opens all hardware again, for example after a device was connected.
+    /// </summary>
+    public void ResetHardware()
+    {
+        ResetHardwareRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Installs or updates PawnIO.
+    /// </summary>
+    public void InstallPawnIo()
+    {
+        InstallPawnIoRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Expands or collapses the whole tree.
+    /// </summary>
+    /// <param name="isExpanded">True to expand, false to collapse.</param>
+    public void SetTreeExpanded(bool isExpanded)
+    {
+        foreach (SensorTreeNodeViewModel node in Hardware)
+        {
+            node.SetExpandedRecursive(isExpanded);
+        }
+
+        UpdateIsAnyCollapsed();
+    }
+
+    /// <summary>
+    /// Expands the whole tree if any node is collapsed, otherwise collapses it.
+    /// </summary>
+    public void ToggleTreeExpanded()
+    {
+        SetTreeExpanded(IsAnyCollapsed);
+    }
+
+    /// <summary>
+    /// Gets whether any node of the tree is collapsed. The tree notices nodes the user expands or collapses with the next readings.
+    /// </summary>
+    public bool IsAnyCollapsed
+    {
+        get { return _isAnyCollapsed; }
+        private set { SetProperty(ref _isAnyCollapsed, value); }
+    }
+
+    /// <summary>
     /// Gets or sets the function that creates the anonymized hardware report, or null if monitoring is not running.
     /// </summary>
     public Func<Task<string>> ReportProvider { get; set; }
@@ -92,10 +210,11 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets whether a node can be renamed.
     /// </summary>
     /// <param name="node">The node to check.</param>
-    /// <returns>True for sensors and hardware.</returns>
+    /// <returns>True for sensors and hardware, except the duty cycle shown below a fan, whose row keeps that name.</returns>
     public static bool CanRename(SensorTreeNodeViewModel node)
     {
-        return node?.Kind is SensorTreeNodeKind.Sensor or SensorTreeNodeKind.Hardware;
+        return node?.Kind is SensorTreeNodeKind.Sensor or SensorTreeNodeKind.Hardware &&
+               !(node.Identifier.Contains("/control/", StringComparison.Ordinal) && node.Name == LanguageResources.FanDutyCycle);
     }
 
     /// <summary>
@@ -134,6 +253,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public SensorMappingViewModel Mapping { get; } = new();
 
     /// <summary>
+    /// Gets whether the board has temperature sensors without a name, the only ones the sensor mapping assistant judges.
+    /// </summary>
+    public bool HasUnnamedBoardSensors => SensorMappingAnalyzer.HasUnnamedSensors(_snapshot);
+
+    /// <summary>
     /// Occurs when a view choice that is kept between sessions changes.
     /// </summary>
     public event Action SettingsChanged;
@@ -149,21 +273,43 @@ public sealed class MainWindowViewModel : ObservableObject
 
         SelectedGrouping = Groupings.FirstOrDefault(option => option.Grouping == settings.Grouping) ?? Groupings[0];
         SelectedSortOrder = SortOrders.FirstOrDefault(option => option.SortOrder == settings.SortOrder) ?? SortOrders[0];
-        ShowHidden = settings.ShowHidden;
-        ShowAdvanced = settings.ShowAdvanced;
+        // Show hidden took over the former switch Advanced values, so a stored Advanced values turns it on once.
+        ShowHidden = settings.ShowHidden || settings.ShowAdvanced;
         IsDetailsVisible = settings.IsDetailsVisible;
         DetailsWidth = settings.DetailsWidth is > 0 and < 10000 ? settings.DetailsWidth : MainWindowDefaults.DetailsWidth;
         WebServerPort = settings.WebServerPort is > 0 and < 65536 ? settings.WebServerPort : 8085;
         IsWebServerLocalOnly = settings.IsWebServerLocalOnly;
+        WebServerUserName = settings.WebServerUserName ?? string.Empty;
+        _webServerPasswordHash = settings.WebServerPasswordHash;
+        IsWebServerSignInEnabled = settings.IsWebServerSignInEnabled;
         IsWebServerEnabled = settings.IsWebServerEnabled;
+        SelectedLogInterval = LogIntervals.FirstOrDefault(choice => choice.Value == settings.LogInterval) ?? LogIntervals[0];
+        SelectedLogFile = LogFiles.First(choice => choice.Value == settings.LogFilePerDay);
         IsLoggingEnabled = settings.IsLoggingEnabled;
         LogDirectory = settings.LogDirectory;
         GadgetPosition = settings.GadgetPosition is [int x, int y] ? (x, y) : null;
+        WindowPosition = settings.WindowPosition is [int left, int top] ? (left, top) : null;
+        WindowSize = settings.WindowSize is [> 0 and < 100000 and var width, > 0 and < 100000 and var height] ? (width, height) : null;
+        IsWindowMaximized = settings.IsWindowMaximized;
         IsGadgetVisible = settings.IsGadgetVisible;
         UseFahrenheit = settings.UseFahrenheit;
         IsTrayIconEnabled = settings.IsTrayIconEnabled;
+        _trayTooltipSensors.Clear();
+        _trayTooltipSensors.AddRange((settings.TrayTooltipSensors ?? []).Distinct());
         IsMinimizeToTray = settings.IsMinimizeToTray;
+        IsMinimizeOnClose = settings.IsMinimizeOnClose;
         SelectedStartView = StartViews.FirstOrDefault(option => option.View == settings.StartView) ?? StartViews[0];
+        SelectedTheme = Themes.FirstOrDefault(option => option.Theme == settings.Theme) ?? Themes[0];
+        SelectedThemeMode = ThemeModes.FirstOrDefault(choice => choice.Value == settings.ThemeMode) ?? ThemeModes[0];
+        SelectedLanguage = Languages.FirstOrDefault(choice => choice.Value == settings.Language) ?? Languages[0];
+        _startLanguage = SelectedLanguage.Value;
+        OnPropertyChanged(nameof(IsLanguageChanged));
+        // A font that is no longer installed falls back to the default, as the font choice shows it.
+        FontFamily = FontFamilies.Any(choice => choice.Value == settings.FontFamily) ? settings.FontFamily : null;
+        SelectedFontSize = FontSizes.FirstOrDefault(choice => choice.Value == settings.FontSize) ?? FontSizes[0];
+        SelectedPollInterval = PollIntervals.FirstOrDefault(choice => choice.Value == settings.PollInterval) ?? PollIntervals[1];
+        SelectedHistoryWindow = HistoryWindows.FirstOrDefault(choice => choice.Value == settings.HistoryWindow) ?? HistoryWindows[1];
+        SelectedSmartInterval = SmartIntervals.FirstOrDefault(choice => choice.Value == settings.SmartInterval) ?? SmartIntervals[0];
         StartMinimized = settings.StartMinimized;
         IsDashboardVisible = settings.StartView switch
         {
@@ -188,9 +334,35 @@ public sealed class MainWindowViewModel : ObservableObject
         foreach (KeyValuePair<string, bool> node in settings.ExpandedNodes ?? [])
             _expandedNodes[node.Key] = node.Value;
 
+        _hiddenColumns.Clear();
+        _hiddenColumns.UnionWith((settings.HiddenColumns ?? []).Where(column => column is "Value" or "Min" or "Max" or "Average"));
+        OnPropertyChanged(nameof(ShowValueColumn));
+        OnPropertyChanged(nameof(ShowMinColumn));
+        OnPropertyChanged(nameof(ShowMaxColumn));
+        OnPropertyChanged(nameof(ShowAverageColumn));
+
+        ColumnWidths.Clear();
+        foreach (KeyValuePair<string, string> column in settings.ColumnWidths ?? [])
+        {
+            if (column.Value != null)
+                ColumnWidths[column.Key] = column.Value;
+        }
+
         _limits.Clear();
         foreach (KeyValuePair<string, float> limit in settings.SensorLimits ?? [])
             _limits[limit.Key] = limit.Value;
+
+        _lowLimits.Clear();
+        foreach (KeyValuePair<string, float> limit in settings.SensorLowLimits ?? [])
+            _lowLimits[limit.Key] = limit.Value;
+
+        _automaticLimitsOff.Clear();
+        _automaticLimitsOff.UnionWith(settings.AutomaticLimitsOff ?? []);
+        IsAutomaticLimitEnabled = settings.IsAutomaticLimitEnabled;
+
+        foreach (HardwareGroupOption option in HardwareGroups)
+            option.IsEnabled = !(settings.DisabledHardware ?? []).Contains(option.Group.ToString());
+        ExcludeUsbDrives = settings.ExcludeUsbDrives;
 
         _warnedDrives.Clear();
         foreach (KeyValuePair<string, string> drive in settings.WarnedDrives ?? [])
@@ -211,27 +383,51 @@ public sealed class MainWindowViewModel : ObservableObject
             Grouping = SelectedGrouping.Grouping,
             SortOrder = SelectedSortOrder.SortOrder,
             ShowHidden = ShowHidden,
-            ShowAdvanced = ShowAdvanced,
             IsDetailsVisible = IsDetailsVisible,
             DetailsWidth = DetailsWidth,
             IsWebServerEnabled = IsWebServerEnabled,
             IsLoggingEnabled = IsLoggingEnabled,
+            LogInterval = SelectedLogInterval.Value,
+            LogFilePerDay = SelectedLogFile.Value,
             LogDirectory = LogDirectory,
             IsGadgetVisible = IsGadgetVisible,
             GadgetPosition = GadgetPosition is { } position ? [position.X, position.Y] : null,
+            WindowPosition = WindowPosition is { } windowPosition ? [windowPosition.X, windowPosition.Y] : null,
+            WindowSize = WindowSize is { } windowSize ? [windowSize.Width, windowSize.Height] : null,
+            IsWindowMaximized = IsWindowMaximized,
+            HiddenColumns = _hiddenColumns.Order(StringComparer.Ordinal).ToList(),
+            ColumnWidths = new Dictionary<string, string>(ColumnWidths),
             UseFahrenheit = UseFahrenheit,
             IsTrayIconEnabled = IsTrayIconEnabled,
+            TrayTooltipSensors = new List<string>(_trayTooltipSensors),
             IsMinimizeToTray = IsMinimizeToTray,
+            IsMinimizeOnClose = IsMinimizeOnClose,
             IsWebServerLocalOnly = IsWebServerLocalOnly,
             WebServerPort = WebServerPort,
+            IsWebServerSignInEnabled = IsWebServerSignInEnabled,
+            WebServerUserName = WebServerUserName,
+            WebServerPasswordHash = _webServerPasswordHash,
             IsDashboardVisible = IsDashboardVisible,
             StartView = SelectedStartView.View,
+            Theme = SelectedTheme.Theme,
+            ThemeMode = SelectedThemeMode.Value,
+            Language = SelectedLanguage.Value,
+            FontFamily = FontFamily,
+            FontSize = SelectedFontSize.Value,
+            PollInterval = SelectedPollInterval.Value,
+            HistoryWindow = SelectedHistoryWindow.Value,
+            SmartInterval = SelectedSmartInterval.Value,
             StartMinimized = StartMinimized,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             DashboardCategories = _categories.ToList(),
             TileCategories = Tiles.Where(tile => tile.Category.Length > 0).ToDictionary(tile => tile.Identifier, tile => tile.Category),
             HiddenSensors = _hiddenSensors.Order(StringComparer.Ordinal).ToList(),
             SensorLimits = new Dictionary<string, float>(_limits),
+            SensorLowLimits = new Dictionary<string, float>(_lowLimits),
+            IsAutomaticLimitEnabled = IsAutomaticLimitEnabled,
+            AutomaticLimitsOff = _automaticLimitsOff.Order(StringComparer.Ordinal).ToList(),
+            DisabledHardware = DisabledHardware.Select(group => group.ToString()).ToList(),
+            ExcludeUsbDrives = ExcludeUsbDrives,
             WarnedDrives = new Dictionary<string, string>(_warnedDrives),
             ExpandedNodes = new Dictionary<string, bool>(_expandedNodes)
         };
@@ -243,7 +439,8 @@ public sealed class MainWindowViewModel : ObservableObject
     public IReadOnlyList<SensorGroupingOption> Groupings { get; } =
     [
         new(SensorGrouping.Hardware, LanguageResources.GroupingHardware),
-        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType)
+        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType),
+        new(SensorGrouping.SensorTypeAlphabetical, LanguageResources.GroupingSensorTypeAlphabetical)
     ];
 
     /// <summary>
@@ -278,13 +475,13 @@ public sealed class MainWindowViewModel : ObservableObject
     ];
 
     /// <summary>
-    /// Changes the order of the sensors below one category: descending, ascending, then back to the general order.
+    /// Changes the order of the sensors below one row: descending, ascending, then back to the general order.
     /// </summary>
-    /// <param name="node">The category.</param>
+    /// <param name="node">The row.</param>
     /// <param name="column">The column: "Value", "Min", "Max" or "Average".</param>
     public void ToggleGroupSort(SensorTreeNodeViewModel node, string column)
     {
-        if (node?.Kind != SensorTreeNodeKind.Category || !Enum.TryParse(column + "Descending", out SensorSortOrder descending))
+        if (node?.HasCaptions != true || !Enum.TryParse(column + "Descending", out SensorSortOrder descending))
         {
             return;
         }
@@ -308,14 +505,14 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Shows the column captions in the category rows, with an arrow at the column a category is sorted by.
+    /// Shows the column captions in the rows that list sensors, with an arrow at the column a row is sorted by.
     /// </summary>
     /// <param name="nodes">The nodes to update.</param>
     private void SetCaptions(IEnumerable<SensorTreeNodeViewModel> nodes)
     {
         foreach (SensorTreeNodeViewModel node in nodes)
         {
-            if (node.IsCategory)
+            if (node.HasCaptions)
             {
                 _groupSortOrders.TryGetValue(node.Identifier, out SensorSortOrder order);
                 node.SetCaptions(Caption(LanguageResources.ColumnValue, order, SensorSortOrder.ValueDescending),
@@ -365,28 +562,12 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether advanced values are shown: sensors that are hidden by default and advanced details.
-    /// </summary>
-    public bool ShowAdvanced
-    {
-        get { return _showAdvanced; }
-        set
-        {
-            if (SetProperty(ref _showAdvanced, value))
-            {
-                UpdateTree();
-                SettingsChanged?.Invoke();
-            }
-        }
-    }
-
-    /// <summary>
-    /// Property name prefixes of details that are shown only with the advanced values.
+    /// Property name prefixes of the details that are listed last, under their own heading.
     /// </summary>
     private static readonly string[] AdvancedPropertyPrefixes = ["PCIe ", "Throttle ", "Advanced "];
 
     /// <summary>
-    /// Gets or sets whether hidden sensors are shown.
+    /// Gets or sets whether hidden sensors are shown: those the user hid and those that are hidden by default.
     /// </summary>
     public bool ShowHidden
     {
@@ -448,6 +629,17 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets whether the user hid one of the given sensors or a sensor below the given nodes, so that Show brings one back.
+    /// Sensors that are hidden by default stay hidden.
+    /// </summary>
+    /// <param name="nodes">The selected nodes.</param>
+    /// <returns>True if a sensor among them is hidden by the user.</returns>
+    public bool IsAnyHidden(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.SelectMany(GetSensorIdentifiers).Any(_hiddenSensors.Contains);
+    }
+
+    /// <summary>
     /// Gets the identifiers of a sensor or of all sensors below a node.
     /// </summary>
     /// <param name="node">The node to search.</param>
@@ -467,7 +659,7 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         foreach (SensorTreeNodeViewModel node in nodes)
         {
-            node.IsHidden = node.Kind == SensorTreeNodeKind.Sensor && _hiddenSensors.Contains(node.Identifier);
+            node.IsHidden = node.Kind == SensorTreeNodeKind.Sensor && (_hiddenSensors.Contains(node.Identifier) || node.Snapshot is { IsAdvanced: true });
             MarkHidden(node.Children);
         }
     }
@@ -497,9 +689,15 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// The number of readings kept per sensor for the history in the details pane, one per poll.
+    /// The number of readings kept per sensor for the history in the details pane, one per poll, so that it covers the
+    /// chosen time window.
     /// </summary>
-    public const int SensorHistoryLength = 300;
+    private int SensorHistoryLength => SelectedHistoryWindow.Value * 60_000 / SelectedPollInterval.Value;
+
+    /// <summary>
+    /// Gets the caption of the history in the details pane with its time window.
+    /// </summary>
+    public string HistoryTitle => string.Format(CultureInfo.CurrentCulture, LanguageResources.HistoryLabelFormat, SelectedHistoryWindow.Name);
 
     /// <summary>
     /// Gets the recent readings of the selected sensor, oldest first, or an empty list if no sensor is selected.
@@ -524,8 +722,13 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     private void RecordHistories(SensorTreeSnapshot snapshot)
     {
+        HashSet<string> present = [];
+
         void Record(SensorTreeNodeSnapshot node)
         {
+            if (node.Kind == SensorTreeNodeKind.Sensor)
+                present.Add(node.Identifier);
+
             if (node.Kind == SensorTreeNodeKind.Sensor && node.Value is { } value && !float.IsNaN(value))
             {
                 if (!_histories.TryGetValue(node.Identifier, out Queue<float> history))
@@ -536,7 +739,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
                 history.Enqueue(value);
 
-                if (history.Count > SensorHistoryLength)
+                while (history.Count > SensorHistoryLength)
                     history.Dequeue();
             }
 
@@ -546,6 +749,10 @@ public sealed class MainWindowViewModel : ObservableObject
 
         foreach (SensorTreeNodeSnapshot root in snapshot.Roots)
             Record(root);
+
+        // Hardware that was removed or switched off keeps no history.
+        foreach (string identifier in _histories.Keys.Where(identifier => !present.Contains(identifier)).ToList())
+            _histories.Remove(identifier);
     }
 
     /// <summary>
@@ -559,8 +766,8 @@ public sealed class MainWindowViewModel : ObservableObject
             SelectedHistory = values;
             SelectedHistoryRange = string.Format(CultureInfo.CurrentCulture,
                 LanguageResources.HistoryRangeFormat,
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min()),
-                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max()));
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Min(), node.Snapshot.IsTemperatureDifference),
+                Formatting.SensorValueFormatter.Format(node.Snapshot.SensorType, values.Max(), node.Snapshot.IsTemperatureDifference));
         }
         else
         {
@@ -800,6 +1007,315 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets the choices for the design of the program.
+    /// </summary>
+    public IReadOnlyList<ThemeOption> Themes { get; } =
+    [
+        new(AppTheme.GoldenTimes, LanguageResources.ThemeGoldenTimes),
+        new(AppTheme.Classic, LanguageResources.ThemeClassic)
+    ];
+
+    /// <summary>
+    /// Gets or sets the design of the program.
+    /// </summary>
+    public ThemeOption SelectedTheme
+    {
+        get { return _selectedTheme; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedTheme, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the kinds of hardware that the options switch on or off.
+    /// </summary>
+    public IReadOnlyList<HardwareGroupOption> HardwareGroups { get; }
+
+    /// <summary>
+    /// Gets the choice for the drives, on which leaving out USB drives depends.
+    /// </summary>
+    public HardwareGroupOption StorageGroup => HardwareGroups.First(option => option.Group == HardwareGroup.Storage);
+
+    /// <summary>
+    /// Gets the kinds of hardware the app leaves alone.
+    /// </summary>
+    public IEnumerable<HardwareGroup> DisabledHardware => HardwareGroups.Where(option => !option.IsEnabled).Select(option => option.Group);
+
+    /// <summary>
+    /// Gets or sets whether the app leaves out drives connected through USB.
+    /// </summary>
+    public bool ExcludeUsbDrives
+    {
+        get { return _excludeUsbDrives; }
+        set
+        {
+            if (SetProperty(ref _excludeUsbDrives, value))
+                OnHardwareChanged();
+        }
+    }
+
+    private void OnHardwareChanged()
+    {
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets the choices for showing the design light or dark.
+    /// </summary>
+    public IReadOnlyList<Choice<AppThemeMode>> ThemeModes { get; } =
+    [
+        new(AppThemeMode.System, LanguageResources.ThemeModeSystem),
+        new(AppThemeMode.Light, LanguageResources.ThemeModeLight),
+        new(AppThemeMode.Dark, LanguageResources.ThemeModeDark)
+    ];
+
+    /// <summary>
+    /// Gets the choices for the language of the app: like Windows, or one of the languages it has texts for, each in
+    /// its own language.
+    /// </summary>
+    public IReadOnlyList<Choice<string>> Languages { get; } =
+        new[] { new Choice<string>(null, LanguageResources.LanguageSystem) }
+            .Concat(AppCulture.SupportedCultureNames.Select(name =>
+            {
+                CultureInfo culture = CultureInfo.GetCultureInfo(name);
+                return new Choice<string>(name, culture.TextInfo.ToTitleCase(culture.Parent.NativeName));
+            }))
+            .ToList();
+
+    /// <summary>
+    /// Gets or sets the language of the app, which applies from the next start.
+    /// </summary>
+    public Choice<string> SelectedLanguage
+    {
+        get { return _selectedLanguage; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLanguage, value))
+            {
+                OnPropertyChanged(nameof(IsLanguageChanged));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets whether another language was chosen than the app started with, so a restart is needed to see it.
+    /// </summary>
+    public bool IsLanguageChanged => _selectedLanguage.Value != _startLanguage;
+
+    /// <summary>
+    /// Gets or sets whether the design is shown light, dark or like the system.
+    /// </summary>
+    public Choice<AppThemeMode> SelectedThemeMode
+    {
+        get { return _selectedThemeMode; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedThemeMode, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the font family: the default, then the installed fonts.
+    /// </summary>
+    public IReadOnlyList<Choice<string>> FontFamilies
+    {
+        get { return _fontFamilies; }
+        private set
+        {
+            if (SetProperty(ref _fontFamilies, value))
+            {
+                OnPropertyChanged(nameof(SelectedFontFamily));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Offers the installed fonts for the font choice.
+    /// </summary>
+    /// <param name="families">The names of the installed font families.</param>
+    public void SetFontFamilies(IEnumerable<string> families)
+    {
+        FontFamilies = [new(null, LanguageResources.FontDefault), .. families.Select(family => new Choice<string>(family, family))];
+    }
+
+    /// <summary>
+    /// Gets or sets the font family of the program, or null for the default.
+    /// </summary>
+    public string FontFamily
+    {
+        get { return _fontFamily; }
+        set
+        {
+            if (SetProperty(ref _fontFamily, value))
+            {
+                OnPropertyChanged(nameof(SelectedFontFamily));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the entry of the font choice. A stored font that is no longer installed shows as the default.
+    /// </summary>
+    public Choice<string> SelectedFontFamily
+    {
+        get { return FontFamilies.FirstOrDefault(choice => choice.Value == FontFamily) ?? FontFamilies[0]; }
+        set
+        {
+            if (value != null)
+            {
+                FontFamily = value.Value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the font size.
+    /// </summary>
+    public IReadOnlyList<Choice<double>> FontSizes { get; } =
+    [
+        new(0, LanguageResources.FontDefault),
+        .. new double[] { 12, 13, 14, 15, 16, 18 }.Select(size => new Choice<double>(size, size.ToString(CultureInfo.CurrentCulture)))
+    ];
+
+    /// <summary>
+    /// Gets or sets the font size of the program.
+    /// </summary>
+    public Choice<double> SelectedFontSize
+    {
+        get { return _selectedFontSize; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedFontSize, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the time between two readings of the sensors.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> PollIntervals { get; } =
+        new[] { 500, 1000, 2000, 3000, 5000 }.Select(interval => new Choice<int>(interval, string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, interval / 1000.0))).ToList();
+
+    /// <summary>
+    /// Gets the choices for the least time between two lines of the CSV log, in seconds; zero writes every reading.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> LogIntervals { get; } =
+        new[] { 0, 5, 10, 30, 60, 300, 600, 1800, 3600 }.Select(seconds => new Choice<int>(seconds, seconds switch
+        {
+            0 => LanguageResources.LogIntervalEveryReading,
+            < 60 => string.Format(CultureInfo.CurrentCulture, LanguageResources.SecondsFormat, seconds),
+            < 3600 => string.Format(CultureInfo.CurrentCulture, LanguageResources.MinutesFormat, seconds / 60),
+            _ => string.Format(CultureInfo.CurrentCulture, LanguageResources.HoursFormat, seconds / 3600)
+        })).ToList();
+
+    /// <summary>
+    /// Gets or sets the least time between two lines of the CSV log.
+    /// </summary>
+    public Choice<int> SelectedLogInterval
+    {
+        get { return _selectedLogInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLogInterval, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for when the CSV log starts a new file: every day or once per session.
+    /// </summary>
+    public IReadOnlyList<Choice<bool>> LogFiles { get; } =
+        [new(true, LanguageResources.LogFilePerDay), new(false, LanguageResources.LogFilePerSession)];
+
+    /// <summary>
+    /// Gets or sets when the CSV log starts a new file.
+    /// </summary>
+    public Choice<bool> SelectedLogFile
+    {
+        get { return _selectedLogFile; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedLogFile, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the time window of the history in the details pane, in minutes.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> HistoryWindows { get; } =
+        new[] { 1, 5, 10, 30, 60 }.Select(minutes => new Choice<int>(minutes, minutes < 60
+                                                                               ? string.Format(CultureInfo.CurrentCulture, LanguageResources.MinutesFormat, minutes)
+                                                                               : string.Format(CultureInfo.CurrentCulture, LanguageResources.HoursFormat, minutes / 60))).ToList();
+
+    /// <summary>
+    /// Gets or sets the time window of the history in the details pane. A shorter window drops the older readings with
+    /// the next update; a longer one fills up from now on.
+    /// </summary>
+    public Choice<int> SelectedHistoryWindow
+    {
+        get { return _selectedHistoryWindow; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedHistoryWindow, value))
+            {
+                OnPropertyChanged(nameof(HistoryTitle));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for how often drives are asked for their SMART data, in updates: every update or every 10th,
+    /// 25th, 50th or 100th.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> SmartIntervals { get; } =
+        new[] { 1, 10, 25, 50, 100 }.Select(updates => new Choice<int>(updates, updates == 1
+                                                                                ? LanguageResources.SmartIntervalEveryUpdate
+                                                                                : string.Format(CultureInfo.CurrentCulture, LanguageResources.SmartIntervalFormat, updates))).ToList();
+
+    /// <summary>
+    /// Gets or sets how often drives are asked for their SMART data.
+    /// </summary>
+    public Choice<int> SelectedSmartInterval
+    {
+        get { return _selectedSmartInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedSmartInterval, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the time between two readings of the sensors.
+    /// </summary>
+    public Choice<int> SelectedPollInterval
+    {
+        get { return _selectedPollInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedPollInterval, value))
+            {
+                // Readings taken at another interval would stretch or squeeze the time the history covers.
+                _histories.Clear();
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets or sets whether the main window starts minimized.
     /// </summary>
     public bool StartMinimized
@@ -990,17 +1506,33 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Occurs when a sensor rises above its limit. The argument is the text of the warning.
+    /// Occurs when a sensor leaves its limits. The argument is the text of the warning.
     /// </summary>
     public event Action<string> LimitExceeded;
 
     /// <summary>
-    /// Gets the sensors that are above their limit as one line of text, or null if none is.
+    /// Gets the sensors that are outside their limits as one line of text, or null if none is.
     /// </summary>
     public string LimitWarning
     {
         get { return _limitWarning; }
         private set { SetProperty(ref _limitWarning, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether sensors without a limit of their own warn at the limits that their hardware reports.
+    /// </summary>
+    public bool IsAutomaticLimitEnabled
+    {
+        get { return _isAutomaticLimitEnabled; }
+        set
+        {
+            if (SetProperty(ref _isAutomaticLimitEnabled, value))
+            {
+                UpdateLimits(CollectSensors());
+                SettingsChanged?.Invoke();
+            }
+        }
     }
 
     /// <summary>
@@ -1015,86 +1547,177 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets the limit of a sensor as the number to edit, in the unit the value is shown in.
+    /// Gets a limit of a sensor as the number to edit, in the unit the value is shown in.
     /// </summary>
     /// <param name="node">The sensor.</param>
+    /// <param name="low">True for the limit below which the sensor warns, false for the one above which it warns.</param>
     /// <returns>The limit, or an empty text if the sensor has none.</returns>
-    public string GetLimitText(SensorTreeNodeViewModel node)
+    public string GetLimitText(SensorTreeNodeViewModel node, bool low = false)
     {
-        if (!_limits.TryGetValue(node.Identifier, out float limit))
+        if (!(low ? _lowLimits : _limits).TryGetValue(node.Identifier, out float limit))
             return string.Empty;
 
         if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-            limit = limit * 1.8f + 32;
+            limit = limit * 1.8f + (node.Snapshot.IsTemperatureDifference ? 0 : 32);
 
         return limit.ToString("0.###", CultureInfo.CurrentCulture);
     }
 
     /// <summary>
-    /// Sets or removes the limit above which a sensor raises a warning.
+    /// Sets or removes a limit of a sensor.
     /// </summary>
     /// <param name="node">The sensor.</param>
     /// <param name="text">The limit in the unit the value is shown in, or an empty text for no limit.</param>
+    /// <param name="low">True for the limit below which the sensor warns, false for the one above which it warns.</param>
     /// <returns>False if the text is not a number; the limit is unchanged then.</returns>
-    public bool SetLimit(SensorTreeNodeViewModel node, string text)
+    public bool SetLimit(SensorTreeNodeViewModel node, string text, bool low = false)
     {
         if (!CanSetLimit(node))
             return false;
 
+        Dictionary<string, float> limits = low ? _lowLimits : _limits;
         if (string.IsNullOrWhiteSpace(text))
         {
-            _limits.Remove(node.Identifier);
+            limits.Remove(node.Identifier);
         }
         else if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float limit) && float.IsFinite(limit))
         {
             if (node.Snapshot.SensorType == LibreHardwareMonitor.Hardware.SensorType.Temperature && UseFahrenheit)
-                limit = (limit - 32) / 1.8f;
+                limit = (limit - (node.Snapshot.IsTemperatureDifference ? 0 : 32)) / 1.8f;
 
-            _limits[node.Identifier] = limit;
+            limits[node.Identifier] = limit;
         }
         else
         {
             return false;
         }
 
-        _aboveLimit.Remove(node.Identifier);
+        // A changed limit warns again if the value is beyond it; the other direction keeps its state.
+        if (_outsideLimit.TryGetValue(node.Identifier, out bool above) && above != low)
+            _outsideLimit.Remove(node.Identifier);
+
         UpdateLimits(CollectSensors());
         SettingsChanged?.Invoke();
         return true;
     }
 
     /// <summary>
-    /// Compares the sensors with their limits. A sensor that rises above its limit raises a warning once, and again
-    /// only after it fell clearly below the limit, so a value at the limit does not warn with every reading.
+    /// Gets the limits that the hardware of a sensor reports, such as "above 70 °C", or null if it reports none.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <returns>The limits as text, or null.</returns>
+    public static string GetAutomaticLimitText(SensorTreeNodeViewModel node)
+    {
+        return node?.Kind == SensorTreeNodeKind.Sensor ? GetLimitText(node.Snapshot, node.Snapshot.LowLimit, node.Snapshot.HighLimit) : null;
+    }
+
+    /// <summary>
+    /// Formats a lower and an upper limit, such as "below 10.8 V, above 13.2 V".
+    /// </summary>
+    /// <param name="sensor">The sensor.</param>
+    /// <param name="lowLimit">The lower limit in the unit of the raw value, if any.</param>
+    /// <param name="highLimit">The upper limit in the unit of the raw value, if any.</param>
+    /// <returns>The limits as text, or null if there are none.</returns>
+    private static string GetLimitText(SensorTreeNodeSnapshot sensor, float? lowLimit, float? highLimit)
+    {
+        string low = lowLimit is { } lowValue ? FormatLimit(LanguageResources.LimitBelowFormat, sensor, lowValue) : null;
+        string high = highLimit is { } highValue ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, highValue) : null;
+
+        return low == null || high == null ? low ?? high : low + ", " + high;
+    }
+
+    /// <summary>
+    /// Gets whether a sensor warns at the limits of its hardware where it has no limit of its own.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <returns>False if the warnings are switched off for the sensor.</returns>
+    public bool IsAutomaticLimitOn(SensorTreeNodeViewModel node)
+    {
+        return node != null && !_automaticLimitsOff.Contains(node.Identifier);
+    }
+
+    /// <summary>
+    /// Switches the warnings at the limits of its hardware on or off for one sensor.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <param name="on">Whether the sensor warns at the limits of its hardware.</param>
+    public void SetAutomaticLimit(SensorTreeNodeViewModel node, bool on)
+    {
+        if (node?.Kind != SensorTreeNodeKind.Sensor || (on ? !_automaticLimitsOff.Remove(node.Identifier) : !_automaticLimitsOff.Add(node.Identifier)))
+            return;
+
+        UpdateLimits(CollectSensors());
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Formats a limit with its direction, such as "above 70 °C".
+    /// </summary>
+    /// <param name="format">The format with the direction.</param>
+    /// <param name="sensor">The sensor.</param>
+    /// <param name="limit">The limit in the unit of the raw value.</param>
+    /// <returns>The formatted limit.</returns>
+    private static string FormatLimit(string format, SensorTreeNodeSnapshot sensor, float limit)
+    {
+        return string.Format(CultureInfo.CurrentCulture, format, Formatting.SensorValueFormatter.Format(sensor.SensorType, limit, sensor.IsTemperatureDifference));
+    }
+
+    /// <summary>
+    /// Compares the sensors with their limits: the limits set for a sensor and, where it has none of its own, the
+    /// limits its hardware reports, unless those are switched off or the sensor is hidden. A sensor that leaves its
+    /// limits warns once, and again only after it came back clearly within the limit it crossed, so a value at a limit
+    /// does not warn with every reading. Sensors that leave their limits at the same time share one warning.
     /// </summary>
     private void UpdateLimits(Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors)
     {
         List<string> warnings = [];
+        List<string> newWarnings = [];
 
-        foreach (KeyValuePair<string, float> limit in _limits)
+        // A sensor that is gone, such as an unplugged drive, starts over and warns again when it is back. One that only
+        // missed a reading keeps its state, or a device that fails now and then would warn again and again.
+        foreach (string identifier in _outsideLimit.Keys.Where(identifier => !sensors.ContainsKey(identifier)).ToList())
+            _outsideLimit.Remove(identifier);
+
+        foreach ((string identifier, (SensorTreeNodeSnapshot sensor, string hardware)) in sensors)
         {
-            if (!sensors.TryGetValue(limit.Key, out (SensorTreeNodeSnapshot Sensor, string Hardware) found) || found.Sensor.Value is not { } value)
+            if (sensor.Value is not { } value)
                 continue;
 
-            if (value > limit.Value)
+            bool automatic = IsAutomaticLimitEnabled && !_automaticLimitsOff.Contains(identifier) && !_hiddenSensors.Contains(identifier);
+            float? high = _limits.TryGetValue(identifier, out float ownHigh) ? ownHigh : automatic ? sensor.HighLimit : null;
+            float? low = _lowLimits.TryGetValue(identifier, out float ownLow) ? ownLow : automatic ? sensor.LowLimit : null;
+
+            bool? outside = value > high ? true : value < low ? false : null;
+            if (outside is { } above)
             {
                 string warning = string.Format(CultureInfo.CurrentCulture,
                     LanguageResources.LimitItemFormat,
-                    found.Hardware + " " + found.Sensor.Name,
-                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, value),
-                    Formatting.SensorValueFormatter.Format(found.Sensor.SensorType, limit.Value));
+                    hardware + " " + sensor.Name,
+                    Formatting.SensorValueFormatter.Format(sensor.SensorType, value, sensor.IsTemperatureDifference),
+                    above
+                        ? FormatLimit(LanguageResources.LimitAboveFormat, sensor, high.Value)
+                        : FormatLimit(LanguageResources.LimitBelowFormat, sensor, low.Value));
 
                 warnings.Add(warning);
-                if (_aboveLimit.Add(limit.Key))
-                    LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, warning));
+                if (!_outsideLimit.TryGetValue(identifier, out bool wasAbove) || wasAbove != above)
+                {
+                    _outsideLimit[identifier] = above;
+                    newWarnings.Add(warning);
+                }
             }
-            else if (value < limit.Value - Math.Abs(limit.Value) * 0.03f)
+            else if (_outsideLimit.TryGetValue(identifier, out bool crossedAbove))
             {
-                _aboveLimit.Remove(limit.Key);
+                // Clearly back within the limit it crossed, or that limit is gone: the next crossing warns again. A limit
+                // of 0 has no margin, so a value back at it is enough.
+                float? crossed = crossedAbove ? high : low;
+                if (crossed is not { } limit || (crossedAbove ? value <= limit - Math.Abs(limit) * 0.03f : value >= limit + Math.Abs(limit) * 0.03f))
+                    _outsideLimit.Remove(identifier);
             }
         }
 
         LimitWarning = warnings.Count == 0 ? null : string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, string.Join(", ", warnings));
+        if (newWarnings.Count > 0)
+            LimitExceeded?.Invoke(string.Format(CultureInfo.CurrentCulture, LanguageResources.LimitWarningFormat, string.Join(", ", newWarnings)));
     }
 
     /// <summary>
@@ -1129,7 +1752,7 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     private void UpdateDashboard()
     {
-        if (_snapshot == null || Tiles.Count == 0 && _limits.Count == 0)
+        if (_snapshot == null || Tiles.Count == 0 && _limits.Count == 0 && _lowLimits.Count == 0 && !IsAutomaticLimitEnabled)
             return;
 
         Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
@@ -1145,7 +1768,7 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether an icon in the notification area shows the pinned sensors.
+    /// Gets or sets whether an icon in the notification area shows sensor values in its tooltip.
     /// </summary>
     public bool IsTrayIconEnabled
     {
@@ -1175,15 +1798,118 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets a short text with the values of the pinned sensors, for the tooltip of the notification area icon.
+    /// Gets or sets whether closing the window minimizes it instead of ending the app.
+    /// </summary>
+    public bool IsMinimizeOnClose
+    {
+        get { return _isMinimizeOnClose; }
+        set
+        {
+            if (SetProperty(ref _isMinimizeOnClose, value))
+            {
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the tooltip of the notification area icon is set to show every one of the given sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors.</param>
+    /// <returns>True if each sensor is chosen for the tooltip.</returns>
+    public bool IsInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes)
+    {
+        return nodes.All(node => _trayTooltipSensors.Contains(node.Identifier));
+    }
+
+    /// <summary>
+    /// Chooses sensors for the tooltip of the notification area icon or removes them. Without any chosen sensor the
+    /// tooltip shows the pinned sensors.
+    /// </summary>
+    /// <param name="nodes">The sensors; other nodes are left out.</param>
+    /// <param name="isShown">True to show the sensors in the tooltip, false to remove them.</param>
+    public void SetInTrayTooltip(IEnumerable<SensorTreeNodeViewModel> nodes, bool isShown)
+    {
+        foreach (SensorTreeNodeViewModel node in nodes.Where(node => node.Kind == SensorTreeNodeKind.Sensor))
+        {
+            if (!isShown)
+                _trayTooltipSensors.Remove(node.Identifier);
+            else if (!_trayTooltipSensors.Contains(node.Identifier))
+                _trayTooltipSensors.Add(node.Identifier);
+        }
+
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets the sensors chosen for the tooltip of the notification area icon, in the order the tooltip shows them.
+    /// Sensors that are not present keep their identifier as name.
+    /// </summary>
+    /// <returns>The chosen sensors.</returns>
+    public IReadOnlyList<TrayTooltipSensor> GetTrayTooltipSensors()
+    {
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        return _trayTooltipSensors.Select(identifier => sensors.TryGetValue(identifier, out (SensorTreeNodeSnapshot Sensor, string Hardware) found)
+                ? new TrayTooltipSensor(identifier, found.Sensor.Name, found.Hardware)
+                : new TrayTooltipSensor(identifier, identifier, null))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Moves a sensor of the tooltip of the notification area icon one place up or down.
+    /// </summary>
+    /// <param name="identifier">The sensor.</param>
+    /// <param name="offset">-1 to move it up, 1 to move it down.</param>
+    public void MoveInTrayTooltip(string identifier, int offset)
+    {
+        int index = _trayTooltipSensors.IndexOf(identifier);
+        int target = index + offset;
+        if (index < 0 || target < 0 || target >= _trayTooltipSensors.Count)
+            return;
+
+        (_trayTooltipSensors[index], _trayTooltipSensors[target]) = (_trayTooltipSensors[target], _trayTooltipSensors[index]);
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Removes sensors from the tooltip of the notification area icon. Without any chosen sensor the tooltip shows the
+    /// pinned sensors.
+    /// </summary>
+    /// <param name="identifiers">The sensors; all of them when null.</param>
+    public void RemoveFromTrayTooltip(IEnumerable<string> identifiers)
+    {
+        if (identifiers == null)
+            _trayTooltipSensors.Clear();
+        else
+            _trayTooltipSensors.RemoveAll(identifiers.Contains);
+
+        SettingsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Gets a short text with sensor values for the tooltip of the notification area icon, one line per sensor: the
+    /// sensors chosen for it in the chosen order, or else the pinned sensors in the order of the dashboard.
+    /// Sensors that are not present are left out.
     /// </summary>
     /// <param name="maxLength">The maximum length; Windows cuts tooltips of notification icons at 127 characters.</param>
-    /// <returns>The text, or the application name if nothing is pinned.</returns>
+    /// <returns>The text, or the application name if there is no value to show.</returns>
     public string GetTrayText(int maxLength = 127)
     {
-        string text = Tiles.Count == 0
-            ? LanguageResources.ApplicationTitle
-            : string.Join("\n", Tiles.Select(tile => tile.Name + ": " + tile.Value));
+        Dictionary<string, (SensorTreeNodeSnapshot Sensor, string Hardware)> sensors = CollectSensors();
+        IEnumerable<string> identifiers = _trayTooltipSensors.Count > 0
+            ? _trayTooltipSensors.Where(sensors.ContainsKey)
+            : Tiles.Select(tile => tile.Identifier).Where(sensors.ContainsKey);
+        List<string> lines = identifiers.Select(identifier => sensors[identifier].Sensor)
+            .Select(sensor => sensor.Name + ": " + Formatting.SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference))
+            .ToList();
+
+        if (lines.Count == 0)
+            return LanguageResources.ApplicationTitle;
+
+        // Only whole lines, so no value is cut, and an ellipsis tells that more sensors are chosen than fit.
+        string text = string.Join("\n", lines);
+        for (int count = lines.Count - 1; text.Length > maxLength && count > 0; count--)
+            text = string.Join("\n", lines.Take(count)) + "\n\u2026";
 
         return text.Length <= maxLength ? text : text.Substring(0, maxLength - 1) + "\u2026";
     }
@@ -1225,6 +1951,95 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets or sets the screen position of the gadget, or null to let the system place it. Stored with the next settings change.
     /// </summary>
     public (int X, int Y)? GadgetPosition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the screen position of the main window in pixels while it is neither maximized nor minimized, or
+    /// null to center it. The window keeps it up to date.
+    /// </summary>
+    public (int X, int Y)? WindowPosition { get; set; }
+
+    /// <summary>
+    /// Gets or sets the size of the main window while it is neither maximized nor minimized, or null for the default
+    /// size. The window keeps it up to date.
+    /// </summary>
+    public (double Width, double Height)? WindowSize { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the main window is maximized. The window keeps it up to date.
+    /// </summary>
+    public bool IsWindowMaximized { get; set; }
+
+    /// <summary>
+    /// Gets the widths that the user gave the sensor tree columns, by column: Sensor, Value, Min, Max or Average. Each is
+    /// "Auto", a width in pixels such as "120" or a share of the tree width such as "1.5*". The window keeps them up to date.
+    /// </summary>
+    public Dictionary<string, string> ColumnWidths { get; } = [];
+
+    /// <summary>
+    /// The hidden value columns of the sensor tree: Value, Min, Max or Average.
+    /// </summary>
+    private readonly HashSet<string> _hiddenColumns = [];
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the current values.
+    /// </summary>
+    public bool ShowValueColumn
+    {
+        get { return IsColumnVisible("Value"); }
+        set { SetColumnVisible("Value", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the minimum values.
+    /// </summary>
+    public bool ShowMinColumn
+    {
+        get { return IsColumnVisible("Min"); }
+        set { SetColumnVisible("Min", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the maximum values.
+    /// </summary>
+    public bool ShowMaxColumn
+    {
+        get { return IsColumnVisible("Max"); }
+        set { SetColumnVisible("Max", value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the sensor tree shows the average values.
+    /// </summary>
+    public bool ShowAverageColumn
+    {
+        get { return IsColumnVisible("Average"); }
+        set { SetColumnVisible("Average", value); }
+    }
+
+    /// <summary>
+    /// Gets whether a column of the sensor tree is shown.
+    /// </summary>
+    /// <param name="column">The column: Sensor, Value, Min, Max or Average.</param>
+    /// <returns>False if the user hid the column.</returns>
+    public bool IsColumnVisible(string column)
+    {
+        return !_hiddenColumns.Contains(column);
+    }
+
+    /// <summary>
+    /// Shows or hides a value column of the sensor tree.
+    /// </summary>
+    /// <param name="column">The column: Value, Min, Max or Average.</param>
+    /// <param name="visible">Whether the column is shown.</param>
+    /// <param name="propertyName">The property that changes with it.</param>
+    private void SetColumnVisible(string column, bool visible, [System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
+    {
+        if (visible ? _hiddenColumns.Remove(column) : _hiddenColumns.Add(column))
+        {
+            OnPropertyChanged(propertyName);
+            SettingsChanged?.Invoke();
+        }
+    }
 
     /// <summary>
     /// Gets or sets whether the pinned sensors are written to CSV files.
@@ -1332,12 +2147,66 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets the TCP port of the web server.
+    /// Gets or sets the TCP port of the web server, from 1 to 65535.
     /// </summary>
     public int WebServerPort
     {
         get { return _webServerPort; }
-        private set { SetProperty(ref _webServerPort, value); }
+        set
+        {
+            if (value is > 0 and < 65536 && SetProperty(ref _webServerPort, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the web server asks for a user name and password.
+    /// </summary>
+    public bool IsWebServerSignInEnabled
+    {
+        get { return _isWebServerSignInEnabled; }
+        set
+        {
+            if (SetProperty(ref _isWebServerSignInEnabled, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the user name for the web server. A colon ends the user name in HTTP Basic sign-in, so it is left out.
+    /// </summary>
+    public string WebServerUserName
+    {
+        get { return _webServerUserName; }
+        set
+        {
+            if (SetProperty(ref _webServerUserName, value?.Replace(":", string.Empty) ?? string.Empty))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the salted hash of the web server password, or null when none is set.
+    /// </summary>
+    public string WebServerPasswordHash => _webServerPasswordHash;
+
+    /// <summary>
+    /// Gets whether a web server password is set.
+    /// </summary>
+    public bool HasWebServerPassword => !string.IsNullOrEmpty(_webServerPasswordHash);
+
+    /// <summary>
+    /// Stores a new web server password as a hash.
+    /// </summary>
+    /// <param name="password">The new password; an empty one is ignored.</param>
+    public void SetWebServerPassword(string password)
+    {
+        if (string.IsNullOrEmpty(password))
+            return;
+
+        _webServerPasswordHash = WebServerPassword.Hash(password);
+        OnPropertyChanged(nameof(HasWebServerPassword));
+        SettingsChanged?.Invoke();
     }
 
     /// <summary>
@@ -1372,12 +2241,39 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets whether the window still waits for the first sensor readings, which ends with them or with an error.
+    /// </summary>
+    public bool IsLoading
+    {
+        get { return _isLoading; }
+        private set { SetProperty(ref _isLoading, value); }
+    }
+
+    /// <summary>
     /// Gets or sets a warning about missing hardware access, or null if sensors can be read.
     /// </summary>
     public string HardwareWarning
     {
         get { return _hardwareWarning; }
         set { SetProperty(ref _hardwareWarning, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets the caption of the button that installs or updates PawnIO, or null to hide it.
+    /// </summary>
+    public string PawnIoAction
+    {
+        get { return _pawnIoAction; }
+        set { SetProperty(ref _pawnIoAction, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the PawnIO setup is being downloaded or runs.
+    /// </summary>
+    public bool IsInstallingPawnIo
+    {
+        get { return _isInstallingPawnIo; }
+        set { SetProperty(ref _isInstallingPawnIo, value); }
     }
 
     /// <summary>
@@ -1401,6 +2297,7 @@ public sealed class MainWindowViewModel : ObservableObject
         CultureInfo systemCulture = AppCulture.SystemFormattingCulture;
 
         Status = string.Format(systemCulture, format, snapshot.Updated.ToString("T", systemCulture));
+        IsLoading = false;
     }
 
     /// <summary>
@@ -1410,6 +2307,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public void ShowError(string message)
     {
         Status = string.Format(CultureInfo.CurrentCulture, LanguageResources.StatusMonitoringUnavailableFormat, message);
+        IsLoading = false;
     }
 
     /// <summary>
@@ -1421,7 +2319,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             IReadOnlyList<SensorTreeNodeSnapshot> roots = SensorTreeGrouping.GetRoots(_snapshot, SelectedGrouping.Grouping);
 
-            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, SelectedSortOrder.SortOrder, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowAdvanced));
+            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, SelectedSortOrder.SortOrder, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowHidden));
             MarkHidden(Hardware);
             SetCaptions(Hardware);
             UpdateDetails();
@@ -1429,7 +2327,17 @@ public sealed class MainWindowViewModel : ObservableObject
 
             if (SyncExpansion(Hardware))
                 SettingsChanged?.Invoke();
+
+            UpdateIsAnyCollapsed();
         }
+    }
+
+    /// <summary>
+    /// Updates whether any node of the tree is collapsed.
+    /// </summary>
+    private void UpdateIsAnyCollapsed()
+    {
+        IsAnyCollapsed = Hardware.Any(node => !node.IsFullyExpanded());
     }
 
     /// <summary>
@@ -1577,6 +2485,30 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets the name of the category a sensor is shown in, which can depend on its hardware, such as Multipliers on a CPU.
+    /// </summary>
+    /// <param name="identifier">The identifier of the sensor.</param>
+    /// <returns>The category name, or null if the sensor is not in the latest readings.</returns>
+    private string FindCategoryName(string identifier)
+    {
+        static string Find(IEnumerable<SensorTreeNodeSnapshot> nodes, string identifier)
+        {
+            foreach (SensorTreeNodeSnapshot node in nodes)
+            {
+                if (node.Kind == SensorTreeNodeKind.Category && node.Children.Any(child => child.Identifier == identifier))
+                    return node.Name;
+
+                if (Find(node.Children, identifier) is { } name)
+                    return name;
+            }
+
+            return null;
+        }
+
+        return _snapshot == null ? null : Find(_snapshot.Roots, identifier);
+    }
+
+    /// <summary>
     /// Adds the details of a node.
     /// </summary>
     /// <param name="details">The list to fill.</param>
@@ -1590,8 +2522,17 @@ public sealed class MainWindowViewModel : ObservableObject
                 break;
             case SensorTreeNodeKind.Sensor:
                 details.Add(new DetailViewModel(LanguageResources.DetailSensor, node.Name));
-                details.Add(new DetailViewModel(LanguageResources.DetailCategory, SensorCategoryName.GetName(node.SensorType.Value)));
+                details.Add(new DetailViewModel(LanguageResources.DetailCategory, FindCategoryName(node.Identifier) ?? SensorCategoryName.GetName(node.SensorType.Value)));
                 details.Add(new DetailViewModel(LanguageResources.DetailIdentifier, node.Identifier));
+
+                // The limits the hardware reports: the one the automatic warning uses and the critical one if it differs.
+                if (GetLimitText(node, node.LowLimit, node.HighLimit) is { } limit)
+                    details.Add(new DetailViewModel(LanguageResources.DetailAutomaticLimit, limit));
+
+                if ((node.CriticalLowLimit != node.LowLimit || node.CriticalHighLimit != node.HighLimit) &&
+                    GetLimitText(node, node.CriticalLowLimit, node.CriticalHighLimit) is { } criticalLimit)
+                    details.Add(new DetailViewModel(LanguageResources.DetailCriticalLimit, criticalLimit));
+
                 break;
         }
 
@@ -1602,12 +2543,9 @@ public sealed class MainWindowViewModel : ObservableObject
             if (MemoryTable.GetSummary(node.Properties) is { } memory)
                 details.Add(new DetailViewModel(LanguageResources.MemorySummary, memory));
 
-            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(property.Key, property.Value)));
+            details.AddRange(node.Properties.Where(property => !IsAdvanced(property) && !IsSmart(property.Key) && !MemoryTable.IsTiming(property.Key) && (property.Key != "Health status" || !node.Properties.Keys.Any(IsSmart))).Select(property => new DetailViewModel(PropertyText.GetName(property.Key), PropertyText.GetValue(property.Key, property.Value))));
 
-            if (ShowAdvanced)
-            {
-                details.AddRange(node.Properties.Where(IsAdvanced).Select((property, index) => new DetailViewModel(property.Key, property.Value, index == 0)));
-            }
+            details.AddRange(node.Properties.Where(IsAdvanced).Select((property, index) => new DetailViewModel(property.Key, property.Value, index == 0)));
         }
     }
 }

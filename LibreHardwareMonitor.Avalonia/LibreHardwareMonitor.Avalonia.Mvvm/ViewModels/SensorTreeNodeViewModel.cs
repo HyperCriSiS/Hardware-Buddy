@@ -30,6 +30,7 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     {
         Identifier = snapshot.Identifier;
         Kind = snapshot.Kind;
+        HasCaptions = Kind != SensorTreeNodeKind.Sensor && snapshot.Children.Any(child => child.Kind == SensorTreeNodeKind.Sensor);
 
         // Hardware grouped below a sensor type lists its sensors directly.
         _isExpanded = Kind == SensorTreeNodeKind.Computer ||
@@ -147,9 +148,10 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
             child.SetExpandedRecursive(isExpanded);
         }
 
+        // The computer stays open, since collapsing it would hide the only entry there is; its devices and groups collapse.
         if (Children.Count > 0)
         {
-            IsExpanded = isExpanded;
+            IsExpanded = isExpanded || Kind == SensorTreeNodeKind.Computer;
         }
     }
 
@@ -158,24 +160,26 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     /// </summary>
     public void ToggleExpandedRecursive()
     {
-        SetExpandedRecursive(!IsFullyExpanded(this));
-
-        static bool IsFullyExpanded(SensorTreeNodeViewModel node)
-        {
-            return node.Children.Count == 0 || node.IsExpanded && node.Children.All(IsFullyExpanded);
-        }
+        SetExpandedRecursive(!IsFullyExpanded());
     }
 
     /// <summary>
-    /// Gets whether the node is a category that lists sensors, whose row shows sortable column captions.
+    /// Gets whether the node and everything below it are expanded.
     /// </summary>
-    public bool IsCategory
+    /// <returns>True if no node with children is collapsed, the node itself included.</returns>
+    public bool IsFullyExpanded()
     {
-        get { return Kind == SensorTreeNodeKind.Category; }
+        return Children.Count == 0 || IsExpanded && Children.All(child => child.IsFullyExpanded());
     }
 
     /// <summary>
-    /// Shows column captions in a category row instead of values.
+    /// Gets whether the row lists sensors right below it and shows sortable column captions instead of values: a category
+    /// when grouped by hardware, a device when grouped by sensor type.
+    /// </summary>
+    public bool HasCaptions { get; }
+
+    /// <summary>
+    /// Shows column captions in the row instead of values.
     /// </summary>
     /// <param name="value">The caption of the value column.</param>
     /// <param name="min">The caption of the minimum column.</param>
@@ -190,7 +194,7 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets whether the user hid this sensor.
+    /// Gets or sets whether this sensor is hidden, by the user or by default, and is shown only with Show hidden.
     /// </summary>
     public bool IsHidden
     {
@@ -219,10 +223,10 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
 
         if (Kind == SensorTreeNodeKind.Sensor)
         {
-            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value);
-            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min);
-            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max);
-            Average = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Average);
+            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value, snapshot.IsTemperatureDifference);
+            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min, snapshot.IsTemperatureDifference);
+            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max, snapshot.IsTemperatureDifference);
+            Average = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Average, snapshot.IsTemperatureDifference);
         }
         else
         {

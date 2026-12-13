@@ -654,6 +654,7 @@ public class HttpServer
            { SensorType.Energy, ("watthour", 0.001) },
            { SensorType.Factor, ("", 1) },
            { SensorType.Fan, ("rpm", 1) },
+           { SensorType.Health, ("", 1) },
            { SensorType.Flow, ("liters_per_hour", 1) },
            { SensorType.Frequency, ("hertz", 1) },
            { SensorType.Humidity, ("percent", 1) },

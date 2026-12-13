@@ -66,7 +66,12 @@ public static class SensorTreeFilter
 
         if (node.Kind == SensorTreeNodeKind.Sensor)
         {
-            return isMatched && hiddenSensors?.Contains(node.Identifier) != true && (includeAdvanced || !node.IsAdvanced) ? node : null;
+            if (hiddenSensors?.Contains(node.Identifier) == true || !includeAdvanced && node.IsAdvanced)
+                return null;
+
+            // A fan carries its duty cycle as a child, which is filtered like any sensor.
+            if (node.Children.Count == 0)
+                return isMatched ? node : null;
         }
 
         IEnumerable<SensorTreeNodeSnapshot> children = node.Children
@@ -90,7 +95,7 @@ public static class SensorTreeFilter
 
         List<SensorTreeNodeSnapshot> result = children.ToList();
 
-        if (result.Count == 0 && node.Kind != SensorTreeNodeKind.Computer)
+        if (result.Count == 0 && node.Kind != SensorTreeNodeKind.Computer && !(node.Kind == SensorTreeNodeKind.Sensor && isMatched))
         {
             return null;
         }
@@ -106,7 +111,13 @@ public static class SensorTreeFilter
             result,
             node.Properties,
             node.Average,
-            node.IsAdvanced);
+            node.IsAdvanced,
+            node.LowLimit,
+            node.HighLimit,
+            node.CriticalLowLimit,
+            node.CriticalHighLimit,
+            node.IsTemperatureDifference,
+            node.DefaultName);
     }
 
     /// <summary>

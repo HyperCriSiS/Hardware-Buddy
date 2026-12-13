@@ -26,6 +26,9 @@ public static partial class ReportAnonymizer
         if (string.IsNullOrEmpty(report))
             return report ?? string.Empty;
 
+        // The raw SMBIOS table holds the same serial numbers and UUID as Base64, out of reach of the line patterns.
+        report = SmBiosTable().Replace(report, match => match.Groups["heading"].Value + " " + Removed + Environment.NewLine);
+
         // "Label: value" lines whose label names an identifying value.
         report = IdentifyingLine().Replace(report, match => match.Groups["label"].Value + Removed);
         report = MacAddress().Replace(report, Removed);
@@ -39,6 +42,9 @@ public static partial class ReportAnonymizer
 
         return report;
     }
+
+    [GeneratedRegex(@"(?<heading>^SMBios Table\r?\n\r?\n)(?: [^\r\n]*\r?\n)+", RegexOptions.Multiline)]
+    private static partial Regex SmBiosTable();
 
     [GeneratedRegex(@"(?<label>^[^\r\n:]*(?:Serial|Asset Tag|UUID)[^\r\n:]*:[ \t]*)[^\r\n]+", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
     private static partial Regex IdentifyingLine();

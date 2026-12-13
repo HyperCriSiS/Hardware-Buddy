@@ -3,6 +3,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Mvvm.Formatting;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 
@@ -87,13 +88,13 @@ public sealed class DashboardTileViewModel : ObservableObject
     {
         if (sensor == null)
         {
-            Value = "-";
+            Value = LanguageResources.ValueUnavailable;
             return;
         }
 
         Name = sensor.Name;
         HardwareName = hardwareName;
-        Value = SensorValueFormatter.Format(sensor.SensorType, sensor.Value);
+        Value = SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference);
 
         if (sensor.Value is { } value && !float.IsNaN(value))
         {

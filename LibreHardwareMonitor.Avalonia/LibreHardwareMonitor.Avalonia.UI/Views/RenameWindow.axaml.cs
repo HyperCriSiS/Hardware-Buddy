@@ -27,9 +27,17 @@ public sealed partial class RenameWindow : Window
     /// <param name="name">The current name.</param>
     /// <param name="title">The window title, or null to ask for a name.</param>
     /// <param name="defaultText">The caption of the button that returns an empty text, or null for the default name.</param>
-    public RenameWindow(string name, string title = null, string defaultText = null)
+    /// <param name="message">A line above the text box, such as why the last entry was not taken, or null for none.</param>
+    public RenameWindow(string name, string title = null, string defaultText = null, string message = null)
     {
         AvaloniaXamlLoader.Load(this);
+
+        if (message != null)
+        {
+            TextBlock messageText = this.FindControl<TextBlock>("MessageText");
+            messageText.Text = message;
+            messageText.IsVisible = true;
+        }
 
         if (title != null)
             Title = title;

@@ -20,6 +20,20 @@ public sealed partial class GadgetWindow : Window
     public GadgetWindow()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
+
+        // The window grows with its list, but not past the screen; the list scrolls instead.
+        Opened += (_, _) =>
+        {
+            if (Screens.ScreenFromWindow(this) is { } screen)
+                MaxHeight = screen.WorkingArea.Height / screen.Scaling * 0.9;
+        };
     }
 
     /// <summary>
@@ -30,7 +44,9 @@ public sealed partial class GadgetWindow : Window
     {
         DataContext = viewModel;
 
-        if (viewModel.GadgetPosition is { } position)
+        // A position on a monitor that is gone would put the gadget out of reach, as it has no taskbar button.
+        if (viewModel.GadgetPosition is { } position &&
+            Screens.All.Any(screen => screen.Bounds.Contains(new PixelPoint(position.X + 20, position.Y + 10))))
         {
             WindowStartupLocation = WindowStartupLocation.Manual;
             Position = new PixelPoint(position.X, position.Y);

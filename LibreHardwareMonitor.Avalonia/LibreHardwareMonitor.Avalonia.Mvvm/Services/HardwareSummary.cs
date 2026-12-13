@@ -82,7 +82,7 @@ public static class HardwareSummary
 
         if (hardware.HardwareType is { } type && Picks.TryGetValue(type, out (SensorType Type, string[] Names)[] picks))
         {
-            rows = picks.Select(pick => pick.Names.Select(name => sensors.FirstOrDefault(sensor => sensor.SensorType == pick.Type && sensor.Name == name)).FirstOrDefault(sensor => sensor != null))
+            rows = picks.Select(pick => pick.Names.Select(name => sensors.FirstOrDefault(sensor => sensor.SensorType == pick.Type && sensor.DefaultName == name)).FirstOrDefault(sensor => sensor != null))
                         .Where(sensor => sensor != null)
                         .ToList();
         }
@@ -106,7 +106,7 @@ public static class HardwareSummary
                                NamedByKind.Contains(sensor.SensorType.Value) && hardware.HardwareType != HardwareType.Storage && rows.Count(other => other.SensorType == sensor.SensorType) == 1
                                    ? LanguageResources.ResourceManager.GetString("Summary" + sensor.SensorType.Value, LanguageResources.Culture)
                                    : sensor.Name,
-                               SensorValueFormatter.Format(sensor.SensorType, sensor.Value)))
+                               SensorValueFormatter.Format(sensor.SensorType, sensor.Value, sensor.IsTemperatureDifference)))
                    .ToList();
     }
 

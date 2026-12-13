@@ -1,14 +1,17 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using System.Text.RegularExpressions;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
 
 namespace LibreHardwareMonitor.Avalonia.Monitoring.Services;
 
 /// <summary>
-/// Suggests what motherboard temperature sensors measure, from readings taken at idle and under CPU load.
+/// Suggests what motherboard temperature sensors without a name measure, from readings taken at idle and under CPU load.
+/// Sensors named by the board data or by the user are left out: the reaction to CPU load cannot tell a chipset from a
+/// slot or the air in the case, so a guess would only add doubt to a name that is right.
 /// </summary>
-public static class SensorMappingAnalyzer
+public static partial class SensorMappingAnalyzer
 {
     /// <summary>
     /// Mean difference in degrees below which two sensors are considered to read the same value.
@@ -20,7 +23,7 @@ public static class SensorMappingAnalyzer
     /// </summary>
     /// <param name="idle">Snapshots taken while the CPU was idle.</param>
     /// <param name="load">Snapshots taken while the CPU was fully loaded.</param>
-    /// <returns>One suggestion per motherboard temperature sensor.</returns>
+    /// <returns>One suggestion per motherboard temperature sensor without a name.</returns>
     public static IReadOnlyList<SensorMappingSuggestion> Analyze(IReadOnlyList<SensorTreeSnapshot> idle,
         IReadOnlyList<SensorTreeSnapshot> load)
     {
@@ -45,15 +48,15 @@ public static class SensorMappingAnalyzer
 
         (SensorTreeNodeSnapshot Sensor, SensorTreeNodeSnapshot Hardware, SensorTreeNodeSnapshot Board) reference =
             temperatures.Where(t => t.Hardware.HardwareType == HardwareType.Cpu)
-                        .OrderByDescending(t => t.Sensor.Name.Contains("Tctl", StringComparison.OrdinalIgnoreCase) ||
-                                                t.Sensor.Name.Contains("Package", StringComparison.OrdinalIgnoreCase))
+                        .OrderByDescending(t => t.Sensor.DefaultName.Contains("Tctl", StringComparison.OrdinalIgnoreCase) ||
+                                                t.Sensor.DefaultName.Contains("Package", StringComparison.OrdinalIgnoreCase))
                         .FirstOrDefault();
 
         float? referenceRise = reference.Sensor == null ? null : Rise(series[reference.Sensor.Identifier], idle.Count);
 
         List<SensorMappingSuggestion> suggestions = [];
 
-        foreach ((SensorTreeNodeSnapshot sensor, SensorTreeNodeSnapshot hardware, SensorTreeNodeSnapshot board) in temperatures.Where(t => t.Board != null))
+        foreach ((SensorTreeNodeSnapshot sensor, SensorTreeNodeSnapshot hardware, SensorTreeNodeSnapshot board) in temperatures.Where(t => t.Board != null && IsUnnamed(t.Sensor.Name)))
         {
             float?[] values = series[sensor.Identifier];
             List<float> valid = values.Where(IsPlausible).Select(v => v.Value).ToList();
@@ -73,7 +76,8 @@ public static class SensorMappingAnalyzer
                                         .FirstOrDefault();
 
             SensorMappingKind kind;
-            if (valid.Max() - valid.Min() < 0.01f && valid.Count == values.Length)
+            // A sensor that reads the same as another one is connected, even when it did not move at all.
+            if (sameAs == null && valid.Max() - valid.Min() < 0.01f && valid.Count == values.Length)
             {
                 kind = SensorMappingKind.Constant;
             }
@@ -97,6 +101,33 @@ public static class SensorMappingAnalyzer
 
         return suggestions;
     }
+
+    /// <summary>
+    /// Gets whether a snapshot has a motherboard temperature sensor without a name, the only ones the assistant judges.
+    /// </summary>
+    /// <param name="snapshot">The snapshot, or null before the first readings.</param>
+    /// <returns>True if there is such a sensor.</returns>
+    public static bool HasUnnamedSensors(SensorTreeSnapshot snapshot)
+    {
+        List<(SensorTreeNodeSnapshot Sensor, SensorTreeNodeSnapshot Hardware, SensorTreeNodeSnapshot Board)> temperatures = [];
+        foreach (SensorTreeNodeSnapshot root in snapshot?.Roots ?? [])
+        {
+            CollectTemperatures(root, null, null, temperatures);
+        }
+
+        return temperatures.Any(t => t.Board != null && IsUnnamed(t.Sensor.Name));
+    }
+
+    /// <summary>
+    /// Gets whether a sensor still has the generic name of the library, such as "Temperature #7 (AUXTIN4)".
+    /// </summary>
+    private static bool IsUnnamed(string name)
+    {
+        return UnnamedPattern().IsMatch(name ?? string.Empty);
+    }
+
+    [GeneratedRegex(@"^Temperature #\d+( \(.*\))?$")]
+    private static partial Regex UnnamedPattern();
 
     /// <summary>
     /// Collects all temperature sensors and remembers their hardware and whether it belongs to the motherboard.

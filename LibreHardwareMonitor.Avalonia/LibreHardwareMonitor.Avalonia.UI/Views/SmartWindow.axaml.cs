@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using System.Globalization;
-using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -36,6 +36,13 @@ public sealed partial class SmartWindow : Window
     public SmartWindow(MainWindowViewModel viewModel, string identifier)
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Escape closes the window like the other dialogs of the app.
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
 
         _viewModel = viewModel;
         _identifier = identifier;
@@ -85,27 +92,11 @@ public sealed partial class SmartWindow : Window
     /// </summary>
     private void AddLine(bool isHeader, params string[] cells)
     {
-        int line = _table.RowDefinitions.Count;
-        _table.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-
-        for (int column = 0; column < cells.Length; column++)
+        TableLines.Add(_table, isHeader, cells.Select((text, column) => text == null ? null : new TextBlock
         {
-            if (cells[column] == null)
-                continue;
-
-            bool isLast = column == cells.Length - 1;
-            TextBlock text = new()
-            {
-                Text = cells[column],
-                Margin = new Thickness(0, 0, isLast ? 0 : 20, 10),
-                FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
-                Opacity = isHeader || column is 1 or 2 ? 1 : 0.75,
-                TextWrapping = isLast ? TextWrapping.Wrap : TextWrapping.NoWrap
-            };
-
-            Grid.SetRow(text, line);
-            Grid.SetColumn(text, column);
-            _table.Children.Add(text);
-        }
+            Text = text,
+            FontWeight = isHeader || column == 2 ? FontWeight.SemiBold : FontWeight.Normal,
+            Opacity = isHeader || column is 1 or 2 ? 1 : 0.75
+        }).ToArray());
     }
 }

@@ -7,7 +7,8 @@ namespace LibreHardwareMonitor.Avalonia.Monitoring.Services;
 
 /// <summary>
 /// Writes sensor readings to CSV files in the layout of the classic app: a line of sensor identifiers, a line of sensor
-/// names, then one line per reading with the time first. A new file starts on a new day or when the sensors change.
+/// names, then one line per reading with the time first. A new file starts when the sensors change and, unless the
+/// log runs per session, on a new day.
 /// </summary>
 public sealed class SensorCsvLogger : IDisposable
 {
@@ -15,6 +16,7 @@ public sealed class SensorCsvLogger : IDisposable
     private StreamWriter _writer;
     private string _columns;
     private DateTime _day;
+    private DateTime _lastLine;
 
     /// <summary>
     /// Initializes the logger.
@@ -36,6 +38,16 @@ public sealed class SensorCsvLogger : IDisposable
     public string CurrentFile { get; private set; }
 
     /// <summary>
+    /// Gets or sets the least time between two lines; zero writes every reading.
+    /// </summary>
+    public TimeSpan Interval { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether a new file starts on a new day. Without it, one file holds the whole session.
+    /// </summary>
+    public bool NewFilePerDay { get; set; } = true;
+
+    /// <summary>
     /// Appends one reading of the given sensors. Nothing is written without sensors, so no empty files appear.
     /// </summary>
     /// <param name="time">The time of the reading.</param>
@@ -47,18 +59,25 @@ public sealed class SensorCsvLogger : IDisposable
 
         string columns = string.Join(",", sensors.Select(sensor => sensor.Identifier));
 
-        if (_writer == null || columns != _columns || time.Date != _day)
+        if (_writer == null || columns != _columns || (NewFilePerDay && time.Date != _day))
         {
             Start(time, sensors);
             _columns = columns;
             _day = time.Date;
         }
+        // Readings come with some jitter, so a line a little early still counts as on time.
+        else if (time - _lastLine < Interval - TimeSpan.FromMilliseconds(250))
+        {
+            return;
+        }
+
+        _lastLine = time;
 
         StringBuilder line = new(time.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
         foreach ((string _, string _, float? value) in sensors)
         {
             line.Append(',');
-            if (value is { } v && !float.IsNaN(v))
+            if (value is { } v && float.IsFinite(v))
                 line.Append(v.ToString("0.###", CultureInfo.InvariantCulture));
         }
 
@@ -82,8 +101,13 @@ public sealed class SensorCsvLogger : IDisposable
         _writer?.Dispose();
         Directory.CreateDirectory(_directory);
 
-        CurrentFile = Path.Combine(_directory, "LibreHardwareMonitor-" + time.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture) + ".csv");
-        _writer = new StreamWriter(CurrentFile, true, new UTF8Encoding(true)) { AutoFlush = true };
+        // Two starts within the same second, such as two changes of the pinned sensors, each get a file of their own.
+        string name = "LibreHardwareMonitor-" + time.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
+        CurrentFile = Path.Combine(_directory, name + ".csv");
+        for (int i = 2; File.Exists(CurrentFile); i++)
+            CurrentFile = Path.Combine(_directory, name + "-" + i.ToString(CultureInfo.InvariantCulture) + ".csv");
+
+        _writer = new StreamWriter(CurrentFile, false, new UTF8Encoding(true)) { AutoFlush = true };
         _writer.WriteLine("," + string.Join(",", sensors.Select(sensor => Quote(sensor.Identifier))));
         _writer.WriteLine("Time," + string.Join(",", sensors.Select(sensor => Quote(sensor.Name))));
     }

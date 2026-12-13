@@ -2,6 +2,8 @@
 
 using System.Globalization;
 using System.Net;
+using System.Net.NetworkInformation;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -22,8 +24,14 @@ public sealed class SensorWebServer : IDisposable
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
     };
 
+    // One password check at a time, so wrong guesses from the network cannot take more than one CPU core.
+    private static readonly SemaphoreSlim VerifyLock = new(1, 1);
+
     private readonly HttpListener _listener = new();
     private readonly bool _localOnly;
+    private readonly string _userName;
+    private readonly string _passwordHash;
+    private byte[] _acceptedCredentials;
     private SensorTreeSnapshot _snapshot;
 
     /// <summary>
@@ -32,10 +40,14 @@ public sealed class SensorWebServer : IDisposable
     /// <param name="port">The TCP port.</param>
     /// <param name="localOnly">True to accept only requests from this computer.</param>
     /// <param name="snapshot">The latest readings, so the first requests already get data, or null.</param>
-    public SensorWebServer(int port, bool localOnly, SensorTreeSnapshot snapshot = null)
+    /// <param name="userName">The user name clients must send, or null to answer without sign-in.</param>
+    /// <param name="passwordHash">The hash of the password from <see cref="WebServerPassword.Hash" />, used with a user name.</param>
+    public SensorWebServer(int port, bool localOnly, SensorTreeSnapshot snapshot = null, string userName = null, string passwordHash = null)
     {
         _localOnly = localOnly;
         _snapshot = snapshot;
+        _userName = userName;
+        _passwordHash = passwordHash;
         _listener.Prefixes.Add(localOnly ? $"http://localhost:{port}/" : $"http://+:{port}/");
 
         try
@@ -127,8 +139,8 @@ public sealed class SensorWebServer : IDisposable
     }
 
     /// <summary>
-    /// Writes data.json, or 403 for requests that are not allowed, 404 for any other path and 405 for methods other
-    /// than GET.
+    /// Writes data.json, or 403 for requests that are not allowed, 401 for a wrong sign-in, 404 for any other path and
+    /// 405 for methods other than GET.
     /// </summary>
     private async Task WriteResponseAsync(HttpListenerContext context)
     {
@@ -138,6 +150,13 @@ public sealed class SensorWebServer : IDisposable
         if (!IsAllowed(request))
         {
             response.StatusCode = 403;
+            return;
+        }
+
+        if (!await IsSignedInAsync(request))
+        {
+            response.StatusCode = 401;
+            response.AddHeader("WWW-Authenticate", "Basic realm=\"Hardware Buddy\", charset=\"UTF-8\"");
             return;
         }
 
@@ -174,13 +193,80 @@ public sealed class SensorWebServer : IDisposable
 
         // Against DNS rebinding, a website must not reach the server under a name of its own. IP addresses,
         // localhost and the name of this computer are fine.
+        // Only the domains this computer belongs to count: its own, those its network adapters got, for example from
+        // the router, and .local for mDNS. Any name that merely starts with the computer name could belong to a website.
         string host = request.Url?.Host ?? string.Empty;
-        string machine = Environment.MachineName;
+        if (IPAddress.TryParse(host.Trim('[', ']'), out _) || string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase))
+            return true;
 
-        return IPAddress.TryParse(host.Trim('[', ']'), out _) ||
-               string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(host, machine, StringComparison.OrdinalIgnoreCase) ||
-               host.StartsWith(machine + ".", StringComparison.OrdinalIgnoreCase);
+        string[] names = [Environment.MachineName, Dns.GetHostName()];
+        if (names.Any(name => string.Equals(host, name, StringComparison.OrdinalIgnoreCase)))
+            return true;
+
+        IEnumerable<string> domains = NetworkInterface.GetAllNetworkInterfaces()
+                                                      .Where(adapter => adapter.OperationalStatus == OperationalStatus.Up)
+                                                      .Select(adapter => adapter.GetIPProperties().DnsSuffix)
+                                                      .Append(IPGlobalProperties.GetIPGlobalProperties().DomainName)
+                                                      .Append("local")
+                                                      .Where(domain => !string.IsNullOrEmpty(domain));
+
+        return names.Any(name => domains.Any(domain => string.Equals(host, name + "." + domain, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    /// <summary>
+    /// Checks the Basic sign-in of a request when the server asks for one.
+    /// </summary>
+    /// <param name="request">The request with its Authorization header.</param>
+    /// <returns>True if no sign-in is needed or the user name and password match.</returns>
+    private async Task<bool> IsSignedInAsync(HttpListenerRequest request)
+    {
+        if (_userName == null)
+            return true;
+
+        // An empty user name means the sign-in is not set up yet, so nobody gets in.
+        string header = request.Headers["Authorization"];
+        if (_userName.Length == 0 || header == null || !header.StartsWith("Basic ", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        string credentials;
+        try
+        {
+            credentials = Encoding.UTF8.GetString(Convert.FromBase64String(header[6..].Trim()));
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+
+        int colon = credentials.IndexOf(':');
+        if (colon < 0)
+            return false;
+
+        // Hashing takes a moment on purpose, so a client that polls every second does it only once. Only a hash of the
+        // accepted sign-in stays in memory.
+        byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(credentials));
+        byte[] accepted = Volatile.Read(ref _acceptedCredentials);
+        if (accepted != null && CryptographicOperations.FixedTimeEquals(digest, accepted))
+            return true;
+
+        // The password is checked even for a wrong user name, so the time of the answer does not tell whether the name was right.
+        bool userMatches = CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(credentials[..colon]), Encoding.UTF8.GetBytes(_userName));
+        bool passwordMatches;
+        await VerifyLock.WaitAsync();
+        try
+        {
+            passwordMatches = WebServerPassword.Verify(credentials[(colon + 1)..], _passwordHash);
+        }
+        finally
+        {
+            VerifyLock.Release();
+        }
+
+        if (!(userMatches & passwordMatches))
+            return false;
+
+        Volatile.Write(ref _acceptedCredentials, digest);
+        return true;
     }
 
     /// <summary>

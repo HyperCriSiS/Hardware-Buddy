@@ -1,0 +1,77 @@
+name: upstream
+
+# Lists upstream commits that are newer than the last reviewed one in a single issue.
+# After a review, put the newest reviewed upstream commit into .github/upstream-reviewed.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+concurrency: upstream
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      UPSTREAM: LibreHardwareMonitor/LibreHardwareMonitor
+      LABEL: upstream-review
+      TITLE: Upstream changes to review
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # 6.0.2
+
+      - name: List new upstream commits
+        run: |
+          set -euo pipefail
+          base=$(tr -d '[:space:]' < .github/upstream-reviewed)
+          gh api "repos/$UPSTREAM/compare/$base...master" > compare.json
+          head=$(jq -r '.commits[-1].sha // empty' compare.json)
+          # PR numbers in the "Upstream PR" column of the changelog were adopted already.
+          adopted=$(grep -oE '^\|[^|]*\| *[0-9]+ *\|' CHANGELOG.md | grep -oE '[0-9]+ *\|$' | tr -dc '0-9\n' | sort -u || true)
+
+          : > lib.md; : > avalonia.md; : > forms.md; : > other.md
+          for sha in $(jq -r '.commits[].sha' compare.json | tac); do
+            subject=$(jq -r --arg s "$sha" '.commits[] | select(.sha == $s) | .commit.message | split("\n")[0]' compare.json)
+            date=$(jq -r --arg s "$sha" '.commits[] | select(.sha == $s) | .commit.committer.date[0:10]' compare.json)
+            files=$(gh api "repos/$UPSTREAM/commits/$sha" --jq '.files[].filename')
+            clean=${subject//@/}; clean=${clean//#/PR }
+            line="- [${sha:0:7}](https://github.com/$UPSTREAM/commit/$sha) $date $clean"
+            for pr in $(grep -oE '#[0-9]+' <<< "$subject" | tr -d '#'); do
+              if grep -qx "$pr" <<< "$adopted"; then line="$line (already adopted)"; break; fi
+            done
+            if grep -q '^LibreHardwareMonitorLib/' <<< "$files"; then echo "$line" >> lib.md
+            elif grep -q '^LibreHardwareMonitor.Avalonia/' <<< "$files"; then echo "$line" >> avalonia.md
+            elif ! grep -qvE '^(LibreHardwareMonitor.Windows.Forms|Aga.Controls)/' <<< "$files"; then echo "$line" >> forms.md
+            else echo "$line" >> other.md
+            fi
+          done
+
+          issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$head" ]; then
+            echo "No upstream commits after $base."
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Upstream has no commits after the last reviewed one."; fi
+            exit 0
+          fi
+
+          {
+            echo "Upstream commits after [${base:0:7}](https://github.com/$UPSTREAM/commit/$base), the last reviewed one, up to [${head:0:7}](https://github.com/$UPSTREAM/commit/$head). Newest first."
+            echo
+            echo "Adopt useful ones one at a time through pull requests, then put the newest reviewed commit into \`.github/upstream-reviewed\`."
+            for group in "lib.md|Library: sensors and hardware support" "avalonia.md|Avalonia app" "other.md|Build and other" "forms.md|Windows Forms only (usually not relevant here)"; do
+              file=${group%%|*}
+              if [ -s "$file" ]; then echo; echo "### ${group#*|}"; echo; cat "$file"; fi
+            done
+          } > body.md
+          cat body.md
+
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file body.md
+          else
+            gh label create "$LABEL" --color 1d76db --description "New upstream commits to review" --force
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file body.md
+          fi

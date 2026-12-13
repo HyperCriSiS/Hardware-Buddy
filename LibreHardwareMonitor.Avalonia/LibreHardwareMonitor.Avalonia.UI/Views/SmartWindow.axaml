@@ -22,7 +22,7 @@
                          Height="14"
                          VerticalAlignment="Center"
                          Fill="{Binding Color}"/>
-                <TextBlock FontSize="16"
+                <TextBlock FontSize="{DynamicResource FontSizeHeading}"
                            FontWeight="SemiBold"
                            Text="{Binding Title}"/>
             </StackPanel>
@@ -44,6 +44,7 @@
         <ScrollViewer Grid.Row="2">
             <!-- The lines are filled in code, so the columns of all lines share their widths. -->
             <Grid x:Name="Table"
+                  Classes="table"
                   Margin="0,0,16,0"
                   ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*"/>
         </ScrollViewer>

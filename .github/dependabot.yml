@@ -1,20 +1,38 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
 version: 2
 
 updates:
-  - package-ecosystem: "nuget"
-    directories: 
-     - "/LibreHardwareMonitor.Windows.Forms"
-     - "/LibreHardwareMonitorLib"
-     - "/Aga.Controls"
+  - package-ecosystem: nuget
+    directories:
+      - /LibreHardwareMonitorLib
+      - /LibreHardwareMonitor.Avalonia/*
     schedule:
-      interval: "daily"
-    open-pull-requests-limit: 10
+      interval: weekly
+      day: monday
+      time: "05:00"
     groups:
-      all-dependencies:
+      nuget:
         patterns:
           - "*"
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci

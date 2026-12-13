@@ -50,6 +50,7 @@ public static class MemoryTable
         ("tRFC", "MemoryDescRfc"),
         ("tRFC2", "MemoryDescRfcFgr"),
         ("tRFC4", "MemoryDescRfcFgr"),
+        ("tRFCsb", "MemoryDescRfcSb"),
         ("tREFI", "MemoryDescRefi"),
         ("tRDRD SCL", "MemoryDescRdrd"),
         ("tRDRD SC", "MemoryDescRdrd"),

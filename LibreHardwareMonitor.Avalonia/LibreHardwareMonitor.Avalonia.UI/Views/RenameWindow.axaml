@@ -13,6 +13,9 @@
         WindowStartupLocation="CenterOwner">
 
     <StackPanel Margin="16" Spacing="12">
+        <TextBlock x:Name="MessageText"
+                   IsVisible="False"
+                   TextWrapping="Wrap"/>
         <TextBox x:Name="NameBox"
                  AutomationProperties.Name="{x:Static language:Resources.RenameTitle}"/>
         <StackPanel Orientation="Horizontal"

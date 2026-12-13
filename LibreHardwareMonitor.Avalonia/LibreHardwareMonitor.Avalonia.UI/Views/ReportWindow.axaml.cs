@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.UI.Views;
 
@@ -39,9 +41,15 @@ public sealed partial class ReportWindow : Window
     /// </summary>
     private async void OnCopyClick(object sender, RoutedEventArgs e)
     {
-        if (Clipboard is { } clipboard)
+        try
         {
-            await clipboard.SetTextAsync(_reportBox.Text);
+            if (Clipboard is { } clipboard)
+                await clipboard.SetTextAsync(_reportBox.Text);
+        }
+        catch (Exception exception)
+        {
+            // Another program may hold the clipboard open.
+            ShowStatus(LanguageResources.ReportCopyFailedFormat, exception.Message);
         }
     }
 
@@ -52,7 +60,7 @@ public sealed partial class ReportWindow : Window
     {
         IStorageFile file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            SuggestedFileName = "LibreHardwareMonitor.Report.txt",
+            SuggestedFileName = "HardwareBuddy.Report.txt",
             DefaultExtension = "txt",
             FileTypeChoices = [FilePickerFileTypes.TextPlain]
         });
@@ -60,9 +68,26 @@ public sealed partial class ReportWindow : Window
         if (file == null)
             return;
 
-        await using Stream stream = await file.OpenWriteAsync();
-        await using StreamWriter writer = new(stream);
-        await writer.WriteAsync(_reportBox.Text);
+        try
+        {
+            await using Stream stream = await file.OpenWriteAsync();
+            await using StreamWriter writer = new(stream);
+            await writer.WriteAsync(_reportBox.Text);
+            this.FindControl<TextBlock>("StatusText").Text = string.Empty;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // Another program may hold the file open, or the folder may be read-only.
+            ShowStatus(LanguageResources.ReportSaveFailedFormat, exception.Message);
+        }
+    }
+
+    /// <summary>
+    /// Shows why copying or saving failed below the report.
+    /// </summary>
+    private void ShowStatus(string format, string message)
+    {
+        this.FindControl<TextBlock>("StatusText").Text = string.Format(CultureInfo.CurrentCulture, format, message);
     }
 
     /// <summary>
