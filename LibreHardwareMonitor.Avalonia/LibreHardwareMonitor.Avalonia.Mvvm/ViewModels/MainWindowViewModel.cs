@@ -2306,15 +2306,21 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <param name="node">The node as the tree shows it.</param>
     private void AddSummaries(List<SummaryCardViewModel> summaries, SensorTreeNodeSnapshot node)
     {
-        if (node.Kind is SensorTreeNodeKind.Computer or SensorTreeNodeKind.Group)
+        // The tree may be filtered or grouped by sensor type; the summary uses each device as the hardware view has it.
+        SensorTreeNodeSnapshot original = _snapshot == null ? null : HardwareSummary.Find(_snapshot.Roots, GetHardwareIdentifier(node.Identifier));
+
+        if (node.Kind == SensorTreeNodeKind.Computer && original != null)
+            node = original;
+
+        if (node.Kind is SensorTreeNodeKind.Computer or SensorTreeNodeKind.Group or SensorTreeNodeKind.Category)
         {
             foreach (SensorTreeNodeSnapshot child in node.Children)
                 AddSummaries(summaries, child);
         }
         else if (node.Kind == SensorTreeNodeKind.Hardware)
         {
-            // The tree may be filtered; the summary is not.
-            List<DetailViewModel> rows = [.. HardwareSummary.GetRows(_snapshot == null ? node : HardwareSummary.Find(_snapshot.Roots, node.Identifier) ?? node)];
+            node = original ?? node;
+            List<DetailViewModel> rows = [.. HardwareSummary.GetRows(node)];
 
             if (_drives.TryGetValue(node.Identifier, out var drive) && drive.Verdict != null)
                 rows.Insert(0, new DetailViewModel(LanguageResources.SummaryHealth, drive.Verdict.Title));
@@ -2323,6 +2329,15 @@ public sealed class MainWindowViewModel : ObservableObject
                 summaries.Add(new SummaryCardViewModel(node.Name, rows));
         }
     }
+
+    /// <summary>
+    /// Gets the identifier a device has in the hardware view. Grouped by sensor type, a device below a category is
+    /// named "type/", its identifier and the sensor type.
+    /// </summary>
+    private static string GetHardwareIdentifier(string identifier) =>
+        identifier.StartsWith("type/", StringComparison.Ordinal) && identifier.LastIndexOf('/') is var end and > 5
+            ? identifier[5..end]
+            : identifier;
 
     /// <summary>
     /// Gets whether a hardware property is a SMART attribute. Those have their own window instead of the details.
