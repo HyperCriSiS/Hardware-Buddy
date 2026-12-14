@@ -338,6 +338,26 @@ public sealed class ViewSettings
     public Dictionary<string, bool> ExpandedNodes { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets whether the app looks for a newer version on its own and installs it.
+    /// </summary>
+    public bool IsAutoUpdateEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets the time between two looks for a newer version, in hours.
+    /// </summary>
+    public int UpdateIntervalHours { get; set; } = 24;
+
+    /// <summary>
+    /// Gets or sets whether pre-releases count as newer versions.
+    /// </summary>
+    public bool IncludePreReleases { get; set; }
+
+    /// <summary>
+    /// Gets or sets when the app last looked for a newer version, in UTC, or null if never.
+    /// </summary>
+    public DateTime? LastUpdateCheck { get; set; }
+
+    /// <summary>
     /// Gets the settings file of the app.
     /// </summary>
     public static string DefaultPath { get; } =

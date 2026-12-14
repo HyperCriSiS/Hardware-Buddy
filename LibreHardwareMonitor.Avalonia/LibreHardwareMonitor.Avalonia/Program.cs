@@ -20,6 +20,10 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        // A downloaded version started to replace the installed one copies itself over it and starts it.
+        if (OperatingSystem.IsWindows() && AppUpdater.TryApply(args))
+            return;
+
         // A second copy would read the same hardware and overwrite the settings of the first; it shows the first instead.
         if (!SingleInstance.TryClaim())
             return;

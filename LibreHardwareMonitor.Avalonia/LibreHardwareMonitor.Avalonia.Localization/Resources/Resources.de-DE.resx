@@ -1519,4 +1519,58 @@
   <data name="SmartIntervalFormat" xml:space="preserve">
     <value>Alle {0} Aktualisierungen</value>
   </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Neue Versionen automatisch installieren</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Sucht auf GitHub nach einer neueren Version, prüft den Download gegen den Hash des Releases, installiert sie und startet die App neu. Einstellungen und der Start mit Windows bleiben erhalten.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Alle {0} Stunden</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Täglich</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Wöchentlich</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Eigenes Intervall</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>Stunden</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Vorabversionen einbeziehen</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Installiert auch Testversionen, die noch keine finalen Releases sind.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Sucht jetzt nach einer neueren Version. Gibt es eine, wird sie sofort installiert und die App neu gestartet.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Suche nach einer neueren Version…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Version {0} ist aktuell. Zuletzt gesucht: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Lade Version {0} herunter…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Das Update ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Version {0} ist nicht gestartet, etwa weil ihre .NET-Laufzeit fehlt. Die App läuft unverändert weiter.</value>
+  </data>
 </root>

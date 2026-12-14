@@ -59,7 +59,9 @@ public sealed partial class MainWindow : DecoratedWindow
     /// Initializes the window with live sensor presentation state.
     /// </summary>
     /// <param name="viewModel">The sensor tree and status to display.</param>
-    public MainWindow(MainWindowViewModel viewModel) : this()
+    /// <param name="startMinimized">Whether the window starts minimized whatever the options say, as after an update
+    /// while it was not in view.</param>
+    public MainWindow(MainWindowViewModel viewModel, bool startMinimized = false) : this()
     {
         DataContext = viewModel;
 
@@ -102,7 +104,7 @@ public sealed partial class MainWindow : DecoratedWindow
 
         // Minimizing after the window opened also hides it to the notification area when that option is on. Showing the
         // window from there raises Opened again, so only the first opening minimizes it.
-        if (viewModel.StartMinimized)
+        if (viewModel.StartMinimized || startMinimized)
         {
             void MinimizeOnce(object sender, EventArgs e)
             {

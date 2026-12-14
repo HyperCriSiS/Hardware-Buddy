@@ -30,6 +30,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 - Sensor mapping assistant and board files to name the sensors of a motherboard
 - Hardware report for support requests, with serial numbers and names removed
 - Start with Windows, start minimized, temperatures in °F, English and German
+- Optional automatic updates from the GitHub releases, checked against their SHA-256 hash
 - Two designs, Golden Times and Classic, each light, dark or like Windows, with a font of your choice
 
 ## 📦 Installation
@@ -78,6 +79,8 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
 | Web server | off | Serves `data.json` on port 8085 or the port set below it, only to this computer while **Only from this computer** is on |
 | Require sign-in | off | The web server answers only clients that send this user name and password (HTTP Basic); the password is stored as a hash |
+| Install new versions automatically | off | Looks for a newer release on GitHub at the chosen interval (every 6 or 12 hours, daily, weekly or a number of hours), checks it against the SHA-256 hash of the release, replaces the app and starts it again; settings and Start with Windows stay. **Update now** looks right away |
+| Include pre-releases | off | Pre-releases count as newer versions too |
 
 ## 🔀 Differences from upstream
 
@@ -119,6 +122,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Color mode | Light, dark or like Windows, for Golden Times and for Classic |
 | Language | English or German chosen in the options, instead of always the language of Windows |
+| Updates | Looks for a newer release on GitHub every 6 or 12 hours, daily, weekly or at an interval of your own, checks the download against the SHA-256 hash of the release, replaces itself and starts again; off by default, with pre-releases as an option |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library
