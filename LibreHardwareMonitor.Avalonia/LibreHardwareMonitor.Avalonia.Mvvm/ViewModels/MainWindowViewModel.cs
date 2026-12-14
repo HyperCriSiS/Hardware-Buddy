@@ -2485,17 +2485,23 @@ public sealed class MainWindowViewModel : ObservableObject
         // The sensor and its device go on the left, where a long name is cut short, and only the value on the right.
         List<DetailViewModel> rows =
         [
-            Row(LanguageResources.CategoryHighest, sensors.MaxBy(s => s.Sensor.Snapshot.Value)),
-            Row(LanguageResources.CategoryLowest, sensors.MinBy(s => s.Sensor.Snapshot.Value))
+            Heading(LanguageResources.CategoryHighest),
+            Row(sensors.MaxBy(s => s.Sensor.Snapshot.Value)),
+            Heading(LanguageResources.CategoryLowest),
+            Row(sensors.MinBy(s => s.Sensor.Snapshot.Value))
         ];
 
         // Devices that read 0 throughout, such as idle network adapters, are left out; a stopped fan shows as the lowest.
         List<(string Hardware, SensorTreeNodeViewModel Sensor)> devices = [.. sensors.GroupBy(s => s.Hardware).Select(device => (device.Key, device.MaxBy(s => s.Sensor.Snapshot.Value).Sensor))];
         if (devices.Count > 1)
+        {
+            rows.Add(Heading(LanguageResources.CategoryDevices));
             rows.AddRange(devices.Where(device => device.Sensor.Snapshot.Value != 0).Select(device => new DetailViewModel(device.Hardware, Format(device.Sensor))));
+        }
 
-        List<DetailViewModel> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(s => Row(LanguageResources.CategoryOutside, s))];
-        rows.AddRange(outside.Count > 0 ? outside : [new(LanguageResources.CategoryLimits, LanguageResources.CategoryLimitsKept)]);
+        List<DetailViewModel> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(Row)];
+        rows.Add(Heading(LanguageResources.CategoryLimits));
+        rows.AddRange(outside.Count > 0 ? outside : [new(LanguageResources.CategoryLimitsKept, string.Empty)]);
 
         summaries.Add(new SummaryCardViewModel(category.Name, rows));
 
@@ -2517,8 +2523,10 @@ public sealed class MainWindowViewModel : ObservableObject
         static string Format(SensorTreeNodeViewModel sensor) =>
             Formatting.SensorValueFormatter.Format(sensor.Snapshot.SensorType, sensor.Snapshot.Value, sensor.Snapshot.IsTemperatureDifference);
 
-        static DetailViewModel Row(string format, (SensorTreeNodeViewModel Sensor, string Hardware) s) =>
-            new(string.Format(CultureInfo.CurrentCulture, format, s.Hardware == null ? s.Sensor.Name : s.Sensor.Name + ", " + s.Hardware), Format(s.Sensor));
+        static DetailViewModel Heading(string text) => new(text, string.Empty, IsHeading: true);
+
+        static DetailViewModel Row((SensorTreeNodeViewModel Sensor, string Hardware) s) =>
+            new(s.Hardware == null ? s.Sensor.Name : s.Sensor.Name + ", " + s.Hardware, Format(s.Sensor));
     }
 
     /// <summary>

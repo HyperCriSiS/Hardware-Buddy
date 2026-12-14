@@ -1073,13 +1073,13 @@
     <value>Wie weit diese Signalgruppe gegen den Takt verschoben ist, von der Firmware eingestellt. Null ist der Standard.</value>
   </data>
   <data name="CategoryHighest" xml:space="preserve">
-    <value>Höchster: {0}</value>
+    <value>Höchster Wert</value>
   </data>
   <data name="CategoryLowest" xml:space="preserve">
-    <value>Niedrigster: {0}</value>
+    <value>Niedrigster Wert</value>
   </data>
-  <data name="CategoryOutside" xml:space="preserve">
-    <value>Außerhalb der Grenze: {0}</value>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Höchster Wert je Gerät</value>
   </data>
   <data name="CategoryLimits" xml:space="preserve">
     <value>Grenzen</value>
