@@ -1072,6 +1072,18 @@
   <data name="MemoryDescSetup" xml:space="preserve">
     <value>Wie weit diese Signalgruppe gegen den Takt verschoben ist, von der Firmware eingestellt. Null ist der Standard.</value>
   </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Höchster Wert</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Niedrigster Wert</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Grenzen</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Alle eingehalten</value>
+  </data>
   <data name="SummaryHealth" xml:space="preserve">
     <value>Zustand</value>
   </data>

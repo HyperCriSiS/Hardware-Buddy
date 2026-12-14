@@ -7,6 +7,7 @@ using LibreHardwareMonitor.Avalonia.Localization.Services;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Avalonia.Monitoring.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
+using LibreHardwareMonitor.Hardware;
 using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.Resources;
 
 namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
@@ -2409,6 +2410,10 @@ public sealed class MainWindowViewModel : ObservableObject
             foreach (SensorTreeNodeViewModel root in Hardware)
                 AddSummaries(summaries, root.Snapshot);
         }
+        else if (SelectedNode.Kind == SensorTreeNodeKind.Category)
+        {
+            AddCategorySummary(summaries, SelectedNode);
+        }
         else if (SelectedNode.Kind != SensorTreeNodeKind.Sensor)
         {
             AddSummaries(summaries, SelectedNode.Snapshot);
@@ -2441,7 +2446,7 @@ public sealed class MainWindowViewModel : ObservableObject
         if (node.Kind == SensorTreeNodeKind.Computer && original != null)
             node = original;
 
-        if (node.Kind is SensorTreeNodeKind.Computer or SensorTreeNodeKind.Group or SensorTreeNodeKind.Category)
+        if (node.Kind is SensorTreeNodeKind.Computer or SensorTreeNodeKind.Group)
         {
             foreach (SensorTreeNodeSnapshot child in node.Children)
                 AddSummaries(summaries, child);
@@ -2457,6 +2462,59 @@ public sealed class MainWindowViewModel : ObservableObject
             if (rows.Count > 0)
                 summaries.Add(new SummaryCardViewModel(node.Name, rows));
         }
+    }
+
+    /// <summary>
+    /// Adds the overview of a sensor type: its highest and lowest reading, the highest reading of each device and the
+    /// sensors outside their limits. Hidden sensors count only while they are shown. Only types whose readings compare
+    /// with each other get one: 12 V next to 1 V or operating hours next to a factor say nothing.
+    /// </summary>
+    /// <param name="summaries">The list to fill.</param>
+    /// <param name="category">The category as the tree shows it.</param>
+    private void AddCategorySummary(List<SummaryCardViewModel> summaries, SensorTreeNodeViewModel category)
+    {
+        if (category.Snapshot.SensorType is not (SensorType.Temperature or SensorType.Load or SensorType.Clock or SensorType.Fan or SensorType.Power or SensorType.Throughput))
+            return;
+
+        List<(SensorTreeNodeViewModel Sensor, string Hardware)> sensors = [];
+        Collect(category, null);
+
+        if (sensors.Count == 0)
+            return;
+
+        List<DetailViewModel> rows =
+        [
+            new(LanguageResources.CategoryHighest, Describe(sensors.MaxBy(s => s.Sensor.Snapshot.Value))),
+            new(LanguageResources.CategoryLowest, Describe(sensors.MinBy(s => s.Sensor.Snapshot.Value)))
+        ];
+
+        // Devices that read 0 throughout, such as idle network adapters, are left out; a stopped fan shows as the lowest.
+        List<(string Hardware, SensorTreeNodeViewModel Sensor)> devices = [.. sensors.GroupBy(s => s.Hardware).Select(device => (device.Key, device.MaxBy(s => s.Sensor.Snapshot.Value).Sensor))];
+        if (devices.Count > 1)
+            rows.AddRange(devices.Where(device => device.Sensor.Snapshot.Value != 0).Select(device => new DetailViewModel(device.Hardware, Format(device.Sensor))));
+
+        List<string> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(s => Name(s))];
+        rows.Add(new(LanguageResources.CategoryLimits, outside.Count == 0 ? LanguageResources.CategoryLimitsKept : string.Join(", ", outside)));
+
+        summaries.Add(new SummaryCardViewModel(category.Name, rows));
+
+        void Collect(SensorTreeNodeViewModel node, string hardware)
+        {
+            foreach (SensorTreeNodeViewModel child in node.Children)
+            {
+                if (child.Kind != SensorTreeNodeKind.Sensor)
+                    Collect(child, child.Kind == SensorTreeNodeKind.Hardware ? child.Name : hardware);
+                else if (child.Snapshot.Value.HasValue && (ShowHidden || !child.IsHidden))
+                    sensors.Add((child, hardware));
+            }
+        }
+
+        static string Name((SensorTreeNodeViewModel Sensor, string Hardware) s) => s.Hardware == null ? s.Sensor.Name : s.Hardware + " " + s.Sensor.Name;
+
+        static string Format(SensorTreeNodeViewModel sensor) =>
+            Formatting.SensorValueFormatter.Format(sensor.Snapshot.SensorType, sensor.Snapshot.Value, sensor.Snapshot.IsTemperatureDifference);
+
+        static string Describe((SensorTreeNodeViewModel Sensor, string Hardware) s) => Name(s) + ": " + Format(s.Sensor);
     }
 
     /// <summary>
