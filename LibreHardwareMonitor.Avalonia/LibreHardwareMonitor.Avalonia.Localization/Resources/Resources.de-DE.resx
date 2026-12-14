@@ -1541,7 +1541,7 @@
     <value>Eigenes Intervall</value>
   </data>
   <data name="UpdateCustomHours" xml:space="preserve">
-    <value>Stunden zwischen zwei Suchen</value>
+    <value>Stunden</value>
   </data>
   <data name="IncludePreReleases" xml:space="preserve">
     <value>Vorabversionen einbeziehen</value>

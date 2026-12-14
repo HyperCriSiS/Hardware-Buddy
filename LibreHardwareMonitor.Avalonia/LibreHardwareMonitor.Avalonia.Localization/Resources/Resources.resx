@@ -1541,7 +1541,7 @@
     <value>Custom</value>
   </data>
   <data name="UpdateCustomHours" xml:space="preserve">
-    <value>Hours between two looks</value>
+    <value>hours</value>
   </data>
   <data name="IncludePreReleases" xml:space="preserve">
     <value>Include pre-releases</value>
