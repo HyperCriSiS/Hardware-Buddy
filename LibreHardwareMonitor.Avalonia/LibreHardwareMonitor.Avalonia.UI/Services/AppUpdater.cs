@@ -293,8 +293,9 @@ public static partial class AppUpdater
 
     private static string GetReleasesUrl()
     {
-#if DEBUG
-        // Lets a debug build test updates against a local copy of the release list.
+#if UPDATE_TEST
+        // Lets a build made with -p:UpdateTest=true test updates against a local copy of the release list. Other builds
+        // ignore the variable, since any program of the user could set it for the app that runs as administrator.
         if (Environment.GetEnvironmentVariable("HARDWAREBUDDY_UPDATE_URL") is { Length: > 0 } url)
             return url;
 #endif
