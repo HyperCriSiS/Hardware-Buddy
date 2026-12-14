@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.7 (December 14, 2026)
+
+The first release of Hardware Buddy. Everything below is new since the fork from LibreHardwareMonitor 0.9.6.
+
 ### Added
 
 - 53 more languages, 55 in all: Afrikaans, Arabic, Asturian, Azerbaijani, Basque, Bengali, Bosnian, Bulgarian, Catalan, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Finnish, French, Frisian, Georgian, Greek, Gujarati, Hebrew, Hungarian, Indonesian, Irish, Italian, Japanese, Kabyle, Korean, Lower and Upper Sorbian, Macedonian, Malay, Mongolian, Norwegian (Bokmål and Nynorsk), Persian, Polish, Portuguese (Brazil and Portugal), Punjabi, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Telugu, Thai, Turkish, Ukrainian, Urdu and Vietnamese, besides English and German. They are machine translated and not yet checked by native speakers. Language in the options lists each in its own language, and Like Windows picks the language of Windows when the app has it. In Arabic, Hebrew, Persian and Urdu the windows read from right to left, with numbers and their units kept in order. Category names in the options that are too long for one line wrap.
