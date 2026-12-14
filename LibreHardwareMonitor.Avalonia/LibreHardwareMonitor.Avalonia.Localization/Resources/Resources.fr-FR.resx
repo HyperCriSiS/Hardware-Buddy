@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Capteur</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO n'est pas installé : les capteurs du processeur, de la carte mère et de la mémoire restent vides.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO est obsolète : certains capteurs peuvent rester vides.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Capteurs</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Vue au démarrage</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Dernière utilisée</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Démarrer avec Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Lance l'application avec les droits d'administrateur, sans demande de confirmation. Placez-la dans un dossier que seuls les administrateurs peuvent modifier, par exemple Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Démarrer réduit</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Ajouter une catégorie</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Nom de la catégorie</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Sans catégorie</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Supprimer la catégorie</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Déplacer vers</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Épingler au tableau de bord</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Retirer du tableau de bord</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Rien n'est épinglé pour l'instant. Faites un clic droit sur un capteur dans l'arborescence et choisissez « Épingler au tableau de bord ».</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Démarrage et zone de notification</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Capteurs épinglés</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Avertissements</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Autres applications</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Serveur web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Fournit les valeurs des capteurs sous forme de data.json pour d'autres applications.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Uniquement depuis cet ordinateur</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Le serveur web n'a pas pu démarrer : {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Icône dans la zone de notification</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Son info-bulle affiche des valeurs de capteurs : ceux choisis par un clic droit sur un capteur, sinon les capteurs épinglés.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Afficher dans l'info-bulle de la zone de notification</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>L'info-bulle de l'icône de la zone de notification affiche les capteurs choisis ici, sinon les capteurs épinglés. Windows affiche jusqu'à 127 caractères, soit environ cinq valeurs ; des noms plus courts permettent d'en afficher davantage.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Réduire dans la zone de notification</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Afficher/Masquer</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Minimum {0}, maximum {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Températures en °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Afficher le gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Une petite fenêtre avec les capteurs épinglés, toujours au premier plan.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Fermer le gadget</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Épinglez des capteurs dans l'arborescence pour les afficher ici.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Créer un rapport…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Rapport matériel</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Ce rapport aide à prendre en charge votre matériel. Les numéros de série, étiquettes d'inventaire, UUID, adresses MAC, le nom de l'ordinateur et le nom d'utilisateur en sont retirés. Les noms que vous avez donnés à des capteurs ou à des périphériques y restent. Vérifiez-le avant de le partager.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Enregistrer…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Journal CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Écrit les valeurs des capteurs épinglés dans des fichiers CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Choisir le dossier…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Utiliser le dossier par défaut</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Recherche des capteurs…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Détection du matériel…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Mis à jour {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Mis à jour {0} · Aucun matériel détecté</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Surveillance des capteurs indisponible : {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Regrouper par</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Matériel</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Type de capteur</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Sélectionnez un matériel ou un capteur.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Matériel</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Capteur</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifiant</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Trier par</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Classe les périphériques ou les types de capteurs en haut de la liste. Un clic permet de passer de l'ordre par défaut à l'ordre de A à Z. Les capteurs en dessous sont triés avec les en-têtes de colonnes.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Moyenne</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Afficher les masqués</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Affiche en grisé les capteurs que vous avez masqués et ceux qui sont masqués par défaut.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Associer les capteurs…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Associer les capteurs de la carte mère</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Destiné aux cartes mères dont les capteurs de température n'ont pas de nom, seulement « Temperature #1 » et ainsi de suite. Les capteurs nommés sont ignorés. Mesure ces capteurs pendant 20 secondes au repos, puis pendant 60 secondes avec tous les cœurs du processeur à pleine charge. D'après leur réaction, elle suggère ce que chacun mesure : près du processeur, près des régulateurs de tension, ou loin du processeur, sans pouvoir les distinguer davantage. Fermez d'abord les autres programmes gourmands. La lecture des capteurs de la carte mère nécessite les droits d'administrateur.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Mesure au repos…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Mesure sous pleine charge du processeur…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Annulé. La charge du processeur a été arrêtée.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Renommer…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Terminé. Ce sont des suggestions issues d'une seule mesure, pas des certitudes.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Aucune température de carte mère sans nom trouvée. Soit tous les capteurs ont déjà un nom, soit l'application s'exécute sans droits d'administrateur.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Probablement non connecté : les valeurs ne sont pas plausibles.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Aucun changement, ni au repos ni sous charge. Une entrée sans rien de connecté affiche souvent une valeur fixe de ce genre ; un capteur éloigné du processeur reste rarement aussi stable.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>A monté presque comme le processeur : probablement le socket du processeur ou une entrée de température du processeur.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>S'est nettement réchauffé avec la charge du processeur : probablement près des régulateurs de tension (VRM) ou du socket.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>A à peine réagi à la charge du processeur : probablement le chipset, le port PCIe, l'air de la carte ou du boîtier, ou une sonde externe.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Impossible à évaluer, car la température du processeur n'a pas assez augmenté.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Hausse sous charge : {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Affiche la même valeur que {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Renommer…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Nom par défaut</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Cliquez pour trier ce groupe</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Réseau</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Disques</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Physiques</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Pools de stockage</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuels</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Pilotes de filtre et système</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Amovibles</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Autres</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Tout développer en dessous</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Tout réduire en dessous</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Développer ou réduire tout ce qui se trouve en dessous</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Multiplicateurs</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Rapport cyclique</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Tensions</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Courants</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Capacités</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Fréquences d'horloge</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Charge</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Températures</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventilateurs</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Débits</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Niveaux</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Puissances</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Données</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Nombres et rapports</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Fréquences</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Débit de données</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Durées</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timings</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Niveaux sonores</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Conductivités</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Niveaux d'humidité</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>État de santé</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Bon</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Critique</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Autres</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Processeur d'exemple</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Carte graphique d'exemple</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Mémoire d'exemple</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD d'exemple</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Carte mère d'exemple</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Processeur (package)</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Cœur de processeur n° 1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Processeur (total)</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Cœur du GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ventilateur du GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Mémoire utilisée</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Température du disque</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Activité du disque</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>Tension du cœur du processeur</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ventilateur du processeur</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Avertir au-dessus de…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Avertir au-dessus de</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Aucune limite</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Hors limites : {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0} : {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>au-dessus de {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>en dessous de {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Avertir en dessous de…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Avertir en dessous de</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Limite automatique ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Limites matérielles automatiques</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Disques au-dessus de leur température d'avertissement (sinon 60 °C (140 °F) pour les disques durs, 70 °C (158 °F) pour les SSD), mémoire au-dessus de la limite de son capteur thermique (sinon 85 °C (185 °F)), cartes graphiques NVIDIA au-dessus de la température signalée à laquelle leur matériel réduit fortement la fréquence, alimentations hors de leurs limites critiques. Vos propres limites sont prioritaires. Les capteurs masqués et ceux désactivés dans leur menu contextuel n'avertissent qu'à vos propres limites.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Valeurs SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Valeurs SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Ce que le disque signale de lui-même. Les valeurs non documentées par un fabricant sont affichées sous forme de simples nombres.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>N°</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Actuelle / pire / seuil</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Signification</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} jours)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Défini par le fabricant, sans description publique.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Avertissements émis par le disque lui-même : espace de réserve faible, température hors plage, fiabilité dégradée, mode lecture seule ou échec de la sauvegarde de la mémoire volatile. Toute valeur autre que « aucun » demande de l'attention.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Lorsque la réserve disponible passe sous cette proportion, le disque émet un avertissement critique.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Blocs de réserve encore libres pour remplacer des blocs usés ou défectueux. Diminue avec l'âge du disque ; une valeur basse signifie qu'il approche de la fin de sa vie.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Blocs de réserve déjà utilisés pour remplacer des blocs défectueux. Doit rester à zéro ou augmenter très lentement.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Part de l'endurance en écriture garantie par le fabricant qui est déjà consommée. Peut dépasser 100 ; le disque peut continuer à fonctionner, mais au-delà de ce qui est garanti.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Durée de vie restante selon le fabricant, d'après l'usure des cellules mémoire. Décroît à partir de 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Usure des cellules mémoire. La valeur brute est généralement le nombre moyen de cycles d'effacement ; la valeur actuelle décroît de 100 vers la fin de la durée de vie prévue.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Fréquence et durée des ralentissements que le disque s'impose pour refroidir. Une valeur supérieure à zéro signifie qu'il chauffe trop sous charge.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Durée pendant laquelle le disque a dépassé sa température d'avertissement ou critique. Doit être nulle.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Température mesurée par le disque. Des températures élevées durablement réduisent sa durée de vie.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Nombre de commandes de lecture envoyées par l'ordinateur.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Nombre de commandes d'écriture envoyées par l'ordinateur.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Quantité de données que l'ordinateur a lues sur le disque pendant toute sa vie.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Quantité de données que l'ordinateur a écrites sur le disque pendant toute sa vie. C'est l'écriture qui use la mémoire flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Durée pendant laquelle le contrôleur a été occupé par des commandes.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Nombre de fois où le disque a été allumé.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Durée pendant laquelle le disque a été allumé au cours de sa vie.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Nombre de coupures de courant sans arrêt correct. Chacune peut entraîner la perte de données pas encore écrites.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Données que le disque n'a pas pu relire correctement. Doit être nul ; une valeur en hausse est un signe grave.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Entrées du journal d'erreurs du disque. De nombreux disques comptent aussi des commandes inoffensives qu'ils ne prennent pas en charge, une lente hausse est donc courante.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Secteurs défectueux remplacés par des secteurs de réserve. Quelques-uns, sans évolution, sont inoffensifs ; une valeur en hausse annonce une panne.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Nombre de fois où le disque a déplacé des données d'un secteur défectueux vers un secteur de réserve. Ne doit pas augmenter.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Secteurs qui n'ont pas pu être lus et attendent d'être vérifiés ou remplacés. Doit être nul ; les données qu'ils contiennent peuvent être perdues.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Erreurs que le disque n'a pas pu corriger. Doit être nul ; toute hausse signifie que des données ont été ou peuvent être perdues.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Erreurs de transfert entre le disque et l'ordinateur. La cause est presque toujours le câble ou le connecteur, pas le disque. Le compteur ne revient jamais en arrière.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Tentatives d'écriture échouées dans la mémoire flash. Doit être nul ou augmenter très lentement.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Tentatives d'effacement échouées de la mémoire flash. Doit être nul ou augmenter très lentement.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Blocs mémoire marqués comme défectueux. Certains existent dès la fabrication ; une hausse en cours d'utilisation est le signe à surveiller.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Cycles d'effacement des cellules mémoire. Chaque cellule n'en supporte qu'un nombre limité.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Erreurs de lecture réparées par la correction d'erreurs. Normal jusqu'à un certain point ; l'échelle varie selon les fabricants.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Erreurs lors de l'écriture. La valeur brute est mise à l'échelle différemment selon les fabricants ; jugez-la d'après la valeur actuelle par rapport au seuil.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Erreurs lors de la lecture. La valeur brute est mise à l'échelle différemment selon les fabricants et peut être énorme sur un disque sain ; jugez-la d'après la valeur actuelle par rapport au seuil.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Erreurs lors du positionnement des têtes. La valeur brute est mise à l'échelle différemment selon les fabricants ; jugez-la d'après la valeur actuelle par rapport au seuil.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Nombre de tentatives nécessaires pour ramener les plateaux à leur vitesse. Doit être nul ; une hausse indique un problème mécanique ou d'alimentation.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Temps que mettent les plateaux à atteindre leur vitesse. Un disque qui devient plus lent ici s'use mécaniquement.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Nombre de démarrages et d'arrêts des plateaux.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Nombre de fois où les têtes ont été garées puis ramenées. Les disques sont prévus pour quelques centaines de milliers de cycles.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Chocs ou vibrations enregistrés par le disque pendant son fonctionnement.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Données modifiées lors de leur passage dans la mémoire propre du disque. Doit être nul ; une hausse est un défaut du disque.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Commandes abandonnées parce que le disque n'a pas répondu à temps. Souvent dû au câble ou à l'alimentation.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Nombre de fois où la connexion est retombée à une vitesse inférieure. Généralement dû au câble ou au connecteur.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Bon</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Prudence</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Critique</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Aucune valeur n'indique de problème.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Le disque signale que son espace de réserve s'épuise.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Le disque signale que sa température est hors plage.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Le disque signale qu'il n'est plus fiable.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Le disque est passé en mode lecture seule.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>La sauvegarde de la mémoire volatile a échoué.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>La réserve disponible de {0} % est sous le seuil de {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>La réserve disponible de {0} % a atteint le seuil de {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % de l'endurance en écriture garantie est consommé.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} erreurs lors de la relecture des données.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0} : la valeur actuelle {1} a atteint le seuil {2}. Le disque s'attend à une panne.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0} : {1:N0}. Devrait être nul.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Durée de vie restante {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>L'ensemble des valeurs SMART est évalué ainsi.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} erreurs de transfert : vérifiez le câble et le connecteur. Cela n'est pas imputé au disque.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0} : passé de {1:N0} à {2:N0} depuis le {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0} : passé de {1:N0} à {2:N0} depuis le {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Au rythme depuis le {0:d}, l'endurance en écriture garantie sera épuisée dans environ {1:0.#} ans.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Depuis le {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0} : {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Disques : {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Détails de la mémoire</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Timings de la mémoire</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timings utilisés</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Ce que le contrôleur mémoire utilise en ce moment, en cycles d'horloge. Plus bas, c'est plus rapide, tant que la mémoire reste stable.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modules</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Signification</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Débit de données de la mémoire. L'horloge tourne à la moitié : DDR4-3600 correspond à une horloge de 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Latence CAS : cycles entre une commande de lecture et les premières données. Le timing le plus connu et le premier nombre d'une spécification.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cycles entre l'ouverture d'une ligne et la lecture ou l'écriture dans celle-ci. Le deuxième nombre d'une spécification.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cycles pour fermer une ligne avant d'en ouvrir une autre. Le troisième nombre d'une spécification.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Durée minimale pendant laquelle une ligne doit rester ouverte. Le quatrième nombre d'une spécification.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Durée minimale entre l'ouverture d'une ligne et l'ouverture de la suivante dans le même bank : environ tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Nombre de cycles pendant lesquels une commande est maintenue sur le bus. 1T est plus rapide, 2T est plus facile à garder stable.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Les commandes ne sont prises en compte que sur un front d'horloge sur deux. Facilite la stabilité à haute vitesse ; les latences CAS impaires sont alors arrondies au-dessus.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cycles entre l'ouverture de lignes dans deux banks : S pour des banks de groupes différents, L pour le même groupe.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Fenêtre dans laquelle au plus quatre lignes peuvent être ouvertes. Limite la puissance consommée par les puces.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cycles entre une écriture et la lecture suivante : S pour des groupes de banks différents, L pour le même groupe.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cycles après une écriture avant que la ligne puisse être fermée.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cycles après une lecture avant que la ligne puisse être fermée.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Latence d'écriture CAS : cycles entre une commande d'écriture et les premières données.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Durée de rafraîchissement dans les modes 2x et 4x, qui rafraîchissent deux ou quatre fois plus souvent pour une durée plus courte chacun. Seul le mode utilisé compte.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5 : cycles que dure un rafraîchissement du même bank. Il rafraîchit le même bank dans chaque groupe de banks pendant que les autres banks restent utilisables.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cycles entre deux rafraîchissements. Une valeur plus élevée laisse plus de temps aux lectures et écritures, mais la mémoire doit rester assez fraîche pour conserver ses données aussi longtemps.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Durée minimale pendant laquelle le signal d'activation d'horloge reste dans un état, par exemple quand la mémoire entre ou sort de la mise en veille.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cycles entre les rafraîchissements de différents ranks, pour qu'ils ne consomment pas tous du courant au même moment.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cycles après la configuration d'un registre de mode avant la commande suivante. PDA est la variante qui adresse les puces individuellement.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cycles entre deux commandes qui configurent des registres de mode. PDA est la variante qui adresse les puces individuellement.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cycles entre une écriture et la lecture du registre multi-usage des puces, utilisé pendant l'entraînement de la mémoire.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Réglage du contrôleur mémoire qui retient les lectures (ou écritures) qui se suivraient à certaines courtes distances. 0 signifie désactivé.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Limite la fréquence d'ouverture d'une même ligne sur une période, pour se protéger du row hammer. 0 signifie désactivé.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Délais de l'interface mémoire dans le processeur (PHY) : WRD entre les données d'écriture, WRL jusqu'aux données d'écriture, RDL jusqu'aux données de lecture. Définis par l'entraînement.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Indique si la mémoire peut passer en état d'économie d'énergie lorsqu'elle est inactive. Désactivé peut réduire un peu la latence.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap : répartition des adresses entre les groupes de banks, qui détermine ce qui peut s'exécuter en parallèle. Alt est la répartition alternative.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cycles que dure un rafraîchissement, pendant lesquels la mémoire est inutilisable. Dépend fortement des puces mémoire.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cycles entre deux lectures : SCL dans le même groupe de banks, SC sur le même rank, SD sur un autre rank du module, DD sur un autre module.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cycles entre deux écritures : SCL dans le même groupe de banks, SC sur le même rank, SD sur un autre rank du module, DD sur un autre module.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cycles entre une lecture et l'écriture suivante.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cycles entre une écriture et une lecture sur un autre rank ou module.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Résistance de terminaison du processeur pour les lignes de données. L'un des principaux réglages pour la stabilité à haute vitesse.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Résistance de terminaison des puces mémoire : Nom pendant la lecture ou l'écriture d'un autre rank, Wr pendant l'écriture de ce rank, Park lorsqu'il est inactif. En fraction de 240 ohms.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Force avec laquelle le processeur pilote ce groupe de lignes de signal : l'horloge, l'adresse et la commande, la sélection de puce et le contrôle de terminaison, ou l'activation d'horloge. Une résistance plus faible donne un signal plus fort.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Décalage de ce groupe de signaux par rapport à l'horloge, défini par le micrologiciel. Zéro est la valeur par défaut.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Le plus élevé</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Le plus bas</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Le plus élevé par périphérique</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limites</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Tout dans les limites</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>État de santé</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Charge</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Température</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Puissance</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Fréquence</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Tension</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilateur</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Tout développer</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Tout réduire</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Réinitialiser min, max et moyenne</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Recharger le matériel</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Rouvre tous les périphériques, par exemple après en avoir branché un. Min, max et moyenne repartent de zéro.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Limite automatique</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Limite critique</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Réduire à la fermeture</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>À propos de Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Basé sur LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor sur GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Site web du projet</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licence : Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Capteurs dans l'info-bulle…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Affiche les capteurs dans l'info-bulle de l'icône de la zone de notification, pour les trier ou les retirer.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Capteurs dans l'info-bulle de la zone de notification</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Aucun capteur n'est choisi : l'info-bulle affiche donc les capteurs épinglés. Pour en ajouter un, faites un clic droit dessus dans l'arborescence des capteurs et choisissez « Afficher dans l'info-bulle de la zone de notification ».</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Absent</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Tout retirer</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mode de couleur</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Comme Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Police</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Taille de police</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Mesure</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Actualiser toutes les</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Fréquence de lecture des capteurs. Des intervalles plus courts réagissent plus vite et consomment un peu plus de temps processeur.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Installer PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Mettre à jour PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Télécharge le programme d'installation officiel depuis github.com/namazso/PawnIO.Setup, vérifie que namazso l'a signé et l'exécute. Les lectures sont suspendues pendant ce temps, et les capteurs apparaissent sans redémarrage, sauf si le programme d'installation en demande un.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO n'a pas pu être installé ou mis à jour. Installez-le depuis pawnio.eu et redémarrez l'application.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO est installé. Redémarrez Windows pour que tous les capteurs apparaissent.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Matériel lu</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Le matériel désactivé n'est pas ouvert du tout, par exemple lorsqu'un autre programme le contrôle ou qu'un périphérique se comporte mal. Les contrôleurs de refroidissement sont les hubs de ventilateurs, pompes, capteurs de débit, contrôleurs RGB et refroidisseurs AIO connectés par USB. La modification s'applique à la prochaine actualisation.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Carte mère</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Processeur</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Mémoire</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Cartes graphiques</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Disques</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Réseau</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Contrôleurs de refroidissement</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Alimentations</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batteries</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Moniteurs de puissance</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Ignorer les disques USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Les disques connectés par USB ne sont pas lus. Ceux dans des boîtiers Thunderbolt ou eSATA le sont toujours.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Le rapport n'a pas pu être copié : {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Le rapport n'a pas pu être enregistré : {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Le rapport n'a pas pu être créé : {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adaptateur</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Date du BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Fabricant du BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Version du BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Type de bus</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacité</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Densité des puces</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Largeur des puces</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Fabricant du contrôleur</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Contrôleur</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Cœurs</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Fabricant de la DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID du périphérique</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Type de disque</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Branche du pilote</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Date du pilote</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Description du pilote</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Éditeur du pilote</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Version du pilote</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Famille</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Micrologiciel</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>État de santé</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Santé</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Lectures de l'hôte</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Écritures de l'hôte</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Type d'interface</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Fabricant</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Date de fabrication</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID de périphérique correspondant</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Type de mémoire</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Fabricant du module</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Type de module</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>État opérationnel</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Protection contre les surintensités</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Liaison PCIe maximale</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Référence</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Limite de puissance par défaut</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Limite de puissance</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Cœurs préférés</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produit</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID du sous-système</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Fournisseur</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Saisissez un nombre ou choisissez Aucune limite.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Le port auquel les autres applications se connectent, 8085 par défaut. Modifiez-le si un autre programme utilise ce port.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Démarre Hardware Buddy lorsque vous ouvrez une session Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Écrire toutes les</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Intervalle minimal entre deux lignes du journal CSV. Chaque ligne contient la valeur de cet instant. Chaque lecture écrit une ligne à chaque actualisation.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Chaque lecture</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Nouveau fichier</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Chaque jour commence un nouveau fichier CSV, ou un seul fichier contient tout depuis le démarrage de l'application jusqu'à sa fermeture. Une modification des capteurs épinglés commence toujours un nouveau fichier.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Chaque jour</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Par session</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historique ({0} derniers)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Période de l'historique</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Jusqu'où remonte l'historique dans le volet de détails. Une période plus longue conserve plus de valeurs en mémoire.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Exiger une connexion</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Les clients doivent envoyer ce nom d'utilisateur et ce mot de passe. Ils transitent sans chiffrement via HTTP, utilisez donc un mot de passe dédié.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Définir</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Un mot de passe est défini.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Définissez un nom d'utilisateur et un mot de passe. D'ici là, le serveur web refuse toutes les requêtes.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>La langue de l'application. Comme Windows utilise la langue de Windows si l'application la propose, sinon l'anglais. Une nouvelle langue s'applique au prochain démarrage.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Comme Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>La nouvelle langue s'applique au prochain démarrage de l'application.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Lire les données des disques</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Fréquence à laquelle les disques sont interrogés pour leurs données SMART, qui incluent la température de la plupart des disques. Interroger moins souvent réduit la charge sur les disques qui répondent lentement.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>À chaque actualisation</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Toutes les {0} actualisations</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Mises à jour</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Installer automatiquement les nouvelles versions</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Recherche une version plus récente sur GitHub, vérifie son téléchargement par rapport au hachage de la version publiée, l'installe et redémarre l'application. Les paramètres et le démarrage avec Windows restent inchangés.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Rechercher les mises à jour</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Toutes les {0} heures</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Tous les jours</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Toutes les semaines</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>heures</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Inclure les préversions</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Installe aussi les versions de test qui ne sont pas encore des versions finales.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Mettre à jour maintenant</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Recherche une version plus récente maintenant. S'il y en a une, elle est installée immédiatement et l'application redémarre.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Recherche d'une version plus récente…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>La version {0} est à jour. Dernière recherche : {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Téléchargement de la version {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>La mise à jour a échoué : {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>La version {0} n'a pas démarré, par exemple parce que son runtime .NET est absent. L'application continue de fonctionner telle quelle.</value>
+  </data>
+</root>

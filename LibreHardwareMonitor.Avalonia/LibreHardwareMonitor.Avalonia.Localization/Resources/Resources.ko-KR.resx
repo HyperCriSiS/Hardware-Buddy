@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>최소</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>최대</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO가 설치되어 있지 않아 CPU, 메인보드, 메모리 센서가 비어 있습니다.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO가 오래되어 일부 센서가 비어 있을 수 있습니다.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>시작 화면</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>마지막으로 사용한 화면</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Windows와 함께 시작</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>확인 없이 관리자 권한으로 앱을 시작합니다. 관리자만 변경할 수 있는 폴더(예: Program Files)에 두십시오.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>최소화하여 시작</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>범주 추가</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>범주 이름</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>분류되지 않음</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>범주 제거</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>위로 이동</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>아래로 이동</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>다음으로 이동</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>대시보드</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>대시보드에 고정</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>대시보드에서 제거</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>아직 고정된 항목이 없습니다. 트리에서 센서를 마우스 오른쪽 단추로 클릭하고 “대시보드에 고정”을 선택하십시오.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>옵션</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>시작 및 알림 영역</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>고정된 센서</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>다른 앱</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>웹 서버</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>센서 값을 다른 앱을 위해 data.json으로 제공합니다.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>이 컴퓨터에서만</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>웹 서버를 시작할 수 없습니다: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>알림 영역 아이콘</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>아이콘의 풍선 도움말에 센서 값이 표시됩니다. 센서를 마우스 오른쪽 단추로 클릭하여 선택한 항목이 우선이고, 없으면 고정된 센서가 표시됩니다.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>알림 영역 풍선 도움말에 표시</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>알림 영역 아이콘의 풍선 도움말에는 여기서 선택한 센서가 표시되며, 없으면 고정된 센서가 표시됩니다. Windows는 최대 127자, 값 약 5개까지 표시하며 이름이 짧을수록 더 많이 들어갑니다.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>알림 영역으로 최소화</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>표시/숨기기</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>끝내기</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>최저 {0}, 최고 {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>온도를 °F로 표시</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>가젯 표시</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>고정된 센서를 보여 주는 작은 창으로, 항상 맨 위에 표시됩니다.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy 가젯</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>가젯 닫기</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>트리에서 센서를 고정하면 여기에 표시됩니다.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>보고서 만들기…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>하드웨어 보고서</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>이 보고서는 사용 중인 하드웨어에 대한 지원을 추가하는 데 도움이 됩니다. 일련 번호, 자산 태그, UUID, MAC 주소, 컴퓨터 이름, 사용자 이름은 제거됩니다. 센서나 장치에 직접 지정한 이름은 그대로 남습니다. 공유하기 전에 확인하십시오.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>저장…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV 로그</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>고정된 센서의 값을 CSV 파일에 기록합니다.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>폴더 열기</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>폴더 선택…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>기본 폴더 사용</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>센서를 검색하는 중…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>하드웨어를 검색하는 중…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>{0}에 업데이트됨</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>{0}에 업데이트됨 · 하드웨어가 감지되지 않음</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>센서 모니터링을 사용할 수 없습니다: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>그룹 기준</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>하드웨어</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>센서 종류</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>세부 정보</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>하드웨어 또는 센서를 선택하십시오.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>하드웨어</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>센서</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>범주</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>식별자</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>정렬 기준</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>목록 맨 위의 장치 또는 센서 종류의 순서를 정합니다. 클릭하면 기본 순서와 가나다순이 전환됩니다. 아래의 센서는 열 머리글로 정렬합니다.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>평균</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>숨긴 항목 표시</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>직접 숨긴 센서와 기본적으로 숨겨진 센서를 흐리게 표시합니다.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>센서 매핑…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>메인보드 센서 매핑</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>온도 센서에 이름이 없고 “Temperature #1” 등으로만 표시되는 메인보드를 위한 기능입니다. 이름이 있는 센서는 제외됩니다. 이 센서들을 유휴 상태에서 20초, 모든 CPU 코어에 최대 부하를 건 상태에서 60초 동안 측정합니다. 반응을 바탕으로 각 센서가 무엇을 측정하는지 추정합니다. CPU 근처, 전압 레귤레이터 근처, 또는 CPU에서 먼 곳이며, 그 이상은 구분할 수 없습니다. 먼저 다른 부하가 큰 프로그램을 닫으십시오. 메인보드 센서를 읽으려면 관리자 권한이 필요합니다.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>유휴 상태에서 측정하는 중…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>CPU 최대 부하에서 측정하는 중…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>취소되었습니다. CPU 부하가 중지되었습니다.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>이름 바꾸기…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>완료. 한 번의 측정에서 나온 추정이며 확실한 결과는 아닙니다.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>이름이 없는 메인보드 온도를 찾지 못했습니다. 모두 이미 이름이 있거나 앱이 관리자 권한 없이 실행 중입니다.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>연결되지 않았을 가능성이 높습니다. 읽은 값이 비현실적입니다.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>유휴 상태에서도 부하 상태에서도 전혀 변하지 않았습니다. 아무것도 연결되지 않은 입력은 이처럼 고정된 값을 읽는 경우가 많으며, CPU에서 먼 센서가 이렇게 변하지 않는 경우는 드뭅니다.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>CPU와 거의 비슷하게 상승했습니다. CPU 소켓 또는 CPU 온도 입력일 가능성이 높습니다.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>CPU 부하에 따라 눈에 띄게 올라갔습니다. 전압 레귤레이터(VRM) 또는 소켓 근처일 가능성이 높습니다.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>CPU 부하에 거의 반응하지 않았습니다. 칩셋, PCIe 슬롯, 보드 또는 케이스 공기, 외부 프로브일 가능성이 높습니다.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>CPU 온도가 충분히 오르지 않아 판단할 수 없습니다.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>부하 시 상승폭: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>{0}과(와) 같은 값을 읽음</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>이름 바꾸기…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>이름 바꾸기</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>기본 이름</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>클릭하여 이 그룹 정렬</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>네트워크</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>드라이브</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>물리</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>저장소 풀</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>가상</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>필터 및 시스템 드라이버</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>이동식</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>아래 모두 펼치기</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>아래 모두 접기</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>아래의 모든 항목을 펼치거나 접습니다</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>배수</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>고급</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>듀티 사이클</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>전압</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>전류</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>용량</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>부하</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>팬</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>유량</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>제어</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>레벨</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>데이터</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>개수 및 비율</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>주파수</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>처리량</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>타이밍</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>소음 수준</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>전도도</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>습도</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>양호</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>예제 CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>예제 GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>예제 메모리</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>예제 SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>예제 메인보드</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU 패키지</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU 코어 #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU 전체</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU 코어</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU 팬</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>사용 중인 메모리</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>드라이브 온도</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>드라이브 작업</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU 팬</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>초과 시 경고…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>초과 시 경고</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>제한 없음</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>제한 초과: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0} 초과</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0} 미만</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>미만 시 경고…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>미만 시 경고</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>자동 제한 ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>자동 하드웨어 제한</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>경고 온도를 넘은 드라이브(정보가 없으면 하드 디스크 60 °C(140 °F), SSD 70 °C(158 °F)), 열 센서의 제한을 넘은 메모리(정보가 없으면 85 °C(185 °F)), 하드웨어가 클럭을 급격히 낮추는 보고된 온도를 넘은 NVIDIA 그래픽 카드, 위험 제한을 벗어난 전원 공급 장치에 대해 경고합니다. 직접 지정한 제한이 우선합니다. 숨긴 센서와 상황에 맞는 메뉴에서 끈 센서는 직접 지정한 제한에서만 경고합니다.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART 값</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART 값</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>드라이브가 스스로 보고하는 정보입니다. 제조업체가 문서화하지 않은 값은 일반 숫자로 표시됩니다.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>번호</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>특성</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>값</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>현재 / 최악 / 임계값</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>의미</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0}시간 ({1:N0}일)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0}분</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0}초</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>제조업체가 설정한 값이며 공개된 설명이 없습니다.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>드라이브가 스스로 발생시키는 경고: 예비 공간 부족, 온도 범위 이탈, 신뢰성 저하, 읽기 전용 모드, 휘발성 메모리 백업 실패. 없음 이외의 값은 주의가 필요합니다.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>사용 가능한 예비 공간이 이 비율 아래로 떨어지면 드라이브가 위험 경고를 발생시킵니다.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>마모되었거나 불량인 블록을 대체할 수 있는 여유 예비 블록입니다. 드라이브가 노후할수록 줄어들며, 값이 낮으면 수명이 거의 끝나 간다는 뜻입니다.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>불량 블록을 대체하는 데 이미 사용된 예비 블록입니다. 0으로 유지되거나 아주 천천히 늘어나야 합니다.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>제조업체가 드라이브에 대해 정한 쓰기 내구성 중 소모된 비율입니다. 100을 넘을 수 있으며, 드라이브가 계속 작동할 수도 있지만 보증 범위를 벗어난 것입니다.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>메모리 셀의 마모를 바탕으로 제조업체가 평가한 남은 수명입니다. 100에서 줄어듭니다.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>메모리 셀의 마모입니다. 원시 값은 보통 평균 지우기 횟수이며, 현재 값은 100에서 정격 수명의 끝을 향해 줄어듭니다.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>식히기 위해 드라이브가 스스로 속도를 늦춘 횟수와 시간입니다. 0보다 크면 부하 시 너무 뜨거워진다는 뜻입니다.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>드라이브가 경고 온도 또는 위험 온도 이상에 머문 시간입니다. 0이어야 합니다.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>드라이브가 측정한 온도입니다. 높은 온도가 오래 지속되면 수명이 단축됩니다.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>컴퓨터가 보낸 읽기 명령의 수입니다.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>컴퓨터가 보낸 쓰기 명령의 수입니다.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>컴퓨터가 지금까지 드라이브에서 읽은 데이터의 양입니다.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>컴퓨터가 지금까지 드라이브에 쓴 데이터의 양입니다. 플래시 메모리를 마모시키는 것은 쓰기입니다.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>컨트롤러가 명령을 처리하느라 바빴던 시간입니다.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>드라이브가 켜진 횟수입니다.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>드라이브가 지금까지 켜져 있던 시간입니다.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>올바르게 종료하지 않고 전원이 끊긴 횟수입니다. 매번 아직 기록되지 않은 데이터를 잃을 수 있습니다.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>드라이브가 올바르게 다시 읽지 못한 데이터입니다. 0이어야 하며, 값이 늘어나면 심각한 징후입니다.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>드라이브 오류 로그의 항목 수입니다. 많은 드라이브가 지원하지 않는 무해한 명령도 세므로 천천히 늘어나는 것은 흔한 일입니다.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>예비 섹터로 대체된 불량 섹터입니다. 몇 개가 그대로 유지되면 무해하지만, 값이 늘어나면 고장의 전조입니다.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>드라이브가 불량 섹터의 데이터를 예비 섹터로 옮긴 횟수입니다. 늘어나지 않아야 합니다.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>읽을 수 없어 검사 또는 교체를 기다리는 섹터입니다. 0이어야 하며, 그 안의 데이터는 손실될 수 있습니다.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>드라이브가 수정하지 못한 오류입니다. 0이어야 하며, 늘어나면 데이터가 손실되었거나 손실될 수 있다는 뜻입니다.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>드라이브와 컴퓨터 사이의 전송 오류입니다. 원인은 거의 항상 드라이브가 아니라 케이블이나 커넥터입니다. 이 개수는 줄어들지 않습니다.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>플래시 메모리에 쓰기를 시도했으나 실패한 횟수입니다. 0이거나 아주 천천히 늘어나야 합니다.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>플래시 메모리 지우기를 시도했으나 실패한 횟수입니다. 0이거나 아주 천천히 늘어나야 합니다.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>불량으로 표시된 메모리 블록입니다. 일부는 출고 때부터 있으며, 사용 중에 늘어나면 주의해야 할 징후입니다.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>메모리 셀의 지우기 횟수입니다. 각 셀은 제한된 횟수만 견딥니다.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>오류 정정이 복구한 읽기 오류입니다. 어느 정도까지는 정상이며, 기준은 제조업체마다 다릅니다.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>쓰는 동안의 오류입니다. 원시 값은 제조업체마다 다른 척도를 쓰므로 현재 값을 임계값과 비교하여 판단하십시오.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>읽는 동안의 오류입니다. 원시 값은 제조업체마다 다른 척도를 쓰며 정상 드라이브에서도 매우 클 수 있으므로 현재 값을 임계값과 비교하여 판단하십시오.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>헤드를 위치시키는 동안의 오류입니다. 원시 값은 제조업체마다 다른 척도를 쓰므로 현재 값을 임계값과 비교하여 판단하십시오.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>플래터를 다시 정상 속도로 올리는 데 필요했던 시도 횟수입니다. 0이어야 하며, 늘어나면 기계적 문제 또는 전원 문제를 나타냅니다.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>플래터가 정상 속도에 도달하는 데 걸리는 시간입니다. 이 시간이 길어지는 드라이브는 기계적으로 마모되고 있습니다.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>플래터를 시작하고 멈춘 횟수입니다.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>헤드를 주차하고 다시 꺼낸 횟수입니다. 드라이브는 수십만 회 정도를 견디도록 설계됩니다.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>드라이브가 작동 중에 감지한 충격 또는 진동입니다.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>드라이브 자체 메모리를 거치는 동안 변경된 데이터입니다. 0이어야 하며, 늘어나면 드라이브 결함입니다.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>드라이브가 제때 응답하지 않아 중단된 명령입니다. 흔히 케이블 또는 전원 공급 장치가 원인입니다.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>연결이 더 느린 속도로 떨어진 횟수입니다. 보통 케이블 또는 커넥터가 원인입니다.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>양호</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>주의</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>문제를 나타내는 값이 없습니다.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>드라이브가 예비 공간이 부족해지고 있다고 경고합니다.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>드라이브가 온도가 범위를 벗어났다고 경고합니다.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>드라이브가 더 이상 신뢰할 수 없다고 보고합니다.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>드라이브가 읽기 전용 모드로 전환되었습니다.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>휘발성 메모리의 백업이 실패했습니다.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>사용 가능한 예비 공간 {0} %가 임계값 {1} % 미만입니다.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>사용 가능한 예비 공간 {0} %가 임계값 {1} %에 도달했습니다.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>정격 쓰기 내구성의 {0} %가 소모되었습니다.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>데이터를 다시 읽는 중 오류 {0:N0}건이 발생했습니다.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: 현재 값 {1}이(가) 임계값 {2}에 도달했습니다. 드라이브가 곧 고장날 것으로 예상됩니다.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. 0이어야 합니다.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>남은 수명 {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART 값을 종합하면 이렇게 평가됩니다.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>전송 오류 {0:N0}건: 케이블과 커넥터를 확인하십시오. 드라이브의 문제로 간주되지 않습니다.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: {3:d} 이후 {1:N0}에서 {2:N0}(으)로 늘었습니다.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: {3:d} 이후 {1:N0}에서 {2:N0}(으)로 줄었습니다.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>{0:d} 이후의 속도라면 정격 쓰기 내구성은 약 {1:0.#}년 후에 모두 소모됩니다.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d} 이후</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>드라이브: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>메모리 세부 정보</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>메모리 타이밍</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>사용 중인 타이밍</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>메모리 컨트롤러가 현재 설정된 값이며 클럭 사이클 단위입니다. 메모리가 안정적인 한 낮을수록 빠릅니다.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>모듈</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>타이밍</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>의미</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>메모리의 데이터 전송률입니다. 클럭은 그 절반으로 동작합니다. DDR4-3600은 1800 MHz 클럭입니다.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS 지연: 읽기 명령부터 첫 데이터까지의 사이클 수입니다. 가장 잘 알려진 타이밍이며 정격 표기의 첫 번째 숫자입니다.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>행을 연 뒤 그 행을 읽거나 쓰기까지의 사이클 수입니다. 정격 표기의 두 번째 숫자입니다.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>다른 행을 열기 전에 행을 닫는 데 필요한 사이클 수입니다. 정격 표기의 세 번째 숫자입니다.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>행이 열린 상태로 있어야 하는 최소 시간입니다. 정격 표기의 네 번째 숫자입니다.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>같은 뱅크에서 행을 연 뒤 다음 행을 열기까지의 최소 시간으로, 대략 tRAS와 tRP의 합입니다.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>명령이 버스에 유지되는 사이클 수입니다. 1T가 더 빠르고, 2T가 안정성을 유지하기 쉽습니다.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>명령을 두 번째 클럭 에지마다 한 번씩만 받습니다. 높은 속도에서 안정성을 유지하기 쉬워지며, 이때 홀수 CAS 지연은 올림됩니다.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>두 뱅크에서 행을 여는 사이의 사이클 수입니다. S는 서로 다른 그룹의 뱅크, L은 같은 그룹입니다.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>행을 최대 4개까지 열 수 있는 시간 창입니다. 칩이 끌어 쓰는 전력을 제한합니다.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>쓰기와 다음 읽기 사이의 사이클 수입니다. S는 서로 다른 뱅크 그룹, L은 같은 그룹입니다.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>쓰기 후 행을 닫을 수 있을 때까지의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>읽기 후 행을 닫을 수 있을 때까지의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS 쓰기 지연: 쓰기 명령부터 첫 데이터까지의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>2x 및 4x 새로 고침 모드에서의 새로 고침 시간입니다. 이 모드는 두 배 또는 네 배 자주, 매번 더 짧게 새로 고칩니다. 사용 중인 모드만 중요합니다.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: 같은 뱅크 새로 고침에 걸리는 사이클 수입니다. 모든 뱅크 그룹에서 같은 뱅크를 새로 고치는 동안 다른 뱅크는 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>두 번의 새로 고침 사이의 사이클 수입니다. 값이 클수록 읽기와 쓰기에 쓸 시간이 늘지만, 메모리가 그동안 데이터를 유지할 만큼 충분히 시원해야 합니다.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>클럭 인에이블 신호가 한 상태로 유지되는 최소 시간으로, 예를 들어 메모리가 절전 상태에 들어가거나 나올 때입니다.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>여러 랭크가 같은 순간에 전류를 끌어 쓰지 않도록, 랭크 간 새로 고침 사이의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>모드 레지스터를 설정한 뒤 다음 명령까지의 사이클 수입니다. PDA는 개별 칩을 지정하는 방식입니다.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>모드 레지스터를 설정하는 두 명령 사이의 사이클 수입니다. PDA는 개별 칩을 지정하는 방식입니다.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>쓰기와, 메모리 트레이닝에 사용되는 칩의 다목적 레지스터 읽기 사이의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>특정 짧은 간격으로 이어지는 읽기(또는 쓰기)를 보류하는 메모리 컨트롤러 설정입니다. 0은 꺼짐입니다.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>로우 해머를 막기 위해 일정 시간 안에 한 행을 열 수 있는 횟수를 제한합니다. 0은 꺼짐입니다.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>프로세서 안의 메모리 인터페이스(PHY)의 지연입니다. WRD는 쓰기 데이터 사이, WRL은 쓰기 데이터까지, RDL은 읽기 데이터까지입니다. 트레이닝으로 설정됩니다.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>메모리가 유휴 상태일 때 절전 상태로 들어갈 수 있는지 여부입니다. 끄면 지연이 약간 줄 수 있습니다.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>뱅크 그룹 스왑: 주소를 뱅크 그룹에 어떻게 분산하는지로, 무엇이 병렬로 실행될 수 있는지를 결정합니다. Alt는 대체 분산 방식입니다.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>새로 고침에 걸리는 사이클 수이며, 그동안 메모리를 사용할 수 없습니다. 메모리 칩에 크게 좌우됩니다.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>두 읽기 사이의 사이클 수입니다. SCL은 같은 뱅크 그룹, SC는 같은 랭크, SD는 모듈의 다른 랭크, DD는 다른 모듈입니다.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>두 쓰기 사이의 사이클 수입니다. SCL은 같은 뱅크 그룹, SC는 같은 랭크, SD는 모듈의 다른 랭크, DD는 다른 모듈입니다.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>읽기와 다음 쓰기 사이의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>다른 랭크 또는 모듈에서의 쓰기와 읽기 사이의 사이클 수입니다.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>데이터 라인에 대한 프로세서의 종단 저항입니다. 높은 속도에서 안정성을 위한 주요 설정 중 하나입니다.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>메모리 칩의 종단 저항입니다. Nom은 다른 랭크를 읽거나 쓰는 동안, Wr은 이 랭크에 쓰는 동안, Park는 유휴 상태일 때입니다. 240옴에 대한 비율로 표시됩니다.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>프로세서가 이 신호선 그룹을 얼마나 강하게 구동하는지입니다. 클럭, 주소 및 명령, 칩 선택 및 종단 제어, 클럭 인에이블이 해당됩니다. 저항이 낮을수록 신호가 강합니다.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>이 신호 그룹이 클럭에 대해 얼마나 이동되어 있는지로, 펌웨어가 설정합니다. 0이 기본값입니다.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>최고</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>최저</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>장치별 최고</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>제한</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>모두 제한 이내</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>부하</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>전압</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>팬</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>모두 펼치기</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>모두 접기</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>최소, 최대, 평균 초기화</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>하드웨어 다시 로드</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>모든 장치를 다시 엽니다. 예를 들어 장치를 새로 연결한 후에 사용합니다. 최소, 최대, 평균이 처음부터 다시 계산됩니다.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>자동 제한</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>위험 제한</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>닫을 때 최소화</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Hardware Buddy 정보</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>LibreHardwareMonitor 기반, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor on GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>프로젝트 웹 사이트</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>라이선스: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>풍선 도움말의 센서…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>알림 영역 아이콘의 풍선 도움말에 표시되는 센서를 보여 주며, 정렬하거나 제거할 수 있습니다.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>알림 영역 풍선 도움말의 센서</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>선택된 센서가 없으므로 풍선 도움말에 고정된 센서가 표시됩니다. 센서를 추가하려면 센서 트리에서 마우스 오른쪽 단추로 클릭하고 “알림 영역 풍선 도움말에 표시”를 선택하십시오.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>미리 보기</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>위로 이동</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>아래로 이동</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>모두 제거</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>색 모드</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Windows 설정 따르기</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>글꼴</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>글꼴 크기</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>측정</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>업데이트 주기</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>센서를 읽는 주기입니다. 간격이 짧을수록 반응이 빠르고 CPU 시간을 조금 더 사용합니다.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0}초</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO 설치</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO 업데이트</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>github.com/namazso/PawnIO.Setup에서 공식 설치 프로그램을 다운로드하고, namazso가 서명했는지 확인한 후 실행합니다. 그동안 값 읽기가 일시 중지되며, 설치 프로그램이 요구하지 않는 한 다시 시작하지 않아도 센서가 나타납니다.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO를 설치하거나 업데이트할 수 없습니다. pawnio.eu에서 설치하고 앱을 다시 시작하십시오.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO가 설치되었습니다. 모든 센서가 나타나도록 Windows를 다시 시작하십시오.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>읽을 하드웨어</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>꺼진 하드웨어는 전혀 열지 않습니다. 예를 들어 다른 프로그램이 제어하고 있거나 장치가 오작동할 때 사용합니다. 쿨링 컨트롤러는 USB로 연결된 팬 허브, 펌프, 유량 센서, RGB 컨트롤러, 일체형 수랭 쿨러(AIO)입니다. 변경 사항은 다음 업데이트부터 적용됩니다.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>메인보드</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>그래픽 카드</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>드라이브</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>네트워크</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>쿨링 컨트롤러</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>전원 공급 장치</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>전력 모니터</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB 드라이브 제외</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB로 연결된 드라이브는 읽지 않습니다. Thunderbolt 또는 eSATA 인클로저의 드라이브는 계속 읽습니다.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>보고서를 복사할 수 없습니다: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>보고서를 저장할 수 없습니다: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>보고서를 만들 수 없습니다: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>어댑터</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS 날짜</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS 공급업체</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS 버전</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>버스 종류</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>용량</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>칩 밀도</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>칩 너비</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>컨트롤러 공급업체</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>컨트롤러</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>코어</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM 제조업체</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>장치 ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>드라이브 종류</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>드라이버 브랜치</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>드라이버 날짜</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>드라이버 설명</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>드라이버 공급자</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>드라이버 버전</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>제품군</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>펌웨어</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>상태 정보</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>호스트 읽기</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>호스트 쓰기</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>인터페이스 종류</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC 프로필</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>제조업체</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>제조 날짜</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>일치하는 장치 ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>메모리 종류</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>모델</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>모듈 제조업체</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>모듈 종류</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>작동 상태</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>과전류 보호</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe 링크 최대</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>부품 번호</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>기본 전력 제한</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>전력 제한</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>선호 코어</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>제품</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>랭크</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>스테핑</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>하위 시스템 ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>스레드</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>공급업체</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>숫자를 입력하거나 제한 없음을 선택하십시오.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>포트</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>다른 앱이 연결하는 포트이며 기본값은 8085입니다. 다른 프로그램이 해당 포트를 사용하면 변경하십시오.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Windows에 로그인할 때 Hardware Buddy를 시작합니다.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>기록 주기</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>CSV 로그의 두 줄 사이 최소 시간입니다. 각 줄에는 그 순간의 값이 들어 있습니다. 매번 읽을 때마다 업데이트 시 한 줄씩 기록합니다.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>읽을 때마다</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>새 파일</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>매일 새 CSV 파일을 시작하거나, 앱이 시작되어 끝날 때까지의 모든 내용을 한 파일에 담습니다. 고정된 센서를 변경하면 항상 새 파일이 시작됩니다.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>매일</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>세션마다</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>기록 (최근 {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>기록 범위</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>세부 정보 창의 기록이 얼마나 오래전까지 거슬러 올라가는지입니다. 시간이 길수록 더 많은 값을 메모리에 보관합니다.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>로그인 필요</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>클라이언트는 이 사용자 이름과 암호를 보내야 합니다. 암호화되지 않고 HTTP로 전송되므로 별도의 암호를 사용하십시오.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>암호</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>암호가 설정되어 있습니다.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>사용자 이름과 암호를 설정하십시오. 그때까지 웹 서버는 모든 요청을 거부합니다.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>앱의 언어입니다. Windows 설정 따르기는 앱이 지원하면 Windows의 언어를, 아니면 영어를 사용합니다. 새 언어는 다음 시작부터 적용됩니다.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows 설정 따르기</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>새 언어는 앱을 다음에 시작할 때부터 적용됩니다.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>드라이브 데이터 읽기</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>드라이브에서 SMART 데이터를 가져오는 주기이며, 대부분의 드라이브의 온도가 여기에 포함됩니다. 덜 자주 가져오면 응답이 느린 드라이브의 부하가 줄어듭니다.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>업데이트할 때마다</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>{0}번 업데이트마다</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>새 버전 자동 설치</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>GitHub에서 새 버전을 찾아 다운로드를 릴리스의 해시와 대조하여 확인하고, 설치한 후 앱을 다시 시작합니다. 설정과 Windows와 함께 시작은 그대로 유지됩니다.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>{0}시간마다</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>매일</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>매주</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>시험판 포함</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>아직 최종 릴리스가 아닌 테스트 빌드도 설치합니다.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>지금 업데이트</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>지금 새 버전을 찾습니다. 있으면 즉시 설치되고 앱이 다시 시작됩니다.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>새 버전을 찾는 중…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>버전 {0}은(는) 최신입니다. 마지막 확인: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>버전 {0}을(를) 다운로드하는 중…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>업데이트하지 못했습니다: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>버전 {0}이(가) 시작되지 않았습니다. 예를 들어 .NET 런타임이 없기 때문입니다. 앱은 그대로 계속 실행됩니다.</value>
+  </data>
+</root>

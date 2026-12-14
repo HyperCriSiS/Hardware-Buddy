@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO belum terpasang, sehingga sensor CPU, motherboard, dan memori tetap kosong.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO sudah usang, sehingga beberapa sensor bisa tetap kosong.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Tampilan awal</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Terakhir digunakan</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Mulai bersama Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Menjalankan aplikasi dengan hak administrator tanpa bertanya. Simpan di folder yang hanya bisa diubah administrator, seperti Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Mulai dalam keadaan diminimalkan</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Tambah kategori</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Nama kategori</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Tanpa kategori</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Hapus kategori</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Naikkan</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Turunkan</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Pindahkan ke</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Dasbor</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Sematkan ke dasbor</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Hapus dari dasbor</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Belum ada yang disematkan. Klik kanan sensor di pohon, lalu pilih “Sematkan ke dasbor”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opsi</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Mulai dan area notifikasi</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Sensor yang disematkan</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Aplikasi lain</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Server web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Menyajikan nilai sensor sebagai data.json untuk aplikasi lain.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Hanya dari komputer ini</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Server web tidak dapat dimulai: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikon di area notifikasi</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Tooltip-nya menampilkan nilai sensor: yang dipilih dengan klik kanan pada sensor, jika tidak ada maka yang disematkan.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Tampilkan di tooltip area notifikasi</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Tooltip ikon area notifikasi menampilkan sensor yang dipilih di sini, jika tidak ada maka yang disematkan. Windows menampilkan hingga 127 karakter, sekitar lima nilai; nama yang lebih pendek memuat lebih banyak.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimalkan ke area notifikasi</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Tampilkan/Sembunyikan</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Terendah {0}, tertinggi {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Suhu dalam °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Tampilkan gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Jendela kecil berisi sensor yang disematkan, selalu di atas.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Tutup gadget</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Sematkan sensor di pohon untuk menampilkannya di sini.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Buat laporan…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Laporan perangkat keras</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Laporan ini membantu menambahkan dukungan untuk perangkat keras Anda. Nomor seri, tag aset, UUID, alamat MAC, nama komputer, dan nama pengguna dihapus. Nama yang Anda berikan pada sensor atau perangkat tetap ada. Harap periksa sebelum membagikannya.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Simpan…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Log CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Menulis nilai sensor yang disematkan ke file CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Buka folder</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Pilih folder…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Gunakan folder default</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Mencari sensor…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Mendeteksi perangkat keras…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Diperbarui {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Diperbarui {0} · Tidak ada perangkat keras terdeteksi</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Pemantauan sensor tidak tersedia: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Kelompokkan menurut</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Perangkat keras</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Jenis sensor</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Pilih perangkat keras atau sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Perangkat keras</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Pengenal</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Urutkan menurut</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Mengurutkan perangkat atau jenis sensor di bagian atas daftar. Satu klik beralih antara urutan default dan A sampai Z. Sensor di bawahnya diurutkan dengan judul kolom.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Rata-rata</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Sembunyikan</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Tampilkan</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Tampilkan yang disembunyikan</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Menampilkan sensor yang Anda sembunyikan dan yang disembunyikan secara default, dalam tampilan redup.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Petakan sensor…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Petakan sensor motherboard</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Ditujukan untuk motherboard yang sensor suhunya tidak bernama, hanya “Temperature #1” dan seterusnya. Sensor yang sudah bernama dilewati. Mengukur sensor ini selama 20 detik saat idle, lalu 60 detik dengan semua inti CPU berbeban penuh. Dari reaksinya, aplikasi menyarankan apa yang diukur masing-masing: dekat CPU, dekat regulator tegangan, atau jauh dari CPU, yang tidak dapat dibedakan lebih jauh. Tutup dulu program lain yang berat. Membaca sensor motherboard memerlukan hak administrator.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Mulai</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Mengukur saat idle…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Mengukur dengan beban CPU penuh…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Dibatalkan. Beban CPU telah dihentikan.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Ganti nama…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Sembunyikan</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Selesai. Ini adalah saran dari satu kali pengukuran, bukan kepastian.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Tidak ditemukan suhu motherboard tanpa nama. Semuanya sudah bernama, atau aplikasi berjalan tanpa hak administrator.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Kemungkinan tidak terhubung: pembacaannya tidak masuk akal.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Tidak berubah sama sekali, baik saat idle maupun berbeban. Input yang tidak tersambung ke apa pun sering membaca nilai tetap seperti ini; sensor yang jauh dari CPU jarang sediam ini.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Naik hampir seperti CPU: kemungkinan soket CPU atau input suhu CPU.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Menghangat nyata saat CPU berbeban: kemungkinan dekat regulator tegangan (VRM) atau soket.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Nyaris tidak bereaksi terhadap beban CPU: kemungkinan chipset, slot PCIe, udara board atau casing, atau probe eksternal.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Tidak dapat dinilai, karena suhu CPU tidak naik cukup tinggi.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Kenaikan saat berbeban: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Membaca sama dengan {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Ganti nama…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Ganti nama</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Nama default</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Klik untuk mengurutkan grup ini</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Jaringan</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fisik</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Pool penyimpanan</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtual</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Driver filter dan sistem</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Removable</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Luaskan semua di bawah</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Ciutkan semua di bawah</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Luaskan atau ciutkan semua di bawah</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Pengali</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Lanjutan</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Siklus kerja</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Tegangan</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Arus</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapasitas</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Beban</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Kipas</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Aliran</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Daya</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Jumlah dan rasio</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekuensi</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Throughput</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Tingkat kebisingan</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Konduktivitas</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Tingkat kelembapan</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Kesehatan</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Sehat</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU Contoh</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU Contoh</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Memori Contoh</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD Contoh</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Motherboard Contoh</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Paket CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Inti CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Total CPU</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Inti GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Kipas GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Memori Terpakai</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Suhu Drive</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Aktivitas Drive</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>VCore CPU</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Kipas CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Peringatkan di atas…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Peringatkan di atas</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Tanpa batas</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Di luar batas: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>di atas {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>di bawah {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Peringatkan di bawah…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Peringatkan di bawah</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Batas otomatis ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Batas perangkat keras otomatis</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Drive di atas suhu peringatannya (jika tidak ada: 60 °C (140 °F) untuk hard disk, 70 °C (158 °F) untuk SSD), memori di atas batas sensor termalnya (jika tidak ada: 85 °C (185 °F)), kartu grafis NVIDIA di atas suhu terlapor tempat perangkat kerasnya menurunkan clock secara tajam, catu daya di luar batas kritisnya. Batas buatan Anda sendiri diutamakan. Sensor tersembunyi dan sensor yang dimatikan di menu konteksnya hanya memperingatkan pada batas buatan Anda sendiri.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Nilai SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Nilai SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Apa yang dilaporkan drive tentang dirinya sendiri. Nilai yang tidak didokumentasikan pabrikan ditampilkan sebagai angka biasa.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Nilai</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Saat ini / terburuk / ambang</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Arti</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} j ({1:N0} hari)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} mnt</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} dtk</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Ditetapkan oleh pabrikan, tanpa deskripsi publik.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Peringatan yang dimunculkan drive sendiri: cadangan ruang menipis, suhu di luar rentang, keandalan menurun, mode hanya-baca, atau pencadangan memori volatil gagal. Apa pun selain tidak ada perlu diperhatikan.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Jika cadangan tersedia turun di bawah porsi ini, drive memunculkan peringatan kritis.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Blok cadangan yang masih bebas untuk menggantikan blok yang aus atau rusak. Turun seiring usia drive; nilai rendah berarti sudah dekat akhir masa pakainya.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Blok cadangan yang sudah dipakai untuk menggantikan blok rusak. Harus tetap nol atau naik sangat lambat.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Seberapa banyak daya tahan tulis yang dinilai pabrikan untuk drive sudah terpakai. Bisa melebihi 100; drive mungkin tetap berfungsi, tetapi di luar yang dijamin.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Sisa masa pakai menurut pabrikan, dari keausan sel memori. Menghitung mundur dari 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Keausan sel memori. Nilai mentahnya biasanya rata-rata jumlah siklus penghapusan; nilai saat ini menghitung mundur dari 100 menuju akhir masa pakai yang dinilai.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Seberapa sering dan berapa lama drive memperlambat diri untuk mendingin. Di atas nol berarti drive terlalu panas saat berbeban.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Waktu drive berada di atas suhu peringatan atau suhu kritisnya. Harus nol.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Suhu yang diukur oleh drive. Suhu tinggi yang berkepanjangan memperpendek masa pakainya.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Jumlah perintah baca yang dikirim komputer.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Jumlah perintah tulis yang dikirim komputer.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Jumlah data yang telah dibaca komputer dari drive selama masa pakainya.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Jumlah data yang telah ditulis komputer ke drive selama masa pakainya. Penulisanlah yang mengausakan memori flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Waktu controller sibuk menangani perintah.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Berapa kali drive dihidupkan.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Waktu drive menyala selama masa pakainya.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Berapa kali daya hilang tanpa proses shutdown yang benar. Setiap kejadian bisa menghilangkan data yang belum tertulis.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Data yang tidak dapat dibaca kembali dengan benar oleh drive. Harus nol; nilai yang naik adalah tanda serius.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Entri di log kesalahan drive. Banyak drive juga menghitung perintah tidak berbahaya yang tidak didukungnya, jadi kenaikan lambat itu umum.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Sektor rusak yang digantikan oleh sektor cadangan. Beberapa yang tetap sama tidak berbahaya; nilai yang naik menandakan kegagalan.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Berapa kali drive memindahkan data dari sektor rusak ke sektor cadangan. Tidak boleh naik.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektor yang tidak dapat dibaca dan menunggu diperiksa atau diganti. Harus nol; data di dalamnya bisa hilang.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Kesalahan yang tidak dapat dikoreksi drive. Harus nol; kenaikan apa pun berarti data hilang atau mungkin hilang.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Kesalahan transfer antara drive dan komputer. Penyebabnya hampir selalu kabel atau konektor, bukan drive. Hitungannya tidak pernah turun.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Upaya gagal menulis ke memori flash. Harus nol atau naik sangat lambat.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Upaya gagal menghapus memori flash. Harus nol atau naik sangat lambat.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Blok memori yang ditandai rusak. Sebagian sudah ada sejak pabrik; kenaikan selama pemakaian adalah tanda yang perlu diwaspadai.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Siklus penghapusan sel memori. Setiap sel hanya bertahan dalam jumlah terbatas.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Kesalahan baca yang diperbaiki koreksi kesalahan. Wajar sampai batas tertentu; skalanya berbeda antar pabrikan.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Kesalahan saat menulis. Nilai mentahnya diskalakan berbeda oleh tiap pabrikan; nilailah dari nilai saat ini terhadap ambang.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Kesalahan saat membaca. Nilai mentahnya diskalakan berbeda oleh tiap pabrikan dan bisa sangat besar pada drive yang sehat; nilailah dari nilai saat ini terhadap ambang.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Kesalahan saat memosisikan head. Nilai mentahnya diskalakan berbeda oleh tiap pabrikan; nilailah dari nilai saat ini terhadap ambang.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Jumlah percobaan yang diperlukan untuk membawa platter kembali ke kecepatannya. Harus nol; kenaikan menunjukkan masalah mekanis atau daya.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Waktu yang dibutuhkan platter untuk mencapai kecepatannya. Drive yang makin lambat di sini mengalami keausan mekanis.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Berapa kali platter dijalankan dan dihentikan.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Berapa kali head diparkir dan dikeluarkan lagi. Drive dirancang untuk beberapa ratus ribu siklus.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Guncangan atau getaran yang tercatat drive saat bekerja.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Data yang berubah dalam perjalanannya melalui memori drive sendiri. Harus nol; kenaikan adalah cacat drive.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Perintah yang dibatalkan karena drive tidak menjawab tepat waktu. Sering disebabkan kabel atau catu daya.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Berapa kali koneksi turun ke kecepatan lebih rendah. Biasanya kabel atau konektor.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Baik</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Waspada</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Tidak ada nilai yang menunjukkan masalah.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Drive memperingatkan bahwa ruang cadangannya hampir habis.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Drive memperingatkan bahwa suhunya di luar rentang.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Drive melaporkan bahwa ia tidak lagi andal.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Drive telah beralih ke mode hanya-baca.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Pencadangan memori volatil gagal.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Cadangan tersedia {0} % berada di bawah ambang {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Cadangan tersedia {0} % telah mencapai ambang {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % dari daya tahan tulis yang dinilai telah terpakai.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} kesalahan saat membaca kembali data.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: nilai saat ini {1} telah mencapai ambang {2}. Drive diperkirakan akan gagal.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Harus nol.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Sisa masa pakai {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Nilai SMART secara keseluruhan dinilai seperti ini.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} kesalahan transfer: periksa kabel dan konektor. Ini tidak dihitung sebagai kesalahan drive.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: naik dari {1:N0} menjadi {2:N0} sejak {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: turun dari {1:N0} menjadi {2:N0} sejak {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Dengan laju sejak {0:d}, daya tahan tulis yang dinilai habis dalam sekitar {1:0.#} tahun.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Sejak {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Drive: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Detail memori</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Timing memori</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timing yang digunakan</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Apa yang saat ini diatur pada memory controller, dalam siklus clock. Lebih rendah berarti lebih cepat, selama memori tetap stabil.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modul</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Arti</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Kecepatan data memori. Clock berjalan pada setengahnya: DDR4-3600 berarti clock 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS latency: siklus antara perintah baca dan data pertama. Timing yang paling dikenal dan angka pertama dari sebuah rating.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Siklus antara membuka satu baris dan membaca atau menulis padanya. Angka kedua dari sebuah rating.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Siklus untuk menutup satu baris sebelum baris lain dapat dibuka. Angka ketiga dari sebuah rating.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Waktu tersingkat sebuah baris harus tetap terbuka. Angka keempat dari sebuah rating.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Waktu tersingkat antara membuka satu baris dan membuka baris berikutnya di bank yang sama: sekitar tRAS ditambah tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Berapa siklus sebuah perintah ditahan di bus. 1T lebih cepat, 2T lebih mudah dijaga stabil.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Perintah hanya diterima pada setiap tepi clock kedua. Membuat kecepatan tinggi lebih mudah dijaga stabil; CAS latency ganjil lalu dibulatkan ke atas.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Siklus antara membuka baris di dua bank: S untuk bank di grup berbeda, L untuk grup yang sama.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Jendela waktu tempat paling banyak empat baris boleh dibuka. Membatasi daya yang ditarik chip.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Siklus antara penulisan dan pembacaan berikutnya: S untuk grup bank berbeda, L untuk grup yang sama.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Siklus setelah penulisan sebelum baris boleh ditutup.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Siklus setelah pembacaan sebelum baris boleh ditutup.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS write latency: siklus antara perintah tulis dan data pertama.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Waktu refresh pada mode refresh 2x dan 4x, yang me-refresh dua atau empat kali lebih sering dengan waktu lebih singkat setiap kali. Hanya mode yang digunakan yang penting.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: siklus yang dibutuhkan refresh bank yang sama. Me-refresh bank yang sama di setiap grup bank sementara bank lain tetap dapat dipakai.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Siklus antara dua refresh. Nilai lebih tinggi menyisakan lebih banyak waktu untuk baca dan tulis, tetapi memori harus cukup dingin untuk menjaga datanya selama itu.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Waktu tersingkat sinyal clock enable bertahan pada satu keadaan, misalnya saat memori masuk atau keluar dari power down.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Siklus antara refresh rank yang berbeda, agar tidak semuanya menarik arus pada saat yang sama.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Siklus setelah mengatur mode register sebelum perintah berikutnya. PDA adalah varian yang menyasar chip tunggal.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Siklus antara dua perintah yang mengatur mode register. PDA adalah varian yang menyasar chip tunggal.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Siklus antara penulisan dan pembacaan multi-purpose register chip, yang dipakai saat memori dilatih.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Pengaturan memory controller yang menahan pembacaan (atau penulisan) yang akan saling menyusul pada jarak pendek tertentu. 0 berarti mati.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Membatasi seberapa sering satu baris boleh dibuka dalam rentang waktu, sebagai perlindungan terhadap row hammer. 0 berarti mati.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Penundaan antarmuka memori di prosesor (PHY): WRD antar data tulis, WRL hingga data tulis, RDL hingga data baca. Ditetapkan oleh training.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Apakah memori boleh masuk ke keadaan hemat daya saat idle. Mati dapat menurunkan latensi sedikit.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: bagaimana alamat disebar ke grup bank, yang menentukan apa yang dapat berjalan paralel. Alt adalah sebaran alternatif.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Siklus yang dibutuhkan sebuah refresh, selama itu memori tidak dapat dipakai. Sangat bergantung pada chip memori.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Siklus antara dua pembacaan: SCL di grup bank yang sama, SC di rank yang sama, SD di rank lain pada modul, DD di modul lain.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Siklus antara dua penulisan: SCL di grup bank yang sama, SC di rank yang sama, SD di rank lain pada modul, DD di modul lain.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Siklus antara pembacaan dan penulisan berikutnya.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Siklus antara penulisan dan pembacaan pada rank atau modul lain.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Resistansi terminasi prosesor untuk jalur data. Salah satu pengaturan utama untuk stabilitas pada kecepatan tinggi.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Resistansi terminasi chip memori: Nom saat rank lain dibaca atau ditulis, Wr saat rank ini ditulis, Park saat idle. Sebagai pecahan dari 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Seberapa kuat prosesor menggerakkan grup jalur sinyal ini: clock, alamat dan perintah, chip select dan kontrol terminasi, atau clock enable. Resistansi lebih rendah berarti sinyal lebih kuat.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Seberapa jauh grup sinyal ini digeser terhadap clock, ditetapkan oleh firmware. Nol adalah default.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Tertinggi</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Terendah</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Tertinggi per perangkat</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Batas</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Semua dalam batas</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Kesehatan</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Beban</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Daya</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Tegangan</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Kipas</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Luaskan semua</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Ciutkan semua</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Setel ulang min, maks, dan rata-rata</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Muat ulang perangkat keras</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Membuka semua perangkat lagi, misalnya setelah Anda menyambungkan satu. Min, maks, dan rata-rata mulai dari awal.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Batas otomatis</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Batas kritis</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimalkan saat ditutup</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Tentang</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Tentang Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versi {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Berdasarkan LibreHardwareMonitor, © LibreHardwareMonitor dan Kontributor</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor di GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Situs web proyek</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lisensi: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensor di tooltip…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Menampilkan sensor di tooltip ikon area notifikasi, untuk diurutkan atau dihapus.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensor di tooltip area notifikasi</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Belum ada sensor yang dipilih, jadi tooltip menampilkan sensor yang disematkan. Untuk menambahkan, klik kanan sensor di pohon sensor dan pilih “Tampilkan di tooltip area notifikasi”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Pratinjau</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Naikkan</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Turunkan</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Hapus semua</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mode warna</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Seperti Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Ukuran font</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Pengukuran</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Perbarui setiap</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Seberapa sering sensor dibaca. Interval lebih pendek bereaksi lebih cepat dan memakan sedikit lebih banyak waktu CPU.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} dtk</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Pasang PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Perbarui PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Mengunduh setup resmi dari github.com/namazso/PawnIO.Setup, memeriksa bahwa namazso menandatanganinya, lalu menjalankannya. Pembacaan dijeda selama itu, dan sensor muncul tanpa restart kecuali setup memintanya.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO tidak dapat dipasang atau diperbarui. Pasang dari pawnio.eu lalu mulai ulang aplikasi.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO sudah terpasang. Mulai ulang Windows agar semua sensor muncul.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Baca perangkat keras</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Perangkat keras yang dimatikan tidak dibuka sama sekali, misalnya saat program lain mengendalikannya atau perangkat bermasalah. Controller pendingin adalah hub kipas, pompa, sensor aliran, controller RGB, dan pendingin AIO yang tersambung lewat USB. Perubahan berlaku pada pembaruan berikutnya.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Kartu grafis</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Jaringan</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Controller pendingin</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Catu daya</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Baterai</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monitor daya</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Abaikan drive USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Drive yang tersambung lewat USB tidak dibaca. Drive di enclosure Thunderbolt atau eSATA tetap dibaca.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Laporan tidak dapat disalin: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Laporan tidak dapat disimpan: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Laporan tidak dapat dibuat: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adaptor</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Tanggal BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Vendor BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Versi BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Jenis bus</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapasitas</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Kepadatan chip</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Lebar chip</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Koneksi</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Vendor controller</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Inti</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Produsen DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID perangkat</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Jenis drive</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Cabang driver</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Tanggal driver</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Deskripsi driver</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Penyedia driver</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Versi driver</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Keluarga</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Status kesehatan</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Kesehatan</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Pembacaan host</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Penulisan host</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Jenis antarmuka</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Produsen</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Tanggal pembuatan</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID perangkat yang cocok</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Jenis memori</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Produsen modul</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Jenis modul</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Status operasional</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Proteksi arus lebih</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Maksimum link PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Nomor komponen</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Default batas daya</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Batas daya</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Inti pilihan</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produk</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rank</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID subsistem</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Thread</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versi</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Masukkan angka, atau pilih Tanpa batas.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Port tempat aplikasi lain tersambung, 8085 secara default. Ubah jika program lain memakai port itu.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Menjalankan Hardware Buddy saat Anda masuk ke Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Tulis setiap</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Waktu minimum antara dua baris log CSV. Setiap baris berisi pembacaan saat itu. Dengan Setiap pembacaan, satu baris ditulis pada setiap pembaruan.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Setiap pembacaan</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>File baru</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Setiap hari memulai file CSV baru, atau satu file memuat semuanya dari awal aplikasi sampai berakhir. Perubahan sensor yang disematkan selalu memulai file baru.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Setiap hari</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Per sesi</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Riwayat ({0} terakhir)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Riwayat mencakup</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Seberapa jauh ke belakang riwayat di panel detail. Waktu yang lebih lama menyimpan lebih banyak pembacaan di memori.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} mnt</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} j</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Wajibkan masuk</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Klien harus mengirim nama pengguna dan kata sandi ini. Keduanya dikirim tanpa enkripsi melalui HTTP, jadi gunakan kata sandi khusus.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Nama pengguna</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Kata sandi</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Setel</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Kata sandi sudah diatur.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Setel nama pengguna dan kata sandi. Sampai itu dilakukan, server web menolak setiap permintaan.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Bahasa aplikasi. Seperti Windows memakai bahasa Windows jika aplikasi memilikinya, jika tidak bahasa Inggris. Bahasa baru berlaku mulai peluncuran berikutnya.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Seperti Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Bahasa baru berlaku mulai peluncuran aplikasi berikutnya.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Baca data drive</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Seberapa sering drive ditanyai data SMART-nya, yang mencakup suhu sebagian besar drive. Bertanya lebih jarang mengurangi beban pada drive yang lambat menjawab.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Pada setiap pembaruan</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Setiap {0} pembaruan</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Pembaruan</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Pasang versi baru secara otomatis</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Mencari versi lebih baru di GitHub, memeriksa unduhannya terhadap hash rilis, memasangnya, dan memulai ulang aplikasi. Pengaturan dan mulai bersama Windows tetap seperti semula.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Cari pembaruan</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Setiap {0} jam</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Harian</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Mingguan</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Kustom</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>jam</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Sertakan pra-rilis</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Juga memasang build uji coba yang belum menjadi rilis final.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Perbarui sekarang</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Mencari versi lebih baru sekarang. Jika ada, langsung dipasang dan aplikasi dimulai ulang.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Mencari versi lebih baru…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Versi {0} sudah terbaru. Terakhir dicek: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Mengunduh versi {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Pembaruan gagal: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Versi {0} tidak dapat dimulai, misalnya karena runtime .NET-nya tidak ada. Aplikasi tetap berjalan seperti semula.</value>
+  </data>
+</root>

@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Verdi</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min.</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Maks.</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO er ikkje installert, så sensorane for CPU, hovudkort og minne forblir tomme.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO er utdatert, så nokre sensorar kan forbli tomme.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensorar</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Startvising</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Sist brukt</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Start med Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Startar appen med administratorrettar utan å spørje. Hald han i ei mappe som berre administratorar kan endre, for eksempel Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Start minimert</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Legg til kategori</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Namn på kategorien</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Utan kategori</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Fjern kategori</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Flytt opp</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Flytt ned</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Flytt til</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Dashbord</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Fest til dashbordet</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Fjern frå dashbordet</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Ingenting er festa enno. Høgreklikk ein sensor i treet og vel «Fest til dashbordet».</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Alternativ</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Utsjånad</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start og varslingsfelt</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Festa sensorar</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Åtvaringar</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Andre appar</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Meir</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Vevtenar</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Gjer sensorverdiane tilgjengelege som data.json for andre appar.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Berre frå denne datamaskinen</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Vevtenaren kunne ikkje starte: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikon i varslingsfeltet</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Verktøytipset viser sensorverdiar: dei som er valde med høgreklikk på ein sensor, elles dei festa.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Vis i verktøytipset i varslingsfeltet</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Verktøytipset til ikonet i varslingsfeltet viser sensorane som er valde her, elles dei festa. Windows viser opptil 127 teikn, omtrent fem verdiar; kortare namn gir plass til fleire.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimer til varslingsfeltet</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Vis/Skjul</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Avslutt</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Lågast {0}, høgast {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperaturar i °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Vis gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Eit lite vindauge med dei festa sensorane, alltid øvst.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy-gadget</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Lukk gadget</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Fest sensorar i treet for å vise dei her.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Lag rapport…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Maskinvarerapport</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Denne rapporten hjelper med å leggje til støtte for maskinvara di. Serienummer, ressurskodar, UUID-ar, MAC-adresser, datamaskinnamnet og brukarnamnet blir fjerna. Namn du har gitt sensorar eller einingar, blir ståande. Sjekk han før du deler han.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopier</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Lagre…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV-logg</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Skriv verdiane til dei festa sensorane til CSV-filer.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Opne mappe</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Vel mappe…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Bruk standardmappa</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Søkjer etter sensorar…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Finn maskinvare…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Oppdatert {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Oppdatert {0} · Ingen maskinvare funnen</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Sensorovervaking er ikkje tilgjengeleg: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Grupper etter</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Maskinvare</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Sensortype</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Detaljar</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Vel maskinvare eller ein sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Maskinvare</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sorter etter</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ordnar einingane eller sensortypane øvst i lista. Eit klikk byter mellom standardrekkjefølgja og A til Å. Sensorane under blir sorterte med kolonneoverskriftene.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Gjennomsnitt</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Skjul</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Vis</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Vis skjulte</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Viser sensorane du har skjult og dei som er skjulte som standard, nedtona.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Kartlegg sensorar…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Kartlegg hovudkortsensorar</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Meint for hovudkort der temperatursensorane ikkje har namn, berre «Temperature #1» og så vidare. Sensorar med namn blir hoppa over. Målar desse sensorane i 20 sekund i kvile og deretter i 60 sekund med alle CPU-kjerner fullt belasta. Frå reaksjonen foreslår han kva kvar av dei måler: nær CPU-en, nær spenningsregulatorane eller vekk frå CPU-en, noko han ikkje kan skilje nærare. Lukk andre krevjande program først. Å lese hovudkortsensorane krev administratorrettar.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Målar i kvile…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Målar under full CPU-belasting…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Avbrote. CPU-belastinga er stoppa.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Gi nytt namn…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Skjul</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Ferdig. Dette er forslag frå éi måling, ikkje sikre svar.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Fann ingen hovudkorttemperatur utan namn. Anten har alle namn allereie, eller så køyrer appen utan administratorrettar.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Truleg ikkje kopla til: avlesingane er ikkje truverdige.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Endra seg ikkje i det heile, verken i kvile eller under belasting. Ein inngang utan noko tilkopla les ofte ein slik fast verdi; ein sensor langt frå CPU-en held seg sjeldan så stabil.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Steig nesten som CPU-en: truleg CPU-sokkelen eller ein CPU-temperaturinngang.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Vart tydeleg varmare ved CPU-belasting: truleg nær spenningsregulatorane (VRM) eller sokkelen.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Reagerte knapt på CPU-belasting: truleg brikkesett, PCIe-spor, luft i hovudkortet eller kabinettet, eller ein ekstern sonde.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Kan ikkje vurderast, fordi CPU-temperaturen ikkje steig nok.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Auke under belasting: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Les det same som {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Gi nytt namn…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Gi nytt namn</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Standardnamn</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Klikk for å sortere denne gruppa</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Nettverk</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Stasjonar</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fysiske</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Lagringspool</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuelle</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filter- og systemdrivarar</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Flyttbare</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Andre</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Utvid alt under</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Slå saman alt under</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Utvid eller slå saman alt under</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Multiplikatorar</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Avansert</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Driftssyklus</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Spenningar</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Straumar</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapasitetar</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Klokkefrekvensar</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Belasting</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperaturar</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Viftar</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Straumingar</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Kontrollar</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Nivå</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Effektar</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Tal og forhold</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekvensar</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Dataoverføring</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Tider</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timingar</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Støynivå</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Leiingsevner</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Fuktnivå</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Helse</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>God</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Åtvaring</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Ukjend</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Anna</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Eksempel-CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Eksempel-GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Eksempelminne</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Eksempel-SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Eksempelhovudkort</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU-pakke</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU-kjerne #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU totalt</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU-kjerne</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU-vifte</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Minne brukt</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Stasjonstemperatur</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Stasjonsaktivitet</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU-vifte</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Åtvar over…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Åtvar over</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Ingen grense</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Utanfor grensene: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>over {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>under {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Åtvar under…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Åtvar under</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatisk grense ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatiske maskinvaregrenser</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Stasjonar over åtvaringstemperaturen sin (elles 60 °C (140 °F) for harddiskar, 70 °C (158 °F) for SSD-ar), minne over grensa til termosensoren sin (elles 85 °C (185 °F)), NVIDIA-skjermkort over den rapporterte temperaturen der maskinvara kuttar klokkefrekvensen kraftig, straumforsyningar utanfor dei kritiske grensene sine. Dine eigne grenser går føre. Skjulte sensorar, og sensorar som er slåtte av i hurtigmenyen sin, åtvarar berre ved dine eigne grenser.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART-verdiar</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART-verdiar</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Kva stasjonen rapporterer om seg sjølv. Verdiar som produsenten ikkje dokumenterer, blir viste som rene tal.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attributt</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Verdi</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Noverande / dårlegast / terskel</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Tyding</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Ingen</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} t ({1:N0} dagar)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Sett av produsenten, utan offentleg skildring.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Åtvaringar stasjonen sjølv gir: lite reserveplass, temperatur utanfor området, svekt påliteligheit, skrivebeskytta modus eller mislukka sikkerheitskopi av det flyktige minnet. Alt anna enn ingen krev merksemd.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Når tilgjengeleg reserve fell under denne delen, gir stasjonen ei kritisk åtvaring.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Reserveblokker som framleis er ledige til å erstatte slitne eller defekte. Fell med alderen til stasjonen; ein låg verdi tyder at han er nær slutten av levetida.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Reserveblokker som allereie er brukte til å erstatte defekte. Bør halde seg på null eller stige svært sakte.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Kor mykje av skrivetåleevna produsenten gir stasjonen er brukt opp. Kan gå over 100; stasjonen kan halde fram å virke, men utover det som er garantert.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Attverande levetid etter produsenten, ut frå slitasjen på minnecellene. Tel ned frå 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Slitasje på minnecellene. Råverdien er vanlegvis gjennomsnittleg tal slettesyklusar; noverande verdi tel ned frå 100 mot slutten av den oppgitte levetida.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Kor ofte og kor lenge stasjonen sakka farta for å kjøle seg ned. Over null tyder at han blir for varm under belasting.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Tida stasjonen var over åtvarings- eller kritisk temperatur. Bør vere null.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperatur målt av stasjonen. Vedvarande høge temperaturar forkortar levetida.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Talet på leskommandoar datamaskinen sende.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Talet på skrivekommandoar datamaskinen sende.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Mengda data datamaskinen har lese frå stasjonen gjennom levetida.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Mengda data datamaskinen har skrive til stasjonen gjennom levetida. Skriving er det som sliter på flashminne.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Tida kontrolleren var oppteken med kommandoar.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Kor mange gonger stasjonen vart slått på.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Tida stasjonen har vore slått på gjennom levetida.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Kor ofte straumen vart borte utan ei skikkeleg avslutting. Kvar enkelt kan koste data som ikkje var skrivne enno.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Data stasjonen ikkje kunne lese attende riktig. Bør vere null; ein stigande verdi er eit alvorleg teikn.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Oppføringar i feilloggen til stasjonen. Mange stasjonar tel òg harmlause kommandoar dei ikkje støttar, så ein sakte auke er vanleg.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Defekte sektorar erstatta av reservesektorar. Nokre få som held seg like, er harmlause; ein stigande verdi varslar svikt.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Kor ofte stasjonen flytta data frå ein defekt sektor til ein reservesektor. Bør ikkje stige.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektorar som ikkje kunne lesast og ventar på å bli kontrollerte eller erstatta. Bør vere null; data i dei kan gå tapt.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Feil stasjonen ikkje kunne rette. Bør vere null; kvar auke tyder at data gjekk eller kan gå tapt.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Overføringsfeil mellom stasjonen og datamaskinen. Årsaka er nesten alltid kabelen eller kontakten, ikkje stasjonen. Talet går aldri ned.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Mislukka forsøk på å skrive til flashminnet. Bør vere null eller stige svært sakte.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Mislukka forsøk på å slette flashminnet. Bør vere null eller stige svært sakte.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Minneblokker som er merkte som defekte. Nokre finst frå fabrikken; ein auke under bruk er teiknet å følgje med på.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Slettesyklusar for minnecellene. Kvar celle toler berre eit avgrensa tal.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Lesefeil som feilrettinga retta. Normalt til eit visst punkt; skalaen varierer mellom produsentar.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Feil under skriving. Råverdien er skalert ulikt av kvar produsent; vurder han ut frå noverande verdi mot terskelen.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Feil under lesing. Råverdien er skalert ulikt av kvar produsent og kan vere enorm på ein frisk stasjon; vurder han ut frå noverande verdi mot terskelen.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Feil ved posisjonering av hovuda. Råverdien er skalert ulikt av kvar produsent; vurder han ut frå noverande verdi mot terskelen.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Forsøk det tok å få platene opp i fart att. Bør vere null; ein auke peiker på eit mekanisk problem eller eit straumproblem.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Tida platene brukar på å nå farta si. Ein stasjon som blir seinare her, er mekanisk sliten.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Kor ofte platene vart starta og stoppa.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Kor ofte hovuda vart parkerte og henta fram att. Stasjonar er dimensjonerte for nokre hundre tusen syklusar.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Støyt eller vibrasjonar stasjonen registrerte under drift.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Data som endra seg på vegen gjennom det eigne minnet til stasjonen. Bør vere null; ein auke er ein defekt i stasjonen.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Kommandoar som vart avbrotne fordi stasjonen ikkje svara i tide. Ofte kabelen eller straumforsyninga.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Kor ofte tilkoplinga gjekk ned til lågare fart. Vanlegvis kabelen eller kontakten.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>God</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Obs</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Ingen verdi tyder på eit problem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Stasjonen åtvarar om at reserveplassen går tom.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Stasjonen åtvarar om at temperaturen er utanfor området.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Stasjonen melder at han ikkje lenger er påliteleg.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Stasjonen har gått over til skrivebeskytta modus.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Sikkerheitskopien av det flyktige minnet har mislukkast.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Tilgjengeleg reserve {0} % er under terskelen på {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Tilgjengeleg reserve {0} % har nådd terskelen på {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % av den oppgitte skrivetåleevna er brukt opp.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} feil ved attlesing av data.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: noverande verdi {1} har nådd terskelen {2}. Stasjonen ventar å svikte.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Bør vere null.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Attverande levetid {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART-verdiane samla blir vurderte slik.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} overføringsfeil: sjekk kabelen og kontakten. Dette tel ikkje mot stasjonen.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: auka frå {1:N0} til {2:N0} sidan {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: falt frå {1:N0} til {2:N0} sidan {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Med farta sidan {0:d} er den oppgitte skrivetåleevna brukt opp om omtrent {1:0.#} år.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Sidan {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Stasjonar: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Minnedetaljar</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Minnetimingar</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timingar i bruk</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Kva minnekontrolleren er stilt inn på akkurat no, i klokkesyklusar. Lågare er raskare, så lenge minnet held seg stabilt.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modular</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Tyding</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Dataraten til minnet. Klokka går med halvparten: DDR4-3600 er ei 1800 MHz klokke.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-latens: syklusar mellom ei leskommando og første data. Den mest kjende timingen og det første talet i ei klassifisering.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Syklusar mellom å opne ei rad og å lese frå eller skrive til ho. Det andre talet i ei klassifisering.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Syklusar for å lukke ei rad før ei anna kan opnast. Det tredje talet i ei klassifisering.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Kortaste tid ei rad må vere open. Det fjerde talet i ei klassifisering.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Kortaste tid mellom å opne ei rad og å opne den neste i same bank: omtrent tRAS pluss tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Kor mange syklusar ei kommando blir halden på bussen. 1T er raskare, 2T er lettare å halde stabilt.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Kommandoar blir berre tekne imot på annakvar klokkekant. Gjer høge hastigheiter lettare å halde stabile; oddetals CAS-latensar blir då runda opp.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Syklusar mellom å opne rader i to bankar: S for bankar i ulike grupper, L for same gruppe.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Vindauge der høgst fire rader kan opnast. Avgrensar effekten brikkene trekkjer.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Syklusar mellom ei skriving og den neste lesinga: S for ulike bankgrupper, L for same gruppe.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Syklusar etter ei skriving før rada kan lukkast.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Syklusar etter ei lesing før rada kan lukkast.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-skrivelatens: syklusar mellom ei skrivekommando og første data.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Oppfriskingstid i 2x- og 4x-modusane, som frisk opp dobbelt eller fire gonger så ofte i kortare tid kvar gong. Berre modusen i bruk har noko å seie.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: syklusar ei oppfriskinga av same bank tek. Ho frisk opp same bank i kvar bankgruppe medan dei andre bankane framleis kan brukast.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Syklusar mellom to oppfriskingar. Ein høgare verdi gir meir tid til lesing og skriving, men minnet må vere kaldt nok til å halde på dataa så lenge.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Kortaste tid klokkeaktiveringssignalet held seg i ein tilstand, for eksempel når minnet går inn i eller ut av straumsparing.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Syklusar mellom oppfriskingane av ulike rankar, slik at dei ikkje alle trekkjer straum samtidig.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Syklusar etter at eit moderegister er sett før neste kommando. PDA er varianten som adresserer enkeltbrikker.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Syklusar mellom to kommandoar som set moderegister. PDA er varianten som adresserer enkeltbrikker.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Syklusar mellom ei skriving og lesing av fleirbruksregisteret til brikkene, som blir brukt medan minnet blir trena.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Ei innstilling i minnekontrolleren som held attende lesingar (eller skrivingar) som elles ville følgt kvarandre på visse korte avstandar. 0 er av.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Avgrensar kor ofte ei rad kan opnast innanfor eit tidsrom, som vern mot row hammer. 0 er av.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Forseinkingar i minnegrensesnittet i prosessoren (PHY): WRD mellom skrivedata, WRL fram til skrivedata, RDL fram til ledata. Sett ved trening.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Om minnet kan gå inn i ein straumsparande tilstand når det er ledig. Av kan redusere latensen litt.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: korleis adressene blir fordelte på bankgruppene, noko som avgjer kva som kan køyre parallelt. Alt er den alternative fordelinga.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Syklusar ei oppfriskinga tek, og minnet kan ikkje brukast medan ho pågår. Avheng sterkt av minnebrikkene.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Syklusar mellom to lesingar: SCL i same bankgruppe, SC på same rank, SD på ein annan rank i modulen, DD på ein annan modul.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Syklusar mellom to skrivingar: SCL i same bankgruppe, SC på same rank, SD på ein annan rank i modulen, DD på ein annan modul.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Syklusar mellom ei lesing og den neste skrivinga.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Syklusar mellom ei skriving og ei lesing på ein annan rank eller modul.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Termineringsmotstanden til prosessoren for datalinjene. Ei av hovudinnstillingane for stabilitet ved høge hastigheiter.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Termineringsmotstanden til minnebrikkene: Nom medan ein annan rank blir lesen eller skriven, Wr medan denne ranken blir skriven, Park når han er ledig. Som ein brøkdel av 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Kor sterkt prosessoren driv denne gruppa av signallinjer: klokka, adresse og kommando, brikkeval og termineringskontroll, eller klokkeaktivering. Lågare motstand gir eit sterkare signal.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Kor langt denne gruppa av signal er forskoten mot klokka, sett av firmwaren. Null er standard.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Høgast</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Lågast</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Høgast per eining</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Grenser</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Alt innanfor</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Helse</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Belasting</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Klokkefrekvens</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Spenning</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Vifte</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Utvid alt</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Slå saman alt</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Nullstill min., maks. og gjennomsnitt</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Last maskinvare på nytt</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Opnar alle einingar på nytt, for eksempel etter at du har kopla til ei. Min., maks. og gjennomsnitt startar på nytt.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatisk grense</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritisk grense</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimer ved lukking</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Om Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Basert på LibreHardwareMonitor, © LibreHardwareMonitor og bidragsytarar</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor på GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Prosjektnettstad</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lisens: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensorar i verktøytipset…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Viser sensorane i verktøytipset til ikonet i varslingsfeltet, for å sortere eller fjerne dei.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensorar i verktøytipset i varslingsfeltet</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Ingen sensor er vald, så verktøytipset viser dei festa sensorane. For å leggje til ein, høgreklikk han i sensortreet og vel «Vis i verktøytipset i varslingsfeltet».</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Førehandsvising</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Ikkje til stades</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Flytt opp</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Flytt ned</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Fjern alle</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Fargemodus</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Som Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Skrift</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Skriftstorleik</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Måling</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Oppdater kvar</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Kor ofte sensorane blir lesne. Kortare intervall reagerer raskare og kostar litt meir CPU-tid.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Installer PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Oppdater PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Lastar ned det offisielle oppsettet frå github.com/namazso/PawnIO.Setup, sjekkar at namazso har signert det, og køyrer det. Avlesingane blir sette på pause medan, og sensorane dukkar opp utan omstart med mindre oppsettet ber om det.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO kunne ikkje installerast eller oppdaterast. Installer det frå pawnio.eu og start appen på nytt.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO er installert. Start Windows på nytt slik at alle sensorane dukkar opp.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Les maskinvare</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Maskinvare som er slått av, blir ikkje opna i det heile, for eksempel når eit anna program styrer han eller ei eining oppfører seg feil. Kjølekontrollarar er viftehubar, pumper, straumingssensorar, RGB-kontrollarar og AIO-kjølarar som er kopla til via USB. Endringa trer i kraft ved neste oppdatering.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Hovudkort</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Skjermkort</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Stasjonar</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Nettverk</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Kjølekontrollarar</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Straumforsyningar</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Straumovervakarar</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Hopp over USB-stasjonar</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Stasjonar som er kopla til via USB, blir ikkje lesne. Stasjonar i Thunderbolt- eller eSATA-kabinett blir det framleis.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Rapporten kunne ikkje kopierast: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Rapporten kunne ikkje lagrast: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Rapporten kunne ikkje lagast: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS-dato</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-leverandør</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-versjon</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Busstype</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapasitet</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Brikketettleik</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Brikkebreidd</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Tilkopling</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Kontrollarleverandør</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Kontrollar</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Kjerner</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-produsent</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Eining-ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Stasjonstype</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Drivargrein</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Drivardato</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Drivarskildring</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Drivarleverandør</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Drivarversjon</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Helsestatus</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Helse</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Vertslesingar</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Vertsskrivingar</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Grensesnitttype</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-profil</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Produsent</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Produksjonsdato</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Samsvarande eining-ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Minnetype</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modulprodusent</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Modultype</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Driftsstatus</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Overstraumsvern</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-lenkemaksimum</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Delenummer</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Standard effektgrense</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Effektgrense</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Føretrekte kjerner</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rankar</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Delsystem-ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Trådar</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Leverandør</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versjon</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Skriv inn eit tal, eller vel Ingen grense.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Porten andre appar koplar til, 8085 som standard. Endre han om eit anna program brukar den porten.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Startar Hardware Buddy når du loggar på Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Skriv kvar</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Minste tid mellom to liner i CSV-loggen. Kvar line inneheld avlesinga frå det augeblinket. Med Kvar avlesing blir det skrive ei line ved kvar oppdatering.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Kvar avlesing</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Ny fil</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Kvar dag startar ei ny CSV-fil, eller éi fil inneheld alt frå appen blir starta til han blir avslutta. Ei endring av dei festa sensorane startar alltid ei ny fil.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Kvar dag</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Per økt</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historikk (siste {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Historikken dekkjer</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Kor langt tilbake historikken i detaljruta rekk. Lengre tid held fleire avlesingar i minnet.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} t</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Krev pålogging</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Klientar må sende dette brukarnamnet og passordet. Dei går ukrypterte over HTTP, så bruk eit eige passord.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Brukarnamn</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Passord</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Sett</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Eit passord er sett.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Set eit brukarnamn og eit passord. Fram til då avviser vevtenaren alle førespurnader.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Språket til appen. Som Windows brukar språket til Windows viss appen har det, elles engelsk. Eit nytt språk gjeld frå neste start.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Som Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Det nye språket gjeld frå neste start av appen.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Les stasjonsdata</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Kor ofte stasjonar blir spurde om SMART-data, som inkluderer temperaturen til dei fleste stasjonar. Å spørje sjeldnare reduserer belastinga på stasjonar som svarer sakte.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Ved kvar oppdatering</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Kvar {0}. oppdatering</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Oppdateringar</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Installer nye versjonar automatisk</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Ser etter ein nyare versjon på GitHub, sjekkar nedlastinga mot hashen til utgåva, installerer han og startar appen på nytt. Innstillingane og start med Windows blir som dei er.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Sjå etter oppdateringar</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Kvar {0}. time</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Dagleg</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Vekentleg</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Eigendefinert</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>timar</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Ta med førehandsutgåver</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Installerer òg testversjonar som ikkje er endelege utgåver enno.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Oppdater no</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Ser etter ein nyare versjon no. Finst det ein, blir han installert med ein gong og appen startar på nytt.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Ser etter ein nyare versjon…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Versjon {0} er oppdatert. Sist sjekka: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Lastar ned versjon {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Oppdateringa mislukkast: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Versjon {0} starta ikkje, for eksempel fordi .NET-køyretida manglar. Appen held fram å køyre som han er.</value>
+  </data>
+</root>

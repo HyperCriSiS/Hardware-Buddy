@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Érzékelő</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Érték</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min.</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max.</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>A PawnIO nincs telepítve, ezért a processzor, az alaplap és a memória érzékelői üresek maradnak.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>A PawnIO elavult, ezért egyes érzékelők üresek maradhatnak.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Érzékelők</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Kezdőnézet</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Utoljára használt</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Indítás a Windowszal</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Rendszergazdai jogosultsággal, rákérdezés nélkül indítja az alkalmazást. Olyan mappában tartsa, amelyet csak rendszergazdák módosíthatnak, például a Program Files mappában.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Indítás kis méretben</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Kategória hozzáadása</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>A kategória neve</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Kategória nélkül</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Kategória eltávolítása</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Feljebb</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Lejjebb</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Áthelyezés ide</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Irányítópult</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Rögzítés az irányítópulton</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Eltávolítás az irányítópultról</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Még nincs semmi rögzítve. Kattintson a jobb gombbal egy érzékelőre a fában, és válassza a „Rögzítés az irányítópulton” parancsot.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Indítás és értesítési terület</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Rögzített érzékelők</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Figyelmeztetések</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Más alkalmazások</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Továbbiak</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Webkiszolgáló</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Az érzékelőértékeket data.json fájlként szolgáltatja más alkalmazásoknak.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Csak erről a számítógépről</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>A webkiszolgálót nem sikerült elindítani: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikon az értesítési területen</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Az eszköztippje érzékelőértékeket mutat: azokat, amelyeket egy érzékelőre jobb gombbal kattintva választott ki, egyébként a rögzítetteket.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Megjelenítés az értesítési terület eszköztippjében</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Az értesítési területen lévő ikon eszköztippje az itt kiválasztott érzékelőket mutatja, egyébként a rögzítetteket. A Windows legfeljebb 127 karaktert jelenít meg, nagyjából öt értéket; rövidebb nevekből több fér el.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Kis méretre állítás az értesítési területre</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Megjelenítés/elrejtés</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Legalacsonyabb {0}, legmagasabb {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Hőmérséklet °F-ban</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Gadget megjelenítése</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Kis ablak a rögzített érzékelőkkel, mindig elöl.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy gadget</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Gadget bezárása</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Rögzítsen érzékelőket a fában, hogy itt jelenjenek meg.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Jelentés készítése…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Hardverjelentés</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Ez a jelentés segít a hardver támogatásának hozzáadásában. A sorozatszámok, leltári címkék, UUID-k, MAC-címek, a számítógép neve és a felhasználónév eltávolításra kerülnek. Az érzékelőknek vagy eszközöknek adott nevek benne maradnak. Megosztás előtt ellenőrizze.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Mentés…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV-napló</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>A rögzített érzékelők értékeit CSV-fájlokba írja.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Mappa megnyitása</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Mappa kiválasztása…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Alapértelmezett mappa használata</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Érzékelők keresése…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Hardver észlelése…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Frissítve: {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Frissítve: {0} · Nem található hardver</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Az érzékelőfigyelés nem érhető el: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Csoportosítás</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardver</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Érzékelő típusa</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Részletek</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Válasszon hardvert vagy érzékelőt.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardver</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Érzékelő</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategória</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Azonosító</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Rendezés</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>A lista tetején lévő eszközök vagy érzékelőtípusok sorrendjét határozza meg. Egy kattintás vált az alapértelmezett és az A–Z sorrend között. Az alattuk lévő érzékelőket az oszlopfejlécek rendezik.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Szűrő</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Átlag</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Elrejtés</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Megjelenítés</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Rejtettek megjelenítése</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Megjeleníti az Ön által elrejtett és az alapértelmezés szerint rejtett érzékelőket, halványan.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Érzékelők társítása…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Alaplapi érzékelők társítása</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Olyan alaplapokhoz készült, amelyek hőmérséklet-érzékelőinek nincs nevük, csak „Temperature #1” és így tovább. A névvel rendelkező érzékelők kimaradnak. Ezeket az érzékelőket 20 másodpercig üresjáratban, majd 60 másodpercig teljesen terhelt processzormagokkal méri. A reakcióból javaslatot tesz arra, hogy az egyes érzékelők mit mérnek: a processzor közelében, a feszültségszabályozók közelében, vagy a processzortól távol, amit nem tud tovább megkülönböztetni. Előbb zárja be a többi erőforrás-igényes programot. Az alaplapi érzékelők olvasásához rendszergazdai jogosultság szükséges.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Mérés üresjáratban…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Mérés teljes processzorterhelés alatt…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Megszakítva. A processzorterhelés leállt.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Átnevezés…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Elrejtés</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Kész. Ezek egyetlen mérésből származó javaslatok, nem bizonyosságok.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nem található név nélküli alaplapi hőmérséklet. Vagy már mindnek van neve, vagy az alkalmazás rendszergazdai jogosultság nélkül fut.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Valószínűleg nincs csatlakoztatva: az értékek életszerűtlenek.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Egyáltalán nem változott, sem üresjáratban, sem terhelés alatt. A bemenet, amelyhez nincs semmi csatlakoztatva, gyakran ilyen állandó értéket mutat; a processzortól távoli érzékelő ritkán marad ennyire nyugodt.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Majdnem úgy emelkedett, mint a processzor: valószínűleg a processzorfoglalat vagy egy processzorhőmérséklet-bemenet.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Érezhetően felmelegedett processzorterhelésre: valószínűleg a feszültségszabályozók (VRM) vagy a foglalat közelében van.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Alig reagált a processzorterhelésre: valószínűleg lapkakészlet, PCIe-foglalat, alaplap- vagy házlevegő, esetleg külső szonda.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Nem értékelhető, mert a processzor hőmérséklete nem emelkedett eléggé.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Emelkedés terhelés alatt: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Ugyanazt az értéket mutatja, mint: {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Átnevezés…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Alapértelmezett név</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Kattintson a csoport rendezéséhez</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Meghajtók</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fizikai</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Tárolókészletek</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuális</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Szűrő- és rendszerillesztők</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Cserélhető</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Minden kibontása alatta</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Minden összecsukása alatta</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Minden kibontása vagy összecsukása alatta</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Szorzók</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Speciális</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Kitöltési tényező</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Feszültségek</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Áramerősségek</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapacitások</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Órajelek</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Terhelés</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Hőmérsékletek</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventilátorok</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Áramlások</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Vezérlések</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Szintek</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Teljesítmények</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Adatok</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Darabszámok és arányok</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekvenciák</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Átviteli sebesség</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Idők</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Időzítések</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Zajszintek</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Vezetőképességek</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Páratartalom</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Egészséges</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Figyelmeztetés</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritikus</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Példa processzor</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Példa videókártya</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Példa memória</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Példa SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Példa alaplap</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU Package</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU-mag #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU összesen</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU-mag</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU-ventilátor</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Használt memória</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Meghajtó hőmérséklete</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Meghajtó aktivitása</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU-ventilátor</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Figyelmeztetés e fölött…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Figyelmeztetés e fölött</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Nincs határérték</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>A határértéken kívül: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0} fölött</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0} alatt</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Figyelmeztetés e alatt…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Figyelmeztetés e alatt</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatikus határérték ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatikus hardverhatárok</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Meghajtók a figyelmeztetési hőmérsékletük fölött (egyébként 60 °C (140 °F) merevlemezeknél, 70 °C (158 °F) SSD-knél), memória a hőérzékelője határa fölött (egyébként 85 °C (185 °F)), NVIDIA grafikus kártyák a jelentett hőmérséklet fölött, amelynél a hardverük élesen csökkenti az órajelet, tápegységek a kritikus határaikon kívül. A saját határértékei élveznek elsőbbséget. A rejtett érzékelők és a helyi menüjükben kikapcsolt érzékelők csak a saját határértékeknél figyelmeztetnek.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART-értékek</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART-értékek</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Amit a meghajtó önmagáról jelent. Azokat az értékeket, amelyeket a gyártó nem dokumentál, egyszerű számként jeleníti meg.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Sz.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attribútum</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Érték</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktuális / legrosszabb / küszöb</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Nincs</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} ó ({1:N0} nap)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>A gyártó állítja be, nyilvános leírás nélkül.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>A meghajtó saját figyelmeztetései: kevés tartalékterület, tartományon kívüli hőmérséklet, csökkent megbízhatóság, csak olvasható mód vagy a felejtő memória sikertelen mentése. Minden, ami nem „nincs”, figyelmet igényel.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Ha a rendelkezésre álló tartalék ez alá az arány alá esik, a meghajtó kritikus figyelmeztetést ad.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Tartalékblokkok, amelyek még szabadon felhasználhatók elhasználódott vagy hibás blokkok pótlására. A meghajtó öregedésével csökken; az alacsony érték azt jelenti, hogy közel van az élettartama végéhez.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Tartalékblokkok, amelyeket már hibás blokkok pótlására használtak fel. Nullán kell maradnia, vagy nagyon lassan emelkednie.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>A gyártó által a meghajtóra megadott írási tartósság mekkora része használódott el. Meghaladhatja a 100-at; a meghajtó tovább működhet, de a garantáltnál tovább.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>A gyártó által megadott hátralévő élettartam, a memóriacellák kopásából számolva. 100-ról számlál vissza.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>A memóriacellák kopása. A nyers érték általában a törlési ciklusok átlagos száma; az aktuális érték 100-ról számlál vissza a megadott élettartam vége felé.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Milyen gyakran és mennyi ideig lassította le magát a meghajtó a lehűlés érdekében. Nulla fölötti érték azt jelenti, hogy terhelés alatt túl forró lesz.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Az az idő, amelyet a meghajtó a figyelmeztetési vagy a kritikus hőmérséklete fölött töltött. Nullának kell lennie.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>A meghajtó által mért hőmérséklet. A tartósan magas hőmérséklet lerövidíti az élettartamát.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>A számítógép által küldött olvasási parancsok száma.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>A számítógép által küldött írási parancsok száma.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>A számítógép által a meghajtóról az élettartama során beolvasott adatmennyiség.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>A számítógép által a meghajtóra az élettartama során kiírt adatmennyiség. A flash memóriát az írás koptatja.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Az az idő, amelyet a vezérlő parancsokkal volt elfoglalva.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Hányszor kapcsolták be a meghajtót.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Az az idő, amelyet a meghajtó az élettartama során bekapcsolva töltött.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Hányszor szűnt meg a tápellátás szabályos leállítás nélkül. Mindegyik esetben elveszhetnek a még ki nem írt adatok.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Adatok, amelyeket a meghajtó nem tudott helyesen visszaolvasni. Nullának kell lennie; az emelkedő érték súlyos jel.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>A meghajtó hibanaplójának bejegyzései. Sok meghajtó az általa nem támogatott ártalmatlan parancsokat is számolja, ezért a lassú emelkedés gyakori.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Tartalékszektorokra cserélt hibás szektorok. Néhány változatlan érték ártalmatlan; az emelkedő érték meghibásodást jelez előre.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Hányszor helyezett át a meghajtó adatokat hibás szektorból tartalékszektorba. Nem szabad emelkednie.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Szektorok, amelyeket nem lehetett beolvasni, és ellenőrzésre vagy cserére várnak. Nullának kell lennie; a bennük lévő adatok elveszhetnek.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Hibák, amelyeket a meghajtó nem tudott kijavítani. Nullának kell lennie; bármilyen emelkedés azt jelenti, hogy adatok vesztek el vagy elveszhettek.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Átviteli hibák a meghajtó és a számítógép között. Az ok szinte mindig a kábel vagy a csatlakozó, nem a meghajtó. A számláló soha nem csökken.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Sikertelen kísérletek a flash memóriába írásra. Nullának kell lennie, vagy nagyon lassan emelkednie.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Sikertelen kísérletek a flash memória törlésére. Nullának kell lennie, vagy nagyon lassan emelkednie.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Hibásnak jelölt memóriablokkok. Néhány gyárilag is van; a használat közbeni emelkedés az a jel, amelyet figyelni kell.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>A memóriacellák törlési ciklusai. Minden cella csak korlátozott számút él túl.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Olvasási hibák, amelyeket a hibajavítás kijavított. Egy határig normális; a skála gyártónként eltér.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Hibák írás közben. A nyers értéket minden gyártó másképp skálázza; az aktuális értéket a küszöbhöz mérve ítélje meg.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Hibák olvasás közben. A nyers értéket minden gyártó másképp skálázza, és egy egészséges meghajtón is hatalmas lehet; az aktuális értéket a küszöbhöz mérve ítélje meg.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Hibák a fejek pozicionálása közben. A nyers értéket minden gyártó másképp skálázza; az aktuális értéket a küszöbhöz mérve ítélje meg.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Kísérletek, amelyek kellettek ahhoz, hogy a lemezek újra elérjék a fordulatszámot. Nullának kell lennie; az emelkedés mechanikai vagy tápellátási problémára utal.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Az az idő, amely alatt a lemezek elérik a fordulatszámot. Az a meghajtó, amelyik itt lassul, mechanikusan kopik.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Hányszor indították el és állították le a lemezeket.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Hányszor parkoltak le és hoztak vissza a fejeket. A meghajtókat néhány százezer ciklusra méretezik.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Ütések vagy rezgések, amelyeket a meghajtó működés közben észlelt.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Adatok, amelyek a meghajtó saját memóriáján áthaladva megváltoztak. Nullának kell lennie; az emelkedés a meghajtó hibája.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Parancsok, amelyeket megszakítottak, mert a meghajtó nem válaszolt időben. Gyakran a kábel vagy a tápellátás az oka.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Hányszor esett vissza a kapcsolat lassabb sebességre. Általában a kábel vagy a csatlakozó az oka.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Jó</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Óvatosság</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritikus</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Egyetlen érték sem utal problémára.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>A meghajtó figyelmeztet, hogy fogy a tartalékterülete.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>A meghajtó figyelmeztet, hogy a hőmérséklete a megengedett tartományon kívül van.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>A meghajtó jelzi, hogy már nem megbízható.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>A meghajtó csak olvasható módra váltott.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>A felejtő memória mentése sikertelen volt.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>A rendelkezésre álló {0} % tartalék a {1} %-os küszöb alatt van.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>A rendelkezésre álló {0} % tartalék elérte a {1} %-os küszöböt.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>A megadott írási tartósság {0} %-a elhasználódott.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} hiba az adatok visszaolvasásakor.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: az aktuális {1} érték elérte a {2} küszöböt. A meghajtó meghibásodást vár.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Nullának kell lennie.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Hátralévő élettartam: {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>A SMART-értékeket együtt így értékelik.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} átviteli hiba: ellenőrizze a kábelt és a csatlakozót. Ez nem a meghajtó rovására írandó.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: {1:N0} értékről {2:N0} értékre emelkedett {3:d} óta.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: {1:N0} értékről {2:N0} értékre csökkent {3:d} óta.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>A {0:d} óta tartó ütem mellett a megadott írási tartósság nagyjából {1:0.#} év alatt használódik el.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d} óta</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Meghajtók: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Memóriarészletek</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Memóriaidőzítések</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Használt időzítések</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Amire a memóriavezérlő jelenleg be van állítva, órajelciklusokban. Az alacsonyabb gyorsabb, amíg a memória stabil marad.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modulok</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Időzítés</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>A memória adatátviteli sebessége. Az órajel ennek a fele: a DDR4-3600 1800 MHz-es órajelű.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-késleltetés: ciklusok az olvasási parancs és az első adat között. A legismertebb időzítés és a besorolás első száma.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Ciklusok egy sor megnyitása és az olvasás vagy írás között. A besorolás második száma.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Ciklusok egy sor lezárásához, mielőtt másikat meg lehet nyitni. A besorolás harmadik száma.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>A legrövidebb idő, ameddig egy sornak nyitva kell maradnia. A besorolás negyedik száma.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>A legrövidebb idő egy sor megnyitása és ugyanazon bankban a következő megnyitása között: nagyjából tRAS plusz tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Hány ciklusig tart a buszon egy parancs. Az 1T gyorsabb, a 2T könnyebben tartható stabilan.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>A parancsokat csak minden második órajelélnél fogadja. Magas sebességnél könnyebb a stabilitás; a páratlan CAS-késleltetéseket ilyenkor felfelé kerekíti.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Ciklusok sorok megnyitása között két bankban: S a különböző csoportokban lévő bankokra, L az azonos csoportra.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Időablak, amelyben legfeljebb négy sor nyitható meg. Korlátozza a lapkák által felvett teljesítményt.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Ciklusok egy írás és a következő olvasás között: S különböző bankcsoportokra, L azonos csoportra.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Ciklusok egy írás után, mielőtt a sor lezárható.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Ciklusok egy olvasás után, mielőtt a sor lezárható.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-írási késleltetés: ciklusok az írási parancs és az első adat között.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Frissítési idő a 2x és 4x frissítési módban, amelyek kétszer vagy négyszer olyan gyakran, de egyenként rövidebb ideig frissítenek. Csak a használt mód számít.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: egy azonos bankos frissítés ciklusai. Minden bankcsoportban ugyanazt a bankot frissíti, miközben a többi bank használható marad.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Ciklusok két frissítés között. A magasabb érték több időt hagy olvasásra és írásra, de a memóriának elég hűvösnek kell maradnia, hogy ennyi ideig megőrizze az adatait.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>A legrövidebb idő, ameddig a clock enable jel egy állapotban marad, például amikor a memória energiatakarékos állapotba lép vagy kilép belőle.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Ciklusok a különböző rankek frissítései között, hogy ne mind egyszerre vegyenek fel áramot.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Ciklusok egy módregiszter beállítása után a következő parancsig. A PDA az egyes lapkákat megcímző változat.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Ciklusok két módregisztert beállító parancs között. A PDA az egyes lapkákat megcímző változat.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Ciklusok egy írás és a lapkák többcélú regiszterének olvasása között, amelyet a memória betanítása közben használnak.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>A memóriavezérlő beállítása, amely visszatartja azokat az olvasásokat (vagy írásokat), amelyek bizonyos rövid távolságban követnék egymást. A 0 kikapcsolt.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Korlátozza, hányszor nyitható meg egy sor egy időtartamon belül, védelemként a row hammer ellen. A 0 kikapcsolt.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>A processzorban lévő memóriaillesztő (PHY) késleltetései: WRD az írási adatok között, WRL az írási adatokig, RDL az olvasási adatokig. Betanítás állítja be.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Átmehet-e a memória energiatakarékos állapotba, amíg tétlen. Kikapcsolva kissé csökkentheti a késleltetést.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: a címek bankcsoportok közötti elosztása, amely meghatározza, mi futhat párhuzamosan. Az Alt az alternatív elosztás.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Egy frissítés ciklusai, amely alatt a memória nem használható. Erősen függ a memórialapkáktól.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Ciklusok két olvasás között: SCL azonos bankcsoportban, SC azonos rankon, SD a modul másik rankján, DD másik modulon.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Ciklusok két írás között: SCL azonos bankcsoportban, SC azonos rankon, SD a modul másik rankján, DD másik modulon.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Ciklusok egy olvasás és a következő írás között.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Ciklusok egy írás és egy másik rankon vagy modulon végzett olvasás között.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>A processzor lezáró ellenállása az adatvonalakhoz. Az egyik fő beállítás a magas sebességű stabilitáshoz.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>A memórialapkák lezáró ellenállása: Nom, amíg másik rankot olvasnak vagy írnak, Wr, amíg ezt a rankot írják, Park, amíg tétlen. A 240 ohm törtrészeként.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Milyen erősen hajtja a processzor ezt a jelvonalcsoportot: az órajelet, a cím- és parancsvonalakat, a lapkaválasztást és lezárásvezérlést, vagy a clock enable-t. Az alacsonyabb ellenállás erősebb jelet jelent.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Mennyire van eltolva ez a jelcsoport az órajelhez képest, a firmware állítja be. A nulla az alapértelmezés.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Legmagasabb</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Legalacsonyabb</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Legmagasabb eszközönként</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Határértékek</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Minden a határokon belül</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Terhelés</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Hőmérséklet</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Teljesítmény</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Órajel</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Feszültség</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilátor</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Összes kibontása</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Összes összecsukása</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min., max. és átlag visszaállítása</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Hardver újratöltése</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Újra megnyit minden eszközt, például egy új csatlakoztatása után. A min., a max. és az átlag újraindul.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatikus határérték</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritikus határérték</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Kis méretre állítás bezáráskor</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Névjegy</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>A Hardware Buddy névjegye</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>{0}. verzió</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>A LibreHardwareMonitor alapján, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor a GitHubon</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>A projekt weboldala</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licenc: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Érzékelők az eszköztippben…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Megjeleníti az értesítési területen lévő ikon eszköztippjében lévő érzékelőket, rendezéshez vagy eltávolításhoz.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Érzékelők az értesítési terület eszköztippjében</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Nincs kiválasztva érzékelő, ezért az eszköztipp a rögzített érzékelőket mutatja. Hozzáadáshoz kattintson rá jobb gombbal az érzékelőfában, és válassza a „Megjelenítés az értesítési terület eszköztippjében” parancsot.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Előnézet</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Nincs jelen</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Feljebb</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Lejjebb</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Összes eltávolítása</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Színmód</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>A Windowszal egyező</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Betűtípus</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Betűméret</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Mérés</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Frissítés gyakorisága</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Milyen gyakran olvassa az érzékelőket. A rövidebb időközök gyorsabban reagálnak, és valamivel több processzoridőt igényelnek.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO telepítése</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO frissítése</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Letölti a hivatalos telepítőt a github.com/namazso/PawnIO.Setup címről, ellenőrzi, hogy namazso írta-e alá, és futtatja. Az olvasások közben szünetelnek, az érzékelők újraindítás nélkül megjelennek, hacsak a telepítő nem kér ilyet.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>A PawnIO telepítése vagy frissítése nem sikerült. Telepítse a pawnio.eu oldalról, és indítsa újra az alkalmazást.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>A PawnIO telepítve van. Indítsa újra a Windowst, hogy minden érzékelő megjelenjen.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Hardver olvasása</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>A kikapcsolt hardvert egyáltalán nem nyitja meg, például ha másik program vezérli, vagy egy eszköz hibásan működik. A hűtésvezérlők az USB-n csatlakoztatott ventilátorelosztók, szivattyúk, áramlásérzékelők, RGB-vezérlők és AIO-hűtők. A módosítás a következő frissítéstől érvényes.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Alaplap</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Processzor</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Grafikus kártyák</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Meghajtók</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Hűtésvezérlők</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Tápegységek</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Akkumulátorok</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Teljesítménymérők</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB-meghajtók kihagyása</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Az USB-n csatlakoztatott meghajtókat nem olvassa. A Thunderbolt vagy eSATA házban lévőket továbbra is.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>A jelentést nem sikerült kimásolni: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>A jelentést nem sikerült elmenteni: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>A jelentést nem sikerült elkészíteni: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS dátuma</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-forgalmazó</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-verzió</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Busztípus</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapacitás</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Lapkasűrűség</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Lapkaszélesség</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Kapcsolat</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Vezérlő forgalmazója</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Vezérlő</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Magok</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-gyártó</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Eszközazonosító</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Meghajtó típusa</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Illesztőprogram-ág</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Illesztőprogram dátuma</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Illesztőprogram leírása</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Illesztőprogram szolgáltatója</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Illesztőprogram verziója</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Család</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Egészség</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Gazdaolvasások</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Gazdaírások</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Interfész típusa</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-profil</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Gyártó</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Gyártás dátuma</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Egyező eszközazonosító</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Memória típusa</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modulgyártó</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Modul típusa</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Működési állapot</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Túláramvédelem</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-kapcsolat maximuma</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Cikkszám</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Alapértelmezett teljesítményhatár</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Teljesítményhatár</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Előnyben részesített magok</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Termék</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rankek</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Alrendszer-azonosító</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Szálak</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Forgalmazó</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Verzió</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Adjon meg egy számot, vagy válassza a Nincs határérték lehetőséget.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>A port, amelyhez más alkalmazások csatlakoznak, alapértelmezés szerint 8085. Módosítsa, ha másik program használja ezt a portot.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Elindítja a Hardware Buddyt, amikor bejelentkezik a Windowsba.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Írás gyakorisága</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>A legkisebb idő a CSV-napló két sora között. Minden sor az adott pillanat értékét tartalmazza. A Minden olvasás beállítás minden frissítéskor ír egy sort.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Minden olvasás</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Új fájl</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Minden nap új CSV-fájl kezdődik, vagy egy fájl tartalmaz mindent az alkalmazás indításától a befejezéséig. A rögzített érzékelők változása mindig új fájlt kezd.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Naponta</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Munkamenetenként</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Előzmények (utolsó {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Az előzmények terjedelme</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Mennyire nyúlik vissza az előzmények a részletek panelen. Hosszabb idő több értéket tart a memóriában.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} ó</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Bejelentkezés megkövetelése</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Az ügyfeleknek ezt a felhasználónevet és jelszót kell küldeniük. Titkosítatlanul utaznak HTTP-n, ezért külön jelszót használjon.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Felhasználónév</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Jelszó</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Beállítás</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Be van állítva jelszó.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Adjon meg felhasználónevet és jelszót. Addig a webkiszolgáló minden kérést elutasít.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Az alkalmazás nyelve. A Windowszal egyező a Windows nyelvét használja, ha az alkalmazás rendelkezik vele, egyébként angolt. Az új nyelv a következő indítástól érvényes.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>A Windowszal egyező</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Az új nyelv az alkalmazás következő indításától érvényes.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Meghajtóadatok olvasása</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Milyen gyakran kéri le a meghajtók SMART-adatait, amelyek a legtöbb meghajtónál a hőmérsékletet is tartalmazzák. A ritkább lekérdezés csökkenti a lassan válaszoló meghajtók terhelését.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Minden frissítéskor</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>{0} frissítésenként</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Frissítések</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Új verziók automatikus telepítése</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>A GitHubon újabb verziót keres, a letöltést ellenőrzi a kiadás hash-értékével, telepíti, és újraindítja az alkalmazást. A beállítások és a Windowszal való indítás változatlanok maradnak.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>{0} óránként</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Naponta</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Hetente</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Egyéni</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>óra</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Előzetes kiadások is</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Olyan tesztverziókat is telepít, amelyek még nem végleges kiadások.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Frissítés most</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Most keres újabb verziót. Ha van, azonnal telepíti, és az alkalmazás újraindul.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Újabb verzió keresése…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>A(z) {0} verzió naprakész. Utolsó ellenőrzés: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>A(z) {0} verzió letöltése…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>A frissítés nem sikerült: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>A(z) {0} verzió nem indult el, például mert hiányzik a .NET-futtatókörnyezete. Az alkalmazás változatlanul fut tovább.</value>
+  </data>
+</root>
