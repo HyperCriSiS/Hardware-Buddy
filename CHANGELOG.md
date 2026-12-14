@@ -4,6 +4,7 @@
 
 ### Added
 
+- Selecting a type such as Temperatures, Load, Clocks, Fans, Powers or Throughput shows an overview in the details pane: the highest and lowest reading with its sensor, the highest reading of each device and the sensors outside their limits.
 - Categories on the dashboard: Add category creates one, and the context menu of its title renames it, moves it up or down or removes it, which puts its tiles back under Uncategorized. Tiles move by drag and drop, within a category and between categories, or with Move to in their context menu. The categories and the order of the tiles are kept between sessions.
 - Language (Options, Appearance): English or German, or like Windows as before, which takes the language of Windows if the app has it and else English. The new language applies from the next start, which the options say right after the change.
 - CSV log options (Options, Pinned sensors): Write every sets the least time between two lines, from every reading to once an hour, and New file starts a file every day or keeps one file per session, as in LibreHardwareMonitor's Windows Forms app. Each line holds the reading of that moment. A change of the pinned sensors still starts a new file.
@@ -91,7 +92,7 @@
 
 ### Fixed
 
-- Grouped by sensor type, the details pane shows the overview again: the computer lists every device as in the hardware view, and a type such as Temperatures lists the devices below it. Before, both showed nothing.
+- Grouped by sensor type, the details pane shows the overview again: the computer lists every device as in the hardware view. Before, it showed nothing.
 - Grouped by sensor type, the types come in a fixed order, the most watched first: temperatures, load, clocks, fans, controls, power, voltages, currents and the rest. Group by also offers Sensor type, A to Z, which orders them by name in the language of the app.
 - The readings no longer stop for good when opening a kind of hardware or the reset after sleep fails: the error shows in the status bar and the hardware is opened again after a few seconds. Before, only a restart of the app helped.
 - Only one copy of the app runs at a time. Starting it again brings the running window to the front, instead of a second copy that read the same hardware and overwrote the settings of the first.

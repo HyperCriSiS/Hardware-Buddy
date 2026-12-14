@@ -8,7 +8,8 @@ namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 /// <param name="Name">The name of the detail.</param>
 /// <param name="Value">The displayed value.</param>
 /// <param name="IsFirstAdvanced">Whether this is the first advanced detail, which starts the advanced section.</param>
-public sealed record DetailViewModel(string Name, string Value, bool IsFirstAdvanced = false);
+/// <param name="IsHeading">Whether this is a heading in a summary, above the rows it names.</param>
+public sealed record DetailViewModel(string Name, string Value, bool IsFirstAdvanced = false, bool IsHeading = false);
 
 /// <summary>
 /// Represents the summary of one hardware: the few values that say how it is doing right now.
