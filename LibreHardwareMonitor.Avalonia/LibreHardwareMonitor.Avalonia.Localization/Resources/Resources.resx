@@ -1072,6 +1072,21 @@
   <data name="MemoryDescSetup" xml:space="preserve">
     <value>How far this group of signals is shifted against the clock, set by the firmware. Zero is the default.</value>
   </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Highest</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Lowest</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Highest per device</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limits</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>All within</value>
+  </data>
   <data name="SummaryHealth" xml:space="preserve">
     <value>Health</value>
   </data>
