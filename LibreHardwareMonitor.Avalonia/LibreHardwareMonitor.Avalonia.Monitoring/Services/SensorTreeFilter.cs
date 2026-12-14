@@ -14,9 +14,9 @@ public static class SensorTreeFilter
     /// </summary>
     /// <param name="roots">The root nodes to filter.</param>
     /// <param name="text">The text to search in sensor, category and hardware names, or empty to keep all sensors.</param>
-    /// <param name="sortOrder">The order of the sensors within their parent.</param>
+    /// <param name="sortOrder">The order of the main categories directly below the root nodes. The nodes below them keep their order.</param>
     /// <param name="hiddenSensors">The identifiers of sensors to leave out, or null to keep all sensors.</param>
-    /// <param name="groupSortOrders">Orders that replace <paramref name="sortOrder" /> below specific nodes, keyed by node identifier.</param>
+    /// <param name="groupSortOrders">Orders of the children of specific nodes, keyed by node identifier.</param>
     /// <param name="includeAdvanced">Whether sensors that are hidden by default are kept.</param>
     /// <returns>The filtered and sorted root nodes.</returns>
     public static IReadOnlyList<SensorTreeNodeSnapshot> Apply(IReadOnlyList<SensorTreeNodeSnapshot> roots,
@@ -40,7 +40,7 @@ public static class SensorTreeFilter
     /// <param name="node">The node to process.</param>
     /// <param name="text">The text to search, or empty to keep all sensors.</param>
     /// <param name="isMatched">Whether a parent node already matches the text.</param>
-    /// <param name="sortOrder">The order of the sensors within their parent.</param>
+    /// <param name="sortOrder">The order of the children of the node, which also applies further down unless it is by name.</param>
     /// <param name="hiddenSensors">The identifiers of sensors to leave out, or null to keep all sensors.</param>
     /// <param name="groupSortOrders">Orders that replace <paramref name="sortOrder" /> below specific nodes.</param>
     /// <param name="includeAdvanced">Whether sensors that are hidden by default are kept.</param>
@@ -74,14 +74,15 @@ public static class SensorTreeFilter
                 return isMatched ? node : null;
         }
 
+        // Only the main categories are ordered by name, the nodes below them keep their order.
+        SensorSortOrder childSortOrder = sortOrder == SensorSortOrder.Name ? SensorSortOrder.Default : sortOrder;
         IEnumerable<SensorTreeNodeSnapshot> children = node.Children
-                                                           .Select(child => Apply(child, text, isMatched, sortOrder, hiddenSensors, groupSortOrders, includeAdvanced))
+                                                           .Select(child => Apply(child, text, isMatched, childSortOrder, hiddenSensors, groupSortOrders, includeAdvanced))
                                                            .Where(child => child != null);
 
         children = sortOrder switch
         {
-            SensorSortOrder.Name => children.OrderBy(child => child.Kind == SensorTreeNodeKind.Sensor ? child.Name : string.Empty,
-                StringComparer.CurrentCultureIgnoreCase),
+            SensorSortOrder.Name => children.OrderBy(child => child.Name, StringComparer.CurrentCultureIgnoreCase),
             SensorSortOrder.ValueDescending => SortByValue(children, child => child.Value, true),
             SensorSortOrder.ValueAscending => SortByValue(children, child => child.Value, false),
             SensorSortOrder.MinDescending => SortByValue(children, child => child.Min, true),

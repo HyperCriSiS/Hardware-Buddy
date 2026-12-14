@@ -28,7 +28,7 @@ public static class SensorTreeGrouping
         }
 
         return snapshot.Roots
-                       .Select(root => WithChildren(root, root.Identifier, GroupBySensorType(root, grouping == SensorGrouping.SensorTypeAlphabetical)))
+                       .Select(root => WithChildren(root, root.Identifier, GroupBySensorType(root)))
                        .ToList();
     }
 
@@ -60,17 +60,15 @@ public static class SensorTreeGrouping
     /// Creates one category for each measurement type, containing the hardware that provides it.
     /// </summary>
     /// <param name="root">The root node grouped by hardware.</param>
-    /// <param name="alphabetical">Whether the types are in alphabetical order of their names instead of the most watched first.</param>
     /// <returns>The category nodes ordered by measurement type.</returns>
-    private static IReadOnlyList<SensorTreeNodeSnapshot> GroupBySensorType(SensorTreeNodeSnapshot root, bool alphabetical)
+    private static IReadOnlyList<SensorTreeNodeSnapshot> GroupBySensorType(SensorTreeNodeSnapshot root)
     {
         SortedDictionary<SensorType, List<SensorTreeNodeSnapshot>> hardwareByType = new();
 
         Collect(root, hardwareByType);
 
-        IEnumerable<KeyValuePair<SensorType, List<SensorTreeNodeSnapshot>>> ordered = alphabetical
-            ? hardwareByType.OrderBy(group => SensorCategoryName.GetName(group.Key), StringComparer.CurrentCultureIgnoreCase)
-            : hardwareByType.OrderBy(group => Array.IndexOf(TypeOrder, group.Key) is var index and >= 0 ? index : TypeOrder.Length + (int)group.Key);
+        IEnumerable<KeyValuePair<SensorType, List<SensorTreeNodeSnapshot>>> ordered =
+            hardwareByType.OrderBy(group => Array.IndexOf(TypeOrder, group.Key) is var index and >= 0 ? index : TypeOrder.Length + (int)group.Key);
 
         return ordered.Select(group => new SensorTreeNodeSnapshot("type/" + group.Key,
                                                   SensorCategoryName.GetName(group.Key),

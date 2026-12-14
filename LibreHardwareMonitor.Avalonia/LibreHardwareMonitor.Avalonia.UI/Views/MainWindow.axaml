@@ -62,40 +62,65 @@
 
     <Grid RowDefinitions="Auto,*,Auto,Auto"
           ColumnDefinitions="*,Auto">
-        <!-- The views and the filter sit in the middle of the title bar of the window, which is 40 high. The window keeps the left end
-             of the title bar for its icon and title and the right end for its caption buttons. Where the title bar stays free, dragging
-             moves the window and a double click maximizes it. The filter gets narrower when room is short. -->
-        <Grid Grid.ColumnSpan="2"
-              Height="40"
-              Margin="149,-40,151,0"
-              VerticalAlignment="Top"
-              MinWidth="260"
-              MaxWidth="360"
-              ColumnDefinitions="Auto,*"
-              ColumnSpacing="8">
+        <!-- The views and the filter sit in the middle of the title bar of the window, which is 40 high. The window keeps the left end
+
+             of the title bar for its icon and title and the right end for its caption buttons. Where the title bar stays free, dragging
+
+             moves the window and a double click maximizes it. The filter gets narrower when room is short. -->
+
+        <Grid Grid.ColumnSpan="2"
+
+              Height="40"
+
+              Margin="149,-40,151,0"
+
+              VerticalAlignment="Top"
+
+              MinWidth="260"
+
+              MaxWidth="360"
+
+              ColumnDefinitions="Auto,*"
+
+              ColumnSpacing="8">
+
             <StackPanel Orientation="Horizontal"
-                        VerticalAlignment="Center">
-                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
-                             CornerRadius="4,0,0,4"
-                             Content="{x:Static language:Resources.SensorsLabel}"
-                             IsChecked="{Binding IsSensorViewVisible}"/>
-                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
-                             CornerRadius="0,4,4,0"
-                             Content="{x:Static language:Resources.DashboardLabel}"
-                             IsChecked="{Binding IsDashboardVisible}"/>
-            </StackPanel>
+                        VerticalAlignment="Center">
+
+                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
+
+                             CornerRadius="4,0,0,4"
+
+                             Content="{x:Static language:Resources.SensorsLabel}"
+
+                             IsChecked="{Binding IsSensorViewVisible}"/>
+
+                <RadioButton Theme="{StaticResource {x:Type ToggleButton}}"
+
+                             CornerRadius="0,4,4,0"
+
+                             Content="{x:Static language:Resources.DashboardLabel}"
+
+                             IsChecked="{Binding IsDashboardVisible}"/>
+
+            </StackPanel>
+
             <TextBox Grid.Column="1"
-                     VerticalAlignment="Center"
-                     AutomationProperties.Name="{x:Static language:Resources.FilterPlaceholder}"
-                     PlaceholderText="{x:Static language:Resources.FilterPlaceholder}"
-                     Text="{Binding FilterText}"/>
+                     VerticalAlignment="Center"
+
+                     AutomationProperties.Name="{x:Static language:Resources.FilterPlaceholder}"
+
+                     PlaceholderText="{x:Static language:Resources.FilterPlaceholder}"
+
+                     Text="{Binding FilterText}"/>
+
         </Grid>
 
         <Grid Grid.ColumnSpan="2"
               ColumnDefinitions="*,Auto"
               ColumnSpacing="8"
               Margin="12,12,12,0">
-            <!-- The tools of the sensor tree wrap in narrow windows. Group by and Sort by show the current choice and list all choices. -->
+            <!-- The tools of the sensor tree wrap in narrow windows. Group by shows the current choice and lists all choices, Sort by switches between its two orders on a click. -->
             <WrapPanel ItemSpacing="8"
                        LineSpacing="8"
                        IsVisible="{Binding IsSensorViewVisible}">
@@ -117,23 +142,22 @@
                         <MenuFlyout Placement="BottomEdgeAlignedLeft"/>
                     </DropDownButton.Flyout>
                 </DropDownButton>
-                <DropDownButton x:Name="SortButton">
+                <ToggleButton AutomationProperties.HelpText="{x:Static language:Resources.SortHint}"
+                              ToolTip.Tip="{x:Static language:Resources.SortHint}"
+                              IsChecked="{Binding IsSortedByName}">
                     <AutomationProperties.Name>
                         <MultiBinding StringFormat="{}{0} {1}">
                             <Binding Source="{x:Static language:Resources.SortLabel}"/>
-                            <Binding Path="SelectedSortOrder.Name"/>
+                            <Binding Path="SortOrderName"/>
                         </MultiBinding>
                     </AutomationProperties.Name>
                     <StackPanel Orientation="Horizontal"
                                 Spacing="4">
                         <TextBlock Opacity="0.7"
                                    Text="{x:Static language:Resources.SortLabel}"/>
-                        <TextBlock Text="{Binding SelectedSortOrder.Name}"/>
+                        <TextBlock Text="{Binding SortOrderName}"/>
                     </StackPanel>
-                    <DropDownButton.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedLeft"/>
-                    </DropDownButton.Flyout>
-                </DropDownButton>
+                </ToggleButton>
                 <StackPanel Orientation="Horizontal"
                             Spacing="4">
                     <ToggleButton Padding="8"

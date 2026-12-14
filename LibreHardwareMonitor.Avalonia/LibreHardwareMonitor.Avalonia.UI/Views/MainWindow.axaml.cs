@@ -99,7 +99,6 @@ public sealed partial class MainWindow : DecoratedWindow
 
         SetUpColumns(viewModel);
         SetUpChoices(this.FindControl<DropDownButton>("GroupingButton"), viewModel.Groupings, () => viewModel.SelectedGrouping, choice => viewModel.SelectedGrouping = choice);
-        SetUpChoices(this.FindControl<DropDownButton>("SortButton"), viewModel.SortOrders, () => viewModel.SelectedSortOrder, choice => viewModel.SelectedSortOrder = choice);
 
         // Minimizing after the window opened also hides it to the notification area when that option is on. Showing the
         // window from there raises Opened again, so only the first opening minimizes it.

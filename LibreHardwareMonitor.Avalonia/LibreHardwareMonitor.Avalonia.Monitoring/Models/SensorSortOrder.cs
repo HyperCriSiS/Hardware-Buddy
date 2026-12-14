@@ -13,7 +13,7 @@ public enum SensorSortOrder
     Default,
 
     /// <summary>
-    /// Sensors are ordered alphabetically by name.
+    /// The main categories of the tree, devices or sensor types, are ordered alphabetically by name.
     /// </summary>
     Name,
 
