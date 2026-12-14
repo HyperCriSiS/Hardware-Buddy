@@ -66,7 +66,8 @@ class Repository(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.cwd = os.getcwd()
         self.script = os.path.abspath(board_only.__file__)
-        os.chdir(self.temp.name)
+        os.makedirs(os.path.join(self.temp.name, "repo"))
+        os.chdir(os.path.join(self.temp.name, "repo"))
         for args in (["init", "-q", "-b", "master"], ["config", "user.name", "t"], ["config", "user.email", "t@example.com"],
                      ["config", "core.autocrlf", "false"]):
             board_only.git(*args)
@@ -90,12 +91,13 @@ class Repository(unittest.TestCase):
     def check(self):
         return board_only.main(self.base, "HEAD")
 
-    def prepare(self, sources):
-        with open("boards.json", "w", encoding="utf-8") as file:
+    def prepare(self, sources, upstream_added='+    case "BOARD B": new Temperature("CPU", 1);\n'):
+        with open("../sources.json", "w", encoding="utf-8") as file:
             json.dump(sources, file)
-        result = subprocess.run([sys.executable, self.script, "prepare", "boards.json", "1" * 40], capture_output=True, text=True)
-        os.remove("boards.json")
-        return result
+        with open("../added.txt", "w", encoding="utf-8") as file:
+            file.write(upstream_added)
+        return subprocess.run([sys.executable, self.script, "prepare", "../sources.json", "1" * 40, "../added.txt"],
+                              capture_output=True, text=True)
 
     def test_prepared_board_passes(self):
         with open(board_only.BOARDS, "a", encoding="utf-8", newline="") as file:
@@ -117,13 +119,22 @@ class Repository(unittest.TestCase):
             file.write(B)
         self.assertIn("Needs the owner", self.prepare({}).stderr)
 
+    def test_name_upstream_did_not_add_stops(self):
+        with open(board_only.BOARDS, "a", encoding="utf-8", newline="") as file:
+            file.write(B.replace("CPU", "sk-secret"))
+        self.assertIn("upstream did not add", self.prepare({"BOARD B": {"pr": 1, "author": "someone"}}).stderr)
+
+    def test_carriage_return_in_readme_fails(self):
+        self.commit({"README.md": README.replace("- Text.\n", "- Text.\r")})
+        self.assertIsNotNone(self.check()[0])
+
     def test_other_file_fails(self):
         self.commit({"Other.cs": "changed\n"})
-        self.assertIn("Other.cs", self.check()[0])
+        self.assertIn("other than", self.check()[0])
 
     def test_new_file_fails(self):
         self.commit({"README.md LibreHardwareMonitorLib/Resources/SuperIOBoards.txt": "x\n"})
-        self.assertIn("may not be added", self.check()[0])
+        self.assertIn("was added", self.check()[0])
 
     def test_free_text_in_readme_fails(self):
         self.commit({"README.md": README.replace("- Text.\n", "- Text.\n- Download from elsewhere.\n")})
