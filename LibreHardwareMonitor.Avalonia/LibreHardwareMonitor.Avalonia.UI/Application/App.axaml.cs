@@ -158,7 +158,8 @@ public sealed partial class App : AvaloniaApplication
         void UpdateWhenDue()
         {
             if (viewModel.IsAutoUpdateEnabled &&
-                (viewModel.LastUpdateCheck is not { } last || DateTime.UtcNow - last >= TimeSpan.FromHours(viewModel.UpdateIntervalHours)))
+                (viewModel.LastUpdateCheck is not { } last || last > DateTime.UtcNow ||
+                 DateTime.UtcNow - last >= TimeSpan.FromHours(viewModel.UpdateIntervalHours)))
                 Update(viewModel, desktop);
         }
 
@@ -184,9 +185,10 @@ public sealed partial class App : AvaloniaApplication
         viewModel.UpdateStatus = LanguageResources.UpdateChecking;
         try
         {
-            AppRelease release = await AppUpdater.FindNewerAsync(viewModel.IncludePreReleases);
+            // A failed look counts too, so that the app does not try again every ten minutes while offline.
             viewModel.LastUpdateCheck = DateTime.UtcNow;
             viewModel.SaveSettings();
+            AppRelease release = await AppUpdater.FindNewerAsync(viewModel.IncludePreReleases);
             if (release is null)
             {
                 viewModel.UpdateStatus = string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateUpToDateFormat, AppUpdater.CurrentVersion,
@@ -199,13 +201,14 @@ public sealed partial class App : AvaloniaApplication
 
             // The app comes back as it was: in the notification area or minimized if its window was not in view.
             bool minimized = desktop.MainWindow is not { IsVisible: true } window || window.WindowState == WindowState.Minimized;
-            AppUpdater.StartApply(exe, minimized);
+            if (!await Task.Run(() => AppUpdater.StartApply(exe, minimized)))
+                throw new IOException(string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateNotStartedFormat, release.Version));
+
             desktop.Shutdown();
         }
-        catch (Exception exception) when (exception is HttpRequestException or IOException or UnauthorizedAccessException or
-                                              System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException or
-                                              OperationCanceledException or System.ComponentModel.Win32Exception)
+        catch (Exception exception) when (exception is not OutOfMemoryException)
         {
+            // Nothing the update meets may end the app, which keeps running as it is.
             viewModel.UpdateStatus = string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateFailedFormat, exception.Message);
         }
         finally

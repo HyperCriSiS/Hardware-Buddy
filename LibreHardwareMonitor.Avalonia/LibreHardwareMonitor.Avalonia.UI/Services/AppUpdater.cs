@@ -6,6 +6,8 @@ using System.Net.Http.Headers;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -26,7 +28,7 @@ public sealed record AppRelease(string Version, string Url, string Sha256);
 [SupportedOSPlatform("windows")]
 public static partial class AppUpdater
 {
-    private const string ReleasesUrl = "https://api.github.com/repos/HyperCriSiS/Hardware-Buddy/releases?per_page=30";
+    private const string ReleasesUrl = "https://api.github.com/repos/HyperCriSiS/Hardware-Buddy/releases?per_page=100";
     private const string ApplyArgument = "--apply-update";
     private const string ExeName = "LibreHardwareMonitor.Avalonia.exe";
     private const string FolderPrefix = "LibreHardwareMonitor.Update.";
@@ -114,6 +116,10 @@ public static partial class AppUpdater
         if (!File.Exists(exe))
             throw new InvalidDataException("The download holds no " + ExeName + ".");
 
+        // A zip of another version would install it again at every check.
+        if (FileVersionInfo.GetVersionInfo(exe).ProductVersion?.Split('+')[0] != release.Version)
+            throw new InvalidDataException("The download holds another version than " + release.Version + ".");
+
         return exe;
     }
 
@@ -122,8 +128,11 @@ public static partial class AppUpdater
     /// </summary>
     /// <param name="exe">The program file of the downloaded version.</param>
     /// <param name="minimized">Whether the updated app starts minimized.</param>
-    public static void StartApply(string exe, bool minimized)
+    /// <returns>True once the downloaded version runs and waits for this copy to end; false if it did not start, for
+    /// example for want of its .NET runtime, so that this copy keeps running.</returns>
+    public static bool StartApply(string exe, bool minimized)
     {
+        using EventWaitHandle ready = new(false, EventResetMode.ManualReset, ReadyName(Environment.ProcessId));
         ProcessStartInfo start = new(exe) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe) };
         start.ArgumentList.Add(ApplyArgument);
         start.ArgumentList.Add(AppContext.BaseDirectory);
@@ -132,6 +141,16 @@ public static partial class AppUpdater
             start.ArgumentList.Add(MinimizedArgument);
 
         using Process process = Process.Start(start);
+        for (int i = 0; process != null && i < 120; i++)
+        {
+            if (ready.WaitOne(250))
+                return true;
+
+            if (process.HasExited)
+                return false;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -146,30 +165,61 @@ public static partial class AppUpdater
             return false;
 
         string installFolder = args[1];
+        int.TryParse(args[2], System.Globalization.CultureInfo.InvariantCulture, out int oldId);
         try
         {
-            using Process old = Process.GetProcessById(int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
-            old.WaitForExit(TimeSpan.FromMinutes(1));
+            // Tells the old copy that this version runs, so it can end.
+            using EventWaitHandle ready = EventWaitHandle.OpenExisting(ReadyName(oldId));
+            ready.Set();
+
+            // Files in use cannot be replaced, and a second copy would only show the old one, so this waits for its end.
+            using Process old = Process.GetProcessById(oldId);
+            if (string.Equals(old.ProcessName, Path.GetFileNameWithoutExtension(ExeName), StringComparison.OrdinalIgnoreCase))
+                old.WaitForExit();
         }
-        catch (ArgumentException)
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or WaitHandleCannotBeOpenedException)
         {
             // The old copy has ended already.
         }
 
-        // Only a folder with the app in it is written to.
-        if (File.Exists(Path.Combine(installFolder, ExeName)))
-            CopyWithRollback(AppContext.BaseDirectory, installFolder, Path.Combine(AppContext.BaseDirectory, "..", "backup"));
+        try
+        {
+            // Only a folder with the app in it is written to.
+            if (File.Exists(Path.Combine(installFolder, ExeName)))
+                CopyWithRollback(AppContext.BaseDirectory, installFolder, Path.Combine(AppContext.BaseDirectory, "..", "backup"));
+        }
+        finally
+        {
+            // The app starts again in any case, updated or as it was.
+            ProcessStartInfo start = new(Path.Combine(installFolder, ExeName)) { UseShellExecute = false, WorkingDirectory = installFolder };
+            if (args.Contains(MinimizedArgument))
+                start.ArgumentList.Add(MinimizedArgument);
 
-        ProcessStartInfo start = new(Path.Combine(installFolder, ExeName)) { UseShellExecute = false, WorkingDirectory = installFolder };
-        if (args.Contains(MinimizedArgument))
-            start.ArgumentList.Add(MinimizedArgument);
+            try
+            {
+                using Process process = Process.Start(start);
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+                // Without its program file there is nothing to start.
+            }
+        }
 
-        using Process process = Process.Start(start);
         return true;
     }
 
     /// <summary>
-    /// Deletes the folders of earlier updates, which their own program kept in use until it ended.
+    /// The name of the event by which the downloaded version tells the copy with the given process ID that it runs.
+    /// </summary>
+    private static string ReadyName(int processId)
+    {
+        return @"Local\LibreHardwareMonitor.Avalonia.Update." + processId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
+    /// Deletes the folders of earlier updates, which their own program kept in use until it ended. Only folders that
+    /// admit nothing but administrators are deleted: in one that another program of the user made, that program could
+    /// swap a subfolder for a link to a folder of the system while it is being deleted.
     /// </summary>
     public static void DeleteLeftovers()
     {
@@ -179,6 +229,12 @@ public static partial class AppUpdater
             {
                 try
                 {
+                    DirectoryInfo info = new(folder);
+                    DirectorySecurity security = info.GetAccessControl();
+                    if (info.Attributes.HasFlag(FileAttributes.ReparsePoint) || !security.AreAccessRulesProtected ||
+                        security.GetOwner(typeof(SecurityIdentifier)) is not SecurityIdentifier owner || !owner.IsWellKnown(WellKnownSidType.BuiltinAdministratorsSid))
+                        continue;
+
                     Directory.Delete(folder, true);
                 }
                 catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
@@ -245,7 +301,7 @@ public static partial class AppUpdater
                 CopyWithRetry(file, targetFile);
             }
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (exception is not OutOfMemoryException)
         {
             for (int i = done.Count - 1; i >= 0; i--)
             {

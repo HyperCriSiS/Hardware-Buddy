@@ -1567,4 +1567,7 @@
   <data name="UpdateFailedFormat" xml:space="preserve">
     <value>The update failed: {0}</value>
   </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Version {0} did not start, for example because its .NET runtime is missing. The app keeps running as it is.</value>
+  </data>
 </root>

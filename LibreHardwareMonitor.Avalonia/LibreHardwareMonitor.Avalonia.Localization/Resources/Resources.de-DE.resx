@@ -1567,4 +1567,7 @@
   <data name="UpdateFailedFormat" xml:space="preserve">
     <value>Das Update ist fehlgeschlagen: {0}</value>
   </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Version {0} ist nicht gestartet, etwa weil ihre .NET-Laufzeit fehlt. Die App läuft unverändert weiter.</value>
+  </data>
 </root>

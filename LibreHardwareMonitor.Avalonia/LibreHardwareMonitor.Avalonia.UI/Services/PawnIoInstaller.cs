@@ -108,6 +108,9 @@ internal static class PawnIoInstaller
 
         DirectorySecurity security = new();
         security.SetAccessRuleProtection(true, false);
+
+        // The owner may always change the access rules, so it must not be the user, which Windows can be set to make it.
+        security.SetOwner(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null));
         foreach (WellKnownSidType sid in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
         {
             security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid, null), FileSystemRights.FullControl,
