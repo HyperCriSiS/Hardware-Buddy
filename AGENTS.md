@@ -28,6 +28,7 @@ A change counts as checked only when:
 - Default branch: `master`. Pull requests are squash merged and need the check `build`.
 - A change to the README alone is pushed straight to `master`, without a pull request.
 - A pre-release needs approval first. It is made by hand from a green `master` run: the tag is `v` plus the version the workflow stamps from `Directory.Build.props` (`0.9.6` becomes `0.9.7-pre<run number>`), the assets are that run's three Avalonia artifacts, each zipped with all files at the root as `LibreHardwareMonitor-<version>-win-<arch>.zip`, and the notes list the pull requests since the previous pre-release.
+- A release needs approval first. A pull request sets the new version in `Directory.Build.props`, which the workflow then keeps as it is, and moves the entries under Unreleased in `CHANGELOG.md` to a section of that version. The release is made like a pre-release from the `master` run of that merge, with the tag `v<version>`, not marked as a pre-release, and the notes summarize the changelog section.
 
 ## Upstream automation
 

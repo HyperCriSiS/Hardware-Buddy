@@ -5,7 +5,7 @@
 **A hardware monitor for Windows, forked from LibreHardwareMonitor and adapted to my own needs.**
 
 [![Build](https://github.com/HyperCriSiS/Hardware-Buddy/actions/workflows/master.yml/badge.svg)](https://github.com/HyperCriSiS/Hardware-Buddy/actions/workflows/master.yml)
-[![Release](https://img.shields.io/github/v/release/HyperCriSiS/Hardware-Buddy?include_prereleases&label=Release)](https://github.com/HyperCriSiS/Hardware-Buddy/releases)
+[![Release](https://img.shields.io/github/v/release/HyperCriSiS/Hardware-Buddy?label=Release)](https://github.com/HyperCriSiS/Hardware-Buddy/releases)
 [![License](https://img.shields.io/github/license/HyperCriSiS/Hardware-Buddy?label=License)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-x64%20%7C%20x86%20%7C%20ARM64-0078D4?logo=windows&logoColor=white)](#-installation)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -38,7 +38,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 ## 📦 Installation
 
 1. Install the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and [PawnIO](https://pawnio.eu). The app can also install PawnIO for you, with the button in its status bar.
-2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/Hardware-Buddy/releases), for most PCs the `win-x64` one. The releases are test builds of `master`.
+2. Download the zip for your system from the [releases](https://github.com/HyperCriSiS/Hardware-Buddy/releases), for most PCs the `win-x64` one. Pre-releases are test builds of `master`.
 3. Unpack it into any folder and start `LibreHardwareMonitor.Avalonia.exe`.
 
 To update, replace the files in that folder. Settings and logs are kept elsewhere.
@@ -225,7 +225,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - `tools/SensorDump` records every device with its properties and sensors and compares two recordings, to check a library change on real hardware.
 - `tools/SuperIOBoardData` formats and checks the board data file and records the board configuration before and after a refactor; the pull request build runs its check. Two scripts in the same folder generated the Gigabyte and lm-sensors board data.
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files, [docs/hawk-port.md](docs/hawk-port.md) what is left to adopt upstream's HAWK driver.
-- Test builds are published as pre-releases on GitHub.
+- Releases and test builds, as pre-releases, are published on GitHub.
 - Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in one issue, and issue and pull request templates and `AGENTS.md` describe how to contribute.
 - The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, the new Health sensor type in its web server, and the new namespace of the PawnIO class.
 
