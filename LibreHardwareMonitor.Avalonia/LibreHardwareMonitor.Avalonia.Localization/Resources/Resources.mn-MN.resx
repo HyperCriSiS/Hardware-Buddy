@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Мэдрэгч</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Утга</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Мин</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Макс</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO суугаагүй тул процессор, үндсэн хавтан болон санах ойн мэдрэгчүүд хоосон хэвээр үлдэнэ.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO хуучирсан тул зарим мэдрэгч хоосон хэвээр үлдэж болно.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Мэдрэгчүүд</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Эхлэхэд харагдах хэсэг</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Сүүлд ашигласан</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Загвар</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Windows-тай хамт эхлүүлэх</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Аппыг асуулгүйгээр администраторын эрхээр эхлүүлнэ. Үүнийг зөвхөн администратор өөрчилж чадах хавтсанд, жишээлбэл Program Files-д хадгалаарай.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Жижигрүүлсэн байдлаар эхлүүлэх</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Ангилал нэмэх</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Ангиллын нэр</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Ангилалгүй</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Ангилал устгах</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Дээш зөөх</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Доош зөөх</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Зөөх</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Хяналтын самбар</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Хяналтын самбарт бэхлэх</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Хяналтын самбараас хасах</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Одоогоор юу ч бэхлээгүй байна. Модон жагсаалтад мэдрэгч дээр хулганы баруун товчийг дарж «Хяналтын самбарт бэхлэх»-ийг сонгоно уу.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Тохиргоо</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Харагдах байдал</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Эхлүүлэх ба мэдэгдлийн хэсэг</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Бэхэлсэн мэдрэгчүүд</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Анхааруулга</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Бусад апп</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Нэмэлт</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Вэб сервер</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Мэдрэгчийн утгыг бусад аппад data.json хэлбэрээр өгнө.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Зөвхөн энэ компьютерээс</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Вэб серверийг эхлүүлж чадсангүй: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Мэдэгдлийн хэсгийн дүрс</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Түүний зөвлөмж мэдрэгчийн утгыг харуулна: мэдрэгч дээр хулганы баруун товчоор сонгосонг, эс бөгөөс бэхэлсэнг.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Мэдэгдлийн хэсгийн зөвлөмжид харуулах</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Мэдэгдлийн хэсгийн дүрсний зөвлөмж энд сонгосон мэдрэгчүүдийг, эс бөгөөс бэхэлсэн мэдрэгчүүдийг харуулна. Windows хамгийн ихдээ 127 тэмдэгт буюу ойролцоогоор таван утга харуулдаг; богино нэр илүү олон багтана.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Мэдэгдлийн хэсэгт жижигрүүлэх</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Харуулах/Нуух</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Гарах</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Хамгийн бага {0}, хамгийн их {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Температур °F-ээр</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Жижиг цонх харуулах</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Бэхэлсэн мэдрэгчүүдтэй жижиг цонх, үргэлж дээр байна.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy жижиг цонх</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Жижиг цонхыг хаах</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Мэдрэгчийг модон жагсаалтад бэхэлбэл энд харагдана.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Тайлан үүсгэх…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Төхөөрөмжийн тайлан</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Энэ тайлан таны төхөөрөмжийн дэмжлэг нэмэхэд тусална. Серийн дугаар, хөрөнгийн шошго, UUID, MAC хаяг, компьютерийн нэр, хэрэглэгчийн нэрийг хассан. Мэдрэгч эсвэл төхөөрөмжид өгсөн нэрс тайланд үлдэнэ. Түгээхээсээ өмнө шалгана уу.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Хуулах</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Хадгалах…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Хаах</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV бүртгэл</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Бэхэлсэн мэдрэгчүүдийн утгыг CSV файлд бичнэ.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Хавтас нээх</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Хавтас сонгох…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Үндсэн хавтсыг ашиглах</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Мэдрэгч хайж байна…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Төхөөрөмжийг илрүүлж байна…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Шинэчилсэн {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Шинэчилсэн {0} · Төхөөрөмж илрээгүй</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Мэдрэгчийн хяналт боломжгүй: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Бүлэглэх</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Төхөөрөмж</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Мэдрэгчийн төрөл</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Дэлгэрэнгүй</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Төхөөрөмж эсвэл мэдрэгч сонгоно уу.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Төхөөрөмж</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Мэдрэгч</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Ангилал</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Тодорхойлогч</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Эрэмбэлэх</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Үндсэн</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Жагсаалтын дээд талын төхөөрөмж эсвэл мэдрэгчийн төрлүүдийг эрэмбэлнэ. Дарахад үндсэн дараалал ба А-аас Я хоёрын хооронд сэлгэнэ. Доорх мэдрэгчүүд баганын гарчгаар эрэмбэлэгдэнэ.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Нэр</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Шүүлт</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Дундаж</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Нуух</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Харуулах</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Нуугдсаныг харуулах</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Таны нуусан болон анхнаасаа нуугдсан мэдрэгчүүдийг бүдэгрүүлж харуулна.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Мэдрэгчийг тодорхойлох…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Үндсэн хавтангийн мэдрэгчийг тодорхойлох</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Температурын мэдрэгчүүд нь нэргүй, зөвхөн «Temperature #1» гэх мэт нэртэй үндсэн хавтанд зориулагдсан. Нэртэй мэдрэгчүүдийг орхино. Эдгээр мэдрэгчийг сул байхад 20 секунд, дараа нь процессорын бүх цөм бүрэн ачаалалтай үед 60 секунд хэмжинэ. Хариу үйлдлээс нь тус бүр юуг хэмжиж байгааг санал болгоно: процессорын ойр, хүчдэл зохицуулагчийн ойр, эсвэл процессороос хол (цаашид ялгах боломжгүй). Эхлээд ачаалал ихтэй бусад програмыг хаана уу. Үндсэн хавтангийн мэдрэгчийг унших нь администраторын эрх шаарддаг.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Эхлүүлэх</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Цуцлах</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Сул үед хэмжиж байна…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Процессор бүрэн ачаалалтай үед хэмжиж байна…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Цуцлав. Процессорын ачааллыг зогсоосон.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Нэр өөрчлөх…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Нуух</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Дууслаа. Эдгээр нь нэг удаагийн хэмжилтээс гарсан санал бөгөөд баттай үр дүн биш.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Нэргүй үндсэн хавтангийн температур олдсонгүй. Бүгд нэртэй байна, эсвэл апп администраторын эрхгүй ажиллаж байна.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Магадгүй холбогдоогүй: заалтууд үнэмшилгүй байна.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Сул байхад ч, ачаалалтай үед ч огт өөрчлөгдсөнгүй. Юу ч холбогдоогүй оролт ийм тогтмол утга заадаг; процессороос хол мэдрэгч ийм тогтуун байх нь ховор.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Процессортой бараг адил өссөн: магадгүй процессорын залгуур эсвэл процессорын температурын оролт.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Процессорын ачаалалтай үед мэдэгдэхүйц халсан: магадгүй хүчдэл зохицуулагч (VRM) эсвэл залгуурын ойр.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Процессорын ачаалалд бараг хариу үзүүлсэнгүй: магадгүй чипсет, PCIe залгуур, хавтан эсвэл хайрцгийн агаар, эсвэл гадаад мэдрэгч.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Дүгнэх боломжгүй, учир нь процессорын температур хангалттай өссөнгүй.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Ачаалалтай үеийн өсөлт: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>{0}-тэй ижил заалттай</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Нэр өөрчлөх…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Нэр өөрчлөх</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Үндсэн нэр</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Цуцлах</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Энэ бүлгийг эрэмбэлэхийн тулд дарна уу</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Сүлжээ</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Дискүүд</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Физик</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Хадгалах сангууд</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Виртуал</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Шүүлтүүр ба системийн драйверууд</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Зөөврийн</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Бусад</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Санах ой</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Доорх бүгдийг дэлгэх</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Доорх бүгдийг хураах</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Доорх бүгдийг дэлгэх эсвэл хураах</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Үржигчүүд</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Нэмэлт</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Ажлын мөчлөг</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Хүчдэл</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Гүйдэл</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Багтаамж</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Тактын давтамж</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Ачаалал</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Температур</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Сэнс</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Урсгал</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Удирдлага</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Түвшин</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Чадал</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Өгөгдөл</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Тоо ба харьцаа</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Давтамж</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Дамжуулах чадвар</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Хугацаа</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Тайминг</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Дуу чимээний түвшин</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Дамжуулалт</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Чийгшлийн түвшин</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Төлөв</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Хэвийн</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Анхааруулга</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Эгзэгтэй</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Үл мэдэгдэх</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Бусад</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Жишээ процессор</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Жишээ график карт</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Жишээ санах ой</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Жишээ SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Жишээ үндсэн хавтан</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Процессорын багц</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Процессорын цөм #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Процессор нийт</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU цөм</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU сэнс</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Санах ой</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Ашигласан санах ой</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Дискний температур</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Дискний үйл ажиллагаа</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>Процессорын VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Процессорын сэнс</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Дээрх үед анхааруулах…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Дээрх үед анхааруулах</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Хязгааргүй</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Хязгаараас гарсан: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0}-аас дээш</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0}-аас доош</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Доорх үед анхааруулах…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Доорх үед анхааруулах</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Автомат хязгаар ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Төхөөрөмжийн автомат хязгаар</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Дискүүд анхааруулах температураасаа дээш (эс бөгөөс хатуу диск 60 °C (140 °F), SSD 70 °C (158 °F)), санах ой температурын мэдрэгчийнхээ хязгаараас дээш (эс бөгөөс 85 °C (185 °F)), NVIDIA график картууд төхөөрөмж нь тактыг огцом бууруулдаг мэдээлсэн температураас дээш, тэжээлийн блокууд эгзэгтэй хязгаараасаа гарсан үед. Өөрийн хязгаар давуу эрхтэй. Нуугдсан мэдрэгчүүд болон контекст цэсэнд нь унтраасан мэдрэгчүүд зөвхөн өөрийн хязгаартаа хүрэхэд анхааруулна.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART утгууд</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART утгууд</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Диск өөрийнхөө тухай юу мэдээлж байгаа. Үйлдвэрлэгчээс баримтжуулаагүй утгыг энгийн тоо болгон харуулна.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Шинж</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Утга</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Одоогийн / хамгийн муу / босго</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Утга учир</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Байхгүй</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} ц ({1:N0} хоног)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} мин</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} сек</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Үйлдвэрлэгчээс тохируулсан, олон нийтэд нээлттэй тайлбаргүй.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Дискний өөрөө гаргадаг анхааруулга: нөөц зай бага, температур хязгаараас гарсан, найдвартай байдал буурсан, зөвхөн унших горим эсвэл түр санах ойн нөөцлөлт амжилтгүй болсон. «Байхгүй»-аас бусад нь анхаарал шаардана.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Боломжит нөөц энэ хувиас буурахад диск эгзэгтэй анхааруулга гаргана.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Элэгдсэн эсвэл гэмтсэн блокийг солих боломжтой чөлөөтэй нөөц блокууд. Диск хөгшрөх тусам буурна; бага утга нь ашиглалтын хугацаа дуусах дөхсөнийг илтгэнэ.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Гэмтсэн блокийг солихад аль хэдийн ашигласан нөөц блокууд. Тэг хэвээр байх эсвэл маш удаан өсөх ёстой.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Үйлдвэрлэгчээс дискэнд тогтоосон бичих тэсвэрлэлтийн хэдэн хувь нь дууссан. 100-аас давж болно; диск үргэлжлэн ажиллаж болох ч баталгаат хэмжээнээс хэтэрсэн байна.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Үйлдвэрлэгчийн тогтоосон үлдсэн наслалт, санах ойн нүдний элэгдлээс тооцсон. 100-аас буурна.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Санах ойн нүдний элэгдэл. Түүхий утга нь ихэвчлэн устгалтын дундаж тоо; одоогийн утга нь 100-аас тогтоосон наслалтын төгсгөл хүртэл буурна.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Диск хөргөхийн тулд өөрийгөө хэдэн удаа, хэр удаан удаашруулсан. Тэгээс дээш бол ачаалалтай үед хэт халж байна.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Диск анхааруулах эсвэл эгзэгтэй температураас дээш байсан хугацаа. Тэг байх ёстой.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Дискийн хэмжсэн температур. Удаан өндөр температур наслалтыг богиносгоно.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Компьютерийн илгээсэн унших командын тоо.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Компьютерийн илгээсэн бичих командын тоо.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Компьютер дискнээс бүх хугацаанд уншсан өгөгдлийн хэмжээ.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Компьютер дискэнд бүх хугацаанд бичсэн өгөгдлийн хэмжээ. Флаш санах ойг элээдэг нь бичих үйлдэл юм.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Хянагч командуудаар завгүй байсан хугацаа.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Диск хэдэн удаа асаагдсан.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Диск бүх хугацаанд асаалттай байсан хугацаа.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Зөв унтраалгүйгээр хэдэн удаа тэжээл тасарсан. Тус бүр нь хараахан бичигдээгүй өгөгдлийг алдахад хүргэж болно.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Диск буцаан зөв уншиж чадаагүй өгөгдөл. Тэг байх ёстой; өсөх нь ноцтой шинж.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Дискний алдааны бүртгэлийн бичлэгүүд. Олон диск өөрийн дэмждэггүй хор хөнөөлгүй командыг мөн тоолдог тул удаан өсөх нь түгээмэл.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Нөөц секторээр солигдсон гэмтэлтэй секторууд. Өөрчлөгдөхгүй цөөн хэдэн нь хор хөнөөлгүй; өсөх нь эвдрэлийг мэдэгдэнэ.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Диск өгөгдлийг гэмтэлтэй секторээс нөөц сектор руу хэдэн удаа зөөсөн. Өсөх ёсгүй.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Уншигдаагүй, шалгах эсвэл солихыг хүлээж буй секторууд. Тэг байх ёстой; тэдгээрийн доторх өгөгдөл алдагдаж болзошгүй.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Дискний засаж чадаагүй алдаа. Тэг байх ёстой; ямар ч өсөлт нь өгөгдөл алдагдсан эсвэл алдагдаж болзошгүйг илтгэнэ.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Диск ба компьютерийн хоорондох дамжуулалтын алдаа. Шалтгаан нь бараг үргэлж кабель эсвэл холбогч бөгөөд диск биш. Тоо хэзээ ч буцаж буурахгүй.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Флаш санах ойд бичих амжилтгүй оролдлого. Тэг байх эсвэл маш удаан өсөх ёстой.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Флаш санах ойг устгах амжилтгүй оролдлого. Тэг байх эсвэл маш удаан өсөх ёстой.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Гэмтэлтэй гэж тэмдэглэсэн санах ойн блокууд. Заримынх нь үйлдвэрээс ирдэг; ашиглалтын үеийн өсөлт нь анхаарах шинж.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Санах ойн нүдний устгалтын мөчлөг. Нүд бүр хязгаарлагдмал тоог л тэсвэрлэнэ.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Алдаа засах механизмын зассан унших алдаа. Тодорхой хэмжээнд хэвийн; үйлдвэрлэгч бүрийн хэмжүүр өөр.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Бичих үеийн алдаа. Түүхий утгыг үйлдвэрлэгч бүр өөрөөр хэмждэг; одоогийн утгыг босготой харьцуулан дүгнэнэ үү.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Унших үеийн алдаа. Түүхий утгыг үйлдвэрлэгч бүр өөрөөр хэмждэг бөгөөд эрүүл дискэнд асар том байж болно; одоогийн утгыг босготой харьцуулан дүгнэнэ үү.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Толгойг байрлуулах үеийн алдаа. Түүхий утгыг үйлдвэрлэгч бүр өөрөөр хэмждэг; одоогийн утгыг босготой харьцуулан дүгнэнэ үү.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Диск дугуйг дахин хурдандаа хүргэхэд шаардагдсан оролдлогын тоо. Тэг байх ёстой; өсөх нь механик эсвэл тэжээлийн асуудлыг заана.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Диск дугуй хурдандаа хүрэхэд зарцуулах хугацаа. Энэ нь удааширсан диск механикаар элэгдэж байна.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Диск дугуй хэдэн удаа эхэлж, зогссон.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Толгойг хэдэн удаа байрлуулж, буцааж авчирсан. Дискүүд хэдэн зуун мянган мөчлөгт зориулагдсан.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Диск ажиллах үедээ бүртгэсэн цохилт эсвэл чичиргээ.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Дискний өөрийн санах ойгоор дамжих замдаа өөрчлөгдсөн өгөгдөл. Тэг байх ёстой; өсөх нь дискний согог.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Диск цагт нь хариулаагүйн улмаас таслагдсан командууд. Ихэвчлэн кабель эсвэл тэжээлийн блок.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Холболт хэдэн удаа удаан хурд руу буусан. Ихэвчлэн кабель эсвэл холбогч.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Сайн</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Анхаар</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Эгзэгтэй</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Асуудал заасан утга алга.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Диск нөөц зай нь дуусаж байгааг анхааруулж байна.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Диск температур нь хязгаараас гарсныг анхааруулж байна.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Диск өөрийгөө найдваргүй болсон гэж мэдээлж байна.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Диск зөвхөн унших горимд шилжсэн.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Түр санах ойн нөөцлөлт амжилтгүй болсон.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Боломжит нөөц {0} % нь {1} %-ийн босгоос доогуур байна.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Боломжит нөөц {0} % нь {1} %-ийн босгод хүрсэн.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>Тогтоосон бичих тэсвэрлэлтийн {0} % нь дууссан.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>Өгөгдлийг буцаан уншихад {0:N0} алдаа гарсан.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: одоогийн утга {1} нь {2} босгод хүрсэн. Диск эвдрэх төлөвтэй байна.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Тэг байх ёстой.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Үлдсэн наслалт {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART утгуудыг хамтад нь ийнхүү үнэлсэн.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} дамжуулалтын алдаа: кабель болон холбогчоо шалгана уу. Энэ нь дискний буруу болгон тооцогдохгүй.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: {3:d}-с хойш {1:N0}-оос {2:N0} болж өссөн.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: {3:d}-с хойш {1:N0}-оос {2:N0} болж буурсан.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>{0:d}-с хойших хурдаар тогтоосон бичих тэсвэрлэлт ойролцоогоор {1:0.#} жилийн дараа дуусна.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d}-с хойш</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Дискүүд: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Санах ойн дэлгэрэнгүй</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Санах ой</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Санах ойн тайминг</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Ашиглагдаж буй тайминг</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Санах ойн хянагч яг одоо юунд тохируулагдсан бэ, такт мөчлөгөөр. Санах ой тогтвортой байвал бага утга нь хурдан.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Модулиуд</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Тайминг</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Утга учир</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Санах ойн өгөгдлийн хурд. Такт нь түүний тал хувиар ажиллана: DDR4-3600 нь 1800 MHz такттай.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS саатал: унших команд ба эхний өгөгдлийн хоорондох такт. Хамгийн алдартай тайминг бөгөөд үзүүлэлтийн эхний тоо.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Мөр нээх ба түүнээс унших эсвэл түүнд бичихийн хоорондох такт. Үзүүлэлтийн хоёр дахь тоо.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Өөр мөр нээхээс өмнө мөрийг хаахад шаардагдах такт. Үзүүлэлтийн гурав дахь тоо.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Мөр нээлттэй байх ёстой хамгийн богино хугацаа. Үзүүлэлтийн дөрөв дэх тоо.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Нэг банкинд мөр нээх ба дараагийн мөр нээхийн хоорондох хамгийн богино хугацаа: ойролцоогоор tRAS нэмэх tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Команд шугам дээр хэдэн такт хадгалагдах. 1T нь хурдан, 2T нь тогтвортой байлгахад хялбар.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Командыг тактын хоёр дахь ирмэг бүрт л хүлээн авна. Өндөр хурдад тогтвортой байхад хөнгөвчилдөг; ийм үед сондгой CAS сааталыг дээш тоймлоно.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Хоёр банкин дахь мөр нээхийн хоорондох такт: S нь өөр бүлгийн банк, L нь ижил бүлгийнх.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Хамгийн ихдээ дөрвөн мөр нээж болох цонх. Чипүүдийн хэрэглэх чадлыг хязгаарлана.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Бичих ба дараагийн унших хоорондох такт: S нь өөр банкны бүлэг, L нь ижил бүлэг.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Бичсэний дараа мөрийг хаахаас өмнөх такт.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Уншсаны дараа мөрийг хаахаас өмнөх такт.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS бичих саатал: бичих команд ба эхний өгөгдлийн хоорондох такт.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>2x ба 4x сэргээх горимын сэргээх хугацаа. Эдгээр горим нь хоёр эсвэл дөрөв дахин олонтоо, тус бүрдээ богино хугацаанд сэргээнэ. Зөвхөн ашиглаж буй горим чухал.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: нэг банкийг сэргээхэд зарцуулах такт. Банкны бүлэг бүрийн ижил банкийг сэргээх бөгөөд бусад банк ашиглагдсаар байна.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Хоёр сэргээлтийн хоорондох такт. Өндөр утга нь унших бичихэд илүү цаг үлдээнэ, гэхдээ санах ой өгөгдлөө тийм удаан хадгалахын тулд хангалттай сэрүүн байх ёстой.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Тактыг идэвхжүүлэх дохио нэг төлөвт байх хамгийн богино хугацаа, жишээлбэл санах ой тэжээл хэмнэх төлөвт орох эсвэл гарахад.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Өөр өөр ранкуудын сэргээлтийн хоорондох такт, ингэснээр бүгд нэгэн зэрэг гүйдэл авахгүй.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Горимын регистр тохируулсны дараа дараагийн командаас өмнөх такт. PDA нь нэг чипийг хаяглах хувилбар.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Горимын регистр тохируулах хоёр командын хоорондох такт. PDA нь нэг чипийг хаяглах хувилбар.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Бичих ба чипүүдийн олон үүрэгт регистрийг унших хоорондох такт, үүнийг санах ойг сургах үед ашигладаг.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Тодорхой богино зайд дараалан гарах унших (эсвэл бичих) үйлдлийг хойшлуулдаг санах ойн хянагчийн тохиргоо. 0 бол унтраалттай.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Нэг мөрийг тодорхой хугацаанд хэдэн удаа нээж болохыг row hammer-аас хамгаалах зорилгоор хязгаарлана. 0 бол унтраалттай.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Процессор доторх санах ойн интерфэйсийн (PHY) саатал: WRD нь бичих өгөгдлүүдийн хооронд, WRL нь бичих өгөгдөл хүртэл, RDL нь унших өгөгдөл хүртэл. Сургалтаар тохируулагдана.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Санах ой сул байхдаа тэжээл хэмнэх төлөвт орж болох эсэх. Унтраах нь саатлыг бага зэрэг бууруулж магадгүй.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Банкны бүлэг солих: хаягуудыг банкны бүлгүүдэд хэрхэн хуваарилах, үүгээр юу зэрэг ажиллахыг шийднэ. Alt нь өөр хуваарилалт.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Сэргээлт үргэлжлэх такт, энэ хугацаанд санах ойг ашиглах боломжгүй. Санах ойн чипээс ихээхэн хамаарна.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Хоёр уншилтын хоорондох такт: SCL нь ижил банкны бүлэгт, SC нь ижил ранкт, SD нь модулийн өөр ранкт, DD нь өөр модульд.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Хоёр бичилтийн хоорондох такт: SCL нь ижил банкны бүлэгт, SC нь ижил ранкт, SD нь модулийн өөр ранкт, DD нь өөр модульд.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Унших ба дараагийн бичих хоорондох такт.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Өөр ранк эсвэл модуль дээр бичих ба унших хоорондох такт.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Өгөгдлийн шугамд зориулсан процессорын төгсгөлийн эсэргүүцэл. Өндөр хурдад тогтвортой байлгах гол тохиргоонуудын нэг.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Санах ойн чипүүдийн төгсгөлийн эсэргүүцэл: Nom нь өөр ранк уншиж эсвэл бичиж байх үед, Wr нь энэ ранк бичигдэж байх үед, Park нь сул үед. 240 омын хэсэг хэлбэрээр.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Процессор энэ бүлэг дохионы шугамыг хэр хүчтэй жолоодох: такт, хаяг ба команд, чип сонгох ба төгсгөл удирдлага, эсвэл тактыг идэвхжүүлэх. Бага эсэргүүцэл нь хүчтэй дохио.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Энэ бүлэг дохио тактаас хэр зөрүүтэй, програм хангамжаас тохируулсан. Тэг нь үндсэн утга.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Хамгийн өндөр</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Хамгийн бага</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Төхөөрөмж тус бүрийн хамгийн өндөр</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Хязгаар</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Бүгд хязгаарт</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Төлөв</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Ачаалал</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Температур</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Чадал</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Такт</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Хүчдэл</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Сэнс</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Бүгдийг дэлгэх</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Бүгдийг хураах</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Мин, макс болон дундажийг дахин тохируулах</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Төхөөрөмжийг дахин ачаалах</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Бүх төхөөрөмжийг дахин нээнэ, жишээлбэл шинээр холбосны дараа. Мин, макс болон дундаж шинээр эхэлнэ.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Автомат хязгаар</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Эгзэгтэй хязгаар</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Хаахад жижигрүүлэх</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Тухай</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Hardware Buddy-ийн тухай</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Хувилбар {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>LibreHardwareMonitor дээр үндэслэсэн, © LibreHardwareMonitor ба хувь нэмэр оруулагчид</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>GitHub дээрх LibreHardwareMonitor</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Төслийн вэб сайт</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Лиценз: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Хаах</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Зөвлөмж дэх мэдрэгчүүд…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Мэдэгдлийн хэсгийн дүрсний зөвлөмж дэх мэдрэгчүүдийг харуулж, эрэмбэлэх эсвэл хасах боломж олгоно.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Мэдэгдлийн хэсгийн зөвлөмж дэх мэдрэгчүүд</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Мэдрэгч сонгоогүй тул зөвлөмж бэхэлсэн мэдрэгчүүдийг харуулна. Нэмэхийн тулд мэдрэгчийн модон жагсаалтад түүн дээр хулганы баруун товчийг дарж «Мэдэгдлийн хэсгийн зөвлөмжид харуулах»-ыг сонгоно уу.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Урьдчилан харах</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Байхгүй</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Дээш зөөх</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Доош зөөх</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Хасах</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Бүгдийг хасах</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Өнгөний горим</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Windows-ийнх шиг</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Цайвар</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Бараан</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Фонтын хэмжээ</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Үндсэн</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Хэмжилт</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Шинэчлэх давтамж</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Мэдрэгчүүдийг хэдэн секунд тутам уншихыг заана. Богино интервал хурдан хариу үзүүлж, процессорын цагийг арай илүү зарцуулна.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} сек</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO суулгах</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO шинэчлэх</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>github.com/namazso/PawnIO.Setup хаягаас албан ёсны суулгагчийг татаж, гарын үсгийг нь шалгаад ажиллуулна. Энэ хооронд уншилт түр зогсох бөгөөд суулгагч дахин эхлүүлэх шаардахгүй бол мэдрэгчүүд дахин эхлүүлэлтгүйгээр харагдана.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO-г суулгаж эсвэл шинэчилж чадсангүй. Үүнийг pawnio.eu хаягаас суулгаж аппаа дахин эхлүүлнэ үү.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO суусан. Бүх мэдрэгч харагдахын тулд Windows-оо дахин эхлүүлнэ үү.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Төхөөрөмж унших</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Унтраасан төхөөрөмжийг огт нээхгүй, жишээлбэл өөр програм түүнийг удирдаж байгаа эсвэл төхөөрөмж буруу ажиллаж байгаа үед. Хөргөлтийн хянагч гэдэг нь USB-ээр холбогдсон сэнсний залгуур, шахуурга, урсгалын мэдрэгч, RGB хянагч болон AIO хөргөгч юм. Өөрчлөлт дараагийн шинэчлэлтээр хүчин төгөлдөр болно.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Үндсэн хавтан</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Санах ой</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>График картууд</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Дискүүд</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Сүлжээ</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Хөргөлтийн хянагчууд</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Тэжээлийн блокууд</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Батарей</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Чадлын хяналтууд</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB дискийг орхих</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB-ээр холбогдсон дискийг уншихгүй. Thunderbolt эсвэл eSATA хайрцаг дахь дискийг уншсаар байна.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Тайланг хуулж чадсангүй: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Тайланг хадгалж чадсангүй: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Тайланг үүсгэж чадсангүй: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Адаптер</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS огноо</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS нийлүүлэгч</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS хувилбар</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Шугамын төрөл</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Багтаамж</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Чипийн нягт</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Чипийн өргөн</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Холболт</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Хянагчийн нийлүүлэгч</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Хянагч</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Цөм</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM үйлдвэрлэгч</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Төхөөрөмжийн ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Дискний төрөл</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Драйверын салбар</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Драйверын огноо</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Драйверын тайлбар</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Драйвер нийлүүлэгч</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Драйверын хувилбар</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Цуврал</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Эрүүл мэндийн төлөв</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Төлөв</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Хостын уншилт</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Хостын бичилт</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Интерфэйсийн төрөл</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC профайл</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Үйлдвэрлэгч</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Үйлдвэрлэсэн огноо</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Тохирох төхөөрөмжийн ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Санах ойн төрөл</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Загвар</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Модулийн үйлдвэрлэгч</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Модулийн төрөл</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Ажиллагааны төлөв</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Хэт гүйдлийн хамгаалалт</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe холбоосын дээд хэмжээ</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Эд ангийн дугаар</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Чадлын үндсэн хязгаар</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Чадлын хязгаар</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Давуу цөмүүд</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Бүтээгдэхүүн</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ранк</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Дэд системийн ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Урсгал</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Нийлүүлэгч</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Хувилбар</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Тоо оруулна уу, эсвэл «Хязгааргүй»-г сонгоно уу.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Бусад апп холбогдох порт, үндсэндээ 8085. Өөр програм энэ портыг ашиглаж байвал өөрчилнө үү.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Windows-д нэвтрэхэд Hardware Buddy-г эхлүүлнэ.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Бичих давтамж</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>CSV бүртгэлийн хоёр мөрийн хоорондох хамгийн богино хугацаа. Мөр бүр тухайн мөчийн заалтыг агуулна. «Уншилт бүр» нь шинэчлэл бүрт нэг мөр бичнэ.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Уншилт бүр</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Шинэ файл</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Өдөр бүр шинэ CSV файл эхэлнэ, эсвэл нэг файл апп эхэлснээс дуустал бүгдийг агуулна. Бэхэлсэн мэдрэгч өөрчлөгдөхөд үргэлж шинэ файл эхэлнэ.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Өдөр бүр</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Сешн бүр</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Түүх (сүүлийн {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Түүхийн хүрээ</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Дэлгэрэнгүй самбар дахь түүх хэр хол хүртэл ухрахыг заана. Урт хугацаа санах ойд илүү олон заалт хадгална.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} ц</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Нэвтрэхийг шаардах</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Клиентүүд энэ хэрэглэгчийн нэр, нууц үгийг илгээх ёстой. Тэд HTTP-ээр шифрлэгдээгүй дамжих тул тусдаа нууц үг ашиглана уу.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Хэрэглэгчийн нэр</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Нууц үг</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Тохируулах</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Нууц үг тохируулсан.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Хэрэглэгчийн нэр ба нууц үг тохируулна уу. Тэр хүртэл вэб сервер бүх хүсэлтийг татгалзана.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Хэл</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Аппын хэл. «Windows-ийнх шиг» нь аппад байгаа бол Windows-ийн хэлийг, эс бөгөөс англи хэлийг ашиглана. Шинэ хэл дараагийн эхлүүлэлтээс үйлчилнэ.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows-ийнх шиг</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Шинэ хэл аппын дараагийн эхлүүлэлтээс үйлчилнэ.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Дискний өгөгдөл унших</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Дискнээс SMART өгөгдлийг хэдэн удаа асуухыг заана, энэ нь ихэнх дискний температурыг агуулдаг. Бага асуух нь удаан хариулдаг дискний ачааллыг багасгана.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Шинэчлэл бүрт</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>{0} шинэчлэл тутамд</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Шинэчлэлт</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Шинэ хувилбарыг автоматаар суулгах</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>GitHub дээрээс шинэ хувилбар хайж, татаж авсныг нь хувилбарын хэштэй тулгаж шалгаад суулгаж, аппыг дахин эхлүүлнэ. Тохиргоо болон Windows-тай хамт эхлэх тохиргоо хэвээр үлдэнэ.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Шинэчлэлт хайх</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>{0} цаг тутамд</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Өдөр бүр</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Долоо хоног бүр</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Өөрийн</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>цаг</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Урьдчилсан хувилбарыг оруулах</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Хараахан эцсийн хувилбар болоогүй туршилтын хувилбаруудыг мөн суулгана.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Одоо шинэчлэх</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Шинэ хувилбарыг одоо хайна. Байвал тэр даруй суулгаж аппыг дахин эхлүүлнэ.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Шинэ хувилбар хайж байна…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Хувилбар {0} нь шинэ байна. Сүүлд шалгасан: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Хувилбар {0}-г татаж байна…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Шинэчлэлт амжилтгүй болсон: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Хувилбар {0} эхэлсэнгүй, жишээлбэл түүний .NET орчин байхгүйн улмаас. Апп хэвээр ажиллаж байна.</value>
+  </data>
+</root>

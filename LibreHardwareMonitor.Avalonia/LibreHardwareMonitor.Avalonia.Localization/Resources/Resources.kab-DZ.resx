@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Asenser</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Azal</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO ur yettwasebded ara, ihi isensaren n CPU, n tafelwit tagejdant d tkatut qqimen d ilem.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO d aqbur, ihi kra n yisensaren zemren ad qqimen d ilem.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Isensaren</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Askan n tazwara</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Ameẓlay aneggaru</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Asentel</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Bdu s Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Yessenker asnas s izerfan n unedbal war ma isuter-d. Sers-it deg ufaylu i d-yettwaqbal kan inedbalen ad beddlen, am Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Bdu s tmenzut</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Rnu taggayt</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Isem n taggayt</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>War taggayt</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Kkes taggayt</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Ali d asawen</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Ali d akessar</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Mmager ɣer</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Tafelwit n usenqed</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Senteḍ ɣer tfelwit n usenqed</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Kkes seg tfelwit n usenqed</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Ulac ayen yettwasenteḍ ar tura. Ssed ɣef usenser deg uzemmur s uḍar ayeffus, tefrneḍ “Senteḍ ɣer tfelwit n usenqed”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Tixtiṛiyin</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Udem</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Tazwara d tmennaḍt n yilɣa</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Isensaren yettwasentḍen</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Ineɣmisen</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Isnasen-nniḍen</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Ugar</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Aqeddac web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Yettak azal n yisensaren am data.json i yisnasen-nniḍen.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Seg uselkim-a kan</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Aqeddac web ur yezmir ara ad ibdu: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Tignit deg tmennaḍt n yilɣa</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Aneɣmis-is yesskan azal n yisensaren: wid i d-yettwafernen s usiweḍ ayeffus ɣef usenser, ma ulac wid yettwasentḍen.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Sken deg uneɣmis n tmennaḍt n yilɣa</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Aneɣmis n tignit n tmennaḍt n yilɣa yesskan isensaren yettwafernen dagi, ma ulac wid yettwasentḍen. Windows yesskan arma d 127 n yisekkilen, qrib i xemsa n yizalen; ismawen imecṭuḥen ad ddun ugar.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Senqes ɣer tmennaḍt n yilɣa</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Sken/Ffer</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Ffeɣ</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Adday {0}, afellay {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Tiremt s °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Sken agadjet</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Asfaylu ameẓẓyan s yisensaren yettwasentḍen, yella dima nnig wiyaḍ.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Agadjet Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Mdel agadjet</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Senteḍ isensaren deg uzemmur akken ad d-ttwaseknen dagi.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Rnu aneqqis…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Aneqqis n hardware</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Aneqqis-a ye-ɛawen ad yettwarnu tallalt i hardware-ik. Imḍanen unti, tibzimin n tmellit, UUID, tansiwin MAC, isem n uselkim d yisem n useqdac ttwakksen. Ismawen i d-tefkiḍ i yisensaren neɣ i yibeddilen qqimen deg-s. Senqed-it send ad t-bḍuḍ.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Nɣel</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Sekles…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Mdel</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Aɣmis CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Yaru azal n yisensaren yettwasentḍen deg yifuyla CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Ldi asdaw</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Fren asdaw…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Seqdec asdaw amezwer</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Anadi n yisensaren…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Alsaru n hardware…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Yettwaleqqem {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Yettwaleqqem {0} · Ulac hardware yettwafen</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Aɛessi n yisensaren ulac-it: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Segrew s</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Anaw n usenser</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Talqayt</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Fren hardware neɣ asenser.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Asenser</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Taggayt</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Asulay</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sizdeg s</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Amezwer</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Yessizdeg ibeddilen neɣ anawen n yisensaren deg uɣerbaz n tebdart. Asiweḍ yettbeddil gar uzdig amezwer d A ɣer Z. Isensaren i d-yeṭṭafaren ttwasizdegen s yizwal n tgejdit.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Isem</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Sizdeg</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Alemmas</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Ffer</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Sken</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Sken wid yettwaffren</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Yesskan s uẓẓil isensaren i teffreḍ d wid yettwaffren s wudem amezwer.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Snulfu isensaren…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Snulfu isensaren n tfelwit tagejdant</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>I tfelwiyin tigejdanin ɣef yisensaren n tiremt yellan war ismawen, kan “Temperature #1” akk. Isensaren yesɛan ismawen ttwaǧǧan. Yettassaɣ isensaren-a 20 n tesinin deg uḥedder, sakin 60 n tesinin mi ara d-ddun akk i tuyiwin n CPU deg uɣsil ummid. S tririt nsen, yesumer ayen i yettassaɣ yal yiwen: qrib i CPU, qrib i yimsefyiyen n tazmert, neɣ yeṛṛeḥ ɣef CPU, ur yezmir ara ad ten-yefrez ugar. Mdel send isnasen-nniḍen i yeẓẓayen. Taɣuri n yisensaren n tfelwit tagejdant tesra izerfan n unedbal.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Bdu</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Sefsex</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Aṭṭas deg uḥedder…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Aṭṭas s uɣsil ummid n CPU…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Yettwasefsex. Aɣsil n CPU yewwi-d.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Snifel isem…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Ffer</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Yemmed. Ay-agi d isumar seg yiwen n uṭṭas, ur d ayen i d-yewwi s tidet.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Ulac tiremt n tfelwit tagejdant war isem i yettwafen. Ama akk sɛan ismawen yakan, ama asnas iteddu war izerfan n unedbal.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Ahat ur yeqqin ara: tuɣalin ur d-llint ara d tidet.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Ur yettbeddil ara akk, ama deg uḥedder ama s uɣsil. Anekcum ur nesɛi ayen yeqqnen yettbeddil-d azal-a ibeddi; asenser yeṛṛeḥ ɣef CPU yettqim ṭṭaḍ s wudem-a.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Yuli qrib am CPU: ahat asekkur n CPU neɣ anekcum n tiremt n CPU.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Yeḥma s wudem yettwaẓren s uɣsil n CPU: ahat qrib i yimsefyiyen n tazmert (VRM) neɣ i usekkur.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Ur yerri ara yiwen n tririt i uɣsil n CPU: ahat chipset, anekcum PCIe, aḍu n tfelwit neɣ n tbewwaḍt, neɣ asenser n beṛṛa.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Ur yezmir ara ad yettwaḥseb, acku tiremt n CPU ur telli ara akken ilaq.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Tizi s uɣsil: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Yesskan azal am {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Snifel isem…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Snifel isem</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Isem amezwer</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>IH</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Sefsex</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Ssed akken ad tsizdgeḍ agraw-a</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Aẓeṭṭa</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Tuyiwin</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Tiɣawsa</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Tigrawin n uḥraz</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Uskan</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Imsuddasen n usizdeg d unagraw</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Yettwakkes</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Wiyaḍ</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Takatut</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Rɣel akk ayen d-yeṭṭafaren</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Smummet akk ayen d-yeṭṭafaren</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Rɣel neɣ smummet kra yellan ukessar</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Imsegriḍen</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Yelhan</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Aḥezzeb n umahil</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Iteddayen</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Tazmert n usekles</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Isemmaten</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Aɣsil</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Tiremtin</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Isemmadiyen</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Imuttiyen</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Aɛessi</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Tinɣalin</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Isefka</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Amḍan d tamsagdalin</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Tiɣerɣert</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Azuzzer n yisefka</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Akkud</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timeddayin</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Tinɣalin n ṣṣut</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Tazmert n usiweḍ</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Tinɣalin n wuẓṭu</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Yelha</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Ameɣmis</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Ɣer tuffɣa</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Arussin</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Wiyaḍ</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU n umedya</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU n umedya</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Takatut n umedya</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD n umedya</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Tafelwit tagejdant n umedya</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Asalay n CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Uẓar n CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU akk</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Uẓar n GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Asemmad n GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Takatut</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Takatut yettwaseqdacen</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Tiremt n tuyiwt</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Armud n tuyiwt</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Asemmad n CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Ɣer ma yeɛda…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Ɣer ma yeɛda</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Ulac talast</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Beṛṛa n tlisa: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>nnig {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>ddaw {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Ɣer ma yeqqel ddaw…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Ɣer ma yeqqel ddaw</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Talast tawurmant ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Tilisa tiwurmanin n hardware</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Tuyiwin nnig tiremt nsent n weɣmis (ma ulac 60 °C (140 °F) i yidiskan iẓẓayen, 70 °C (158 °F) i SSD), takatut nnig talast n usenser-is n tiremt (ma ulac 85 °C (185 °F)), tikarḍiwin tizeḍwanin NVIDIA nnig tiremt i d-yettwabder anida hardware-nsent ibeddel azmaq s tezmert, ibeddilen n tazmert beṛṛa n tlisa-nsen ɣer tuffɣa. Tilisa-ik n tidet ɣer-s tazwara. Isensaren yettwaffren, d wid yettwakksen deg wumuɣ n usentel, ineɣmisen kan ɣef tlisa-ik n tidet.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Izalen SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Izalen SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Ayen i d-yettinnay tuyiwt ɣef iman-is. Izalen i ur d-yessekfel ara umiskar ttwaseknen am yimḍanen igebren.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Uṭṭun</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Tamennunt</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Azal</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Tura / aggar n yir / talast</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Anamek</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Ulac</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} s ({1:N0} n wussan)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Yettwasbadu sɣur umiskar, war aglam azayez.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Ineɣmisen i d-yettak tuyiwt s timmad-is: adeg yettwaḥraz yeqqel, tiremt beṛṛa n yimezdi, tamanegt tenqes, askar n tɣuri kan neɣ ur yeddi ara uḥraz n tkatut tamegdalt. Kra ur yelli ara “ulac” yesra ad tettwaɛass.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Mi ara yeddu uḥṛaz yettwaǧǧan ddaw n ukefki-a, tuyiwt tefk-d ameɣmis ɣer tuffɣa.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Iḥerzen i yettwaǧǧan i usemselsi n yiḥerzen yeḍran neɣ yessawḍen. Yeqqel s usnifel n leɛmer n tuyiwt; azal ameẓẓyan yella-d qrib i taggara n tudert.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Iḥerzen yettwaǧǧan yakan i usemselsi n yiḥerzen yeffɣen. Ilaq ad qqimen ɣer zero neɣ ad uɣalen s lemmer ɛinda.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Acḥal n tezmert n tira i d-yeqbel umiskar i tuyiwt i yettwaseqdacen yakan. Izmer ad yeɛdu 100; tuyiwt tezmer ad tkemmel, maca ɣer beṛṛa n uḍman.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Tudert i d-yeqqimen akken i t-id-yettwaḥseb sɣur umiskar, seg usexsi n tbuniyin n tkatut. Tettnaqqes seg 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Asexsi n tbuniyin n tkatut. Azal arusin yettili d alemmas n yimuddar n tukksa; azal amiran yettnaqqes seg 100 ɣer taggara n tudert yettwaḥsben.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Acḥal n tikkal d acḥal n wakud i d-tella tuyiwt ɣef iman-is akken ad tsemmeḍ. Nnig zero yeɛni tettḥemmi aṭas s uɣsil.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Akud i yeɛda tuyiwt nnig tiremt n weɣmis neɣ n tuffɣa. Ilaq ad yili d zero.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Tiremt i d-yettwassan s tuyiwt. Tiremtin yemgaraden i d-yettkemmilen ttnaqqsent tudert-is.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Amḍan n tiludna n tɣuri i yuzen uselkim.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Amḍan n tiludna n tira i yuzen uselkim.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Acḥal n yisefka i yeɣra uselkim seg tuyiwt deg tudert-is meṛṛa.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Acḥal n yisefka i yuru uselkim ɣer tuyiwt deg tudert-is meṛṛa. Tira i yessexsayen takatut flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Akud i yeṭṭef unedbal n tiludna.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Acḥal n tikkal i d-tettwasenker tuyiwt.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Akud i d-tella tuyiwt teddukel deg tudert-is meṛṛa.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Acḥal n tikkal i yeḍra ucenceb n tazmert war tuffɣa tameqqrant. Yal yiwen izmer ad d-yeɛdu s isefka ur d-yettwaren ara.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Isefka i ur izmir ara tuyiwt ad tɣer-iten s wudem ṣeḥḥan. Ilaq ad yili d zero; azal i d-yettalin d izen ameqqran.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Tikti deg uɣmis n tuccḍiwin n tuyiwt. Aṭas n tuyiwin ḥesbent daɣen tiludna ur d-ttwakksen ara ur sselhunt ara, ihi tiliwt s lemmer d tamentilt.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Iḥerzen yeffɣen i yettwasemselsen s yiḥerzen n uḥraz. Kra yeqqimen am wakken llan ur ttḥesbaḥen ara; azal i d-yettalin yenna-d tuffɣa.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Acḥal n tikkal i d-yettwarra tuyiwt isefka seg uḥraz yeffɣen ɣer wayeḍ. Ur ilaq ara ad yili.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Iḥerzen i ur d-yettwaɣran ara yettraǧun asenqed neɣ asemselsi. Ilaq ad yili d zero; isefka deg-sen zemren ad ruḥen.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Tuccḍiwin i ur izmir ara tuyiwt ad tent-tseggem. Ilaq ad yili d zero; kra n tiliwt tuɣal d anamek n yisefka yettwaṛuḥen neɣ zemren ad ruḥen.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Tuccḍiwin n usiweḍ gar tuyiwt d uselkim. Asebter qrib dima d wacciwen neɣ asemmed, mačči tuyiwt. Amḍan ur yettɣal ara ɣer deffir.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Ineqqisen n tira ur yeddin ara ɣer tkatut flash. Ilaq ad yili d zero neɣ ad yettali s lemmer ɛinda.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Ineqqisen n tukksa ur yeddin ara n tkatut flash. Ilaq ad yili d zero neɣ ad yettali s lemmer ɛinda.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Iḥerzen n tkatut yettwaznan d iffɣen. Kra llan seg uzeṭṭa; tiliwt deg useqdec d acaren ilaqen ad yettwaɛass.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Imuddar n tukksa n tbuniyin n tkatut. Yal tabuniya tbedd kan i wamḍan yettwaḥsen.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Tuccḍiwin n tɣuri i yeṣleḥ uzeggem n tuccḍiwin. Amagdaz armi d kra; taskala temgarad gar yimaskaren.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Tuccḍiwin ɣef tira. Taskala n uzal arusin temgarad i yal umiskar; senqed-it s uzal amiran s umgirred ɣer talast.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Tuccḍiwin ɣef tɣuri. Taskala n uzal arusin temgarad i yal umiskar, izmer ad yili meqqret ɣef tuyiwt yelhan; senqed-it s uzal amiran s umgirred ɣer talast.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Tuccḍiwin deg usbadu n yimsiḍen. Taskala n uzal arusin temgarad i yal umiskar; senqed-it s uzal amiran s umgirred ɣer talast.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Ineqqisen i yellan i ussiweḍ n yidiskan ɣer uzmak-nsen. Ilaq ad yili d zero; tiliwt tebna ɣef wugur n tmaziɣt neɣ n tezmert.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Akud i yesɛu yidiskan akken ad kecmen ɣer uzmak-nsen. Tuyiwt tuɣal tettaẓẓa ɣer da, tettwaxsi s wudem amecṭaḥ.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Acḥal n tikkal i bdan yidiskan u beddlen.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Acḥal n tikkal i yettwaḥbes yimsiḍen u d-uɣalen. Tuyiwin ttwabnint i kra n tazrurt n miya alef n yimuddar.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Taggudin neɣ tamezzuɣt i yessuref tuyiwt mi ara tekkaw.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Isefka i yettbeddilen deg webrid-nsen deg tkatut n tuyiwt. Ilaq ad yili d zero; tiliwt d tuccḍa n tuyiwt.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Tiludna yettwasefsxen acku tuyiwt ur tefki ara tiririt deg wakud. Aṭas d wacciwen neɣ d tazmert.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Acḥal n tikkal i yeɣli usiweḍ ɣer uzmak ameẓẓyan. Amagdaz d wacciwen neɣ asemmed.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Yelha</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Ɛass</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Ɣer tuffɣa</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Ulac azal i yeskan agur.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Tuyiwt tenna-d belli adeg-is n uḥraz yettruḥ.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Tuyiwt tenna-d belli tiremt-is beṛṛa n yimezdi.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Tuyiwt tenna-d belli ur tezmir ara ad tettwaḥseb.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Tuyiwt tedda ɣer uskar n tɣuri kan.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Aḥraz n tkatut tamegdalt ur yeddi ara.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Uḥraz yettwaǧǧan {0} % yella ddaw n ukefki n {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Uḥraz yettwaǧǧan {0} % yessaweḍ ɣer ukefki n {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % n tezmert n tira yettwaḍmen tettwaseqdac yakan.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} n tuccḍiwin mi d-yettwaɣer yisefka.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: azal amiran {1} yessaweḍ ɣer ukefki {2}. Tuyiwt tettraju ad tefk.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Ilaq ad yili d zero.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Tudert i d-yeqqimen {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Izalen SMART d akken akk ttwaḥsaben akka.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} n tuccḍiwin n usiweḍ: senqed wacciwen d usemmed. Ayagi ur yettwaḥseb ara ɣef tuyiwt.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: yuli seg {1:N0} ɣer {2:N0} seg {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: yeɣli seg {1:N0} ɣer {2:N0} seg {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>S uzmak seg {0:d}, tazmert n tira yettwaḍmen ad tekfu deg qrib {1:0.#} n yiseggwasen.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Seg {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Tuyiwin: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Talqayt n tkatut</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Takatut</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Timeddayin n tkatut</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timeddayin yettwaseqdacen</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Ayen yettwasbadu deg unedbal n tkatut tura, s yimuddar n usemmat. Ayen ameẓẓyan yesɛa azzar, ma tkatut teqqim d tameẓẓi.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Imdilen</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timeddit</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Anamek</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Azuzzer n yisefka n tkatut. Asemmat iteddu s uzamul n umnaḍ-is: DDR4-3600 d asemmat n 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Tazrawt CAS: imuddar gar tladna n tɣuri d yisefka imezwura. Timeddit tamezwarut d amḍan amezwaru n uṭṭun.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Imuddar gar tulday n yiwen n uzrir d tɣuri neɣ tira deg-s. Amḍan wis sin n uṭṭun.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Imuddar akken ad yemdel yiwen n uzrir send ad yettwali wayeḍ. Amḍan wis kraḍ n uṭṭun.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Akud ameẓẓyan ilaqen ad yeqqim uzrir yeldi. Amḍan wis kkuẓ n uṭṭun.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Akud ameẓẓyan gar tulday n yiwen n uzrir d tulday n wayeḍ deg yiwen n ubank: qrib tRAS ɣer tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Acḥal n yimuddar ara yeqqim yiwen n uludn ɣef uzar. 1T d aẓẓayen, 2T yelha i wakken ad yeqqim ṭṭaḍ.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Tiludna ttwaqeblent kan ɣef yal tiɣerɣert wis sin n usemmat. Yessewhem asbaḍu ɣef uzmak ameqqran; CAS ur yettwabḍan ara ttwaɛuddan ɣer nnig.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Imuddar gar tulday n yizrar deg sin n yibanken: S i yibanken n yigrawen yemgaraden, L i ugraw yiwen.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Tamnaḍt anida zemren ad ttwaldin kkuẓ n yizrar ugar. Yessefk tazmert i d-yettwaseqdacen ɣef yiceḍḍiwen.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Imuddar gar tira d tɣuri i d-yeṭṭafaren: S i yigrawen n yibanken yemgaraden, L i ugraw yiwen.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Imuddar seld tira send ad yemdel uzrir.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Imuddar seld tɣuri send ad yemdel uzrir.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Tazrawt n tira CAS: imuddar gar tladna n tira d yisefka imezwura.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Akud n usefsay deg uskar 2x d 4x, i yessefsayen snat neɣ kkuẓ n tikkal ugar maca s wakud ameẓẓyan yal tikkelt. Askar yettwaseqdacen kan i yesɛan azal.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: imuddar i yeṭṭef usefsay n ubank yiwen. Yessefsay ubank yiwen deg yal agraw n yibanken u yibanken-nniḍen qqimen d yilelliyen.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Imuddar gar sin n yisefsayen. Azal meqqren yeǧǧa akud ugar i tɣuri d tira, maca takatut ilaq ad teqqim d tanezwit akken ad teḥrez isefka s wakud-a.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Akud ameẓẓyan anda yeqqim usenqed n usemmat deg yiwet n tuddsa, amedya mi ara tkecm neɣ tffeɣ takatut seg uskar n yidɣaren.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Imuddar gar yisefsayen n yizrar yemgaraden, akken ur ttwaṭṭfen ara akk d tazmert deg yiwen n wakud.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Imuddar seld usbadu n uregistre n uskar send uludn i d-yeṭṭafaren. PDA d tafrit i yesɛan tansa i yiceḍḍiwen yal yiwen.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Imuddar gar sin n tladna i yessbadun iregistren n uskar. PDA d tafrit i yesɛan tansa i yiceḍḍiwen yal yiwen.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Imuddar gar tira d tɣuri n uregistre n yiceḍḍiwen, i d-yettwaseqdacen deg uselmed n tkatut.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Asbadu n unedbal n tkatut i yeṭṭfen tiɣuriwin (neɣ tiriwin) i d-yeṭṭafaren deg tallit tameẓẓyant. 0 yeɛni yensa.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Yessefk acḥal n tikkal i izmer ad yettwaldi uzrir deg tallit, am uḥraz ɣer row hammer. 0 yeɛni yensa.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Tigzi n tmuɣli n tkatut deg usesfer (PHY): WRD gar yisefka n tira, WRL arma d yisefka n tira, RDL arma d yisefka n tɣuri. Ttwasbadunt s uselmed.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Ma izmer uḥraz ad iddu ɣer waddad n usekkel n tezmert mi yella d aḥedder. Yensa izmer ad ibeddel tazrawt cwiṭ.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: amek ttwasnuzzen tansiwin ɣer yigrawen n yibanken, ayen i yessebɣun ayen izemren ad iddu s tuzzya. Alt d usnuzzu-nniḍen.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Imuddar i yeṭṭef usefsay, deg-sen takatut ur tettwaseqdac ara. Yeqqen aṭas ɣer yiceḍḍiwen n tkatut.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Imuddar gar sin n tɣuriwin: SCL deg ugraw n yibanken yiwen, SC ɣef uzrir yiwen, SD ɣef uzrir-nniḍen n umdil, DD ɣef umdil-nniḍen.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Imuddar gar sin n tiriwin: SCL deg ugraw n yibanken yiwen, SC ɣef uzrir yiwen, SD ɣef uzrir-nniḍen n umdil, DD ɣef umdil-nniḍen.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Imuddar gar tɣuri d tira i d-yeṭṭafaren.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Imuddar gar tira d tɣuri ɣef uzrir neɣ amdil-nniḍen.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Tuggdi n tmenṭit n usesfer i yizirigen n yisefka. Yiwen seg yiɣewwaren igejdanen i wakken ad yeqqim ṭṭaḍ ɣef uzmak ameqqran.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Tuggdi n tmenṭit n yiceḍḍiwen n tkatut: Nom ma yettwaɣer neɣ yettwara uzrir-nniḍen, Wr ma yettwara uzrir-a, Park ma yella d aḥedder. S wakud n 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Acḥal n tezmert i yesseqdac usesfer i usenqeḍ n ugraw-a n yizirigen n usiwel: asemmat, tansa d uludn, afran n uceḍḍu d usenqed n tmenṭit, neɣ asenker n usemmat. Tuggdi tameẓẓyant d asiwel iɣeggaren.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Acḥal i yettwasenkef ugraw-a n yisiwal ɣef usemmat, i d-yettwasbadun sɣur firmware. Zero d amezwer.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Afellay</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Adday</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Afellay i yal ibeddil</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Tilisa</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Akk deg tlisa</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Aɣsil</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Tiremt</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Asemmat</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Asemmad</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Rɣel akk</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Smummet akk</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Wennez min, max d walemmas</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Sali-d hardware i tikkelt-nniḍen</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Yeldi i tikkelt-nniḍen akk ibeddilen, amedya seld ma tqqneḍ yiwen. Min, max d walemmas ad bdun si tazwara.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Talast tawurmant</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Talast n tuffɣa</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Senqes mi ara tmedleḍ</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Ɣef</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Ɣef Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Lqem {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Yebna ɣef LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor ɣef GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Asmel web n usenfar</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Turagt: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Mdel</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Isensaren deg uneɣmis…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Yesskan isensaren deg uneɣmis n tignit n tmennaḍt n yilɣa, akken ad ten-tsizdegeḍ neɣ ad ten-tekkseḍ.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Isensaren deg uneɣmis n tmennaḍt n yilɣa</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Ulac asenser yettwafernen, ihi aneɣmis yesskan isensaren yettwasentḍen. I wakken ad tarnuḍ yiwen, ssed ɣer-s s uḍar ayeffus deg uzemmur n yisensaren u tefrneḍ “Sken deg uneɣmis n tmennaḍt n yilɣa”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Taskant</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Ulac-it</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Ali d asawen</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Ali d akessar</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Kkes</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Kkes akk</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Askar n yiniten</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Am Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Aceɛlal</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Aberkan</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Tasefsit</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Teɣzi n tsefsit</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Tamezwert</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Asekkel</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Leqqem yal</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Acḥal n tikkal ara ttwaɣren isensaren. Tallit timecṭuḥin ttarrant s taruka u ttedmeṛṛun cwiṭ n wakud n CPU.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Sebded PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Leqqem PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Yessader asebded unṣib seg github.com/namazso/PawnIO.Setup, yesenqed belli namazso ɣer-s yeẓra u yessenker-it. Tuɣriwin tḥebbes deg wakud-a, u isensaren ad d-banen war tulsa n usenker ma ur yettuṭṭef ara asebded.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO ur yettwasebded ara neɣ ur yettwaleqqem ara. Sebded-it seg pawnio.eu u ales asenker n usnas.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO yettwasebded. Ales asenker n Windows akken ad d-banen akk isensaren.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Ɣer hardware</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware yensan ur yettwaldi ara ɣer-s, amedya mi ara t-yeḥkem usnas-nniḍen neɣ ma yella ubeddil yettruḥ. Inedbalen n usemmad d isemmadiyen n usentel, ibumpen, isensaren n umuttiy, inedbalen RGB d isemmadiyen AIO i yeqqnen s USB. Asnifel ad yettwaseqdac deg uleqqem i d-yeṭṭafaren.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Tafelwit tagejdant</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Takatut</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Tikarḍiwin tizeḍwanin</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Tuyiwin</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Aẓeṭṭa</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Inedbalen n usemmad</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Tazmert n usesfer</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Tibatrit</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Iɛessasen n tezmert</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Zgel tuyiwin USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Tuyiwin yeqqnen s USB ur ttwaɣernent ara. Wid yellan deg tebwatin Thunderbolt neɣ eSATA ttwaɣernent daɣen.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Aneqqis ur yettwanɣel ara: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Aneqqis ur yettwaskles ara: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Aneqqis ur yettwarnu ara: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Asemsel</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Azemz n BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Anesbaɣur n BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Lqem n BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Anaw n uzar</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Tiẓuri n uceḍḍu</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Tehri n uceḍḍu</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Tuqqna</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Anesbaɣur n unedbal</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Unedbal</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Uẓaren</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Amaskar n DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Asulay n ubeddil</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Anaw n tuyiwt</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Tabrurt n umsuddas</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Azemz n umsuddas</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Aglam n umsuddas</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Asafag n umsuddas</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Lqem n umsuddas</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Tawacult</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Addad n tezmert</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Tazmert</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Tiɣuriwin n uqeddac</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Tiriwin n uqeddac</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Anaw n tmuɣli</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Amaɣnu JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Amaskar</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Azemz n usnulfu</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Asulay n ubeddil yemṣadan</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Anaw n tkatut</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Tamudemt</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Amaskar n umdil</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Anaw n umdil</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Addad n umahil</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Aḥraz ɣef usnuzzu</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Aseɣwen PCIe afellay</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Uṭṭun n uferdis</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Talast n tezmert tamezwert</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Talast n tezmert</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Uẓaren yettwafernen</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Aɣbalu</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Izrar</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Asulay n unagraw uslig</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Anesbaɣur</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Lqem</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Sekcem amḍan, neɣ fren Ulac talast.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Tawwurt</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Tawwurt anida qqnen yisnasen-nniḍen, 8085 s wudem amezwer. Beddel-itt ma yella usnas-nniḍen yesseqdac tawwurt-a.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Yessenker Hardware Buddy mi ara teldiḍ tiɣimit deg Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Aru yal</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Akud ameẓẓyan gar sin n yizrar n uɣmis CSV. Yal izri yesɛa tuɣri n wakud-nni. Yal tuɣri tettaru izri yal aleqqem.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Yal tuɣri</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Afaylu amaynut</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Yal ass yebda afaylu CSV amaynut, neɣ yiwen n ufaylu yeṭṭef kra seg tazwara n usnas arma d taggara-s. Asnifel n yisensaren yettwasentḍen ibeddu dima afaylu amaynut.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Yal ass</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Yal tiɣimit</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Amazray ({0} ineggura)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Amazray yesɛa</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Anida yettali umazray deg ugalis n telqayt. Akud ameqqran yeḥrez ugar n tuɣriwin deg tkatut.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Ssuter tuqqna</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Imsaɣen ilaq ad ceggɛen isem-a n useqdac d wawal uffir. Ttidin war uwgelhen ɣef HTTP, ihi seqdec awal uffir i yiman-is.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Isem n useqdac</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Awal uffir</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Sbadu</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Yella wawal uffir.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Sbadu isem n useqdac d wawal uffir. Armi d tura aqeddac web yugi akk isutar.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Tutlayt</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Tutlayt n usnas. “Am Windows” yesseqdac tutlayt n Windows ma yella deg usnas, ma ulac taglizit. Tutlayt tamaynut ad tettwaseqdac seg usenker i d-yeṭṭafaren.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Am Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Tutlayt tamaynut ad tettwaseqdac seg usenker i d-yeṭṭafaren n usnas.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Ɣer isefka n tuyiwin</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Acḥal n tikkal ara ttwasuturen isefka SMART seg tuyiwin, ayen i yeṭṭfen tiremt n tuyiwin ugar. Asuter s lemmer ɛinda yessenqes aɣsil ɣef tuyiwin ttarrant s tuzzya.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Yal aleqqem</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Yal {0} n yileqqmen</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Ileqqmen</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Sebded lqem amaynut s wudem awurman</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Yettnadi ɣef lqem amaynut ɣef GitHub, yesenqed asader-is s uhac n lqem, yesbeded-it u yales asenker n usnas. Iɣewwaren d usenker s Windows qqimen am akken llan.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Nadi ileqqmen</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Yal {0} n tsragin</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Yal ass</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Yal ddurt</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Yettwarnan</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>tsragin</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Seddu lqem n uẓrib</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Yesbeded daɣen ibniyen n uẓrib ur ilin ara d iqamen igeddamen.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Leqqem tura</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Yettnadi tura ɣef lqem amaynut. Ma yella yiwen, yettwasebded ɣas u yettales usnas asenker.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Anadi n lqem amaynut…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Lqem {0} d amaynut. Anadi aneggaru: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Asader n lqem {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Aleqqem ur yeddi ara: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Lqem {0} ur yebdi ara, amedya acku yelha wulac .NET runtime-is. Asnas yettkemmil i wakken yella.</value>
+  </data>
+</root>

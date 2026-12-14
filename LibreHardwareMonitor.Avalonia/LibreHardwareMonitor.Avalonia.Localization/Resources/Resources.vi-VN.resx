@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Cảm biến</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO chưa được cài đặt nên các cảm biến CPU, bo mạch chủ và bộ nhớ vẫn trống.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO đã lỗi thời nên một số cảm biến có thể vẫn trống.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Cảm biến</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Chế độ xem khi khởi động</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Dùng gần nhất</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Khởi động ứng dụng với quyền quản trị viên mà không hỏi. Hãy để ứng dụng trong thư mục mà chỉ quản trị viên mới thay đổi được, chẳng hạn Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Khởi động ở trạng thái thu nhỏ</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Thêm danh mục</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Tên danh mục</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Chưa phân loại</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Xóa danh mục</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Di chuyển lên</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Di chuyển xuống</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Di chuyển đến</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Bảng điều khiển</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Ghim vào bảng điều khiển</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Bỏ khỏi bảng điều khiển</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Chưa ghim gì. Nhấp chuột phải vào một cảm biến trong cây và chọn “Ghim vào bảng điều khiển”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Tùy chọn</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Khởi động và vùng thông báo</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Cảm biến đã ghim</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Ứng dụng khác</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Máy chủ web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Cung cấp các giá trị cảm biến dưới dạng data.json cho các ứng dụng khác.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Chỉ từ máy tính này</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Không thể khởi động máy chủ web: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Biểu tượng ở vùng thông báo</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Chú giải của biểu tượng hiển thị các giá trị cảm biến: những cảm biến chọn bằng cách nhấp chuột phải vào cảm biến, nếu không thì là các cảm biến đã ghim.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Hiển thị trong chú giải ở vùng thông báo</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Chú giải của biểu tượng ở vùng thông báo hiển thị các cảm biến chọn tại đây, nếu không thì là các cảm biến đã ghim. Windows hiển thị tối đa 127 ký tự, khoảng năm giá trị; tên ngắn hơn thì chứa được nhiều hơn.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Thu nhỏ vào vùng thông báo</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Hiện/Ẩn</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Thấp nhất {0}, cao nhất {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Nhiệt độ theo °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Hiển thị tiện ích</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Một cửa sổ nhỏ chứa các cảm biến đã ghim, luôn nằm trên cùng.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Tiện ích Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Đóng tiện ích</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Ghim cảm biến trong cây để hiển thị ở đây.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Tạo báo cáo…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Báo cáo phần cứng</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Báo cáo này giúp bổ sung hỗ trợ cho phần cứng của bạn. Số sê-ri, thẻ tài sản, UUID, địa chỉ MAC, tên máy tính và tên người dùng đã được loại bỏ. Tên bạn đặt cho cảm biến hoặc thiết bị vẫn còn trong báo cáo. Hãy kiểm tra báo cáo trước khi chia sẻ.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Lưu…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Nhật ký CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Ghi các giá trị của cảm biến đã ghim vào tệp CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Mở thư mục</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Chọn thư mục…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Dùng thư mục mặc định</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Đang tìm cảm biến…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Đang phát hiện phần cứng…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Đã cập nhật {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Đã cập nhật {0} · Không phát hiện phần cứng</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Không thể giám sát cảm biến: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Nhóm theo</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Phần cứng</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Loại cảm biến</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Chi tiết</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Chọn phần cứng hoặc cảm biến.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Phần cứng</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Cảm biến</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Mã định danh</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sắp xếp theo</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Sắp xếp các thiết bị hoặc loại cảm biến ở đầu danh sách. Một lần nhấp chuyển giữa thứ tự mặc định và A đến Z. Các cảm biến bên dưới được sắp xếp bằng tiêu đề cột.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Bộ lọc</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Trung bình</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Hiện mục đã ẩn</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Hiển thị mờ các cảm biến bạn đã ẩn và các cảm biến bị ẩn theo mặc định.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Ánh xạ cảm biến…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Ánh xạ cảm biến bo mạch chủ</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Dành cho các bo mạch chủ có cảm biến nhiệt độ không có tên, chỉ có “Temperature #1” v.v. Các cảm biến đã có tên sẽ bị bỏ qua. Đo các cảm biến này trong 20 giây ở trạng thái rảnh rỗi, rồi 60 giây khi tất cả lõi CPU chạy hết tải. Từ phản ứng của chúng, ứng dụng gợi ý mỗi cảm biến đo gì: gần CPU, gần bộ điều áp, hoặc xa CPU, và không thể phân biệt chi tiết hơn. Hãy đóng các chương trình nặng khác trước. Đọc cảm biến bo mạch chủ cần quyền quản trị viên.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Đang đo ở trạng thái rảnh rỗi…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Đang đo khi CPU đầy tải…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Đã hủy. Tải CPU đã được dừng.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Đổi tên…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Xong. Đây là các gợi ý từ một lần đo, không phải điều chắc chắn.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Không tìm thấy nhiệt độ bo mạch chủ nào không có tên. Hoặc tất cả đã có tên, hoặc ứng dụng đang chạy không có quyền quản trị viên.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Có thể chưa được kết nối: các số đọc không hợp lý.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Hoàn toàn không thay đổi, cả khi rảnh rỗi lẫn khi có tải. Một đầu vào không nối với gì thường đọc ra giá trị cố định như vậy; cảm biến xa CPU hiếm khi đứng yên đến thế.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Tăng gần giống CPU: có thể là đế cắm CPU hoặc một đầu vào nhiệt độ CPU.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Nóng lên rõ rệt khi CPU có tải: có thể gần bộ điều áp (VRM) hoặc đế cắm.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Gần như không phản ứng với tải CPU: có thể là chipset, khe PCIe, bo mạch hoặc không khí trong thùng máy, hay một đầu dò bên ngoài.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Không thể đánh giá vì nhiệt độ CPU không tăng đủ.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Mức tăng khi có tải: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Đọc giống {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Đổi tên…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Đổi tên</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Tên mặc định</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Nhấp để sắp xếp nhóm này</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Mạng</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Vật lý</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Nhóm lưu trữ</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Ảo</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Trình điều khiển bộ lọc và hệ thống</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Di động</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Mở rộng tất cả bên dưới</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Thu gọn tất cả bên dưới</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Mở rộng hoặc thu gọn mọi thứ bên dưới</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Hệ số nhân</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Nâng cao</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Chu kỳ làm việc</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Điện áp</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Dòng điện</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Dung lượng</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Xung nhịp</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Tải</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Nhiệt độ</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Quạt</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Lưu lượng</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Điều khiển</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Mức</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Công suất</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Dữ liệu</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Số lượng và tỷ lệ</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Tần số</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Thông lượng</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Độ trễ định thời</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Mức tiếng ồn</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Độ dẫn điện</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Mức độ ẩm</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Tốt</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Không rõ</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU mẫu</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU mẫu</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Bộ nhớ mẫu</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD mẫu</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Bo mạch chủ mẫu</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Gói CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Lõi CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Tổng CPU</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Lõi GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Quạt GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Bộ nhớ đã dùng</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Nhiệt độ ổ đĩa</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Hoạt động ổ đĩa</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Quạt CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Cảnh báo khi trên…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Cảnh báo khi trên</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Không giới hạn</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Ngoài giới hạn: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>trên {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>dưới {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Cảnh báo khi dưới…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Cảnh báo khi dưới</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Giới hạn tự động ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Giới hạn phần cứng tự động</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Ổ đĩa vượt nhiệt độ cảnh báo của chúng (nếu không có thì 60 °C (140 °F) với ổ cứng, 70 °C (158 °F) với SSD), bộ nhớ vượt giới hạn của cảm biến nhiệt (nếu không có thì 85 °C (185 °F)), card đồ họa NVIDIA vượt nhiệt độ được báo cáo mà tại đó phần cứng của chúng giảm mạnh xung nhịp, bộ nguồn nằm ngoài giới hạn nghiêm trọng của chúng. Giới hạn của riêng bạn được ưu tiên. Cảm biến bị ẩn và cảm biến bị tắt trong menu ngữ cảnh chỉ cảnh báo theo giới hạn của riêng bạn.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Giá trị SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Giá trị SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Những gì ổ đĩa tự báo cáo về mình. Các giá trị mà nhà sản xuất không công bố sẽ hiển thị dưới dạng số thuần.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Số</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Thuộc tính</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Hiện tại / tệ nhất / ngưỡng</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Ý nghĩa</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Không có</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} giờ ({1:N0} ngày)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} phút</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} giây</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Do nhà sản xuất đặt, không có mô tả công khai.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Các cảnh báo do chính ổ đĩa đưa ra: dung lượng dự phòng thấp, nhiệt độ ngoài phạm vi, độ tin cậy suy giảm, chế độ chỉ đọc hoặc sao lưu bộ nhớ tạm thất bại. Bất kỳ giá trị nào khác “không có” đều cần chú ý.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Khi dung lượng dự phòng khả dụng giảm xuống dưới tỷ lệ này, ổ đĩa đưa ra cảnh báo nghiêm trọng.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Các khối dự phòng còn trống để thay thế khối bị mòn hoặc lỗi. Giảm dần khi ổ đĩa cũ đi; giá trị thấp nghĩa là ổ gần hết tuổi thọ.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Các khối dự phòng đã được dùng để thay thế khối lỗi. Nên giữ ở mức không hoặc tăng rất chậm.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Đã dùng hết bao nhiêu phần độ bền ghi mà nhà sản xuất định mức cho ổ đĩa. Có thể vượt quá 100; ổ có thể vẫn hoạt động nhưng vượt mức được đảm bảo.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Tuổi thọ còn lại theo định mức của nhà sản xuất, tính từ độ mòn của các ô nhớ. Đếm ngược từ 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Độ mòn của các ô nhớ. Giá trị thô thường là số chu kỳ xóa trung bình; giá trị hiện tại đếm ngược từ 100 về cuối tuổi thọ định mức.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Tần suất và thời lượng ổ đĩa tự giảm tốc để làm mát. Lớn hơn không nghĩa là ổ quá nóng khi có tải.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Thời gian ổ đĩa ở trên nhiệt độ cảnh báo hoặc nghiêm trọng. Nên bằng không.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Nhiệt độ do ổ đĩa đo được. Nhiệt độ cao kéo dài làm giảm tuổi thọ của ổ.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Số lệnh đọc mà máy tính đã gửi.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Số lệnh ghi mà máy tính đã gửi.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Lượng dữ liệu máy tính đã đọc từ ổ đĩa trong suốt vòng đời.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Lượng dữ liệu máy tính đã ghi vào ổ đĩa trong suốt vòng đời. Việc ghi là thứ làm mòn bộ nhớ flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Thời gian bộ điều khiển bận xử lý lệnh.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Số lần ổ đĩa được bật.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Thời gian ổ đĩa đã được bật trong suốt vòng đời.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Số lần mất điện mà không tắt máy đúng cách. Mỗi lần có thể làm mất dữ liệu chưa kịp ghi.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Dữ liệu mà ổ đĩa không đọc lại đúng được. Nên bằng không; giá trị tăng là dấu hiệu nghiêm trọng.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Số mục trong nhật ký lỗi của ổ đĩa. Nhiều ổ cũng đếm cả các lệnh vô hại mà chúng không hỗ trợ, nên tăng chậm là bình thường.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Các sector lỗi đã được thay bằng sector dự phòng. Vài cái giữ nguyên thì vô hại; giá trị tăng báo hiệu hỏng hóc.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Số lần ổ đĩa chuyển dữ liệu từ sector lỗi sang sector dự phòng. Không nên tăng.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Các sector không đọc được và đang chờ kiểm tra hoặc thay thế. Nên bằng không; dữ liệu trong đó có thể bị mất.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Các lỗi mà ổ đĩa không sửa được. Nên bằng không; bất kỳ mức tăng nào cũng nghĩa là dữ liệu đã hoặc có thể bị mất.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Lỗi truyền giữa ổ đĩa và máy tính. Nguyên nhân gần như luôn là cáp hoặc đầu nối, không phải ổ đĩa. Số đếm không bao giờ giảm.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Số lần ghi vào bộ nhớ flash thất bại. Nên bằng không hoặc tăng rất chậm.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Số lần xóa bộ nhớ flash thất bại. Nên bằng không hoặc tăng rất chậm.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Các khối bộ nhớ bị đánh dấu là lỗi. Một số có sẵn từ nhà máy; tăng thêm trong quá trình sử dụng là dấu hiệu cần theo dõi.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Số chu kỳ xóa của các ô nhớ. Mỗi ô chỉ chịu được một số lần giới hạn.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Các lỗi đọc mà cơ chế sửa lỗi đã khắc phục. Bình thường đến một mức nhất định; thang đo khác nhau giữa các nhà sản xuất.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Lỗi khi ghi. Giá trị thô được mỗi nhà sản xuất chia tỷ lệ khác nhau; hãy đánh giá theo giá trị hiện tại so với ngưỡng.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Lỗi khi đọc. Giá trị thô được mỗi nhà sản xuất chia tỷ lệ khác nhau và có thể rất lớn ở ổ đĩa khỏe mạnh; hãy đánh giá theo giá trị hiện tại so với ngưỡng.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Lỗi khi định vị đầu đọc. Giá trị thô được mỗi nhà sản xuất chia tỷ lệ khác nhau; hãy đánh giá theo giá trị hiện tại so với ngưỡng.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Số lần thử để đưa đĩa quay lại tốc độ. Nên bằng không; tăng lên cho thấy sự cố cơ khí hoặc nguồn điện.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Thời gian đĩa cần để đạt tốc độ quay. Ổ đĩa chậm đi ở mục này là đang mòn cơ khí.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Số lần đĩa được khởi động và dừng.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Số lần đầu đọc được đỗ và đưa trở lại. Ổ đĩa được định mức vài trăm nghìn chu kỳ.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Các cú sốc hoặc rung động mà ổ đĩa ghi nhận khi hoạt động.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Dữ liệu bị thay đổi trên đường đi qua bộ nhớ riêng của ổ đĩa. Nên bằng không; tăng lên là lỗi của ổ đĩa.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Các lệnh bị hủy vì ổ đĩa không trả lời kịp. Thường là do cáp hoặc bộ nguồn.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Số lần kết nối bị hạ xuống tốc độ chậm hơn. Thường là do cáp hoặc đầu nối.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Tốt</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Thận trọng</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Không có giá trị nào cho thấy sự cố.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Ổ đĩa cảnh báo dung lượng dự phòng sắp hết.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Ổ đĩa cảnh báo nhiệt độ nằm ngoài phạm vi.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Ổ đĩa báo cáo rằng nó không còn đáng tin cậy.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Ổ đĩa đã chuyển sang chế độ chỉ đọc.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Sao lưu bộ nhớ tạm đã thất bại.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Dung lượng dự phòng khả dụng {0} % thấp hơn ngưỡng {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Dung lượng dự phòng khả dụng {0} % đã chạm ngưỡng {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>Đã dùng hết {0} % độ bền ghi định mức.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} lỗi khi đọc lại dữ liệu.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: giá trị hiện tại {1} đã chạm ngưỡng {2}. Ổ đĩa dự kiến sẽ hỏng.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Nên bằng không.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Tuổi thọ còn lại {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Các giá trị SMART gộp lại được đánh giá như vậy.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} lỗi truyền: hãy kiểm tra cáp và đầu nối. Điều này không tính vào lỗi của ổ đĩa.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: tăng từ {1:N0} lên {2:N0} kể từ {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: giảm từ {1:N0} xuống {2:N0} kể từ {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Với tốc độ từ {0:d}, độ bền ghi định mức sẽ dùng hết sau khoảng {1:0.#} năm.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Từ {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Ổ đĩa: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Chi tiết bộ nhớ</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Độ trễ định thời bộ nhớ</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Độ trễ đang dùng</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Bộ điều khiển bộ nhớ hiện đang được đặt thế nào, tính bằng chu kỳ xung nhịp. Càng thấp càng nhanh, miễn là bộ nhớ vẫn ổn định.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Mô-đun</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Độ trễ</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Ý nghĩa</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Tốc độ dữ liệu của bộ nhớ. Xung nhịp chạy bằng một nửa: DDR4-3600 là xung nhịp 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Độ trễ CAS: số chu kỳ giữa lệnh đọc và dữ liệu đầu tiên. Độ trễ được biết đến nhiều nhất và là số đầu tiên của một bộ định mức.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Số chu kỳ giữa việc mở một hàng và đọc hoặc ghi vào hàng đó. Số thứ hai của một bộ định mức.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Số chu kỳ để đóng một hàng trước khi mở được hàng khác. Số thứ ba của một bộ định mức.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Thời gian ngắn nhất một hàng phải giữ mở. Số thứ tư của một bộ định mức.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Thời gian ngắn nhất giữa việc mở một hàng và mở hàng kế tiếp trong cùng một bank: khoảng tRAS cộng tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Số chu kỳ một lệnh được giữ trên bus. 1T nhanh hơn, 2T dễ giữ ổn định hơn.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Lệnh chỉ được nhận ở mỗi cạnh xung nhịp thứ hai. Giúp giữ ổn định ở tốc độ cao dễ hơn; độ trễ CAS lẻ khi đó được làm tròn lên.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Số chu kỳ giữa việc mở các hàng ở hai bank: S cho bank thuộc nhóm khác nhau, L cho cùng một nhóm.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Khoảng thời gian trong đó tối đa bốn hàng được mở. Giới hạn công suất mà các chip tiêu thụ.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Số chu kỳ giữa một lần ghi và lần đọc kế tiếp: S cho nhóm bank khác nhau, L cho cùng một nhóm.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Số chu kỳ sau một lần ghi trước khi hàng được phép đóng.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Số chu kỳ sau một lần đọc trước khi hàng được phép đóng.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Độ trễ ghi CAS: số chu kỳ giữa lệnh ghi và dữ liệu đầu tiên.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Thời gian làm mới ở chế độ làm mới 2x và 4x, làm mới thường xuyên gấp hai hoặc gấp bốn lần với mỗi lần ngắn hơn. Chỉ chế độ đang dùng mới có ý nghĩa.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: số chu kỳ một lần làm mới cùng bank kéo dài. Nó làm mới cùng một bank ở mọi nhóm bank trong khi các bank còn lại vẫn dùng được.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Số chu kỳ giữa hai lần làm mới. Giá trị cao hơn để lại nhiều thời gian hơn cho đọc và ghi, nhưng bộ nhớ phải đủ mát để giữ dữ liệu lâu như vậy.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Thời gian ngắn nhất tín hiệu cho phép xung nhịp giữ nguyên một trạng thái, ví dụ khi bộ nhớ vào hoặc thoát chế độ tắt nguồn.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Số chu kỳ giữa các lần làm mới của các rank khác nhau, để chúng không cùng lấy dòng điện một lúc.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Số chu kỳ sau khi đặt một thanh ghi chế độ trước lệnh kế tiếp. PDA là biến thể địa chỉ hóa từng chip.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Số chu kỳ giữa hai lệnh đặt thanh ghi chế độ. PDA là biến thể địa chỉ hóa từng chip.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Số chu kỳ giữa một lần ghi và việc đọc thanh ghi đa dụng của các chip, được dùng trong lúc huấn luyện bộ nhớ.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Một thiết lập của bộ điều khiển bộ nhớ giữ lại các lần đọc (hoặc ghi) nối tiếp nhau ở một số khoảng cách ngắn nhất định. 0 là tắt.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Giới hạn tần suất một hàng được mở trong một khoảng thời gian, để chống row hammer. 0 là tắt.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Độ trễ của giao diện bộ nhớ trong bộ xử lý (PHY): WRD giữa các dữ liệu ghi, WRL cho đến dữ liệu ghi, RDL cho đến dữ liệu đọc. Được đặt qua huấn luyện.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Việc bộ nhớ có được vào trạng thái tiết kiệm điện khi rảnh rỗi hay không. Tắt có thể giảm độ trễ một chút.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: cách các địa chỉ được trải đều qua các nhóm bank, quyết định điều gì có thể chạy song song. Alt là cách trải thay thế.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Số chu kỳ một lần làm mới kéo dài, trong lúc đó bộ nhớ không dùng được. Phụ thuộc nhiều vào chip nhớ.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Số chu kỳ giữa hai lần đọc: SCL trong cùng nhóm bank, SC trên cùng rank, SD trên rank khác của mô-đun, DD trên mô-đun khác.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Số chu kỳ giữa hai lần ghi: SCL trong cùng nhóm bank, SC trên cùng rank, SD trên rank khác của mô-đun, DD trên mô-đun khác.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Số chu kỳ giữa một lần đọc và lần ghi kế tiếp.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Số chu kỳ giữa một lần ghi và một lần đọc trên rank hoặc mô-đun khác.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Điện trở kết cuối của bộ xử lý cho các đường dữ liệu. Một trong những thiết lập chính cho độ ổn định ở tốc độ cao.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Điện trở kết cuối của chip nhớ: Nom khi rank khác được đọc hoặc ghi, Wr khi rank này được ghi, Park khi rank này rảnh. Tính theo phần của 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Bộ xử lý điều khiển nhóm đường tín hiệu này mạnh đến đâu: xung nhịp, địa chỉ và lệnh, chọn chip và điều khiển kết cuối, hoặc cho phép xung nhịp. Điện trở thấp hơn nghĩa là tín hiệu mạnh hơn.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Nhóm tín hiệu này bị dịch so với xung nhịp bao nhiêu, do firmware đặt. Không là mặc định.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Cao nhất</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Thấp nhất</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Cao nhất theo thiết bị</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Giới hạn</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Tất cả trong giới hạn</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Tải</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Nhiệt độ</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Công suất</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Xung nhịp</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Điện áp</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Quạt</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Mở rộng tất cả</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Thu gọn tất cả</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Đặt lại min, max và trung bình</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Tải lại phần cứng</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Mở lại tất cả thiết bị, ví dụ sau khi bạn kết nối thêm một thiết bị. Min, max và trung bình được tính lại từ đầu.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Giới hạn tự động</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Giới hạn nghiêm trọng</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Thu nhỏ khi đóng</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Giới thiệu Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Phiên bản {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Dựa trên LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor on GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Trang web dự án</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Giấy phép: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Cảm biến trong chú giải…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Hiển thị các cảm biến trong chú giải của biểu tượng ở vùng thông báo, để sắp xếp hoặc xóa chúng.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Cảm biến trong chú giải ở vùng thông báo</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Chưa chọn cảm biến nào nên chú giải hiển thị các cảm biến đã ghim. Để thêm một cảm biến, nhấp chuột phải vào nó trong cây cảm biến và chọn “Hiển thị trong chú giải ở vùng thông báo”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Xem trước</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Không có</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Di chuyển lên</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Di chuyển xuống</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Xóa tất cả</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Chế độ màu</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Theo Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Phông chữ</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Đo lường</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Cập nhật mỗi</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Tần suất đọc cảm biến. Khoảng thời gian ngắn hơn phản ứng nhanh hơn và tốn thêm một chút thời gian CPU.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} giây</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Cài đặt PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Cập nhật PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Tải trình cài đặt chính thức từ github.com/namazso/PawnIO.Setup, kiểm tra xem namazso đã ký chưa và chạy nó. Các số đọc tạm dừng trong thời gian đó, và cảm biến xuất hiện mà không cần khởi động lại trừ khi trình cài đặt yêu cầu.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>Không thể cài đặt hoặc cập nhật PawnIO. Hãy cài đặt từ pawnio.eu và khởi động lại ứng dụng.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO đã được cài đặt. Hãy khởi động lại Windows để tất cả cảm biến xuất hiện.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Đọc phần cứng</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Phần cứng bị tắt sẽ hoàn toàn không được mở, ví dụ khi chương trình khác đang điều khiển nó hoặc một thiết bị hoạt động sai. Bộ điều khiển làm mát gồm hub quạt, bơm, cảm biến lưu lượng, bộ điều khiển RGB và tản nhiệt nước AIO kết nối qua USB. Thay đổi có hiệu lực ở lần cập nhật kế tiếp.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Card đồ họa</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Mạng</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Bộ điều khiển làm mát</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Bộ nguồn</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Bộ theo dõi công suất</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Bỏ qua ổ đĩa USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Ổ đĩa kết nối qua USB sẽ không được đọc. Ổ đĩa trong hộp Thunderbolt hoặc eSATA vẫn được đọc.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Không thể sao chép báo cáo: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Không thể lưu báo cáo: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Không thể tạo báo cáo: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Bộ điều hợp</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Ngày BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Nhà cung cấp BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Phiên bản BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Loại bus</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Dung lượng</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Mật độ chip</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Độ rộng chip</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Nhà cung cấp bộ điều khiển</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Bộ điều khiển</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Số lõi</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Nhà sản xuất DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID thiết bị</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Loại ổ đĩa</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Nhánh trình điều khiển</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Ngày trình điều khiển</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Mô tả trình điều khiển</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Nhà cung cấp trình điều khiển</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Phiên bản trình điều khiển</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Dòng</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Trạng thái tình trạng</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Lượt đọc của máy chủ</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Lượt ghi của máy chủ</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Loại giao diện</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Cấu hình JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Nhà sản xuất</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Ngày sản xuất</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID thiết bị khớp</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Loại bộ nhớ</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Kiểu máy</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Nhà sản xuất mô-đun</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Loại mô-đun</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Trạng thái hoạt động</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Bảo vệ quá dòng</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Liên kết PCIe tối đa</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Số hiệu linh kiện</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Giới hạn công suất mặc định</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Giới hạn công suất</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Lõi ưu tiên</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Sản phẩm</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Số rank</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID hệ thống con</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Số luồng</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Nhà cung cấp</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Phiên bản</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Nhập một số hoặc chọn Không giới hạn.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Cổng</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Cổng mà các ứng dụng khác kết nối đến, mặc định là 8085. Hãy đổi nếu chương trình khác đang dùng cổng đó.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Khởi động Hardware Buddy khi bạn đăng nhập vào Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Ghi mỗi</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Khoảng thời gian tối thiểu giữa hai dòng của nhật ký CSV. Mỗi dòng chứa số đọc tại thời điểm đó. Mỗi lần đọc ghi một dòng ở mỗi lần cập nhật.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Mỗi lần đọc</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Tệp mới</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Mỗi ngày bắt đầu một tệp CSV mới, hoặc một tệp chứa mọi thứ từ lúc ứng dụng khởi động đến khi kết thúc. Thay đổi cảm biến đã ghim luôn bắt đầu một tệp mới.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Mỗi ngày</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Mỗi phiên</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Lịch sử ({0} gần nhất)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Lịch sử bao gồm</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Lịch sử trong ngăn chi tiết quay ngược được bao xa. Thời gian dài hơn giữ nhiều số đọc hơn trong bộ nhớ.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} giờ</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Yêu cầu đăng nhập</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Máy khách phải gửi tên người dùng và mật khẩu này. Chúng được truyền không mã hóa qua HTTP, vì vậy hãy dùng một mật khẩu riêng.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Tên người dùng</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Đặt</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Đã đặt mật khẩu.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Hãy đặt tên người dùng và mật khẩu. Cho đến lúc đó, máy chủ web từ chối mọi yêu cầu.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Ngôn ngữ của ứng dụng. Theo Windows dùng ngôn ngữ của Windows nếu ứng dụng có, nếu không thì dùng tiếng Anh. Ngôn ngữ mới có hiệu lực từ lần khởi động sau.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Theo Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Ngôn ngữ mới có hiệu lực từ lần khởi động ứng dụng sau.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Đọc dữ liệu ổ đĩa</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Tần suất ổ đĩa được hỏi dữ liệu SMART, trong đó có nhiệt độ của hầu hết ổ đĩa. Hỏi thưa hơn giúp giảm tải cho các ổ đĩa trả lời chậm.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Mỗi lần cập nhật</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Mỗi {0} lần cập nhật</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Tự động cài đặt phiên bản mới</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Tìm phiên bản mới hơn trên GitHub, kiểm tra bản tải xuống với mã băm của bản phát hành, cài đặt và khởi động lại ứng dụng. Cài đặt và việc khởi động cùng Windows được giữ nguyên.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Tìm bản cập nhật</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Mỗi {0} giờ</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Hằng ngày</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Hằng tuần</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>giờ</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Bao gồm bản phát hành trước</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Cũng cài đặt các bản dựng thử nghiệm chưa phải bản phát hành chính thức.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Cập nhật ngay</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Tìm phiên bản mới hơn ngay bây giờ. Nếu có, nó được cài đặt ngay và ứng dụng khởi động lại.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Đang tìm phiên bản mới hơn…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Phiên bản {0} đã mới nhất. Lần kiểm tra cuối: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Đang tải xuống phiên bản {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Cập nhật thất bại: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Phiên bản {0} không khởi động được, ví dụ do thiếu .NET runtime của nó. Ứng dụng tiếp tục chạy như cũ.</value>
+  </data>
+</root>

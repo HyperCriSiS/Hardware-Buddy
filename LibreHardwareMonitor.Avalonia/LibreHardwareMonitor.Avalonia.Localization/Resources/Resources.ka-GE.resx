@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>სენსორი</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>მნიშვნელობა</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>მინ.</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>მაქს.</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO დაყენებული არ არის, ამიტომ პროცესორის, დედაპლატისა და მეხსიერების სენსორები ცარიელი რჩება.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO მოძველებულია, ამიტომ ზოგი სენსორი შეიძლება ცარიელი დარჩეს.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>სენსორები</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>საწყისი ხედი</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>ბოლოს გამოყენებული</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>თემა</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>გაშვება Windows-თან ერთად</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>აპს ადმინისტრატორის უფლებებით უშვებს კითხვის გარეშე. შეინახეთ საქაღალდეში, რომლის შეცვლაც მხოლოდ ადმინისტრატორებს შეუძლიათ, მაგალითად Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>გაშვება მინიმიზებულად</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>კატეგორიის დამატება</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>კატეგორიის სახელი</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>კატეგორიის გარეშე</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>კატეგორიის წაშლა</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>ზემოთ გადატანა</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>ქვემოთ გადატანა</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>გადატანა</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>დაფა</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>დაფაზე მიმაგრება</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>დაფიდან მოხსნა</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>ჯერ არაფერია მიმაგრებული. დააწკაპუნეთ ხეში სენსორზე მარჯვენა ღილაკით და აირჩიეთ „დაფაზე მიმაგრება“.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>პარამეტრები</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>გარეგნობა</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>გაშვება და შეტყობინებების არე</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>მიმაგრებული სენსორები</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>გაფრთხილებები</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>სხვა აპები</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>მეტი</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>ვებსერვერი</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>სენსორების მნიშვნელობებს სხვა აპებისთვის data.json-ის სახით გასცემს.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>მხოლოდ ამ კომპიუტერიდან</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>ვებსერვერი ვერ გაეშვა: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>ხატულა შეტყობინებების არეში</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>მისი მინიშნება სენსორების მნიშვნელობებს აჩვენებს: იმათ, რომლებიც სენსორზე მარჯვენა დაწკაპუნებით აირჩიეთ, სხვა შემთხვევაში მიმაგრებულებს.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>ჩვენება შეტყობინებების არის მინიშნებაში</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>შეტყობინებების არის ხატულის მინიშნება აქ არჩეულ სენსორებს აჩვენებს, სხვა შემთხვევაში მიმაგრებულებს. Windows აჩვენებს მაქსიმუმ 127 სიმბოლოს, დაახლოებით ხუთ მნიშვნელობას; უფრო მოკლე სახელები მეტს ეტევა.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>მინიმიზება შეტყობინებების არეში</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>ჩვენება/დამალვა</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>გასვლა</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>უმცირესი {0}, უდიდესი {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>ტემპერატურა °F-ში</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>გაჯეტის ჩვენება</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>პატარა ფანჯარა მიმაგრებული სენსორებით, ყოველთვის სხვა ფანჯრების თავზე.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy-ის გაჯეტი</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>გაჯეტის დახურვა</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>მიამაგრეთ სენსორები ხეში, რომ აქ გამოჩნდეს.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>ანგარიშის შექმნა…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>ტექნიკის ანგარიში</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>ეს ანგარიში ეხმარება თქვენი ტექნიკის მხარდაჭერის დამატებას. სერიული ნომრები, ინვენტარის ეტიკეტები, UUID-ები, MAC მისამართები, კომპიუტერის სახელი და მომხმარებლის სახელი ამოღებულია. სენსორებისა თუ მოწყობილობებისთვის თქვენი დარქმეული სახელები რჩება. გაზიარებამდე გადაამოწმეთ.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>კოპირება</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>შენახვა…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>დახურვა</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV ჟურნალი</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>მიმაგრებული სენსორების მნიშვნელობებს CSV ფაილებში წერს.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>საქაღალდის გახსნა</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>საქაღალდის არჩევა…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>ნაგულისხმევი საქაღალდის გამოყენება</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>სენსორების ძიება…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>ტექნიკის აღმოჩენა…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>განახლდა {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>განახლდა {0} · ტექნიკა არ აღმოჩნდა</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>სენსორების მონიტორინგი მიუწვდომელია: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>დაჯგუფება</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>ტექნიკა</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>სენსორის ტიპი</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>დეტალები</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>აირჩიეთ ტექნიკა ან სენსორი.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>ტექნიკა</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>სენსორი</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>კატეგორია</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>იდენტიფიკატორი</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>დალაგება</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>ნაგულისხმევი</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>აწყობს მოწყობილობებს ან სენსორის ტიპებს სიის თავში. დაწკაპუნება ცვლის ნაგულისხმევ და ანბანურ რიგს შორის. ქვემოთ მოცემული სენსორები ისხარისხება სვეტების სათაურებით.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>სახელი</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>ფილტრი</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>საშუალო</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>დამალვა</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>ჩვენება</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>დამალულების ჩვენება</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>აჩვენებს თქვენ მიერ დამალულ სენსორებს და ნაგულისხმევად დამალულებს, მკრთალად.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>სენსორების შეჯერება…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>დედაპლატის სენსორების შეჯერება</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>განკუთვნილია დედაპლატებისთვის, რომელთა ტემპერატურის სენსორებს სახელები არ აქვს, მხოლოდ „Temperature #1“ და ა.შ. დასახელებული სენსორები გამოტოვებულია. ამ სენსორებს ზომავს 20 წამი უქმ რეჟიმში და შემდეგ 60 წამი, როცა პროცესორის ყველა ბირთვი სრულად დატვირთულია. რეაქციის მიხედვით გვთავაზობს, რას ზომავს თითოეული: პროცესორთან ახლოს, ძაბვის რეგულატორებთან ახლოს ან პროცესორისგან მოშორებით, რაც უფრო ზუსტად ვერ განირჩევა. ჯერ დახურეთ სხვა მომთხოვნი პროგრამები. დედაპლატის სენსორების წაკითხვას ადმინისტრატორის უფლებები სჭირდება.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>დაწყება</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>გაუქმება</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>გაზომვა უქმ რეჟიმში…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>გაზომვა პროცესორის სრული დატვირთვისას…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>გაუქმდა. პროცესორის დატვირთვა შეჩერდა.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>გადარქმევა…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>დამალვა</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>მზადაა. ეს ერთი გაზომვის შედეგად გაკეთებული ვარაუდებია და არა დანამდვილებით ცნობილი ფაქტები.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>დედაპლატის უსახელო ტემპერატურა ვერ მოიძებნა. ან ყველას უკვე აქვს სახელი, ან აპი ადმინისტრატორის უფლებების გარეშე მუშაობს.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>ალბათ არ არის მიერთებული: ჩვენებები დაუჯერებელია.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>საერთოდ არ შეცვლილა, არც უქმ რეჟიმში და არც დატვირთვისას. შესასვლელი, რომელზეც არაფერია მიერთებული, ხშირად ასეთ უცვლელ მნიშვნელობას აჩვენებს; პროცესორისგან შორს მყოფი სენსორი იშვიათად რჩება ასე უძრავი.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>თითქმის პროცესორივით გაიზარდა: ალბათ პროცესორის სოკეტი ან პროცესორის ტემპერატურის შესასვლელი.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>პროცესორის დატვირთვისას შესამჩნევად გათბა: ალბათ ძაბვის რეგულატორებთან (VRM) ან სოკეტთან ახლოს.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>პროცესორის დატვირთვაზე თითქმის არ რეაგირებდა: ალბათ ჩიპსეტი, PCIe სლოტი, დედაპლატა, კორპუსის ჰაერი ან გარე ზონდი.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>შეფასება შეუძლებელია, რადგან პროცესორის ტემპერატურა საკმარისად არ გაიზარდა.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>ზრდა დატვირთვისას: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>იგივეს აჩვენებს, რასაც {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>გადარქმევა…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>გადარქმევა</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>ნაგულისხმევი სახელი</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>გაუქმება</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>დააწკაპუნეთ ამ ჯგუფის დასალაგებლად</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>ქსელი</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>დისკები</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>ფიზიკური</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>საცავის პულები</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>ვირტუალური</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>ფილტრისა და სისტემის დრაივერები</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>მოსახსნელი</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>სხვა</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>მეხსიერება</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>ქვემოთ ყველას გაშლა</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>ქვემოთ ყველას ჩაკეცვა</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>ქვემოთ ყველაფრის გაშლა ან ჩაკეცვა</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>მამრავლები</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>დამატებითი</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>სამუშაო ციკლი</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>ძაბვები</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>დენები</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>ტევადობები</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>სიხშირეები</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>დატვირთვა</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>ტემპერატურები</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>ვენტილატორები</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>ნაკადები</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>მართვა</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>დონეები</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>სიმძლავრეები</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>მონაცემები</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>რაოდენობები და თანაფარდობები</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>სიხშირეები</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>გამტარუნარიანობა</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>დროები</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>ტაიმინგები</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>ხმაურის დონეები</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>გამტარობები</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>ტენიანობის დონეები</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>მდგომარეობა</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>ჯანმრთელი</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>გაფრთხილება</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>კრიტიკული</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>უცნობი</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>სხვა</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>მაგალითი: პროცესორი</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>მაგალითი: გრაფიკული ბარათი</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>მაგალითი: მეხსიერება</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>მაგალითი: SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>მაგალითი: დედაპლატა</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>პროცესორის კორპუსი</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>პროცესორის ბირთვი №1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>პროცესორი სულ</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>გრაფიკული ბარათის ბირთვი</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>გრაფიკული ბარათის ვენტილატორი</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>მეხსიერება</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>გამოყენებული მეხსიერება</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>დისკის ტემპერატურა</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>დისკის აქტივობა</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>პროცესორის ბირთვის ძაბვა</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>პროცესორის ვენტილატორი</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>გაფრთხილება ამაზე მეტზე…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>გაფრთხილება ამაზე მეტზე</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>ლიმიტის გარეშე</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>ლიმიტებს გარეთ: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0}-ზე მეტი</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0}-ზე ნაკლები</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>გაფრთხილება ამაზე ნაკლებზე…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>გაფრთხილება ამაზე ნაკლებზე</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>ავტომატური ლიმიტი ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>ტექნიკის ავტომატური ლიმიტები</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>დისკები, რომლებიც თავისი გამაფრთხილებელი ტემპერატურის ზემოთაა (სხვა შემთხვევაში 60 °C (140 °F) მყარი დისკებისთვის, 70 °C (158 °F) SSD-ებისთვის), მეხსიერება თავისი თერმოსენსორის ლიმიტის ზემოთ (სხვა შემთხვევაში 85 °C (185 °F)), NVIDIA-ს გრაფიკული ბარათები ნაჩვენები ტემპერატურის ზემოთ, რომლის დროსაც მათი ტექნიკა სიხშირეს მკვეთრად ამცირებს, კვების ბლოკები კრიტიკული ლიმიტების გარეთ. თქვენი საკუთარი ლიმიტები უპირატესია. დამალული სენსორები და სენსორები, რომლებიც კონტექსტურ მენიუში გამორთულია, გაფრთხილებას მხოლოდ თქვენი საკუთარი ლიმიტებით იძლევა.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART მნიშვნელობები</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART მნიშვნელობები</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>რას აცხადებს დისკი საკუთარ თავზე. მნიშვნელობები, რომლებსაც მწარმოებელი არ აღწერს, უბრალო რიცხვებად ჩანს.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>ატრიბუტი</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>მნიშვნელობა</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>მიმდინარე / უარესი / ზღვარი</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>მნიშვნელობა</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>არცერთი</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} სთ ({1:N0} დღე)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} წთ</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} წმ</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>დადგენილია მწარმოებლის მიერ, საჯარო აღწერის გარეშე.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>გაფრთხილებები, რომლებსაც თავად დისკი გასცემს: სარეზერვო სივრცე მცირეა, ტემპერატურა დიაპაზონს გარეთაა, საიმედოობა შემცირებულია, მხოლოდ წაკითხვის რეჟიმი ან არასტაბილური მეხსიერების სარეზერვო ასლი ვერ შეიქმნა. „არცერთისგან“ განსხვავებული ნებისმიერი მნიშვნელობა ყურადღებას საჭიროებს.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>როცა ხელმისაწვდომი სარეზერვო სივრცე ამ წილზე დაბლა ეცემა, დისკი კრიტიკულ გაფრთხილებას გასცემს.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>სარეზერვო ბლოკები, რომლებიც ჯერ კიდევ თავისუფალია ცვეთილი ან დეფექტური ბლოკების შესაცვლელად. დისკის დაბერებასთან ერთად მცირდება; დაბალი მნიშვნელობა ნიშნავს, რომ სამსახურის ვადა ახლოვდება დასასრულთან.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>სარეზერვო ბლოკები, რომლებიც უკვე გამოიყენეს დეფექტურების შესაცვლელად. უნდა დარჩეს ნულზე ან ძალიან ნელა გაიზარდოს.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>მწარმოებლის მიერ გათვალისწინებული ჩაწერის გამძლეობის რა ნაწილია უკვე გამოყენებული. შეიძლება 100-ს გადააჭარბოს; დისკმა შეიძლება მუშაობა გააგრძელოს, მაგრამ გარანტირებულზე მეტად.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>დარჩენილი სამსახურის ვადა მწარმოებლის შეფასებით, მეხსიერების უჯრედების ცვეთის მიხედვით. 100-დან მცირდება.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>მეხსიერების უჯრედების ცვეთა. ნედლი მნიშვნელობა, როგორც წესი, წაშლის ციკლების საშუალო რაოდენობაა; მიმდინარე მნიშვნელობა 100-დან მცირდება გათვალისწინებული სამსახურის ვადის დასასრულისკენ.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>რამდენად ხშირად და რა ხნით შეანელა დისკმა თავისი თავი გასაგრილებლად. ნულზე მეტი ნიშნავს, რომ დატვირთვისას ზედმეტად ხურდება.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>დრო, რომელიც დისკმა გაფრთხილების ან კრიტიკული ტემპერატურის ზემოთ გაატარა. უნდა იყოს ნული.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>დისკის მიერ გაზომილი ტემპერატურა. ხანგრძლივი მაღალი ტემპერატურა ამოკლებს მის სამსახურის ვადას.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>კომპიუტერის მიერ გაგზავნილი წაკითხვის ბრძანებების რაოდენობა.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>კომპიუტერის მიერ გაგზავნილი ჩაწერის ბრძანებების რაოდენობა.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>მონაცემთა რაოდენობა, რომელიც კომპიუტერმა დისკიდან მისი მთელი სამსახურის განმავლობაში წაიკითხა.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>მონაცემთა რაოდენობა, რომელიც კომპიუტერმა დისკზე მისი მთელი სამსახურის განმავლობაში ჩაწერა. ფლეშ მეხსიერებას სწორედ ჩაწერა ცვეთს.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>დრო, რომლის განმავლობაშიც კონტროლერი ბრძანებებით იყო დაკავებული.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>რამდენჯერ ჩაირთო დისკი.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>დრო, რომლის განმავლობაშიც დისკი მისი მთელი სამსახურის განმავლობაში ჩართული იყო.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>რამდენჯერ გაითიშა კვება სწორი გამორთვის გარეშე. თითოეულმა შეიძლება ის მონაცემები დააკარგვინოს, რომლებიც ჯერ ჩაწერილი არ იყო.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>მონაცემები, რომლებიც დისკმა სწორად ვერ წაიკითხა. უნდა იყოს ნული; მზარდი მნიშვნელობა სერიოზული ნიშანია.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>ჩანაწერები დისკის შეცდომების ჟურნალში. ბევრი დისკი უვნებელ ბრძანებებსაც ითვლის, რომლებსაც არ უჭერს მხარს, ამიტომ ნელი ზრდა ჩვეულებრივია.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>დეფექტური სექტორები, რომლებიც სარეზერვოებით შეიცვალა. რამდენიმე, რომელიც უცვლელი რჩება, უვნებელია; მზარდი მნიშვნელობა მწყობრიდან გამოსვლას მოასწავებს.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>რამდენჯერ გადაიტანა დისკმა მონაცემები დეფექტური სექტორიდან სარეზერვოში. არ უნდა იზრდებოდეს.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>სექტორები, რომლებიც ვერ წაიკითხა და შემოწმებას ან შეცვლას ელოდება. უნდა იყოს ნული; მათში არსებული მონაცემები შეიძლება დაიკარგოს.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>შეცდომები, რომელთა გასწორებაც დისკმა ვერ შეძლო. უნდა იყოს ნული; ნებისმიერი ზრდა ნიშნავს, რომ მონაცემები დაიკარგა ან შეიძლება დაიკარგოს.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>გადაცემის შეცდომები დისკსა და კომპიუტერს შორის. მიზეზი თითქმის ყოველთვის კაბელი ან კონექტორია და არა დისკი. მთვლელი არასოდეს მცირდება.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>ფლეშ მეხსიერებაში ჩაწერის წარუმატებელი მცდელობები. უნდა იყოს ნული ან ძალიან ნელა გაიზარდოს.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>ფლეშ მეხსიერების წაშლის წარუმატებელი მცდელობები. უნდა იყოს ნული ან ძალიან ნელა გაიზარდოს.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>მეხსიერების ბლოკები, რომლებიც დეფექტურად არის მონიშნული. ზოგი ქარხნიდანვეა; გამოყენებისას ზრდა არის ნიშანი, რომელსაც უნდა დააკვირდეთ.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>მეხსიერების უჯრედების წაშლის ციკლები. თითოეული უჯრედი მხოლოდ შეზღუდულ რაოდენობას უძლებს.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>წაკითხვის შეცდომები, რომლებიც შეცდომების კორექციამ გაასწორა. გარკვეულ ზღვრამდე ნორმალურია; სკალა მწარმოებლების მიხედვით განსხვავდება.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>შეცდომები ჩაწერისას. ნედლ მნიშვნელობას თითოეული მწარმოებელი განსხვავებულად აფასებს; შეაფასეთ მიმდინარე მნიშვნელობით ზღვართან მიმართებაში.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>შეცდომები წაკითხვისას. ნედლ მნიშვნელობას თითოეული მწარმოებელი განსხვავებულად აფასებს და ჯანმრთელ დისკზე უზარმაზარი შეიძლება იყოს; შეაფასეთ მიმდინარე მნიშვნელობით ზღვართან მიმართებაში.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>შეცდომები თავაკების პოზიციონირებისას. ნედლ მნიშვნელობას თითოეული მწარმოებელი განსხვავებულად აფასებს; შეაფასეთ მიმდინარე მნიშვნელობით ზღვართან მიმართებაში.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>მცდელობები, რომლებიც დასჭირდა დისკების კვლავ სიჩქარეზე გასაყვანად. უნდა იყოს ნული; ზრდა მექანიკურ ან კვების პრობლემაზე მიუთითებს.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>დრო, რომელიც დისკებს სიჩქარის მისაღწევად სჭირდება. დისკი, რომელიც აქ ნელდება, მექანიკურად ცვდება.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>რამდენჯერ გაუშვეს და გააჩერეს დისკები.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>რამდენჯერ გააჩერეს და დააბრუნეს თავაკები. დისკები რამდენიმე ასეულ ათას ციკლზეა გათვლილი.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>დარტყმები ან ვიბრაცია, რომელიც დისკმა მუშაობისას აღრიცხა.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>მონაცემები, რომლებიც დისკის საკუთარ მეხსიერებაში გავლისას შეიცვალა. უნდა იყოს ნული; ზრდა დისკის დეფექტია.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>ბრძანებები, რომლებიც შეწყდა, რადგან დისკმა დროულად არ უპასუხა. ხშირად კაბელი ან კვების წყაროა.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>რამდენჯერ დაეცა კავშირი უფრო დაბალ სიჩქარეზე. ჩვეულებრივ კაბელი ან კონექტორია.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>კარგი</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>ყურადღება</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>კრიტიკული</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>არცერთი მნიშვნელობა პრობლემაზე არ მიუთითებს.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>დისკი აფრთხილებს, რომ სარეზერვო სივრცე იწურება.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>დისკი აფრთხილებს, რომ მისი ტემპერატურა დიაპაზონს გარეთაა.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>დისკი აცხადებს, რომ აღარ არის საიმედო.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>დისკი მხოლოდ წაკითხვის რეჟიმზე გადავიდა.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>არასტაბილური მეხსიერების სარეზერვო ასლი ვერ შეიქმნა.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>ხელმისაწვდომი სარეზერვო სივრცე {0} % ზღვარზე ({1} %) დაბალია.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>ხელმისაწვდომმა სარეზერვო სივრცემ {0} % ზღვარს ({1} %) მიაღწია.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>გათვალისწინებული ჩაწერის გამძლეობის {0} % გამოყენებულია.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} შეცდომა მონაცემების უკან წაკითხვისას.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: მიმდინარე მნიშვნელობამ {1} ზღვარს {2} მიაღწია. დისკი მწყობრიდან გამოსვლას უახლოვდება.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. უნდა იყოს ნული.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>დარჩენილი სამსახურის ვადა {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART მნიშვნელობები ერთად ასე ფასდება.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} გადაცემის შეცდომა: შეამოწმეთ კაბელი და კონექტორი. ეს დისკის საწინააღმდეგოდ არ ითვლება.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: გაიზარდა {1:N0}-დან {2:N0}-მდე {3:d}-დან.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: შემცირდა {1:N0}-დან {2:N0}-მდე {3:d}-დან.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>{0:d}-დან არსებული ტემპით გათვალისწინებული ჩაწერის გამძლეობა დაახლოებით {1:0.#} წელიწადში ამოიწურება.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d}-დან</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>დისკები: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>მეხსიერების დეტალები</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>მეხსიერება</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>მეხსიერების ტაიმინგები</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>გამოყენებული ტაიმინგები</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>რაზეა ახლა მეხსიერების კონტროლერი დაყენებული, ტაქტის ციკლებში. რაც ნაკლებია, მით სწრაფია, სანამ მეხსიერება სტაბილური რჩება.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>მოდულები</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>ტაიმინგი</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>მნიშვნელობა</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>მეხსიერების მონაცემთა გადაცემის სიჩქარე. ტაქტი მისი ნახევარია: DDR4-3600 არის 1800 MHz ტაქტი.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS დაყოვნება: ციკლები წაკითხვის ბრძანებასა და პირველ მონაცემებს შორის. ყველაზე ცნობილი ტაიმინგი და შეფასების პირველი რიცხვი.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>ციკლები მწკრივის გახსნასა და მისგან წაკითხვას ან მასში ჩაწერას შორის. შეფასების მეორე რიცხვი.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>ციკლები მწკრივის დასახურად, სანამ სხვის გახსნა შეიძლება. შეფასების მესამე რიცხვი.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>უმოკლესი დრო, რომლის განმავლობაშიც მწკრივი ღია უნდა დარჩეს. შეფასების მეოთხე რიცხვი.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>უმოკლესი დრო მწკრივის გახსნასა და იმავე ბანკში შემდეგის გახსნას შორის: დაახლოებით tRAS პლუს tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>რამდენ ციკლს ინახება ბრძანება შინაზე. 1T უფრო სწრაფია, 2T უფრო ადვილია სტაბილურად შესანარჩუნებლად.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>ბრძანებები მიიღება მხოლოდ ყოველ მეორე ტაქტის ფრონტზე. აადვილებს სტაბილურობას მაღალ სიჩქარეებზე; კენტი CAS დაყოვნებები მაშინ ზემოთ იწმინდება.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>ციკლები მწკრივების გახსნას შორის ორ ბანკში: S სხვადასხვა ჯგუფის ბანკებისთვის, L იმავე ჯგუფისთვის.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>ფანჯარა, რომელშიც მაქსიმუმ ოთხი მწკრივის გახსნაა შესაძლებელი. ზღუდავს ჩიპების მიერ მოხმარებულ სიმძლავრეს.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>ციკლები ჩაწერასა და შემდეგ წაკითხვას შორის: S სხვადასხვა ბანკის ჯგუფებისთვის, L იმავე ჯგუფისთვის.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>ციკლები ჩაწერის შემდეგ, სანამ მწკრივის დახურვა შეიძლება.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>ციკლები წაკითხვის შემდეგ, სანამ მწკრივის დახურვა შეიძლება.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS ჩაწერის დაყოვნება: ციკლები ჩაწერის ბრძანებასა და პირველ მონაცემებს შორის.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>განახლების დრო 2x და 4x განახლების რეჟიმებში, რომლებიც ორჯერ ან ოთხჯერ უფრო ხშირად, მაგრამ ყოველ ჯერზე უფრო მოკლე დროით ანახლებენ. მნიშვნელობა მხოლოდ გამოყენებულ რეჟიმს აქვს.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: ციკლები, რომელსაც ერთი და იმავე ბანკის განახლება მოითხოვს. ის ანახლებს იმავე ბანკს ბანკების თითოეულ ჯგუფში, სხვა ბანკები კი გამოყენებადი რჩება.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>ციკლები ორ განახლებას შორის. უფრო მაღალი მნიშვნელობა მეტ დროს ტოვებს წაკითხვებისა და ჩაწერებისთვის, მაგრამ მეხსიერება საკმარისად გრილი უნდა დარჩეს, რომ მონაცემები ამდენ ხანს შეინარჩუნოს.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>უმოკლესი დრო, რომლის განმავლობაშიც ტაქტის ჩართვის სიგნალი ერთ მდგომარეობაში რჩება, მაგალითად როცა მეხსიერება ენერგიის დაზოგვის რეჟიმში შედის ან გამოდის.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>ციკლები სხვადასხვა რანგის განახლებებს შორის, რომ ყველამ ერთდროულად არ მოიხმაროს დენი.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>ციკლები რეჟიმის რეგისტრის დაყენების შემდეგ შემდეგ ბრძანებამდე. PDA არის ვარიანტი, რომელიც ცალკეულ ჩიპებს მიმართავს.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>ციკლები ორ ბრძანებას შორის, რომლებიც რეჟიმის რეგისტრებს აყენებს. PDA არის ვარიანტი, რომელიც ცალკეულ ჩიპებს მიმართავს.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>ციკლები ჩაწერასა და ჩიპების მრავალფუნქციური რეგისტრის წაკითხვას შორის, რომელიც მეხსიერების ტრენინგისას გამოიყენება.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>მეხსიერების კონტროლერის პარამეტრი, რომელიც აყოვნებს წაკითხვებს (ან ჩაწერებს), რომლებიც გარკვეულ მოკლე მანძილებზე ერთმანეთს მოჰყვებოდა. 0 არის გამორთული.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>ზღუდავს, რამდენად ხშირად შეიძლება ერთი მწკრივის გახსნა დროის მონაკვეთში, row hammer-ისგან დასაცავად. 0 არის გამორთული.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>მეხსიერების ინტერფეისის დაყოვნებები პროცესორში (PHY): WRD ჩაწერის მონაცემებს შორის, WRL ჩაწერის მონაცემებამდე, RDL წაკითხვის მონაცემებამდე. ინიშნება ტრენინგით.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>შეუძლია თუ არა მეხსიერებას ენერგიის დაზოგვის მდგომარეობაში გადასვლა უქმად ყოფნისას. გამორთვას შეუძლია დაყოვნება ოდნავ შეამციროს.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: როგორ ნაწილდება მისამართები ბანკების ჯგუფებზე, რაც განსაზღვრავს, რა შეიძლება პარალელურად შესრულდეს. Alt არის ალტერნატიული განაწილება.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>ციკლები, რომელსაც განახლება მოითხოვს და რომლის დროსაც მეხსიერების გამოყენება შეუძლებელია. ძლიერ არის დამოკიდებული მეხსიერების ჩიპებზე.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>ციკლები ორ წაკითხვას შორის: SCL იმავე ბანკის ჯგუფში, SC იმავე რანგზე, SD მოდულის სხვა რანგზე, DD სხვა მოდულზე.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>ციკლები ორ ჩაწერას შორის: SCL იმავე ბანკის ჯგუფში, SC იმავე რანგზე, SD მოდულის სხვა რანგზე, DD სხვა მოდულზე.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>ციკლები წაკითხვასა და შემდეგ ჩაწერას შორის.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>ციკლები ჩაწერასა და სხვა რანგზე ან მოდულზე წაკითხვას შორის.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>პროცესორის ტერმინაციის წინააღმდეგობა მონაცემთა ხაზებისთვის. ერთ-ერთი მთავარი პარამეტრი მაღალ სიჩქარეებზე სტაბილურობისთვის.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>მეხსიერების ჩიპების ტერმინაციის წინააღმდეგობა: Nom სხვა რანგის წაკითხვისას ან ჩაწერისას, Wr ამ რანგის ჩაწერისას, Park უქმად ყოფნისას. 240 ომის წილის სახით.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>რამდენად ძლიერად მართავს პროცესორი სიგნალის ხაზების ამ ჯგუფს: ტაქტს, მისამართსა და ბრძანებას, ჩიპის არჩევასა და ტერმინაციის მართვას ან ტაქტის ჩართვას. უფრო დაბალი წინააღმდეგობა ნიშნავს უფრო ძლიერ სიგნალს.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>რამდენადაა სიგნალების ეს ჯგუფი ტაქტთან შედარებით გადანაცვლებული, დადგენილი ფირმვერის მიერ. ნული ნაგულისხმევია.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>უმაღლესი</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>უდაბლესი</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>უმაღლესი მოწყობილობის მიხედვით</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>ლიმიტები</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>ყველა ნორმაშია</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>მდგომარეობა</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>დატვირთვა</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>ტემპერატურა</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>სიმძლავრე</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>სიხშირე</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>ძაბვა</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>ვენტილატორი</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>ყველას გაშლა</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>ყველას ჩაკეცვა</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>მინ., მაქს. და საშუალოს განულება</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>ტექნიკის თავიდან ჩატვირთვა</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>ყველა მოწყობილობას თავიდან ხსნის, მაგალითად ახლის მიერთების შემდეგ. მინ., მაქს. და საშუალო თავიდან იწყება.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>ავტომატური ლიმიტი</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>კრიტიკული ლიმიტი</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>დახურვისას მინიმიზება</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>პროგრამის შესახებ</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Hardware Buddy-ის შესახებ</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>ვერსია {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>დაფუძნებულია LibreHardwareMonitor-ზე, © LibreHardwareMonitor და მონაწილეები</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor GitHub-ზე</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>პროექტის ვებსაიტი</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>ლიცენზია: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>დახურვა</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>სენსორები მინიშნებაში…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>აჩვენებს სენსორებს შეტყობინებების არის ხატულის მინიშნებაში, რათა დაალაგოთ ან ამოშალოთ ისინი.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>სენსორები შეტყობინებების არის მინიშნებაში</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>სენსორი არჩეული არ არის, ამიტომ მინიშნება მიმაგრებულ სენსორებს აჩვენებს. დასამატებლად დააწკაპუნეთ სენსორზე სენსორების ხეში მარჯვენა ღილაკით და აირჩიეთ „ჩვენება შეტყობინებების არის მინიშნებაში“.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>გადახედვა</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>არ არის</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>ზემოთ გადატანა</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>ქვემოთ გადატანა</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>ამოშლა</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>ყველას ამოშლა</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>ფერის რეჟიმი</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Windows-ის მსგავსად</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>ღია</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>მუქი</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>შრიფტი</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>შრიფტის ზომა</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>ნაგულისხმევი</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>გაზომვა</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>განახლება ყოველ</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>რამდენად ხშირად იკითხება სენსორები. უფრო მოკლე ინტერვალი უფრო სწრაფად რეაგირებს და ოდნავ მეტ პროცესორულ დროს მოითხოვს.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} წმ</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO-ს დაყენება</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO-ს განახლება</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>github.com/namazso/PawnIO.Setup-იდან ჩამოტვირთავს ოფიციალურ ინსტალერს, ამოწმებს, რომ namazso-ს აქვს ხელმოწერილი და უშვებს მას. ამასობაში ჩვენებები ჩერდება, ხოლო სენსორები გადატვირთვის გარეშე გამოჩნდება, თუ ინსტალერი არ მოითხოვს.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO ვერ დაყენდა ან ვერ განახლდა. დააყენეთ pawnio.eu-დან და გადატვირთეთ აპი.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO დაყენებულია. გადატვირთეთ Windows, რომ ყველა სენსორი გამოჩნდეს.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>ტექნიკის წაკითხვა</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>გამორთული ტექნიკა საერთოდ არ იხსნება, მაგალითად როცა მას სხვა პროგრამა აკონტროლებს ან მოწყობილობა არასწორად იქცევა. გაგრილების კონტროლერებია ვენტილატორების ჰაბები, ტუმბოები, ნაკადის სენსორები, RGB კონტროლერები და USB-ით მიერთებული AIO გამაგრილებლები. ცვლილება შემდეგი განახლებისას ამოქმედდება.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>დედაპლატა</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>პროცესორი</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>მეხსიერება</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>გრაფიკული ბარათები</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>დისკები</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>ქსელი</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>გაგრილების კონტროლერები</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>კვების ბლოკები</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>ბატარეები</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>კვების მონიტორები</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB დისკების გამოტოვება</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB-ით მიერთებული დისკები არ იკითხება. Thunderbolt ან eSATA კორპუსებში მყოფი დისკები კვლავ იკითხება.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>ანგარიშის კოპირება ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>ანგარიშის შენახვა ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>ანგარიშის შექმნა ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>ადაპტერი</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS-ის თარიღი</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-ის მომწოდებელი</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-ის ვერსია</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>სალტის ტიპი</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>ტევადობა</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>ჩიპის სიმჭიდროვე</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>ჩიპის სიგანე</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>კავშირი</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>კონტროლერის მომწოდებელი</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>კონტროლერი</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>ბირთვები</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-ის მწარმოებელი</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>მოწყობილობის ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>დისკის ტიპი</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>დრაივერის ბრენჩი</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>დრაივერის თარიღი</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>დრაივერის აღწერა</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>დრაივერის მომწოდებელი</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>დრაივერის ვერსია</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>ოჯახი</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>ფირმვერი</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>მდგომარეობის სტატუსი</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>მდგომარეობა</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>ჰოსტის წაკითხვები</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>ჰოსტის ჩაწერები</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>ინტერფეისის ტიპი</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC პროფილი</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>მწარმოებელი</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>წარმოების თარიღი</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>შესაბამისი მოწყობილობის ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>მეხსიერების ტიპი</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>მოდელი</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>მოდულის მწარმოებელი</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>მოდულის ტიპი</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>სამუშაო სტატუსი</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>ზედენისგან დაცვა</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe ხაზის მაქსიმუმი</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>ნაწილის ნომერი</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>სიმძლავრის ლიმიტის ნაგულისხმევი</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>სიმძლავრის ლიმიტი</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>სასურველი ბირთვები</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>პროდუქტი</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>რანგები</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>სტეპინგი</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ქვესისტემის ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>ნაკადები</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>მომწოდებელი</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>ვერსია</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>შეიყვანეთ რიცხვი ან აირჩიეთ „ლიმიტის გარეშე“.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>პორტი</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>პორტი, რომელსაც სხვა აპები უკავშირდება, ნაგულისხმევად 8085. შეცვალეთ, თუ ამ პორტს სხვა პროგრამა იყენებს.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>უშვებს Hardware Buddy-ს, როცა Windows-ში შედიხართ.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>ჩაწერა ყოველ</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>უმოკლესი დრო CSV ჟურნალის ორ სტრიქონს შორის. თითოეული სტრიქონი ამ მომენტის ჩვენებას შეიცავს. „ყოველი ჩვენება“ ყოველი განახლებისას წერს სტრიქონს.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>ყოველი ჩვენება</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>ახალი ფაილი</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>ყოველი დღე ახალ CSV ფაილს იწყებს, ან ერთი ფაილი შეიცავს ყველაფერს აპის გაშვებიდან დასრულებამდე. მიმაგრებული სენსორების ცვლილება ყოველთვის ახალ ფაილს იწყებს.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>ყოველ დღე</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>სესიაზე</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>ისტორია (ბოლო {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>ისტორია მოიცავს</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>რამდენად შორს სწვდება ისტორია დეტალების პანელში. უფრო ხანგრძლივი დრო მეტ ჩვენებას ინახავს მეხსიერებაში.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} წთ</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} სთ</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>შესვლის მოთხოვნა</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>კლიენტებმა უნდა გამოაგზავნონ ეს მომხმარებლის სახელი და პაროლი. ისინი HTTP-ით დაუშიფრავად მიემართება, ამიტომ გამოიყენეთ ცალკე პაროლი.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>მომხმარებლის სახელი</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>პაროლი</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>დაყენება</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>პაროლი დაყენებულია.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>დააყენეთ მომხმარებლის სახელი და პაროლი. ამ დრომდე ვებსერვერი ყველა მოთხოვნაზე უარს ამბობს.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>ენა</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>აპის ენა. „Windows-ის მსგავსად“ იყენებს Windows-ის ენას, თუ აპს ის აქვს, სხვა შემთხვევაში ინგლისურს. ახალი ენა შემდეგი გაშვებიდან ამოქმედდება.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows-ის მსგავსად</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>ახალი ენა აპის შემდეგი გაშვებიდან ამოქმედდება.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>დისკების მონაცემების წაკითხვა</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>რამდენად ხშირად ეკითხებიან დისკებს მათ SMART მონაცემებს, რომლებიც უმეტესი დისკის ტემპერატურას მოიცავს. უფრო იშვიათი მოთხოვნა ამცირებს დატვირთვას დისკებზე, რომლებიც ნელა პასუხობენ.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>ყოველ განახლებაზე</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>ყოველ {0} განახლებაზე</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>განახლებები</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>ახალი ვერსიების ავტომატური დაყენება</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>GitHub-ზე ეძებს უფრო ახალ ვერსიას, ჩამოტვირთვას ამოწმებს გამოშვების ჰეშთან, აყენებს და აპს თავიდან უშვებს. პარამეტრები და Windows-თან ერთად გაშვება უცვლელი რჩება.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>განახლებების ძიება</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>ყოველ {0} საათში</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>ყოველდღე</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>ყოველკვირა</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>მორგებული</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>საათი</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>წინასწარი გამოშვებების ჩართვა</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>ასევე აყენებს სატესტო ვერსიებს, რომლებიც ჯერ საბოლოო გამოშვებები არ არის.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>განახლება ახლავე</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>ახლავე ეძებს უფრო ახალ ვერსიას. თუ არსებობს, მაშინვე დაყენდება და აპი გადაიტვირთება.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>უფრო ახალი ვერსიის ძიება…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>ვერსია {0} განახლებულია. ბოლო შემოწმება: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>ვერსია {0}-ის ჩამოტვირთვა…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>განახლება ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>ვერსია {0} არ გაეშვა, მაგალითად იმიტომ, რომ მისი .NET გაშვების გარემო არ არის. აპი ისე აგრძელებს მუშაობას, როგორც იყო.</value>
+  </data>
+</root>

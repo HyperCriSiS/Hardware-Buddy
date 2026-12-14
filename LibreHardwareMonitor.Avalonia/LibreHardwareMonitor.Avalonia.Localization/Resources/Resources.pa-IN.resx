@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>ਸੈਂਸਰ</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>ਮੁੱਲ</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>ਘੱਟ</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>ਵੱਧ</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO ਸਥਾਪਤ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ CPU, ਮਦਰਬੋਰਡ ਅਤੇ ਮੈਮੋਰੀ ਦੇ ਸੈਂਸਰ ਖਾਲੀ ਰਹਿੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO ਪੁਰਾਣਾ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਸੈਂਸਰ ਖਾਲੀ ਰਹਿ ਸਕਦੇ ਹਨ।</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>ਸੈਂਸਰ</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>ਸ਼ੁਰੂਆਤੀ ਝਲਕ</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>ਆਖਰੀ ਵਰਤੀ ਗਈ</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>ਥੀਮ</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Windows ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>ਐਪ ਨੂੰ ਬਿਨਾਂ ਪੁੱਛੇ ਪ੍ਰਸ਼ਾਸਕ ਅਧਿਕਾਰਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। ਇਸਨੂੰ ਅਜਿਹੇ ਫੋਲਡਰ ਵਿੱਚ ਰੱਖੋ ਜਿਸਨੂੰ ਸਿਰਫ਼ ਪ੍ਰਸ਼ਾਸਕ ਬਦਲ ਸਕਦੇ ਹਨ, ਜਿਵੇਂ Program Files।</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>ਛੋਟੀ ਕਰ ਕੇ ਸ਼ੁਰੂ ਕਰੋ</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>ਸ਼੍ਰੇਣੀ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>ਸ਼੍ਰੇਣੀ ਦਾ ਨਾਂ</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>ਬਿਨਾਂ ਸ਼੍ਰੇਣੀ</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>ਸ਼੍ਰੇਣੀ ਹਟਾਓ</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>ਉੱਪਰ ਲਿਜਾਓ</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਲਿਜਾਓ</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>ਇੱਥੇ ਲਿਜਾਓ</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>ਡੈਸ਼ਬੋਰਡ</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਪਿੰਨ ਕਰੋ</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>ਡੈਸ਼ਬੋਰਡ ਤੋਂ ਹਟਾਓ</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>ਅਜੇ ਕੁਝ ਪਿੰਨ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਟ੍ਰੀ ਵਿੱਚ ਕਿਸੇ ਸੈਂਸਰ 'ਤੇ ਸੱਜਾ ਕਲਿੱਕ ਕਰੋ ਅਤੇ “ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਪਿੰਨ ਕਰੋ” ਚੁਣੋ।</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>ਵਿਕਲਪ</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>ਦਿੱਖ</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>ਸ਼ੁਰੂਆਤ ਅਤੇ ਸੂਚਨਾ ਖੇਤਰ</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>ਪਿੰਨ ਕੀਤੇ ਸੈਂਸਰ</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>ਚੇਤਾਵਨੀਆਂ</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>ਹੋਰ ਐਪਾਂ</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>ਹੋਰ</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>ਵੈੱਬ ਸਰਵਰ</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਮੁੱਲਾਂ ਨੂੰ ਹੋਰ ਐਪਾਂ ਲਈ data.json ਵਜੋਂ ਮੁਹੱਈਆ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਇਸ ਕੰਪਿਊਟਰ ਤੋਂ</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>ਵੈੱਬ ਸਰਵਰ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਵਿੱਚ ਆਈਕਨ</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>ਇਸਦਾ ਟੂਲਟਿਪ ਸੈਂਸਰ ਮੁੱਲ ਦਿਖਾਉਂਦਾ ਹੈ: ਸੈਂਸਰ 'ਤੇ ਸੱਜੇ ਕਲਿੱਕ ਨਾਲ ਚੁਣੇ ਹੋਏ, ਨਹੀਂ ਤਾਂ ਪਿੰਨ ਕੀਤੇ ਹੋਏ।</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਦੇ ਟੂਲਟਿਪ ਵਿੱਚ ਦਿਖਾਓ</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਦੇ ਆਈਕਨ ਦਾ ਟੂਲਟਿਪ ਇੱਥੇ ਚੁਣੇ ਸੈਂਸਰ ਦਿਖਾਉਂਦਾ ਹੈ, ਨਹੀਂ ਤਾਂ ਪਿੰਨ ਕੀਤੇ ਹੋਏ। Windows 127 ਅੱਖਰਾਂ ਤੱਕ ਦਿਖਾਉਂਦਾ ਹੈ, ਲਗਭਗ ਪੰਜ ਮੁੱਲ; ਛੋਟੇ ਨਾਂਵਾਂ ਨਾਲ ਹੋਰ ਸਮਾ ਸਕਦੇ ਹਨ।</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਵਿੱਚ ਛੋਟਾ ਕਰੋ</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>ਦਿਖਾਓ/ਲੁਕਾਓ</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>ਬਾਹਰ ਨਿਕਲੋ</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਘੱਟ {0}, ਸਭ ਤੋਂ ਵੱਧ {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ °F ਵਿੱਚ</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>ਗੈਜੇਟ ਦਿਖਾਓ</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>ਪਿੰਨ ਕੀਤੇ ਸੈਂਸਰਾਂ ਵਾਲੀ ਇੱਕ ਛੋਟੀ ਵਿੰਡੋ, ਹਮੇਸ਼ਾ ਸਭ ਤੋਂ ਉੱਪਰ।</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy ਗੈਜੇਟ</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>ਗੈਜੇਟ ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>ਇੱਥੇ ਦਿਖਾਉਣ ਲਈ ਟ੍ਰੀ ਵਿੱਚ ਸੈਂਸਰ ਪਿੰਨ ਕਰੋ।</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>ਰਿਪੋਰਟ ਬਣਾਓ…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ ਰਿਪੋਰਟ</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>ਇਹ ਰਿਪੋਰਟ ਤੁਹਾਡੇ ਹਾਰਡਵੇਅਰ ਲਈ ਸਹਾਇਤਾ ਜੋੜਨ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ। ਸੀਰੀਅਲ ਨੰਬਰ, ਐਸੈਟ ਟੈਗ, UUID, MAC ਪਤੇ, ਕੰਪਿਊਟਰ ਦਾ ਨਾਂ ਅਤੇ ਵਰਤੋਂਕਾਰ ਦਾ ਨਾਂ ਹਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਜੋ ਨਾਂ ਤੁਸੀਂ ਸੈਂਸਰਾਂ ਜਾਂ ਡਿਵਾਈਸਾਂ ਨੂੰ ਦਿੱਤੇ ਹਨ, ਉਹ ਇਸ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਜਾਂਚ ਲਓ।</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>ਕਾਪੀ ਕਰੋ</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>ਸੰਭਾਲੋ…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV ਲੌਗ</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>ਪਿੰਨ ਕੀਤੇ ਸੈਂਸਰਾਂ ਦੇ ਮੁੱਲ CSV ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਲਿਖਦਾ ਹੈ।</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>ਫੋਲਡਰ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>ਫੋਲਡਰ ਚੁਣੋ…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>ਮੂਲ ਫੋਲਡਰ ਵਰਤੋ</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ ਦਾ ਪਤਾ ਲਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>{0} ਨੂੰ ਅੱਪਡੇਟ ਹੋਇਆ</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>{0} ਨੂੰ ਅੱਪਡੇਟ ਹੋਇਆ · ਕੋਈ ਹਾਰਡਵੇਅਰ ਨਹੀਂ ਮਿਲਿਆ</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਨਿਗਰਾਨੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>ਇਸ ਅਨੁਸਾਰ ਸਮੂਹ ਬਣਾਓ</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>ਵੇਰਵੇ</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ ਜਾਂ ਸੈਂਸਰ ਚੁਣੋ।</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>ਸੈਂਸਰ</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>ਸ਼੍ਰੇਣੀ</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>ਪਛਾਣਕਰਤਾ</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>ਇਸ ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>ਮੂਲ</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>ਸੂਚੀ ਦੇ ਉੱਪਰ ਡਿਵਾਈਸਾਂ ਜਾਂ ਸੈਂਸਰ ਕਿਸਮਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖਦਾ ਹੈ। ਇੱਕ ਕਲਿੱਕ ਮੂਲ ਕ੍ਰਮ ਅਤੇ A ਤੋਂ Z ਕ੍ਰਮ ਵਿਚਕਾਰ ਬਦਲਦਾ ਹੈ। ਹੇਠਾਂ ਦੇ ਸੈਂਸਰ ਕਾਲਮ ਸਿਰਲੇਖਾਂ ਨਾਲ ਕ੍ਰਮਬੱਧ ਹੁੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>ਨਾਂ</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>ਫਿਲਟਰ</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>ਔਸਤ</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>ਲੁਕਾਓ</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>ਦਿਖਾਓ</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>ਲੁਕੇ ਹੋਏ ਦਿਖਾਓ</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਲੁਕਾਏ ਸੈਂਸਰ ਅਤੇ ਜੋ ਮੂਲ ਰੂਪ ਵਿੱਚ ਲੁਕੇ ਹਨ, ਉਹ ਧੁੰਦਲੇ ਕਰ ਕੇ ਦਿਖਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਮੈਪ ਕਰੋ…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>ਮਦਰਬੋਰਡ ਸੈਂਸਰ ਮੈਪ ਕਰੋ</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>ਉਨ੍ਹਾਂ ਮਦਰਬੋਰਡਾਂ ਲਈ ਜਿਨ੍ਹਾਂ ਦੇ ਤਾਪਮਾਨ ਸੈਂਸਰਾਂ ਦੇ ਨਾਂ ਨਹੀਂ ਹਨ, ਸਿਰਫ਼ “Temperature #1” ਵਗੈਰਾ ਹਨ। ਨਾਂ ਵਾਲੇ ਸੈਂਸਰ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਇਹ ਇਨ੍ਹਾਂ ਸੈਂਸਰਾਂ ਨੂੰ ਵਿਹਲੇ ਹੋਣ 'ਤੇ 20 ਸਕਿੰਟ ਅਤੇ ਫਿਰ ਸਾਰੇ CPU ਕੋਰ ਪੂਰੇ ਲੋਡ ਹੇਠ 60 ਸਕਿੰਟ ਮਾਪਦਾ ਹੈ। ਪ੍ਰਤੀਕਿਰਿਆ ਤੋਂ ਇਹ ਸੁਝਾਉਂਦਾ ਹੈ ਕਿ ਹਰ ਇੱਕ ਕੀ ਮਾਪਦਾ ਹੈ: CPU ਦੇ ਨੇੜੇ, ਵੋਲਟੇਜ ਰੈਗੂਲੇਟਰਾਂ ਦੇ ਨੇੜੇ, ਜਾਂ CPU ਤੋਂ ਦੂਰ, ਜਿਸਨੂੰ ਇਹ ਹੋਰ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਪਹਿਲਾਂ ਹੋਰ ਭਾਰੇ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਕਰੋ। ਮਦਰਬੋਰਡ ਸੈਂਸਰ ਪੜ੍ਹਨ ਲਈ ਪ੍ਰਸ਼ਾਸਕ ਅਧਿਕਾਰ ਚਾਹੀਦੇ ਹਨ।</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>ਸ਼ੁਰੂ ਕਰੋ</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>ਰੱਦ ਕਰੋ</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>ਵਿਹਲੀ ਹਾਲਤ ਵਿੱਚ ਮਾਪਿਆ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>ਪੂਰੇ CPU ਲੋਡ ਹੇਠ ਮਾਪਿਆ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>ਰੱਦ ਕੀਤਾ ਗਿਆ। CPU ਲੋਡ ਰੋਕ ਦਿੱਤਾ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>ਨਾਂ ਬਦਲੋ…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>ਲੁਕਾਓ</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>ਹੋ ਗਿਆ। ਇਹ ਇੱਕ ਮਾਪ ਤੋਂ ਸੁਝਾਅ ਹਨ, ਪੱਕੀਆਂ ਗੱਲਾਂ ਨਹੀਂ।</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>ਬਿਨਾਂ ਨਾਂ ਦਾ ਕੋਈ ਮਦਰਬੋਰਡ ਤਾਪਮਾਨ ਨਹੀਂ ਮਿਲਿਆ। ਜਾਂ ਤਾਂ ਸਭ ਦੇ ਨਾਂ ਪਹਿਲਾਂ ਹੀ ਹਨ, ਜਾਂ ਐਪ ਪ੍ਰਸ਼ਾਸਕ ਅਧਿਕਾਰਾਂ ਤੋਂ ਬਿਨਾਂ ਚੱਲ ਰਹੀ ਹੈ।</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>ਸ਼ਾਇਦ ਜੁੜਿਆ ਨਹੀਂ ਹੈ: ਰੀਡਿੰਗਾਂ ਮੰਨਣਯੋਗ ਨਹੀਂ ਹਨ।</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>ਬਿਲਕੁਲ ਨਹੀਂ ਬਦਲਿਆ, ਨਾ ਵਿਹਲੇ ਸਮੇਂ ਨਾ ਲੋਡ ਹੇਠ। ਕੁਝ ਵੀ ਨਾ ਜੁੜਿਆ ਇਨਪੁੱਟ ਅਕਸਰ ਅਜਿਹਾ ਸਥਿਰ ਮੁੱਲ ਪੜ੍ਹਦਾ ਹੈ; CPU ਤੋਂ ਦੂਰ ਦਾ ਸੈਂਸਰ ਘੱਟ ਹੀ ਇੰਨਾ ਸਥਿਰ ਰਹਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>ਲਗਭਗ CPU ਵਾਂਗ ਵਧਿਆ: ਸ਼ਾਇਦ CPU ਸਾਕਟ ਜਾਂ CPU ਤਾਪਮਾਨ ਇਨਪੁੱਟ।</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>CPU ਲੋਡ ਨਾਲ ਸਪੱਸ਼ਟ ਤੌਰ 'ਤੇ ਗਰਮ ਹੋਇਆ: ਸ਼ਾਇਦ ਵੋਲਟੇਜ ਰੈਗੂਲੇਟਰਾਂ (VRM) ਜਾਂ ਸਾਕਟ ਦੇ ਨੇੜੇ।</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>CPU ਲੋਡ 'ਤੇ ਮਸਾਂ ਹੀ ਪ੍ਰਤੀਕਿਰਿਆ ਕੀਤੀ: ਸ਼ਾਇਦ ਚਿੱਪਸੈੱਟ, PCIe ਸਲਾਟ, ਬੋਰਡ ਜਾਂ ਕੇਸ ਦੀ ਹਵਾ, ਜਾਂ ਬਾਹਰੀ ਪ੍ਰੋਬ।</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>ਇਸਦਾ ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਲਗਾਇਆ ਜਾ ਸਕਦਾ, ਕਿਉਂਕਿ CPU ਤਾਪਮਾਨ ਕਾਫ਼ੀ ਨਹੀਂ ਵਧਿਆ।</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>ਲੋਡ ਹੇਠ ਵਾਧਾ: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>{0} ਵਾਲਾ ਹੀ ਮੁੱਲ ਪੜ੍ਹਦਾ ਹੈ</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>ਨਾਂ ਬਦਲੋ…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>ਨਾਂ ਬਦਲੋ</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>ਮੂਲ ਨਾਂ</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>ਠੀਕ ਹੈ</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>ਰੱਦ ਕਰੋ</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>ਇਸ ਸਮੂਹ ਨੂੰ ਕ੍ਰਮਬੱਧ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>ਨੈੱਟਵਰਕ</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>ਡਰਾਈਵਾਂ</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>ਭੌਤਿਕ</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਪੂਲ</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>ਵਰਚੁਅਲ</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>ਫਿਲਟਰ ਅਤੇ ਸਿਸਟਮ ਡਰਾਈਵਰ</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>ਹਟਾਉਣਯੋਗ</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>ਹੋਰ</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਸਭ ਫੈਲਾਓ</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਸਭ ਸਮੇਟੋ</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਦਾ ਸਭ ਕੁਝ ਫੈਲਾਓ ਜਾਂ ਸਮੇਟੋ</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>ਗੁਣਕ</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>ਉੱਨਤ</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>ਡਿਊਟੀ ਸਾਈਕਲ</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>ਵੋਲਟੇਜ</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>ਕਰੰਟ</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>ਸਮਰੱਥਾਵਾਂ</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>ਕਲਾਕ</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>ਲੋਡ</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>ਪੱਖੇ</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>ਵਹਾਅ</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>ਨਿਯੰਤਰਣ</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>ਪੱਧਰ</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>ਪਾਵਰ</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>ਡਾਟਾ</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>ਗਿਣਤੀਆਂ ਅਤੇ ਅਨੁਪਾਤ</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>ਫ੍ਰੀਕੁਐਂਸੀਆਂ</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>ਥਰੂਪੁੱਟ</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>ਸਮੇਂ</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>ਟਾਈਮਿੰਗ</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>ਸ਼ੋਰ ਪੱਧਰ</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>ਚਾਲਕਤਾਵਾਂ</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>ਨਮੀ ਪੱਧਰ</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>ਸਿਹਤ</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>ਚੰਗੀ</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>ਚੇਤਾਵਨੀ</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>ਗੰਭੀਰ</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>ਅਣਜਾਣ</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>ਹੋਰ</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>ਨਮੂਨਾ CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>ਨਮੂਨਾ GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>ਨਮੂਨਾ ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>ਨਮੂਨਾ SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>ਨਮੂਨਾ ਮਦਰਬੋਰਡ</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU ਪੈਕੇਜ</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU ਕੋਰ #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU ਕੁੱਲ</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU ਕੋਰ</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU ਪੱਖਾ</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>ਵਰਤੀ ਗਈ ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਤਾਪਮਾਨ</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਸਰਗਰਮੀ</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU ਪੱਖਾ</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>ਇਸ ਤੋਂ ਉੱਪਰ ਚੇਤਾਵਨੀ…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>ਇਸ ਤੋਂ ਉੱਪਰ ਚੇਤਾਵਨੀ</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>ਕੋਈ ਸੀਮਾ ਨਹੀਂ</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>ਸੀਮਾਵਾਂ ਤੋਂ ਬਾਹਰ: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0} ਤੋਂ ਉੱਪਰ</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0} ਤੋਂ ਹੇਠਾਂ</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>ਇਸ ਤੋਂ ਹੇਠਾਂ ਚੇਤਾਵਨੀ…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>ਇਸ ਤੋਂ ਹੇਠਾਂ ਚੇਤਾਵਨੀ</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਸੀਮਾ ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਹਾਰਡਵੇਅਰ ਸੀਮਾਵਾਂ</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>ਆਪਣੇ ਚੇਤਾਵਨੀ ਤਾਪਮਾਨ ਤੋਂ ਉੱਪਰ ਦੀਆਂ ਡਰਾਈਵਾਂ (ਨਹੀਂ ਤਾਂ ਹਾਰਡ ਡਿਸਕਾਂ ਲਈ 60 °C (140 °F), SSD ਲਈ 70 °C (158 °F)), ਆਪਣੇ ਥਰਮਲ ਸੈਂਸਰ ਦੀ ਸੀਮਾ ਤੋਂ ਉੱਪਰ ਦੀ ਮੈਮੋਰੀ (ਨਹੀਂ ਤਾਂ 85 °C (185 °F)), ਰਿਪੋਰਟ ਕੀਤੇ ਤਾਪਮਾਨ ਤੋਂ ਉੱਪਰ ਦੇ NVIDIA ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਜਿੱਥੇ ਉਨ੍ਹਾਂ ਦਾ ਹਾਰਡਵੇਅਰ ਕਲਾਕ ਨੂੰ ਇੱਕਦਮ ਘਟਾ ਦਿੰਦਾ ਹੈ, ਆਪਣੀਆਂ ਗੰਭੀਰ ਸੀਮਾਵਾਂ ਤੋਂ ਬਾਹਰ ਦੀਆਂ ਪਾਵਰ ਸਪਲਾਈਆਂ। ਤੁਹਾਡੀਆਂ ਆਪਣੀਆਂ ਸੀਮਾਵਾਂ ਨੂੰ ਪਹਿਲ ਮਿਲਦੀ ਹੈ। ਲੁਕੇ ਹੋਏ ਸੈਂਸਰ, ਅਤੇ ਜਿਹੜੇ ਆਪਣੇ ਸੰਦਰਭ ਮੀਨੂ ਵਿੱਚ ਬੰਦ ਕੀਤੇ ਗਏ ਹਨ, ਸਿਰਫ਼ ਤੁਹਾਡੀਆਂ ਆਪਣੀਆਂ ਸੀਮਾਵਾਂ 'ਤੇ ਚੇਤਾਵਨੀ ਦਿੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART ਮੁੱਲ</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART ਮੁੱਲ</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਆਪਣੇ ਬਾਰੇ ਕੀ ਦੱਸਦੀ ਹੈ। ਜਿਹੜੇ ਮੁੱਲਾਂ ਦਾ ਨਿਰਮਾਤਾ ਦਸਤਾਵੇਜ਼ ਨਹੀਂ ਦਿੰਦਾ, ਉਹ ਸਾਦੇ ਨੰਬਰਾਂ ਵਜੋਂ ਦਿਖਾਏ ਜਾਂਦੇ ਹਨ।</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>ਨੰ.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>ਵਿਸ਼ੇਸ਼ਤਾ</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>ਮੁੱਲ</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>ਮੌਜੂਦਾ / ਸਭ ਤੋਂ ਮਾੜਾ / ਹੱਦ</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>ਮਤਲਬ</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>ਕੋਈ ਨਹੀਂ</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} ਦਿਨ)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>ਨਿਰਮਾਤਾ ਵੱਲੋਂ ਤੈਅ ਕੀਤਾ ਗਿਆ, ਬਿਨਾਂ ਜਨਤਕ ਵੇਰਵੇ ਦੇ।</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਆਪ ਦਿੰਦੀ ਚੇਤਾਵਨੀਆਂ: ਰਿਜ਼ਰਵ ਥਾਂ ਘੱਟ, ਤਾਪਮਾਨ ਸੀਮਾ ਤੋਂ ਬਾਹਰ, ਭਰੋਸੇਯੋਗਤਾ ਘਟੀ, ਸਿਰਫ਼-ਪੜ੍ਹਨ ਮੋਡ ਜਾਂ ਅਸਥਿਰ ਮੈਮੋਰੀ ਦਾ ਬੈਕਅੱਪ ਅਸਫਲ। “ਕੋਈ ਨਹੀਂ” ਤੋਂ ਇਲਾਵਾ ਕੁਝ ਵੀ ਧਿਆਨ ਮੰਗਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>ਜਦੋਂ ਉਪਲਬਧ ਰਿਜ਼ਰਵ ਇਸ ਹਿੱਸੇ ਤੋਂ ਘੱਟ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਡਰਾਈਵ ਗੰਭੀਰ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>ਘਸੇ ਜਾਂ ਨੁਕਸਦਾਰ ਬਲਾਕਾਂ ਨੂੰ ਬਦਲਣ ਲਈ ਅਜੇ ਵੀ ਖਾਲੀ ਰਿਜ਼ਰਵ ਬਲਾਕ। ਡਰਾਈਵ ਪੁਰਾਣੀ ਹੋਣ ਨਾਲ ਘਟਦਾ ਹੈ; ਘੱਟ ਮੁੱਲ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇਹ ਆਪਣੀ ਉਮਰ ਦੇ ਅੰਤ ਦੇ ਨੇੜੇ ਹੈ।</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>ਨੁਕਸਦਾਰ ਬਲਾਕਾਂ ਨੂੰ ਬਦਲਣ ਲਈ ਪਹਿਲਾਂ ਹੀ ਵਰਤੇ ਜਾ ਚੁੱਕੇ ਰਿਜ਼ਰਵ ਬਲਾਕ। ਇਹ ਸਿਫ਼ਰ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਬਹੁਤ ਹੌਲੀ ਵਧਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>ਨਿਰਮਾਤਾ ਨੇ ਡਰਾਈਵ ਲਈ ਜਿੰਨੀ ਲਿਖਣ ਸਹਿਣਸ਼ੀਲਤਾ ਮਿੱਥੀ ਹੈ, ਉਸਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। 100 ਤੋਂ ਵੱਧ ਹੋ ਸਕਦਾ ਹੈ; ਡਰਾਈਵ ਚੱਲਦੀ ਰਹਿ ਸਕਦੀ ਹੈ, ਪਰ ਗਾਰੰਟੀ ਤੋਂ ਪਰੇ।</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>ਨਿਰਮਾਤਾ ਦੇ ਅਨੁਸਾਰ ਬਾਕੀ ਉਮਰ, ਮੈਮੋਰੀ ਸੈੱਲਾਂ ਦੇ ਘਸਾਅ ਤੋਂ। 100 ਤੋਂ ਹੇਠਾਂ ਵੱਲ ਗਿਣਦੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਸੈੱਲਾਂ ਦਾ ਘਸਾਅ। ਕੱਚਾ ਮੁੱਲ ਆਮ ਤੌਰ 'ਤੇ ਮਿਟਾਉਣ ਦੇ ਚੱਕਰਾਂ ਦੀ ਔਸਤ ਗਿਣਤੀ ਹੁੰਦਾ ਹੈ; ਮੌਜੂਦਾ ਮੁੱਲ 100 ਤੋਂ ਮਿੱਥੀ ਉਮਰ ਦੇ ਅੰਤ ਵੱਲ ਘਟਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਨੇ ਠੰਢੀ ਹੋਣ ਲਈ ਕਿੰਨੀ ਵਾਰ ਅਤੇ ਕਿੰਨੀ ਦੇਰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਘਟਾਈ। ਸਿਫ਼ਰ ਤੋਂ ਵੱਧ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਲੋਡ ਹੇਠ ਇਹ ਬਹੁਤ ਗਰਮ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਨੇ ਆਪਣੇ ਚੇਤਾਵਨੀ ਜਾਂ ਗੰਭੀਰ ਤਾਪਮਾਨ ਤੋਂ ਉੱਪਰ ਕਿੰਨਾ ਸਮਾਂ ਬਿਤਾਇਆ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਵੱਲੋਂ ਮਾਪਿਆ ਤਾਪਮਾਨ। ਲਗਾਤਾਰ ਉੱਚੇ ਤਾਪਮਾਨ ਇਸਦੀ ਉਮਰ ਘਟਾਉਂਦੇ ਹਨ।</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>ਕੰਪਿਊਟਰ ਵੱਲੋਂ ਭੇਜੇ ਪੜ੍ਹਨ ਕਮਾਂਡਾਂ ਦੀ ਗਿਣਤੀ।</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>ਕੰਪਿਊਟਰ ਵੱਲੋਂ ਭੇਜੇ ਲਿਖਣ ਕਮਾਂਡਾਂ ਦੀ ਗਿਣਤੀ।</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>ਕੰਪਿਊਟਰ ਨੇ ਡਰਾਈਵ ਦੀ ਪੂਰੀ ਉਮਰ ਵਿੱਚ ਇਸ ਤੋਂ ਜਿੰਨਾ ਡਾਟਾ ਪੜ੍ਹਿਆ ਹੈ।</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>ਕੰਪਿਊਟਰ ਨੇ ਡਰਾਈਵ ਦੀ ਪੂਰੀ ਉਮਰ ਵਿੱਚ ਇਸ ਉੱਤੇ ਜਿੰਨਾ ਡਾਟਾ ਲਿਖਿਆ ਹੈ। ਲਿਖਣਾ ਹੀ ਫਲੈਸ਼ ਮੈਮੋਰੀ ਨੂੰ ਘਸਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>ਉਹ ਸਮਾਂ ਜਦੋਂ ਕੰਟਰੋਲਰ ਕਮਾਂਡਾਂ ਵਿੱਚ ਰੁੱਝਿਆ ਹੋਇਆ ਸੀ।</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਕਿੰਨੀ ਵਾਰ ਚਾਲੂ ਕੀਤੀ ਗਈ।</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਆਪਣੀ ਪੂਰੀ ਉਮਰ ਵਿੱਚ ਜਿੰਨਾ ਸਮਾਂ ਚਾਲੂ ਰਹੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>ਕਿੰਨੀ ਵਾਰ ਠੀਕ ਤਰ੍ਹਾਂ ਬੰਦ ਕੀਤੇ ਬਿਨਾਂ ਬਿਜਲੀ ਚਲੀ ਗਈ। ਹਰ ਵਾਰ ਉਹ ਡਾਟਾ ਗੁਆਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਅਜੇ ਲਿਖਿਆ ਨਹੀਂ ਗਿਆ ਸੀ।</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>ਉਹ ਡਾਟਾ ਜੋ ਡਰਾਈਵ ਸਹੀ ਤਰ੍ਹਾਂ ਵਾਪਸ ਨਹੀਂ ਪੜ੍ਹ ਸਕੀ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਵਧਦਾ ਮੁੱਲ ਗੰਭੀਰ ਸੰਕੇਤ ਹੈ।</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਦੇ ਗਲਤੀ ਲੌਗ ਦੀਆਂ ਐਂਟਰੀਆਂ। ਕਈ ਡਰਾਈਵਾਂ ਉਹ ਨੁਕਸਾਨ-ਰਹਿਤ ਕਮਾਂਡਾਂ ਵੀ ਗਿਣਦੀਆਂ ਹਨ ਜੋ ਉਹ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀਆਂ, ਇਸ ਲਈ ਹੌਲੀ ਵਾਧਾ ਆਮ ਹੈ।</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>ਰਿਜ਼ਰਵ ਸੈਕਟਰਾਂ ਨਾਲ ਬਦਲੇ ਗਏ ਨੁਕਸਦਾਰ ਸੈਕਟਰ। ਕੁਝ ਜੋ ਇੱਕੋ ਜਿੰਨੇ ਰਹਿੰਦੇ ਹਨ ਨੁਕਸਾਨ-ਰਹਿਤ ਹਨ; ਵਧਦਾ ਮੁੱਲ ਖਰਾਬੀ ਦੀ ਪੂਰਵ-ਸੂਚਨਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਨੇ ਕਿੰਨੀ ਵਾਰ ਡਾਟਾ ਨੁਕਸਦਾਰ ਸੈਕਟਰ ਤੋਂ ਰਿਜ਼ਰਵ ਸੈਕਟਰ ਵਿੱਚ ਲਿਜਾਇਆ। ਇਹ ਨਹੀਂ ਵਧਣਾ ਚਾਹੀਦਾ।</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>ਉਹ ਸੈਕਟਰ ਜੋ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕੇ ਅਤੇ ਜਾਂਚ ਜਾਂ ਬਦਲੇ ਜਾਣ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਉਨ੍ਹਾਂ ਵਿਚਲਾ ਡਾਟਾ ਗੁਆਚ ਸਕਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>ਉਹ ਗਲਤੀਆਂ ਜੋ ਡਰਾਈਵ ਠੀਕ ਨਹੀਂ ਕਰ ਸਕੀ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਕੋਈ ਵੀ ਵਾਧਾ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਡਾਟਾ ਗੁਆਚ ਗਿਆ ਹੈ ਜਾਂ ਗੁਆਚ ਸਕਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਅਤੇ ਕੰਪਿਊਟਰ ਵਿਚਕਾਰ ਟ੍ਰਾਂਸਫਰ ਗਲਤੀਆਂ। ਇਸਦਾ ਕਾਰਨ ਲਗਭਗ ਹਮੇਸ਼ਾ ਕੇਬਲ ਜਾਂ ਕਨੈਕਟਰ ਹੁੰਦਾ ਹੈ, ਡਰਾਈਵ ਨਹੀਂ। ਗਿਣਤੀ ਕਦੇ ਪਿੱਛੇ ਨਹੀਂ ਜਾਂਦੀ।</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>ਫਲੈਸ਼ ਮੈਮੋਰੀ ਵਿੱਚ ਲਿਖਣ ਦੀਆਂ ਅਸਫਲ ਕੋਸ਼ਿਸ਼ਾਂ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਬਹੁਤ ਹੌਲੀ ਵਧਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>ਫਲੈਸ਼ ਮੈਮੋਰੀ ਮਿਟਾਉਣ ਦੀਆਂ ਅਸਫਲ ਕੋਸ਼ਿਸ਼ਾਂ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਬਹੁਤ ਹੌਲੀ ਵਧਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>ਨੁਕਸਦਾਰ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਏ ਮੈਮੋਰੀ ਬਲਾਕ। ਕੁਝ ਫੈਕਟਰੀ ਤੋਂ ਹੀ ਹੁੰਦੇ ਹਨ; ਵਰਤੋਂ ਦੌਰਾਨ ਵਾਧਾ ਧਿਆਨ ਰੱਖਣ ਵਾਲਾ ਸੰਕੇਤ ਹੈ।</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਸੈੱਲਾਂ ਦੇ ਮਿਟਾਉਣ ਦੇ ਚੱਕਰ। ਹਰ ਸੈੱਲ ਸਿਰਫ਼ ਸੀਮਤ ਗਿਣਤੀ ਝੱਲ ਸਕਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>ਉਹ ਪੜ੍ਹਨ ਗਲਤੀਆਂ ਜੋ ਗਲਤੀ ਸੁਧਾਈ ਨੇ ਠੀਕ ਕੀਤੀਆਂ। ਇੱਕ ਹੱਦ ਤੱਕ ਆਮ; ਪੈਮਾਨਾ ਨਿਰਮਾਤਾਵਾਂ ਵਿੱਚ ਵੱਖਰਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>ਲਿਖਣ ਸਮੇਂ ਦੀਆਂ ਗਲਤੀਆਂ। ਕੱਚੇ ਮੁੱਲ ਦਾ ਪੈਮਾਨਾ ਹਰ ਨਿਰਮਾਤਾ ਦਾ ਵੱਖਰਾ ਹੈ; ਇਸਨੂੰ ਮੌਜੂਦਾ ਮੁੱਲ ਨੂੰ ਹੱਦ ਨਾਲ ਮਿਲਾ ਕੇ ਪਰਖੋ।</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>ਪੜ੍ਹਨ ਸਮੇਂ ਦੀਆਂ ਗਲਤੀਆਂ। ਕੱਚੇ ਮੁੱਲ ਦਾ ਪੈਮਾਨਾ ਹਰ ਨਿਰਮਾਤਾ ਦਾ ਵੱਖਰਾ ਹੈ ਅਤੇ ਤੰਦਰੁਸਤ ਡਰਾਈਵ 'ਤੇ ਵੀ ਬਹੁਤ ਵੱਡਾ ਹੋ ਸਕਦਾ ਹੈ; ਇਸਨੂੰ ਮੌਜੂਦਾ ਮੁੱਲ ਨੂੰ ਹੱਦ ਨਾਲ ਮਿਲਾ ਕੇ ਪਰਖੋ।</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>ਹੈੱਡਾਂ ਨੂੰ ਸਥਿਤ ਕਰਦੇ ਸਮੇਂ ਦੀਆਂ ਗਲਤੀਆਂ। ਕੱਚੇ ਮੁੱਲ ਦਾ ਪੈਮਾਨਾ ਹਰ ਨਿਰਮਾਤਾ ਦਾ ਵੱਖਰਾ ਹੈ; ਇਸਨੂੰ ਮੌਜੂਦਾ ਮੁੱਲ ਨੂੰ ਹੱਦ ਨਾਲ ਮਿਲਾ ਕੇ ਪਰਖੋ।</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>ਪਲੈਟਰਾਂ ਨੂੰ ਦੁਬਾਰਾ ਪੂਰੀ ਰਫ਼ਤਾਰ 'ਤੇ ਲਿਆਉਣ ਲਈ ਲੱਗੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਵਾਧਾ ਮਕੈਨੀਕਲ ਜਾਂ ਬਿਜਲੀ ਦੀ ਸਮੱਸਿਆ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>ਪਲੈਟਰਾਂ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਲੱਗਾ ਸਮਾਂ। ਜਿਹੜੀ ਡਰਾਈਵ ਇੱਥੇ ਹੌਲੀ ਹੋ ਜਾਂਦੀ ਹੈ, ਉਹ ਮਕੈਨੀਕਲ ਤੌਰ 'ਤੇ ਘਸ ਰਹੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>ਪਲੈਟਰ ਕਿੰਨੀ ਵਾਰ ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਹੋਏ।</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>ਹੈੱਡ ਕਿੰਨੀ ਵਾਰ ਪਾਰਕ ਕੀਤੇ ਗਏ ਅਤੇ ਵਾਪਸ ਲਿਆਂਦੇ ਗਏ। ਡਰਾਈਵਾਂ ਕੁਝ ਲੱਖ ਚੱਕਰਾਂ ਲਈ ਬਣੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>ਕੰਮ ਕਰਦੇ ਸਮੇਂ ਡਰਾਈਵ ਨੇ ਜਿੰਨੇ ਝਟਕੇ ਜਾਂ ਕੰਬਣੀਆਂ ਦਰਜ ਕੀਤੀਆਂ।</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>ਉਹ ਡਾਟਾ ਜੋ ਡਰਾਈਵ ਦੀ ਆਪਣੀ ਮੈਮੋਰੀ ਵਿੱਚੋਂ ਲੰਘਦੇ ਸਮੇਂ ਬਦਲ ਗਿਆ। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਵਾਧਾ ਡਰਾਈਵ ਦਾ ਨੁਕਸ ਹੈ।</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>ਉਹ ਕਮਾਂਡਾਂ ਜੋ ਇਸ ਲਈ ਰੱਦ ਹੋਈਆਂ ਕਿਉਂਕਿ ਡਰਾਈਵ ਨੇ ਸਮੇਂ ਸਿਰ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। ਅਕਸਰ ਕੇਬਲ ਜਾਂ ਪਾਵਰ ਸਪਲਾਈ ਜ਼ਿੰਮੇਵਾਰ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>ਕਨੈਕਸ਼ਨ ਕਿੰਨੀ ਵਾਰ ਹੌਲੀ ਰਫ਼ਤਾਰ 'ਤੇ ਆ ਗਿਆ। ਆਮ ਤੌਰ 'ਤੇ ਕੇਬਲ ਜਾਂ ਕਨੈਕਟਰ ਹੁੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>ਚੰਗੀ</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>ਸਾਵਧਾਨੀ</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>ਗੰਭੀਰ</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>ਕੋਈ ਮੁੱਲ ਸਮੱਸਿਆ ਵੱਲ ਇਸ਼ਾਰਾ ਨਹੀਂ ਕਰਦਾ।</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ ਕਿ ਉਸਦੀ ਰਿਜ਼ਰਵ ਥਾਂ ਮੁੱਕ ਰਹੀ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ ਕਿ ਉਸਦਾ ਤਾਪਮਾਨ ਸੀਮਾ ਤੋਂ ਬਾਹਰ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਦੱਸਦੀ ਹੈ ਕਿ ਹੁਣ ਇਹ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਰਹੀ।</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਮੋਡ ਵਿੱਚ ਚਲੀ ਗਈ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>ਅਸਥਿਰ ਮੈਮੋਰੀ ਦਾ ਬੈਕਅੱਪ ਅਸਫਲ ਹੋ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>ਉਪਲਬਧ ਰਿਜ਼ਰਵ {0} % ਹੱਦ {1} % ਤੋਂ ਘੱਟ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>ਉਪਲਬਧ ਰਿਜ਼ਰਵ {0} % ਹੱਦ {1} % ਤੱਕ ਪਹੁੰਚ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>ਮਿੱਥੀ ਲਿਖਣ ਸਹਿਣਸ਼ੀਲਤਾ ਦਾ {0} % ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>ਡਾਟਾ ਵਾਪਸ ਪੜ੍ਹਦੇ ਸਮੇਂ {0:N0} ਗਲਤੀਆਂ।</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: ਮੌਜੂਦਾ ਮੁੱਲ {1} ਹੱਦ {2} ਤੱਕ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਡਰਾਈਵ ਦੇ ਖਰਾਬ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}। ਸਿਫ਼ਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>ਬਾਕੀ ਉਮਰ {0}।</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART ਮੁੱਲਾਂ ਨੂੰ ਇਕੱਠੇ ਇਸ ਤਰ੍ਹਾਂ ਦਰਜਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} ਟ੍ਰਾਂਸਫਰ ਗਲਤੀਆਂ: ਕੇਬਲ ਅਤੇ ਕਨੈਕਟਰ ਜਾਂਚੋ। ਇਹ ਡਰਾਈਵ ਦੇ ਖਿਲਾਫ਼ ਨਹੀਂ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ।</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: {3:d} ਤੋਂ ਬਾਅਦ {1:N0} ਤੋਂ {2:N0} ਤੱਕ ਵਧਿਆ।</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: {3:d} ਤੋਂ ਬਾਅਦ {1:N0} ਤੋਂ {2:N0} ਤੱਕ ਘਟਿਆ।</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>{0:d} ਤੋਂ ਚੱਲ ਰਹੀ ਰਫ਼ਤਾਰ ਨਾਲ, ਮਿੱਥੀ ਲਿਖਣ ਸਹਿਣਸ਼ੀਲਤਾ ਲਗਭਗ {1:0.#} ਸਾਲਾਂ ਵਿੱਚ ਮੁੱਕ ਜਾਵੇਗੀ।</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d} ਤੋਂ</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}। {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>ਡਰਾਈਵਾਂ: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਵੇਰਵੇ</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਟਾਈਮਿੰਗ</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>ਵਰਤੋਂ ਵਿੱਚ ਟਾਈਮਿੰਗ</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਕੰਟਰੋਲਰ ਇਸ ਵੇਲੇ ਕਿਸ ਉੱਤੇ ਸੈੱਟ ਹੈ, ਕਲਾਕ ਚੱਕਰਾਂ ਵਿੱਚ। ਜਿੰਨਾ ਘੱਟ, ਓਨਾ ਤੇਜ਼, ਜਦੋਂ ਤੱਕ ਮੈਮੋਰੀ ਸਥਿਰ ਰਹਿੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>ਮੋਡੀਊਲ</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>ਟਾਈਮਿੰਗ</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>ਮਤਲਬ</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਦੀ ਡਾਟਾ ਦਰ। ਕਲਾਕ ਇਸਦੇ ਅੱਧੇ 'ਤੇ ਚੱਲਦੀ ਹੈ: DDR4-3600 ਦਾ ਮਤਲਬ 1800 MHz ਕਲਾਕ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS ਲੇਟੈਂਸੀ: ਪੜ੍ਹਨ ਕਮਾਂਡ ਅਤੇ ਪਹਿਲੇ ਡਾਟਾ ਵਿਚਕਾਰ ਚੱਕਰ। ਸਭ ਤੋਂ ਮਸ਼ਹੂਰ ਟਾਈਮਿੰਗ ਅਤੇ ਰੇਟਿੰਗ ਦਾ ਪਹਿਲਾ ਨੰਬਰ।</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>ਕਤਾਰ ਖੋਲ੍ਹਣ ਅਤੇ ਉਸ ਵਿੱਚੋਂ ਪੜ੍ਹਨ ਜਾਂ ਉਸ ਵਿੱਚ ਲਿਖਣ ਵਿਚਕਾਰ ਚੱਕਰ। ਰੇਟਿੰਗ ਦਾ ਦੂਜਾ ਨੰਬਰ।</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>ਦੂਜੀ ਕਤਾਰ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਕਤਾਰ ਬੰਦ ਕਰਨ ਦੇ ਚੱਕਰ। ਰੇਟਿੰਗ ਦਾ ਤੀਜਾ ਨੰਬਰ।</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਘੱਟ ਸਮਾਂ ਜਿੰਨਾ ਕਤਾਰ ਨੂੰ ਖੁੱਲ੍ਹੀ ਰਹਿਣਾ ਪੈਂਦਾ ਹੈ। ਰੇਟਿੰਗ ਦਾ ਚੌਥਾ ਨੰਬਰ।</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>ਇੱਕ ਕਤਾਰ ਖੋਲ੍ਹਣ ਅਤੇ ਉਸੇ ਬੈਂਕ ਵਿੱਚ ਅਗਲੀ ਖੋਲ੍ਹਣ ਵਿਚਕਾਰ ਸਭ ਤੋਂ ਘੱਟ ਸਮਾਂ: ਲਗਭਗ tRAS ਜੋੜ tRP।</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>ਇੱਕ ਕਮਾਂਡ ਕਿੰਨੇ ਚੱਕਰ ਬੱਸ 'ਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ। 1T ਤੇਜ਼ ਹੈ, 2T ਨੂੰ ਸਥਿਰ ਰੱਖਣਾ ਸੌਖਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>ਕਮਾਂਡਾਂ ਸਿਰਫ਼ ਹਰ ਦੂਜੇ ਕਲਾਕ ਕਿਨਾਰੇ 'ਤੇ ਲਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਉੱਚ ਰਫ਼ਤਾਰਾਂ ਨੂੰ ਸਥਿਰ ਰੱਖਣਾ ਸੌਖਾ ਬਣਾਉਂਦਾ ਹੈ; ਫਿਰ ਟਾਂਕ CAS ਲੇਟੈਂਸੀਆਂ ਉੱਪਰ ਵੱਲ ਗੋਲ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>ਦੋ ਬੈਂਕਾਂ ਵਿੱਚ ਕਤਾਰਾਂ ਖੋਲ੍ਹਣ ਵਿਚਕਾਰ ਚੱਕਰ: S ਵੱਖਰੇ ਸਮੂਹਾਂ ਦੇ ਬੈਂਕਾਂ ਲਈ, L ਇੱਕੋ ਸਮੂਹ ਲਈ।</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>ਉਹ ਵਿੰਡੋ ਜਿਸ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਚਾਰ ਕਤਾਰਾਂ ਖੋਲ੍ਹੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਚਿੱਪਾਂ ਵੱਲੋਂ ਖਿੱਚੀ ਜਾਂਦੀ ਪਾਵਰ ਨੂੰ ਸੀਮਤ ਕਰਦੀ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>ਲਿਖਣ ਅਤੇ ਅਗਲੇ ਪੜ੍ਹਨ ਵਿਚਕਾਰ ਚੱਕਰ: S ਵੱਖਰੇ ਬੈਂਕ ਸਮੂਹਾਂ ਲਈ, L ਇੱਕੋ ਸਮੂਹ ਲਈ।</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>ਲਿਖਣ ਤੋਂ ਬਾਅਦ ਕਤਾਰ ਬੰਦ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਚੱਕਰ।</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>ਪੜ੍ਹਨ ਤੋਂ ਬਾਅਦ ਕਤਾਰ ਬੰਦ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਚੱਕਰ।</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS ਲਿਖਣ ਲੇਟੈਂਸੀ: ਲਿਖਣ ਕਮਾਂਡ ਅਤੇ ਪਹਿਲੇ ਡਾਟਾ ਵਿਚਕਾਰ ਚੱਕਰ।</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>2x ਅਤੇ 4x ਰੀਫ੍ਰੈਸ਼ ਮੋਡਾਂ ਵਿੱਚ ਰੀਫ੍ਰੈਸ਼ ਸਮਾਂ, ਜੋ ਦੋ ਜਾਂ ਚਾਰ ਗੁਣਾ ਵੱਧ ਵਾਰ, ਹਰ ਵਾਰ ਘੱਟ ਸਮੇਂ ਲਈ ਰੀਫ੍ਰੈਸ਼ ਕਰਦੇ ਹਨ। ਸਿਰਫ਼ ਵਰਤੋਂ ਵਿੱਚ ਮੋਡ ਮਾਇਨੇ ਰੱਖਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: ਇੱਕੋ-ਬੈਂਕ ਰੀਫ੍ਰੈਸ਼ ਦੇ ਚੱਕਰ। ਇਹ ਹਰ ਬੈਂਕ ਸਮੂਹ ਵਿੱਚ ਇੱਕੋ ਬੈਂਕ ਰੀਫ੍ਰੈਸ਼ ਕਰਦਾ ਹੈ ਜਦੋਂ ਕਿ ਬਾਕੀ ਬੈਂਕ ਵਰਤੋਂਯੋਗ ਰਹਿੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>ਦੋ ਰੀਫ੍ਰੈਸ਼ਾਂ ਵਿਚਕਾਰ ਚੱਕਰ। ਵੱਧ ਮੁੱਲ ਪੜ੍ਹਨ ਅਤੇ ਲਿਖਣ ਲਈ ਵੱਧ ਸਮਾਂ ਛੱਡਦਾ ਹੈ, ਪਰ ਮੈਮੋਰੀ ਨੂੰ ਇੰਨੀ ਦੇਰ ਡਾਟਾ ਸੰਭਾਲਣ ਲਈ ਕਾਫ਼ੀ ਠੰਢੀ ਰਹਿਣਾ ਪੈਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>ਕਲਾਕ ਇਨੇਬਲ ਸਿਗਨਲ ਇੱਕ ਹਾਲਤ ਵਿੱਚ ਰਹਿਣ ਦਾ ਸਭ ਤੋਂ ਘੱਟ ਸਮਾਂ, ਜਿਵੇਂ ਜਦੋਂ ਮੈਮੋਰੀ ਪਾਵਰ ਡਾਊਨ ਵਿੱਚ ਜਾਂਦੀ ਜਾਂ ਉਸ ਵਿੱਚੋਂ ਨਿਕਲਦੀ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>ਵੱਖ-ਵੱਖ ਰੈਂਕਾਂ ਦੇ ਰੀਫ੍ਰੈਸ਼ਾਂ ਵਿਚਕਾਰ ਚੱਕਰ, ਤਾਂ ਜੋ ਉਹ ਸਾਰੇ ਇੱਕੋ ਵੇਲੇ ਕਰੰਟ ਨਾ ਖਿੱਚਣ।</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>ਮੋਡ ਰਜਿਸਟਰ ਸੈੱਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਅਗਲੀ ਕਮਾਂਡ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਚੱਕਰ। PDA ਉਹ ਰੂਪ ਹੈ ਜੋ ਇਕੱਲੀਆਂ ਚਿੱਪਾਂ ਨੂੰ ਸੰਬੋਧਿਤ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>ਮੋਡ ਰਜਿਸਟਰ ਸੈੱਟ ਕਰਨ ਵਾਲੀਆਂ ਦੋ ਕਮਾਂਡਾਂ ਵਿਚਕਾਰ ਚੱਕਰ। PDA ਉਹ ਰੂਪ ਹੈ ਜੋ ਇਕੱਲੀਆਂ ਚਿੱਪਾਂ ਨੂੰ ਸੰਬੋਧਿਤ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>ਲਿਖਣ ਅਤੇ ਚਿੱਪਾਂ ਦੇ ਬਹੁ-ਉਦੇਸ਼ੀ ਰਜਿਸਟਰ ਨੂੰ ਪੜ੍ਹਨ ਵਿਚਕਾਰ ਚੱਕਰ, ਜੋ ਮੈਮੋਰੀ ਦੀ ਸਿਖਲਾਈ ਦੌਰਾਨ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਕੰਟਰੋਲਰ ਦੀ ਇੱਕ ਸੈਟਿੰਗ ਜੋ ਕੁਝ ਛੋਟੇ ਫ਼ਾਸਲਿਆਂ 'ਤੇ ਇੱਕ ਦੂਜੇ ਦੇ ਪਿੱਛੇ ਆਉਣ ਵਾਲੇ ਪੜ੍ਹਨ (ਜਾਂ ਲਿਖਣ) ਨੂੰ ਰੋਕ ਲੈਂਦੀ ਹੈ। 0 ਬੰਦ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>ਸੀਮਤ ਕਰਦਾ ਹੈ ਕਿ ਇੱਕ ਕਤਾਰ ਸਮੇਂ ਦੇ ਇੱਕ ਅੰਤਰਾਲ ਵਿੱਚ ਕਿੰਨੀ ਵਾਰ ਖੋਲ੍ਹੀ ਜਾ ਸਕਦੀ ਹੈ, row hammer ਤੋਂ ਬਚਾਅ ਲਈ। 0 ਬੰਦ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>ਪ੍ਰੋਸੈਸਰ ਵਿੱਚ ਮੈਮੋਰੀ ਇੰਟਰਫੇਸ (PHY) ਦੀਆਂ ਦੇਰੀਆਂ: WRD ਲਿਖਣ ਡਾਟਾ ਵਿਚਕਾਰ, WRL ਲਿਖਣ ਡਾਟਾ ਤੱਕ, RDL ਪੜ੍ਹਨ ਡਾਟਾ ਤੱਕ। ਸਿਖਲਾਈ ਵੱਲੋਂ ਸੈੱਟ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>ਕੀ ਮੈਮੋਰੀ ਵਿਹਲੀ ਹੋਣ 'ਤੇ ਬਿਜਲੀ ਬਚਾਉਣ ਵਾਲੀ ਹਾਲਤ ਵਿੱਚ ਜਾ ਸਕਦੀ ਹੈ। ਬੰਦ ਹੋਣ 'ਤੇ ਲੇਟੈਂਸੀ ਥੋੜ੍ਹੀ ਘੱਟ ਸਕਦੀ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: ਪਤੇ ਬੈਂਕ ਸਮੂਹਾਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡੇ ਜਾਂਦੇ ਹਨ, ਜੋ ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਕੀ ਸਮਾਨਾਂਤਰ ਚੱਲ ਸਕਦਾ ਹੈ। Alt ਬਦਲਵੀਂ ਵੰਡ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>ਰੀਫ੍ਰੈਸ਼ ਦੇ ਚੱਕਰ, ਜਿਨ੍ਹਾਂ ਦੌਰਾਨ ਮੈਮੋਰੀ ਵਰਤੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਮੈਮੋਰੀ ਚਿੱਪਾਂ 'ਤੇ ਬਹੁਤ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>ਦੋ ਪੜ੍ਹਨਾਂ ਵਿਚਕਾਰ ਚੱਕਰ: SCL ਇੱਕੋ ਬੈਂਕ ਸਮੂਹ ਵਿੱਚ, SC ਇੱਕੋ ਰੈਂਕ 'ਤੇ, SD ਮੋਡੀਊਲ ਦੇ ਦੂਜੇ ਰੈਂਕ 'ਤੇ, DD ਦੂਜੇ ਮੋਡੀਊਲ 'ਤੇ।</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>ਦੋ ਲਿਖਤਾਂ ਵਿਚਕਾਰ ਚੱਕਰ: SCL ਇੱਕੋ ਬੈਂਕ ਸਮੂਹ ਵਿੱਚ, SC ਇੱਕੋ ਰੈਂਕ 'ਤੇ, SD ਮੋਡੀਊਲ ਦੇ ਦੂਜੇ ਰੈਂਕ 'ਤੇ, DD ਦੂਜੇ ਮੋਡੀਊਲ 'ਤੇ।</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>ਪੜ੍ਹਨ ਅਤੇ ਅਗਲੀ ਲਿਖਤ ਵਿਚਕਾਰ ਚੱਕਰ।</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>ਲਿਖਤ ਅਤੇ ਦੂਜੇ ਰੈਂਕ ਜਾਂ ਮੋਡੀਊਲ 'ਤੇ ਪੜ੍ਹਨ ਵਿਚਕਾਰ ਚੱਕਰ।</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>ਡਾਟਾ ਲਾਈਨਾਂ ਲਈ ਪ੍ਰੋਸੈਸਰ ਦਾ ਟਰਮੀਨੇਸ਼ਨ ਪ੍ਰਤੀਰੋਧ। ਉੱਚ ਰਫ਼ਤਾਰਾਂ 'ਤੇ ਸਥਿਰਤਾ ਲਈ ਮੁੱਖ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਇੱਕ।</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਚਿੱਪਾਂ ਦਾ ਟਰਮੀਨੇਸ਼ਨ ਪ੍ਰਤੀਰੋਧ: Nom ਜਦੋਂ ਦੂਜਾ ਰੈਂਕ ਪੜ੍ਹਿਆ ਜਾਂ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, Wr ਜਦੋਂ ਇਹ ਰੈਂਕ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, Park ਜਦੋਂ ਇਹ ਵਿਹਲਾ ਹੈ। 240 ohm ਦੇ ਅੰਸ਼ ਵਜੋਂ।</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>ਪ੍ਰੋਸੈਸਰ ਸਿਗਨਲ ਲਾਈਨਾਂ ਦੇ ਇਸ ਸਮੂਹ ਨੂੰ ਕਿੰਨੀ ਤਾਕਤ ਨਾਲ ਚਲਾਉਂਦਾ ਹੈ: ਕਲਾਕ, ਪਤਾ ਅਤੇ ਕਮਾਂਡ, ਚਿੱਪ ਸਿਲੈਕਟ ਅਤੇ ਟਰਮੀਨੇਸ਼ਨ ਕੰਟਰੋਲ, ਜਾਂ ਕਲਾਕ ਇਨੇਬਲ। ਘੱਟ ਪ੍ਰਤੀਰੋਧ ਦਾ ਮਤਲਬ ਮਜ਼ਬੂਤ ਸਿਗਨਲ ਹੈ।</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>ਸਿਗਨਲਾਂ ਦਾ ਇਹ ਸਮੂਹ ਕਲਾਕ ਦੇ ਮੁਕਾਬਲੇ ਕਿੰਨਾ ਖਿਸਕਾਇਆ ਗਿਆ ਹੈ, ਫਰਮਵੇਅਰ ਵੱਲੋਂ ਸੈੱਟ ਕੀਤਾ ਗਿਆ। ਸਿਫ਼ਰ ਮੂਲ ਮੁੱਲ ਹੈ।</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਵੱਧ</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਘੱਟ</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>ਹਰ ਡਿਵਾਈਸ ਦਾ ਸਭ ਤੋਂ ਵੱਧ</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>ਸੀਮਾਵਾਂ</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>ਸਭ ਹੱਦ ਅੰਦਰ</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>ਸਿਹਤ</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>ਲੋਡ</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>ਪਾਵਰ</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>ਕਲਾਕ</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>ਵੋਲਟੇਜ</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>ਪੱਖਾ</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>ਸਭ ਫੈਲਾਓ</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>ਸਭ ਸਮੇਟੋ</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>ਘੱਟ, ਵੱਧ ਅਤੇ ਔਸਤ ਰੀਸੈੱਟ ਕਰੋ</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>ਹਾਰਡਵੇਅਰ ਦੁਬਾਰਾ ਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>ਸਾਰੀਆਂ ਡਿਵਾਈਸਾਂ ਦੁਬਾਰਾ ਖੋਲ੍ਹਦਾ ਹੈ, ਜਿਵੇਂ ਕੋਈ ਜੋੜਨ ਤੋਂ ਬਾਅਦ। ਘੱਟ, ਵੱਧ ਅਤੇ ਔਸਤ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਸੀਮਾ</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>ਗੰਭੀਰ ਸੀਮਾ</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>ਬੰਦ ਕਰਨ 'ਤੇ ਛੋਟਾ ਕਰੋ</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>ਬਾਰੇ</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Hardware Buddy ਬਾਰੇ</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>ਵਰਜਨ {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>LibreHardwareMonitor ਉੱਤੇ ਆਧਾਰਿਤ, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>GitHub 'ਤੇ LibreHardwareMonitor</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>ਪ੍ਰੋਜੈਕਟ ਵੈੱਬਸਾਈਟ</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>ਲਾਇਸੰਸ: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>ਟੂਲਟਿਪ ਵਿੱਚ ਸੈਂਸਰ…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਦੇ ਆਈਕਨ ਦੇ ਟੂਲਟਿਪ ਵਿਚਲੇ ਸੈਂਸਰ ਦਿਖਾਉਂਦਾ ਹੈ, ਉਨ੍ਹਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖਣ ਜਾਂ ਹਟਾਉਣ ਲਈ।</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>ਸੂਚਨਾ ਖੇਤਰ ਦੇ ਟੂਲਟਿਪ ਵਿੱਚ ਸੈਂਸਰ</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>ਕੋਈ ਸੈਂਸਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ, ਇਸ ਲਈ ਟੂਲਟਿਪ ਪਿੰਨ ਕੀਤੇ ਸੈਂਸਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਇੱਕ ਜੋੜਨ ਲਈ, ਸੈਂਸਰ ਟ੍ਰੀ ਵਿੱਚ ਉਸ 'ਤੇ ਸੱਜਾ ਕਲਿੱਕ ਕਰੋ ਅਤੇ “ਸੂਚਨਾ ਖੇਤਰ ਦੇ ਟੂਲਟਿਪ ਵਿੱਚ ਦਿਖਾਓ” ਚੁਣੋ।</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>ਝਲਕ</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>ਮੌਜੂਦ ਨਹੀਂ</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>ਉੱਪਰ ਲਿਜਾਓ</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਲਿਜਾਓ</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>ਹਟਾਓ</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>ਸਭ ਹਟਾਓ</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>ਰੰਗ ਮੋਡ</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Windows ਵਾਂਗ</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>ਹਲਕਾ</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>ਗੂੜ੍ਹਾ</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>ਫੌਂਟ</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>ਫੌਂਟ ਆਕਾਰ</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>ਮੂਲ</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>ਮਾਪ</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>ਹਰ ਇੰਨੇ ਸਮੇਂ ਬਾਅਦ ਅੱਪਡੇਟ ਕਰੋ</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>ਸੈਂਸਰ ਕਿੰਨੀ ਵਾਰ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ। ਛੋਟੇ ਅੰਤਰਾਲ ਤੇਜ਼ ਪ੍ਰਤੀਕਿਰਿਆ ਦਿੰਦੇ ਹਨ ਅਤੇ CPU ਦਾ ਥੋੜ੍ਹਾ ਹੋਰ ਸਮਾਂ ਲੈਂਦੇ ਹਨ।</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO ਸਥਾਪਤ ਕਰੋ</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO ਅੱਪਡੇਟ ਕਰੋ</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>github.com/namazso/PawnIO.Setup ਤੋਂ ਸਰਕਾਰੀ ਸੈੱਟਅੱਪ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ, ਜਾਂਚਦਾ ਹੈ ਕਿ namazso ਨੇ ਇਸ 'ਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ ਹਨ ਅਤੇ ਇਸਨੂੰ ਚਲਾਉਂਦਾ ਹੈ। ਇਸ ਦੌਰਾਨ ਰੀਡਿੰਗਾਂ ਰੁਕ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਸੈਂਸਰ ਬਿਨਾਂ ਰੀਸਟਾਰਟ ਦੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ, ਜਦੋਂ ਤੱਕ ਸੈੱਟਅੱਪ ਰੀਸਟਾਰਟ ਨਾ ਮੰਗੇ।</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO ਸਥਾਪਤ ਜਾਂ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇਸਨੂੰ pawnio.eu ਤੋਂ ਸਥਾਪਤ ਕਰੋ ਅਤੇ ਐਪ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ।</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO ਸਥਾਪਤ ਹੋ ਗਿਆ ਹੈ। Windows ਨੂੰ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ ਤਾਂ ਜੋ ਸਾਰੇ ਸੈਂਸਰ ਦਿਖਾਈ ਦੇਣ।</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>ਪੜ੍ਹਨ ਵਾਲਾ ਹਾਰਡਵੇਅਰ</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>ਬੰਦ ਕੀਤਾ ਹਾਰਡਵੇਅਰ ਬਿਲਕੁਲ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਜਾਂਦਾ, ਜਿਵੇਂ ਜਦੋਂ ਕੋਈ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਇਸਨੂੰ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ ਜਾਂ ਕੋਈ ਡਿਵਾਈਸ ਗਲਤ ਵਿਹਾਰ ਕਰਦੀ ਹੈ। ਕੂਲਿੰਗ ਕੰਟਰੋਲਰ USB ਰਾਹੀਂ ਜੁੜੇ ਪੱਖਾ ਹੱਬ, ਪੰਪ, ਫਲੋ ਸੈਂਸਰ, RGB ਕੰਟਰੋਲਰ ਅਤੇ AIO ਕੂਲਰ ਹਨ। ਤਬਦੀਲੀ ਅਗਲੇ ਅੱਪਡੇਟ ਨਾਲ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>ਮਦਰਬੋਰਡ</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>ਡਰਾਈਵਾਂ</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>ਨੈੱਟਵਰਕ</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>ਕੂਲਿੰਗ ਕੰਟਰੋਲਰ</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>ਪਾਵਰ ਸਪਲਾਈਆਂ</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>ਬੈਟਰੀਆਂ</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>ਪਾਵਰ ਮਾਨੀਟਰ</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB ਡਰਾਈਵਾਂ ਛੱਡੋ</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB ਰਾਹੀਂ ਜੁੜੀਆਂ ਡਰਾਈਵਾਂ ਨਹੀਂ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ। Thunderbolt ਜਾਂ eSATA ਐਨਕਲੋਜ਼ਰਾਂ ਵਿਚਲੀਆਂ ਫਿਰ ਵੀ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>ਰਿਪੋਰਟ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>ਰਿਪੋਰਟ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>ਰਿਪੋਰਟ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>ਅਡੈਪਟਰ</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS ਮਿਤੀ</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS ਵਿਕਰੇਤਾ</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS ਵਰਜਨ</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>ਬੱਸ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>ਸਮਰੱਥਾ</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>ਚਿੱਪ ਘਣਤਾ</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>ਚਿੱਪ ਚੌੜਾਈ</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>ਕਨੈਕਸ਼ਨ</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>ਕੰਟਰੋਲਰ ਵਿਕਰੇਤਾ</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>ਕੰਟਰੋਲਰ</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>ਕੋਰ</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM ਨਿਰਮਾਤਾ</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ਡਿਵਾਈਸ ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>ਡਰਾਈਵਰ ਸ਼ਾਖਾ</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>ਡਰਾਈਵਰ ਮਿਤੀ</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>ਡਰਾਈਵਰ ਵੇਰਵਾ</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>ਡਰਾਈਵਰ ਪ੍ਰਦਾਤਾ</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>ਡਰਾਈਵਰ ਵਰਜਨ</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>ਪਰਿਵਾਰ</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>ਫਰਮਵੇਅਰ</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>ਸਿਹਤ ਸਥਿਤੀ</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>ਸਿਹਤ</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>ਹੋਸਟ ਪੜ੍ਹਨ</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>ਹੋਸਟ ਲਿਖਣ</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>ਇੰਟਰਫੇਸ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC ਪ੍ਰੋਫਾਈਲ</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>ਨਿਰਮਾਤਾ</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>ਨਿਰਮਾਣ ਮਿਤੀ</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ਮੇਲ ਖਾਂਦੀ ਡਿਵਾਈਸ ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>ਮੈਮੋਰੀ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>ਮਾਡਲ</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>ਮੋਡੀਊਲ ਨਿਰਮਾਤਾ</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>ਮੋਡੀਊਲ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>ਕਾਰਜਸ਼ੀਲ ਸਥਿਤੀ</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>ਓਵਰ-ਕਰੰਟ ਸੁਰੱਖਿਆ</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe ਲਿੰਕ ਵੱਧ ਤੋਂ ਵੱਧ</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>ਪਾਰਟ ਨੰਬਰ</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>ਮੂਲ ਪਾਵਰ ਸੀਮਾ</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>ਪਾਵਰ ਸੀਮਾ</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>ਤਰਜੀਹੀ ਕੋਰ</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>ਉਤਪਾਦ</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>ਰੈਂਕ</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ਸਬਸਿਸਟਮ ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>ਥ੍ਰੈੱਡ</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>ਵਿਕਰੇਤਾ</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>ਵਰਜਨ</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>ਕੋਈ ਨੰਬਰ ਦਰਜ ਕਰੋ, ਜਾਂ “ਕੋਈ ਸੀਮਾ ਨਹੀਂ” ਚੁਣੋ।</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>ਪੋਰਟ</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>ਉਹ ਪੋਰਟ ਜਿਸ ਨਾਲ ਹੋਰ ਐਪਾਂ ਜੁੜਦੀਆਂ ਹਨ, ਮੂਲ ਰੂਪ ਵਿੱਚ 8085। ਜੇ ਕੋਈ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਉਹ ਪੋਰਟ ਵਰਤਦਾ ਹੈ ਤਾਂ ਇਸਨੂੰ ਬਦਲੋ।</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>ਜਦੋਂ ਤੁਸੀਂ Windows ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰਦੇ ਹੋ ਤਾਂ Hardware Buddy ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>ਹਰ ਇੰਨੇ ਸਮੇਂ ਬਾਅਦ ਲਿਖੋ</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>CSV ਲੌਗ ਦੀਆਂ ਦੋ ਲਾਈਨਾਂ ਵਿਚਕਾਰ ਘੱਟੋ-ਘੱਟ ਸਮਾਂ। ਹਰ ਲਾਈਨ ਵਿੱਚ ਉਸ ਵੇਲੇ ਦੀ ਰੀਡਿੰਗ ਹੁੰਦੀ ਹੈ। “ਹਰ ਰੀਡਿੰਗ” ਹਰ ਅੱਪਡੇਟ 'ਤੇ ਇੱਕ ਲਾਈਨ ਲਿਖਦੀ ਹੈ।</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>ਹਰ ਰੀਡਿੰਗ</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>ਨਵੀਂ ਫ਼ਾਈਲ</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>ਹਰ ਦਿਨ ਇੱਕ ਨਵੀਂ CSV ਫ਼ਾਈਲ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ, ਜਾਂ ਇੱਕ ਫ਼ਾਈਲ ਐਪ ਦੇ ਸ਼ੁਰੂ ਤੋਂ ਅੰਤ ਤੱਕ ਸਭ ਕੁਝ ਰੱਖਦੀ ਹੈ। ਪਿੰਨ ਕੀਤੇ ਸੈਂਸਰਾਂ ਵਿੱਚ ਤਬਦੀਲੀ ਹਮੇਸ਼ਾ ਨਵੀਂ ਫ਼ਾਈਲ ਸ਼ੁਰੂ ਕਰਦੀ ਹੈ।</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>ਹਰ ਦਿਨ</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>ਹਰ ਸੈਸ਼ਨ</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>ਇਤਿਹਾਸ (ਪਿਛਲੇ {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>ਇਤਿਹਾਸ ਕਿੰਨਾ ਕਵਰ ਕਰੇ</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>ਵੇਰਵਾ ਪੈਨ ਵਿਚਲਾ ਇਤਿਹਾਸ ਕਿੰਨਾ ਪਿੱਛੇ ਤੱਕ ਜਾਂਦਾ ਹੈ। ਲੰਮਾ ਸਮਾਂ ਮੈਮੋਰੀ ਵਿੱਚ ਵੱਧ ਰੀਡਿੰਗਾਂ ਰੱਖਦਾ ਹੈ।</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>ਸਾਈਨ-ਇਨ ਲੋੜੀਂਦਾ ਹੈ</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>ਕਲਾਇੰਟਾਂ ਨੂੰ ਇਹ ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਭੇਜਣਾ ਪੈਂਦਾ ਹੈ। ਇਹ HTTP ਉੱਤੇ ਬਿਨਾਂ ਇਨਕ੍ਰਿਪਸ਼ਨ ਦੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਵੱਖਰਾ ਪਾਸਵਰਡ ਵਰਤੋ।</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ ਨਾਂ</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>ਪਾਸਵਰਡ</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>ਸੈੱਟ ਕਰੋ</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>ਇੱਕ ਪਾਸਵਰਡ ਸੈੱਟ ਹੈ।</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ। ਉਦੋਂ ਤੱਕ ਵੈੱਬ ਸਰਵਰ ਹਰ ਬੇਨਤੀ ਨੂੰ ਠੁਕਰਾ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>ਭਾਸ਼ਾ</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>ਐਪ ਦੀ ਭਾਸ਼ਾ। “Windows ਵਾਂਗ” Windows ਦੀ ਭਾਸ਼ਾ ਵਰਤਦਾ ਹੈ ਜੇ ਐਪ ਵਿੱਚ ਉਹ ਹੈ, ਨਹੀਂ ਤਾਂ ਅੰਗਰੇਜ਼ੀ। ਨਵੀਂ ਭਾਸ਼ਾ ਅਗਲੀ ਸ਼ੁਰੂਆਤ ਤੋਂ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows ਵਾਂਗ</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>ਨਵੀਂ ਭਾਸ਼ਾ ਐਪ ਦੀ ਅਗਲੀ ਸ਼ੁਰੂਆਤ ਤੋਂ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>ਡਰਾਈਵ ਡਾਟਾ ਪੜ੍ਹੋ</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>ਡਰਾਈਵਾਂ ਤੋਂ ਉਨ੍ਹਾਂ ਦਾ SMART ਡਾਟਾ ਕਿੰਨੀ ਵਾਰ ਮੰਗਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਜ਼ਿਆਦਾਤਰ ਡਰਾਈਵਾਂ ਦਾ ਤਾਪਮਾਨ ਸ਼ਾਮਲ ਹੈ। ਘੱਟ ਵਾਰ ਮੰਗਣ ਨਾਲ ਹੌਲੀ ਜਵਾਬ ਦੇਣ ਵਾਲੀਆਂ ਡਰਾਈਵਾਂ 'ਤੇ ਬੋਝ ਘਟਦਾ ਹੈ।</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>ਹਰ ਅੱਪਡੇਟ 'ਤੇ</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>ਹਰ {0} ਅੱਪਡੇਟਾਂ ਬਾਅਦ</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>ਅੱਪਡੇਟ</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>ਨਵੇਂ ਵਰਜਨ ਆਪਣੇ-ਆਪ ਸਥਾਪਤ ਕਰੋ</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>GitHub 'ਤੇ ਨਵਾਂ ਵਰਜਨ ਲੱਭਦਾ ਹੈ, ਇਸਦੇ ਡਾਊਨਲੋਡ ਨੂੰ ਰਿਲੀਜ਼ ਦੇ ਹੈਸ਼ ਨਾਲ ਮਿਲਾ ਕੇ ਜਾਂਚਦਾ ਹੈ, ਸਥਾਪਤ ਕਰਦਾ ਹੈ ਅਤੇ ਐਪ ਮੁੜ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ ਅਤੇ Windows ਨਾਲ ਸ਼ੁਰੂ ਹੋਣਾ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਰਹਿੰਦੇ ਹਨ।</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>ਅੱਪਡੇਟ ਲੱਭੋ</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>ਹਰ {0} ਘੰਟੇ</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>ਰੋਜ਼ਾਨਾ</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>ਹਫ਼ਤਾਵਾਰੀ</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>ਕਸਟਮ</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>ਘੰਟੇ</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>ਪ੍ਰੀ-ਰਿਲੀਜ਼ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>ਉਹ ਟੈਸਟ ਬਿਲਡ ਵੀ ਸਥਾਪਤ ਕਰਦਾ ਹੈ ਜੋ ਅਜੇ ਅੰਤਿਮ ਰਿਲੀਜ਼ ਨਹੀਂ ਹਨ।</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>ਹੁਣੇ ਨਵਾਂ ਵਰਜਨ ਲੱਭਦਾ ਹੈ। ਜੇ ਹੈ, ਤਾਂ ਇਹ ਤੁਰੰਤ ਸਥਾਪਤ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਐਪ ਮੁੜ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>ਨਵਾਂ ਵਰਜਨ ਲੱਭਿਆ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>ਵਰਜਨ {0} ਅੱਪ ਟੂ ਡੇਟ ਹੈ। ਆਖਰੀ ਵਾਰ ਜਾਂਚਿਆ: {1}।</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>ਵਰਜਨ {0} ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>ਵਰਜਨ {0} ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ, ਜਿਵੇਂ ਇਸਦਾ .NET ਰਨਟਾਈਮ ਗੁੰਮ ਹੋਣ ਕਰਕੇ। ਐਪ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਚੱਲਦੀ ਰਹਿੰਦੀ ਹੈ।</value>
+  </data>
+</root>

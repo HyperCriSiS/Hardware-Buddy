@@ -1,6 +1,6 @@
 # Agent notes
 
-- Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets its German translation: `Resources.resx` and `Resources.de-DE.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`.
+- Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets a translation in each of the 54 other `Resources.<culture>.resx` files next to `Resources.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`, with the placeholders of the English text. German is written by hand, the others are machine translated. A new language also goes into `AppCulture`.
 - This is an independent fork of LibreHardwareMonitor. Its app is shown to users as Hardware Buddy. Open no issues, discussions or pull requests upstream unless the owner asks.
 - New features go into the Avalonia app and the library. The Windows Forms app stays as upstream left it until it is removed.
 - Never rename the program file `LibreHardwareMonitor.Avalonia.exe`, the settings, log and data folders named `LibreHardwareMonitor`, the autostart task, the CSV file prefix, namespaces or settings keys. Installed copies depend on them.
@@ -28,6 +28,7 @@ A change counts as checked only when:
 - Default branch: `master`. Pull requests are squash merged and need the check `build`.
 - A change to the README alone is pushed straight to `master`, without a pull request.
 - A pre-release needs approval first. It is made by hand from a green `master` run: the tag is `v` plus the version the workflow stamps from `Directory.Build.props` (`0.9.6` becomes `0.9.7-pre<run number>`), the assets are that run's three Avalonia artifacts, each zipped with all files at the root as `LibreHardwareMonitor-<version>-win-<arch>.zip`, and the notes list the pull requests since the previous pre-release.
+- A release needs approval first. A pull request sets the new version in `Directory.Build.props`, which the workflow then keeps as it is, and moves the entries under Unreleased in `CHANGELOG.md` to a section of that version. The release is made like a pre-release from the `master` run of that merge, with the tag `v<version>`, not marked as a pre-release, and the notes summarize the changelog section.
 
 ## Upstream automation
 

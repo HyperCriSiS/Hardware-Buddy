@@ -1102,14 +1102,15 @@ public sealed class MainWindowViewModel : ObservableObject
 
     /// <summary>
     /// Gets the choices for the language of the app: like Windows, or one of the languages it has texts for, each in
-    /// its own language.
+    /// its own language. A language with more than one variant, such as Portuguese, names the country as well.
     /// </summary>
     public IReadOnlyList<Choice<string>> Languages { get; } =
         new[] { new Choice<string>(null, LanguageResources.LanguageSystem) }
             .Concat(AppCulture.SupportedCultureNames.Select(name =>
             {
                 CultureInfo culture = CultureInfo.GetCultureInfo(name);
-                return new Choice<string>(name, culture.TextInfo.ToTitleCase(culture.Parent.NativeName));
+                bool hasVariants = AppCulture.SupportedCultureNames.Count(other => CultureInfo.GetCultureInfo(other).Parent.Name == culture.Parent.Name) > 1;
+                return new Choice<string>(name, culture.TextInfo.ToTitleCase(hasVariants ? culture.NativeName : culture.Parent.NativeName));
             }))
             .ToList();
 

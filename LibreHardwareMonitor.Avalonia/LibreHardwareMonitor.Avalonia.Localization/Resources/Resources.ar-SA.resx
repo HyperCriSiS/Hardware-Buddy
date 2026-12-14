@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>المستشعر</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>الأدنى</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>الأقصى</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO غير مثبّت، لذا تبقى مستشعرات المعالج واللوحة الأم والذاكرة فارغة.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO قديم، لذا قد تبقى بعض المستشعرات فارغة.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>المستشعرات</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>العرض الابتدائي</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>آخر ما استُخدم</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>التشغيل مع Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>يشغّل التطبيق بصلاحيات المسؤول دون سؤال. احتفظ به في مجلد لا يستطيع تغييره سوى المسؤولين، مثل Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>البدء مصغّرًا</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>إضافة فئة</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>اسم الفئة</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>بلا فئة</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>إزالة الفئة</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>نقل لأعلى</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>نقل لأسفل</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>نقل إلى</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>تثبيت في لوحة المعلومات</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>إزالة من لوحة المعلومات</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>لم يتم تثبيت أي شيء بعد. انقر بزر الماوس الأيمن على مستشعر في الشجرة واختر “تثبيت في لوحة المعلومات”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>الخيارات</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>البدء ومنطقة الإعلام</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>المستشعرات المثبّتة</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>التحذيرات</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>تطبيقات أخرى</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>خادم الويب</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>يوفّر قيم المستشعرات بصيغة data.json للتطبيقات الأخرى.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>من هذا الكمبيوتر فقط</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>تعذّر بدء خادم الويب: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>أيقونة في منطقة الإعلام</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>تعرض تلميحة الأيقونة قيم المستشعرات: التي اخترتها بالنقر بزر الماوس الأيمن على مستشعر، وإلا فالمثبّتة.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>عرض في تلميحة منطقة الإعلام</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>تعرض تلميحة أيقونة منطقة الإعلام المستشعرات المختارة هنا، وإلا فالمثبّتة. يعرض Windows حتى 127 حرفًا، أي نحو خمس قيم؛ والأسماء الأقصر تتسع لعدد أكبر.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>تصغير إلى منطقة الإعلام</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>إظهار/إخفاء</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>الأدنى {0}، الأعلى {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>درجات الحرارة بالفهرنهايت °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>‎{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>عرض الأداة المصغّرة</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>نافذة صغيرة تعرض المستشعرات المثبّتة، تبقى دائمًا في المقدمة.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>أداة Hardware Buddy المصغّرة</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>إغلاق الأداة المصغّرة</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>ثبّت المستشعرات في الشجرة لعرضها هنا.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>إنشاء تقرير…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>تقرير الأجهزة</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>يساعد هذا التقرير على إضافة دعم لأجهزتك. تتم إزالة الأرقام التسلسلية ووسوم الأصول ومعرّفات UUID وعناوين MAC واسم الكمبيوتر واسم المستخدم. أما الأسماء التي أعطيتها للمستشعرات أو الأجهزة فتبقى فيه. يرجى مراجعته قبل مشاركته.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>حفظ…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>سجل CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>يكتب قيم المستشعرات المثبّتة في ملفات CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>فتح المجلد</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>اختيار مجلد…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>استخدام المجلد الافتراضي</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>جارٍ البحث عن المستشعرات…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>جارٍ اكتشاف الأجهزة…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>تم التحديث {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>تم التحديث {0} · لم يتم اكتشاف أي جهاز</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>مراقبة المستشعرات غير متاحة: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>تجميع حسب</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>الأجهزة</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>نوع المستشعر</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>حدّد جهازًا أو مستشعرًا.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>الجهاز</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>المستشعر</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>المعرّف</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>ترتيب حسب</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>يرتّب الأجهزة أو أنواع المستشعرات في أعلى القائمة. تبدّل النقرة بين الترتيب الافتراضي والترتيب الأبجدي. أما المستشعرات الموجودة أدناه فتُرتَّب بواسطة عناوين الأعمدة.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>المتوسط</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>إظهار</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>إظهار المخفي</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>يعرض المستشعرات التي أخفيتها وتلك المخفية افتراضيًا، بشكل باهت.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>ربط المستشعرات…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>ربط مستشعرات اللوحة الأم</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>مخصص للوحات الأم التي لا تحمل مستشعرات الحرارة فيها أسماء، بل “Temperature #1” وما شابه. تُستثنى المستشعرات ذات الأسماء. يقيس هذه المستشعرات لمدة 20 ثانية في وضع الخمول ثم لمدة 60 ثانية مع تحميل جميع أنوية المعالج بالكامل. ومن رد فعلها يقترح ما يقيسه كل منها: بالقرب من المعالج، أو بالقرب من منظّمات الجهد، أو بعيدًا عن المعالج، وهو ما لا يمكنه التمييز بينه أكثر. أغلق البرامج الأخرى كثيرة الاستهلاك أولًا. تتطلب قراءة مستشعرات اللوحة الأم صلاحيات المسؤول.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>ابدأ</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>جارٍ القياس في وضع الخمول…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>جارٍ القياس تحت حِمل المعالج الكامل…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>تم الإلغاء. تم إيقاف حِمل المعالج.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>إعادة تسمية…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>تم. هذه اقتراحات مبنية على قياس واحد، وليست أمورًا مؤكدة.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>لم يتم العثور على أي حرارة للوحة الأم بلا اسم. إما أن جميعها لها أسماء بالفعل، أو أن التطبيق يعمل بدون صلاحيات المسؤول.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>غالبًا غير متصل: القراءات غير معقولة.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>لم يتغير إطلاقًا، لا في الخمول ولا تحت الحِمل. المدخل غير الموصول بشيء يعطي غالبًا قيمة ثابتة كهذه؛ أما المستشعر البعيد عن المعالج فنادرًا ما يبقى ساكنًا هكذا.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>ارتفع تقريبًا مثل المعالج: غالبًا مقبس المعالج أو مدخل حرارة المعالج.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>سخن بشكل ملحوظ مع حِمل المعالج: غالبًا بالقرب من منظّمات الجهد (VRM) أو المقبس.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>لم يتفاعل تقريبًا مع حِمل المعالج: غالبًا الشريحة المساندة أو فتحة PCIe أو هواء اللوحة أو الصندوق، أو مجس خارجي.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>لا يمكن الحكم، لأن حرارة المعالج لم ترتفع بما يكفي.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>الارتفاع تحت الحِمل: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>يقرأ مثل {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>إعادة تسمية…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>الاسم الافتراضي</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>انقر لفرز هذه المجموعة</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>الشبكة</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>محركات الأقراص</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>مادية</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>مجمّعات التخزين</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>افتراضية</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>برامج التشغيل التصفوية وبرامج النظام</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>قابلة للإزالة</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>توسيع كل ما أدناه</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>طي كل ما أدناه</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>توسيع أو طي كل ما أدناه</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>المضاعِفات</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>متقدم</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>دورة التشغيل</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>الجهود</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>التيارات</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>السعات</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>التردّدات</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>الحِمل</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>درجات الحرارة</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>المراوح</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>التدفقات</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>عناصر التحكم</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>المستويات</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>القدرات</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>البيانات</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>الأعداد والنسب</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>الترددات</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>معدل النقل</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>الأزمنة</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>التوقيتات</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>مستويات الضوضاء</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>الموصلية</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>مستويات الرطوبة</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>الحالة الصحية</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>سليم</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>حرج</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>‎{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>‎{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>‎{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>‎{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>‎{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>‎{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>‎{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>‎{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>‎{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>‎{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>‎{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>‎{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>‎{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>‎{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>‎{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>‎{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>‎{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>‎{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>معالج تجريبي</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>معالج رسوميات تجريبي</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>ذاكرة تجريبية</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD تجريبي</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>لوحة أم تجريبية</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>حزمة المعالج</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>نواة المعالج #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>إجمالي المعالج</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>نواة معالج الرسوميات</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>مروحة معالج الرسوميات</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>الذاكرة المستخدمة</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>حرارة القرص</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>نشاط القرص</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>جهد نواة المعالج</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>مروحة المعالج</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>تحذير عند تجاوز…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>تحذير عند تجاوز</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>بلا حد</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>خارج الحدود: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>‎{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>أعلى من {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>أقل من {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>تحذير عند الانخفاض عن…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>تحذير عند الانخفاض عن</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>حد تلقائي ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>حدود الأجهزة التلقائية</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>محركات الأقراص التي تتجاوز حرارة التحذير الخاصة بها (وإلا فـ 60 °C (140 °F) للأقراص الصلبة، و70 °C (158 °F) لأقراص SSD)، والذاكرة التي تتجاوز حد مستشعرها الحراري (وإلا فـ 85 °C (185 °F))، وبطاقات الرسوميات NVIDIA التي تتجاوز الحرارة المُبلَغ عنها والتي يخفّض عندها عتادها التردد بشدة، ومصادر الطاقة خارج حدودها الحرجة. تكون لحدودك الخاصة الأولوية. المستشعرات المخفية والمستشعرات المعطّلة في قائمتها السياقية لا تحذّر إلا عند حدودك الخاصة.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>قيم SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>قيم SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>ما يُبلغ عنه القرص عن نفسه. القيم التي لا تُوثّقها الجهة المصنِّعة تُعرض كأرقام عادية.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>الرقم</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>الحالية / الأسوأ / الحد</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>المعنى</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>‎{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} س ({1:N0} يومًا)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} د</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} ث</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>حددتها الجهة المصنِّعة، دون وصف علني.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>تحذيرات يطلقها القرص بنفسه: انخفاض المساحة الاحتياطية، أو خروج الحرارة عن النطاق، أو تدهور الموثوقية، أو وضع القراءة فقط، أو فشل النسخ الاحتياطي للذاكرة المتطايرة. أي قيمة غير «لا شيء» تحتاج إلى اهتمام.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>عندما ينخفض الاحتياطي المتاح عن هذه النسبة، يطلق القرص تحذيرًا حرجًا.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>كتل احتياطية ما زالت حرة لتحل محل الكتل البالية أو المعطوبة. تنخفض مع تقدم عمر القرص؛ والقيمة المنخفضة تعني أنه قريب من نهاية عمره.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>كتل احتياطية استُخدمت بالفعل لتحل محل الكتل المعطوبة. ينبغي أن تبقى صفرًا أو ترتفع ببطء شديد.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>مقدار ما استُهلك من تحمّل الكتابة الذي تقدّره الجهة المصنِّعة للقرص. قد يتجاوز 100؛ وقد يواصل القرص العمل، لكن بما يتخطى المضمون.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>العمر المتبقي كما تقدّره الجهة المصنِّعة، استنادًا إلى تآكل خلايا الذاكرة. يتناقص من 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>تآكل خلايا الذاكرة. القيمة الخام هي عادةً متوسط عدد دورات المسح؛ أما القيمة الحالية فتتناقص من 100 نحو نهاية العمر المقدّر.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>عدد مرات ومدة إبطاء القرص لنفسه كي يبرد. القيمة الأعلى من الصفر تعني أنه يسخن كثيرًا تحت الحِمل.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>الوقت الذي قضاه القرص فوق حرارة التحذير أو الحرارة الحرجة. ينبغي أن يكون صفرًا.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>الحرارة التي يقيسها القرص. الحرارة المرتفعة المستمرة تقصّر عمره.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>عدد أوامر القراءة التي أرسلها الكمبيوتر.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>عدد أوامر الكتابة التي أرسلها الكمبيوتر.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>كمية البيانات التي قرأها الكمبيوتر من القرص طوال عمره.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>كمية البيانات التي كتبها الكمبيوتر على القرص طوال عمره. الكتابة هي ما يُبلي ذاكرة الفلاش.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>الوقت الذي كان فيه المتحكم مشغولًا بالأوامر.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>عدد مرات تشغيل القرص.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>الوقت الذي ظل فيه القرص قيد التشغيل طوال عمره.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>عدد مرات انقطاع الطاقة دون إيقاف تشغيل سليم. قد تكلّف كل مرة بيانات لم تُكتب بعد.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>بيانات لم يتمكن القرص من إعادة قراءتها بشكل صحيح. ينبغي أن تكون صفرًا؛ والقيمة المتزايدة علامة خطيرة.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>مدخلات في سجل أخطاء القرص. تحسب أقراص كثيرة أيضًا أوامر غير ضارة لا تدعمها، لذا فالارتفاع البطيء شائع.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>قطاعات معطوبة استُبدلت بقطاعات احتياطية. القليل منها الذي يبقى ثابتًا غير ضار؛ والقيمة المتزايدة تنذر بعطل.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>عدد مرات نقل القرص البيانات من قطاع معطوب إلى قطاع احتياطي. ينبغي ألا ترتفع.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>قطاعات تعذّرت قراءتها وتنتظر الفحص أو الاستبدال. ينبغي أن تكون صفرًا؛ فقد تضيع البيانات الموجودة فيها.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>أخطاء لم يتمكن القرص من تصحيحها. ينبغي أن تكون صفرًا؛ وأي ارتفاع يعني أن بيانات ضاعت أو قد تضيع.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>أخطاء نقل بين القرص والكمبيوتر. السبب هو في الغالب الكابل أو الموصّل، وليس القرص. لا ينخفض العدد أبدًا.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>محاولات كتابة فاشلة على ذاكرة الفلاش. ينبغي أن تكون صفرًا أو ترتفع ببطء شديد.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>محاولات مسح فاشلة لذاكرة الفلاش. ينبغي أن تكون صفرًا أو ترتفع ببطء شديد.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>كتل ذاكرة وُسمت بأنها معطوبة. بعضها موجود منذ التصنيع؛ والارتفاع أثناء الاستخدام هو العلامة التي يجب مراقبتها.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>دورات مسح خلايا الذاكرة. كل خلية تتحمل عددًا محدودًا فقط.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>أخطاء قراءة أصلحها تصحيح الأخطاء. طبيعي إلى حد ما؛ ويختلف المقياس بين الجهات المصنِّعة.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>أخطاء أثناء الكتابة. تُقاس القيمة الخام بشكل مختلف لدى كل جهة مصنِّعة؛ احكم عليها بالقيمة الحالية مقابل الحد.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>أخطاء أثناء القراءة. تُقاس القيمة الخام بشكل مختلف لدى كل جهة مصنِّعة وقد تكون ضخمة في قرص سليم؛ احكم عليها بالقيمة الحالية مقابل الحد.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>أخطاء أثناء تحديد موضع الرؤوس. تُقاس القيمة الخام بشكل مختلف لدى كل جهة مصنِّعة؛ احكم عليها بالقيمة الحالية مقابل الحد.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>المحاولات التي لزمت لإعادة الأقراص الدوارة إلى سرعتها. ينبغي أن تكون صفرًا؛ والارتفاع يشير إلى مشكلة ميكانيكية أو في الطاقة.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>الوقت الذي تستغرقه الأقراص الدوارة للوصول إلى سرعتها. القرص الذي يزداد بطؤه هنا يعاني تآكلًا ميكانيكيًا.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>عدد مرات تشغيل الأقراص الدوارة وإيقافها.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>عدد مرات ركن الرؤوس وإعادتها. الأقراص مصنّفة لبضع مئات الآلاف من الدورات.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>صدمات أو اهتزازات سجّلها القرص أثناء عمله.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>بيانات تغيّرت في طريقها عبر ذاكرة القرص نفسه. ينبغي أن تكون صفرًا؛ والارتفاع عيب في القرص.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>أوامر أُلغيت لأن القرص لم يستجب في الوقت المناسب. غالبًا بسبب الكابل أو مصدر الطاقة.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>عدد مرات تراجع الاتصال إلى سرعة أبطأ. عادةً بسبب الكابل أو الموصّل.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>حرج</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>لا توجد قيمة تشير إلى مشكلة.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>يحذّر القرص من أن مساحته الاحتياطية توشك على النفاد.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>يحذّر القرص من أن حرارته خارج النطاق.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>يُبلغ القرص بأنه لم يعد موثوقًا.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>تحوّل القرص إلى وضع القراءة فقط.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>فشل النسخ الاحتياطي للذاكرة المتطايرة.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>الاحتياطي المتاح {0} % أقل من الحد البالغ {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>الاحتياطي المتاح {0} % بلغ الحد البالغ {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>تم استهلاك {0} % من تحمّل الكتابة المقدّر.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} خطأ أثناء إعادة قراءة البيانات.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: القيمة الحالية {1} بلغت الحد {2}. يتوقع القرص أن يتعطل.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. ينبغي أن تكون صفرًا.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>العمر المتبقي {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>تُقيَّم قيم SMART مجتمعةً على هذا النحو.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} خطأ نقل: افحص الكابل والموصّل. لا يُحتسب هذا على القرص.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: ارتفع من {1:N0} إلى {2:N0} منذ {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: انخفض من {1:N0} إلى {2:N0} منذ {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>بالوتيرة المسجّلة منذ {0:d}، سيُستهلك تحمّل الكتابة المقدّر خلال نحو {1:0.#} سنة.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>منذ {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>‎{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>محركات الأقراص: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>‎{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>تفاصيل الذاكرة</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>توقيتات الذاكرة</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>التوقيتات المستخدمة</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>ما تم ضبط متحكم الذاكرة عليه الآن، بدورات الساعة. الأقل أسرع، ما دامت الذاكرة مستقرة.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>الوحدات</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>التوقيت</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>المعنى</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>معدل بيانات الذاكرة. تعمل الساعة بنصفه: DDR4-3600 تعني ساعة بتردد 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>زمن CAS: الدورات بين أمر القراءة وأول بيانات. أشهر التوقيتات والرقم الأول في التصنيف.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>الدورات بين فتح صف والقراءة منه أو الكتابة إليه. الرقم الثاني في التصنيف.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>الدورات اللازمة لإغلاق صف قبل أن يمكن فتح صف آخر. الرقم الثالث في التصنيف.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>أقصر وقت يجب أن يبقى فيه الصف مفتوحًا. الرقم الرابع في التصنيف.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>أقصر وقت بين فتح صف وفتح الصف التالي في البنك نفسه: نحو tRAS زائد tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>عدد الدورات التي يُمسَك فيها الأمر على الناقل. 1T أسرع، و2T أسهل في الحفاظ على الاستقرار.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>لا تُقبل الأوامر إلا على كل حافة ساعة ثانية. يسهّل الحفاظ على استقرار السرعات العالية؛ وتُقرَّب أزمنة CAS الفردية للأعلى حينئذ.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>الدورات بين فتح صفوف في بنكين: S للبنوك في مجموعات مختلفة، وL للمجموعة نفسها.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>نافذة يمكن فيها فتح أربعة صفوف على الأكثر. تحدّ من الطاقة التي تسحبها الشرائح.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>الدورات بين كتابة والقراءة التالية: S لمجموعات البنوك المختلفة، وL للمجموعة نفسها.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>الدورات بعد الكتابة قبل أن يجوز إغلاق الصف.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>الدورات بعد القراءة قبل أن يجوز إغلاق الصف.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>زمن CAS للكتابة: الدورات بين أمر الكتابة وأول بيانات.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>زمن التحديث في وضعي التحديث 2x و4x، اللذين يحدّثان مرتين أو أربع مرات أكثر لمدة أقصر في كل مرة. المهم هو الوضع المستخدم فقط.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: عدد الدورات التي يستغرقها تحديث البنك نفسه. يحدّث البنك نفسه في كل مجموعة بنوك بينما تبقى البنوك الأخرى قابلة للاستخدام.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>الدورات بين تحديثين. القيمة الأعلى تترك وقتًا أكبر للقراءة والكتابة، لكن يجب أن تبقى الذاكرة باردة بما يكفي لتحتفظ ببياناتها طوال هذه المدة.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>أقصر وقت تبقى فيه إشارة تمكين الساعة في حالة واحدة، مثلًا عندما تدخل الذاكرة وضع خفض الطاقة أو تخرج منه.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>الدورات بين تحديثات الرتب المختلفة، كي لا تسحب جميعها التيار في اللحظة نفسها.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>الدورات بعد ضبط سجل وضع قبل الأمر التالي. PDA هو النوع الذي يخاطب الشرائح منفردة.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>الدورات بين أمرين يضبطان سجلات الأوضاع. PDA هو النوع الذي يخاطب الشرائح منفردة.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>الدورات بين كتابة وقراءة السجل متعدد الأغراض في الشرائح، ويُستخدم أثناء تدريب الذاكرة.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>إعداد في متحكم الذاكرة يؤخّر عمليات القراءة (أو الكتابة) التي تتبع بعضها على مسافات قصيرة معينة. 0 يعني معطّل.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>يحدّ من عدد مرات فتح صف واحد خلال فترة زمنية، كحماية من row hammer. 0 يعني معطّل.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>تأخيرات واجهة الذاكرة في المعالج (PHY): WRD بين بيانات الكتابة، وWRL حتى بيانات الكتابة، وRDL حتى بيانات القراءة. تُضبط بالتدريب.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>ما إذا كان يُسمح للذاكرة بالدخول في حالة توفير الطاقة أثناء الخمول. تعطيله قد يخفّض زمن الوصول قليلًا.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>تبديل مجموعات البنوك: كيفية توزيع العناوين على مجموعات البنوك، وهو ما يحدّد ما يمكن تشغيله بالتوازي. Alt هو التوزيع البديل.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>الدورات التي يستغرقها التحديث، وتتعذر خلالها الاستفادة من الذاكرة. يعتمد كثيرًا على شرائح الذاكرة.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>الدورات بين قراءتين: SCL في مجموعة البنوك نفسها، وSC على الرتبة نفسها، وSD على رتبة أخرى من الوحدة، وDD على وحدة أخرى.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>الدورات بين كتابتين: SCL في مجموعة البنوك نفسها، وSC على الرتبة نفسها، وSD على رتبة أخرى من الوحدة، وDD على وحدة أخرى.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>الدورات بين قراءة والكتابة التالية.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>الدورات بين كتابة وقراءة على رتبة أو وحدة أخرى.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>مقاومة الإنهاء في المعالج لخطوط البيانات. أحد الإعدادات الرئيسية للاستقرار عند السرعات العالية.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>مقاومة الإنهاء في شرائح الذاكرة: Nom أثناء قراءة رتبة أخرى أو الكتابة عليها، وWr أثناء الكتابة على هذه الرتبة، وPark أثناء خمولها. كجزء من 240 أوم.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>مدى قوة قيادة المعالج لهذه المجموعة من خطوط الإشارة: الساعة، أو العنوان والأمر، أو اختيار الشريحة والتحكم بالإنهاء، أو تمكين الساعة. المقاومة الأقل تعني إشارة أقوى.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>مقدار إزاحة هذه المجموعة من الإشارات بالنسبة إلى الساعة، يحدّده البرنامج الثابت. الصفر هو الافتراضي.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>الأعلى</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>الأدنى</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>الأعلى لكل جهاز</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>الحدود</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>الكل ضمن الحدود</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>الحالة الصحية</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>الحِمل</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>الحرارة</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>القدرة</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>التردد</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>الجهد</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>المروحة</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>توسيع الكل</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>طي الكل</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>إعادة ضبط الأدنى والأقصى والمتوسط</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>إعادة تحميل الأجهزة</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>يفتح جميع الأجهزة من جديد، مثلًا بعد أن توصل جهازًا. تبدأ القيم الدنيا والقصوى والمتوسط من جديد.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>الحد التلقائي</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>الحد الحرج</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>تصغير عند الإغلاق</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>حول Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>مبني على LibreHardwareMonitor، © LibreHardwareMonitor والمساهمون</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor على GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>موقع المشروع</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>الترخيص: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>المستشعرات في التلميحة…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>يعرض المستشعرات في تلميحة أيقونة منطقة الإعلام، لترتيبها أو إزالتها.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>المستشعرات في تلميحة منطقة الإعلام</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>لم يتم اختيار أي مستشعر، لذا تعرض التلميحة المستشعرات المثبّتة. لإضافة مستشعر، انقر عليه بزر الماوس الأيمن في شجرة المستشعرات واختر “عرض في تلميحة منطقة الإعلام”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>نقل لأعلى</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>نقل لأسفل</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>إزالة الكل</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>وضع الألوان</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>مثل Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>الخط</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>حجم الخط</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>القياس</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>التحديث كل</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>عدد مرات قراءة المستشعرات. الفواصل الأقصر تستجيب أسرع وتستهلك وقت معالج أكثر قليلًا.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} ث</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>تثبيت PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>تحديث PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>ينزّل برنامج الإعداد الرسمي من github.com/namazso/PawnIO.Setup، ويتحقق من أن namazso وقّعه، ثم يشغّله. تتوقف القراءات مؤقتًا خلال ذلك، وتظهر المستشعرات دون إعادة تشغيل ما لم يطلب برنامج الإعداد ذلك.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>تعذّر تثبيت PawnIO أو تحديثه. ثبّته من pawnio.eu ثم أعد تشغيل التطبيق.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>تم تثبيت PawnIO. أعد تشغيل Windows لتظهر جميع المستشعرات.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>قراءة الأجهزة</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>الأجهزة المعطّلة لا تُفتح إطلاقًا، مثلًا عندما يتحكم بها برنامج آخر أو يسيء جهاز التصرف. وحدات التحكم بالتبريد هي موزّعات المراوح والمضخات ومستشعرات التدفق ووحدات التحكم بإضاءة RGB ومبرّدات AIO الموصولة عبر USB. يسري التغيير مع التحديث التالي.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>اللوحة الأم</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>المعالج</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>بطاقات الرسوميات</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>محركات الأقراص</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>الشبكة</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>وحدات التحكم بالتبريد</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>مصادر الطاقة</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>البطاريات</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>مراقبات الطاقة</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>استثناء أقراص USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>لا تُقرأ الأقراص الموصولة عبر USB. أما الأقراص في حاويات Thunderbolt أو eSATA فتُقرأ.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>تعذّر نسخ التقرير: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>تعذّر حفظ التقرير: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>تعذّر إنشاء التقرير: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>المحوّل</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>تاريخ BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>مورّد BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>إصدار BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>نوع الناقل</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>السعة</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>كثافة الشريحة</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>عرض الشريحة</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>الاتصال</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>مورّد وحدة التحكم</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>وحدة التحكم</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>الأنوية</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>مصنّع DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>معرّف الجهاز</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>نوع القرص</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>فرع برنامج التشغيل</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>تاريخ برنامج التشغيل</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>وصف برنامج التشغيل</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>مزوّد برنامج التشغيل</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>إصدار برنامج التشغيل</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>العائلة</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>حالة السلامة</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>السلامة</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>قراءات المضيف</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>كتابات المضيف</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>نوع الواجهة</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>ملف JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>الشركة المصنِّعة</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>تاريخ التصنيع</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>معرّف الجهاز المطابق</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>نوع الذاكرة</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>الطراز</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>مصنّع الوحدة</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>نوع الوحدة</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>الحالة التشغيلية</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>الحماية من التيار الزائد</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>أقصى وصلة PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>رقم القطعة</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>الحد الافتراضي للقدرة</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>حد القدرة</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>الأنوية المفضلة</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>الرتب</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>معرّف النظام الفرعي</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>المسارات</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>المورّد</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>أدخل رقمًا، أو اختر «بلا حد».</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>المنفذ</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>المنفذ الذي تتصل به التطبيقات الأخرى، وهو 8085 افتراضيًا. غيّره إذا كان برنامج آخر يستخدم هذا المنفذ.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>يشغّل Hardware Buddy عند تسجيل دخولك إلى Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>الكتابة كل</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>أقل مدة بين سطرين في سجل CSV. يحتوي كل سطر على قراءة تلك اللحظة. مع «كل قراءة» يُكتب سطر عند كل تحديث.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>كل قراءة</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>ملف جديد</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>كل يوم يبدأ ملف CSV جديدًا، أو يحتوي ملف واحد على كل شيء من بدء التطبيق حتى انتهائه. تغيير المستشعرات المثبّتة يبدأ دائمًا ملفًا جديدًا.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>كل يوم</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>لكل جلسة</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>السجل (آخر {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>يغطي السجل</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>إلى أي مدى يمتد السجل في لوحة التفاصيل. المدة الأطول تحتفظ بقراءات أكثر في الذاكرة.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} د</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} س</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>اشتراط تسجيل الدخول</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>يجب على العملاء إرسال اسم المستخدم وكلمة المرور هذين. يُرسَلان دون تشفير عبر HTTP، لذا استخدم كلمة مرور خاصة بهما.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>تعيين</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>تم تعيين كلمة مرور.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>عيّن اسم مستخدم وكلمة مرور. إلى ذلك الحين يرفض خادم الويب كل الطلبات.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>لغة التطبيق. «مثل Windows» يستخدم لغة Windows إن كان التطبيق يدعمها، وإلا الإنجليزية. تُطبَّق اللغة الجديدة عند البدء التالي.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>مثل Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>تُطبَّق اللغة الجديدة عند البدء التالي للتطبيق.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>قراءة بيانات الأقراص</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>عدد مرات سؤال الأقراص عن بيانات SMART الخاصة بها، والتي تشمل حرارة معظم الأقراص. السؤال بوتيرة أقل يخفّض الحِمل على الأقراص البطيئة في الاستجابة.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>عند كل تحديث</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>كل {0} تحديثات</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>التحديثات</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>تثبيت الإصدارات الجديدة تلقائيًا</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>يبحث عن إصدار أحدث على GitHub، ويتحقق من تنزيله مقابل تجزئة الإصدار، ويثبّته ثم يعيد تشغيل التطبيق. تبقى الإعدادات والتشغيل مع Windows كما هي.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>البحث عن التحديثات</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>كل {0} ساعات</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>يوميًا</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>ساعات</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>تضمين الإصدارات التجريبية</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>يثبّت أيضًا الإصدارات الاختبارية التي لم تصبح نهائية بعد.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>التحديث الآن</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>يبحث الآن عن إصدار أحدث. إن وُجد، يُثبَّت فورًا ويُعاد تشغيل التطبيق.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>جارٍ البحث عن إصدار أحدث…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>الإصدار {0} محدّث. آخر بحث: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>جارٍ تنزيل الإصدار {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>فشل التحديث: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>لم يبدأ الإصدار {0}، مثلًا بسبب غياب بيئة تشغيل .NET الخاصة به. يستمر التطبيق في العمل كما هو.</value>
+  </data>
+</root>

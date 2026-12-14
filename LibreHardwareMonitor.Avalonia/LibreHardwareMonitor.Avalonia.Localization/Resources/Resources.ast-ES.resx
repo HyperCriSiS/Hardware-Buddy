@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Mín</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Máx</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO nun ta instaláu, polo que los sensores de la CPU, la placa base y la memoria queden baleros.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO ta desfasáu, polo que dalgunos sensores puen quedar baleros.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensores</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Vista d'aniciu</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>La última usada</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Aniciar con Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Anicia l'aplicación con drechos d'alministrador sin entrugar. Caltenla nuna carpeta que solo puedan camudar los alministradores, como Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Aniciar amenorgada</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Amestar categoría</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Nome de la categoría</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Ensin categoría</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Quitar categoría</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Xubir</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Baxar</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Mover a</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Panel</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Fixar nel panel</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Quitar del panel</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Entá nun hai nada fixáu. Calca col botón derechu un sensor nel árbol y escueya «Fixar nel panel».</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opciones</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Aspeutu</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Aniciu y área d'avisos</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Sensores fixaos</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Otres aplicaciones</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Sirvidor web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Ufre los valores de los sensores como data.json pa otres aplicaciones.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Namái dende esti ordenador</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>El sirvidor web nun pudo aniciase: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Iconu nel área d'avisos</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>La so descripción emergente amuesa valores de sensores: los escoyíos con un calcu col botón derechu nun sensor o, si nun, los fixaos.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Amosar na descripción emergente del área d'avisos</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>La descripción emergente del iconu del área d'avisos amuesa los sensores escoyíos equí o, si nun, los fixaos. Windows amuesa hasta 127 caráuteres, unos cinco valores; con nomes más cortos caben más.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Amenorgar al área d'avisos</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Amosar/Anubrir</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Mínimu {0}, máximu {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperatures en °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Amosar el gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Una ventana pequeña colos sensores fixaos, siempres visible.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget de Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Zarrar el gadget</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Fixa sensores nel árbol p'amosalos equí.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Crear informe…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Informe del hardware</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Esti informe ayuda a amestar compatibilidá col to hardware. Quítense los númberos de serie, les etiquetes d'activu, los UUID, les direiciones MAC, el nome del equipu y el nome d'usuariu. Los nomes que-yos diste a sensores o preseos queden nél. Revísalu enantes de compartilu.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Guardar…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Zarrar</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Rexistru CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Escribi los valores de los sensores fixaos en ficheros CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Escoyer carpeta…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Usar la carpeta predeterminada</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Guetando sensores…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Deteutando hardware…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Anováu {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Anováu {0} · Nun se deteutó hardware</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>La supervisión de sensores nun ta disponible: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Agrupar per</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Triba de sensor</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Esbilla un hardware o un sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identificador</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Ordenar per</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Predeterminao</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ordena los preseos o les tribes de sensor na parte cimera de la llista. Un calcu alterna ente l'orde predeterminao y l'orde d'A a Z. Los sensores d'embaxo ordénense colos títulos de columna.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Peñerar</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Anubrir</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Amosar</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Amosar anubríos</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Amuesa atenuaos los sensores que anubriste y aquellos que s'anubren por defeutu.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Mapear sensores…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Mapear los sensores de la placa base</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Pensao pa placas base nes que los sensores de temperatura nun tienen nome, solo «Temperatura #1» y asina. Los sensores con nome déxense fuera. Mide estos sensores 20 segundos en reposu y dempués 60 segundos con tolos núcleos de la CPU a plena carga. Pola reacción suxer qué mide cada unu: cerca de la CPU, cerca de los reguladores de voltaxe o lloñe de la CPU, que nun pue distinguir más. Zarra enantes otros programes esixentes. Lleer los sensores de la placa base requier drechos d'alministrador.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Aniciar</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Encaboxar</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Midiendo en reposu…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Midiendo con carga completa de la CPU…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Encaboxao. Paróse la carga de la CPU.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Renomar…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Anubrir</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Fecho. Son suxerencies d'una sola midida, non certeces.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nun s'atopó nenguna temperatura de la placa base ensin nome. O toes tienen nome yá, o l'aplicación execútase ensin drechos d'alministrador.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Probablemente nun ta conectáu: les llectures nun son plausibles.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Nun cambió na mesma, nin en reposu nin con carga. Una entrada ensin nada conectao suel lleer un valor fixu asina; un sensor lloñe de la CPU raramente se queda tan quietu.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Xubió cuasi como la CPU: probablemente'l socket de la CPU o una entrada de temperatura de la CPU.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Escalentóse notablemente cola carga de la CPU: probablemente cerca de los reguladores de voltaxe (VRM) o del socket.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Cuasi nun reaccionó a la carga de la CPU: probablemente chipset, ranura PCIe, placa o aire de la caxa, o una sonda esterna.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Nun se pue valorar, porque la temperatura de la CPU nun xubió abondo.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Xubida con carga: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Lee lo mesmo que {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Renomar…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Renomar</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Nome predeterminao</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Encaboxar</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Calca pa ordenar esti grupu</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Rede</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Unidaes</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Físiques</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Agrupamientos d'almacenamientu</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuales</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filtros y controladores del sistema</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Estraibles</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Otres</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Espandir too embaxo</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Contraer too embaxo</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Espandir o contraer too lo d'embaxo</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Multiplicadores</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Avanzao</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Ciclu de trabayu</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Voltaxes</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Corrientes</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Capacidaes</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Relloxos</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Carga</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperatures</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventiladores</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Fluxos</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Niveles</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Potencies</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Datos</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Recuentos y razones</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frecuencies</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Velocidá de tresferencia</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Tiempos</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Temporizaciones</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Niveles de ruidu</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Conductividaes</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Niveles d'humedá</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Salú</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Bonu</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Avisu</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Críticu</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Desconocíu</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Otros</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU d'exemplu</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU d'exemplu</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Memoria d'exemplu</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD d'exemplu</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Placa base d'exemplu</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Paquete de la CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Nucleu de la CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU total</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Nucleu de la GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ventilador de la GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Memoria usada</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Temperatura de la unidá</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Actividá de la unidá</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>VCore de la CPU</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ventilador de la CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Avisar per riba de…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Avisar per riba de</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Ensin llende</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Fuera de les llendes: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>per riba de {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>per embaxo de {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Avisar per embaxo de…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Avisar per embaxo de</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Llende automática ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Llendes automátiques del hardware</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Unidaes per riba de la so temperatura d'avisu (si nun, 60 °C (140 °F) pa discos duros, 70 °C (158 °F) pa SSD), memoria per riba de la llende del so sensor térmicu (si nun, 85 °C (185 °F)), tarxetes gráfiques NVIDIA per riba de la temperatura informada na que'l so hardware amenorga bruscamente'l reló, fontes d'alimentación fuera de les sos llendes críticas. Les llendes propies tienen preferencia. Los sensores anubríos, y los desactivaos nel so menú contestual, avisen solo coles llendes propies.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Valores SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Valores SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Lo que la unidá informa de sigo mesma. Los valores que un fabricante nun documenta amuésense como simples númberos.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>N.º</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atributu</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Actual / peor / llende</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Significáu</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Dengún</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} díes)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Definíu pol fabricante, ensin descripción pública.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Avisos que la unidá xenera por sigo sola: espaciu de reserva baxu, temperatura fuera de rangu, fiabilidá menguada, mou de namái llectura o copia de seguridá fallida de la memoria volátil. Cualquier valor distintu de dengún necesita atención.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Cuando la reserva disponible baxa per debaxo d'esti porcentaxe, la unidá xenera un avisu críticu.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Bloques de reserva entá llibres pa sustituyir los gastaos o defectuosos. Baxa col pasu del tiempu; un valor baxu significa que ta cerca del final de la so vida útil.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Bloques de reserva yá usaos pa sustituyir defectuosos. Tendría de quedar a cero o xubir mui poco a poco.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Cuánto de la resistencia d'escritura que'l fabricante-y calcula a la unidá ta gastao. Pue pasar de 100; la unidá pue siguir funcionando, pero más allá de lo garantizao.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Vida restante según el fabricante, dende'l desgaste de les celdes de memoria. Baxa dende 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Desgaste de les celdes de memoria. El valor en brutu suel ser el númberu mediu de ciclos de borráu; el valor actual baxa dende 100 escontra'l final de la vida calculada.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Cuántes veces y cuánto tiempo la unidá redució la so velocidá pa refrescase. Per riba de cero significa que se calienta demasiao con carga.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Tiempu que la unidá pasó per riba de la so temperatura d'avisu o críticu. Tendría de ser cero.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperatura medida pola unidá. Les temperatures altes duraderes acurten la so vida.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Númberu de comandos de llectura que mandó l'ordenador.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Númberu de comandos d'escritura que mandó l'ordenador.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Cantidá de datos que l'ordenador lleó de la unidá a lo llargo de la so vida.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Cantidá de datos que l'ordenador escribió na unidá a lo llargo de la so vida. L'escritura ye lo que gasta la memoria flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Tiempu que'l controlador taba ocupáu con comandos.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Cuántes veces s'encendió la unidá.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Tiempu que la unidá taba encendida a lo llargo de la so vida.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Cuántes veces se perdió la corriente ensin un apagáu correutu. Cada una pue costar datos que entá nun s'escribieren.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Datos que la unidá nun pudo volver lleer correutamente. Tendría de ser cero; un valor que xube ye una señal grave.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Entraes nel rexistru d'errores de la unidá. Munches unidaes cuenten tamién comandos inofensivos que nun sofiten, polo que una xubida lenta ye normal.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Sectores defectuosos sustituyíos por otros de reserva. Unos pocos que nun cambien son inofensivos; un valor que xube anuncia un fallu.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Cuántes veces la unidá movió datos d'un sector defectuosu a unu de reserva. Nun tendría de xubir.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sectores que nun se pudieron lleer y esperen a que los comproben o los sustituyan. Tendría de ser cero; los datos que contienen puen perdese.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Errores que la unidá nun pudo igualar. Tendría de ser cero; cualquier xubida significa que se perdieron o puen perderse datos.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Errores de tresferencia ente la unidá y l'ordenador. La causa ye casi siempre'l cable o'l conectador, non la unidá. La cuenta nunca torna p'atrás.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Intentos fallíos d'escribir na memoria flash. Tendría de ser cero o xubir mui poco a poco.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Intentos fallíos de borrar la memoria flash. Tendría de ser cero o xubir mui poco a poco.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Bloques de memoria marcaos como defectuosos. Dalgunos esisten dende la fábrica; una xubida mientres l'usu ye la señal a vixilar.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Ciclos de borráu de les celdes de memoria. Cada celda namái aguanta un númberu llimitáu.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Errores de llectura que la corrección d'errores igualó. Normales hasta cierto puntu; la escala varia ente fabricantes.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Errores al escribir. El valor en brutu tien una escala distinta según el fabricante; xúzguilu col valor actual frente a la llende.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Errores al lleer. El valor en brutu tien una escala distinta según el fabricante y pue ser enorme nuna unidá sana; xúzguilu col valor actual frente a la llende.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Errores al posicionar les cabeces. El valor en brutu tien una escala distinta según el fabricante; xúzguilu col valor actual frente a la llende.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Intentos que fixeron falta pa que los platos volvieren a la velocidá. Tendría de ser cero; una xubida apunta a un problema mecánicu o d'alimentación.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Tiempu que tarden los platos en algamar la velocidá. Una unidá que ye cada vez más lenta equí ta gastándose mecánicamente.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Cuántes veces se punxeron en marcha y se pararon los platos.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Cuántes veces s'aparcaron les cabeces y se volvieron sacar. Les unidaes tán pensaes pa unos cientos de miles de ciclos.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Golpes o vibraciones que la unidá rexistró mientres trabayaba.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Datos que camudaron al pasar pela memoria interna de la unidá. Tendría de ser cero; una xubida ye un defeutu de la unidá.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Comandos encaboxaos porque la unidá nun respondió a tiempu. Davezu ye'l cable o la fonte d'alimentación.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Cuántes veces la conexón baxó a una velocidá menor. Davezu ye'l cable o'l conectador.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Bien</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Precaución</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Críticu</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Nengún valor apunta a un problema.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>La unidá avisa de que s'agota'l so espaciu de reserva.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>La unidá avisa de que la so temperatura ta fuera de rangu.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>La unidá informa de que yá nun ye fiable.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>La unidá pasó al mou de namái llectura.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Falló la copia de seguridá de la memoria volátil.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>La reserva disponible del {0} % ta per debaxo de la llende del {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>La reserva disponible del {0} % algamó la llende del {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>El {0} % de la resistencia d'escritura calculada ta gastao.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} errores al volver lleer los datos.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: el valor actual {1} algamó la llende {2}. La unidá espera fallar.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Tendría de ser cero.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Vida restante {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Los valores SMART xuntos valórense asina.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} errores de tresferencia: comprueba'l cable y el conectador. Esto nun cuenta en contra de la unidá.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: xubió de {1:N0} a {2:N0} dende'l {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: baxó de {1:N0} a {2:N0} dende'l {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Al ritmu dende'l {0:d}, la resistencia d'escritura calculada gástase en unos {1:0.#} años.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Dende'l {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Unidaes: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Detalles de la memoria</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Temporizaciones de la memoria</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Temporizaciones n'usu</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Lo que ta configuráu agora'l controlador de memoria, en ciclos de reló. Cuanto más baxu, más rápidu, siempre que la memoria siga estable.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Módulos</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Temporización</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Significáu</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Velocidá de datos de la memoria. El reló funciona a la metá: DDR4-3600 ye un reló de 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Llatencia CAS: ciclos ente un comandu de llectura y los primeros datos. La temporización más conocida y el primer númberu d'una especificación.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Ciclos ente abrir una fila y lleer o escribir nella. El segundu númberu d'una especificación.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Ciclos pa zarrar una fila enantes de poder abrir otra. El tercer númberu d'una especificación.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Tiempu mínimu que una fila tien de quedar abierta. El cuartu númberu d'una especificación.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Tiempu mínimu ente abrir una fila y abrir la siguiente nel mesmu banco: unos tRAS más tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Cuántos ciclos se caltién un comandu nel bus. 1T ye más rápidu, 2T ye más fácil de caltener estable.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Los comandos namái s'aceuten en cada segundu flanco de reló. Facilita caltener estables les velocidaes altes; les llatencies CAS imparelles redondéense entós p'arriba.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Ciclos ente abrir fileres en dos bancos: S pa bancos de grupos distintos, L pal mesmu grupu.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Ventana na que como muncho puen abrise cuatro fileres. Llimita la potencia que consumen los chips.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Ciclos ente una escritura y la siguiente llectura: S pa grupos de bancos distintos, L pal mesmu grupu.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Ciclos dempués d'una escritura enantes de que la fila pueda zarrase.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Ciclos dempués d'una llectura enantes de que la fila pueda zarrase.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Llatencia CAS d'escritura: ciclos ente un comandu d'escritura y los primeros datos.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Tiempu de refrescu nos modos de refrescu 2x y 4x, que refresquen dos o cuatro veces más a menudo durante menos tiempu cada vez. Namái cuenta'l modu n'usu.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: ciclos que tarda un refrescu del mesmu banco. Refresca'l mesmu banco en cada grupu de bancos mientres los demás bancos siguen siendo utilizables.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Ciclos ente dos refrescos. Un valor más altu dexa más tiempu pa lleer y escribir, pero la memoria tien de quedar abondo fría pa caltener los datos tanto tiempu.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Tiempu mínimu que la señal d'habilitación del reló queda nun estáu, por casu cuando la memoria entra o sal del aforru d'enerxía.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Ciclos ente los refrescos de rangos distintos, pa que nun consuman corriente tolos a la vez.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Ciclos dempués d'afitar un rexistru de mou enantes del siguiente comandu. PDA ye la variante que direcciona chips individuales.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Ciclos ente dos comandos que afiten rexistros de mou. PDA ye la variante que direcciona chips individuales.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Ciclos ente una escritura y lleer el rexistru multipropósitu de los chips, que se usa mientres s'entrena la memoria.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Un axuste del controlador de memoria que retién llectures (o escrituras) que se siguirín a ciertes distancies curties. 0 ye desactiváu.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Llimita cada cuánto pue abrise una fila nun intervalu de tiempu, como proteición contra row hammer. 0 ye desactiváu.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Retrasos de la interfaz de memoria del procesador (PHY): WRD ente datos d'escritura, WRL hasta los datos d'escritura, RDL hasta los datos de llectura. Afitáu col entrenamientu.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Si la memoria pue pasar a un estáu d'aforru d'enerxía mientres ta inactiva. Desactiváu pue baxar un pocoñín la llatencia.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: cómo se reparten les direiciones ente los grupos de bancos, lo que decide qué pue executase en paralelu. Alt ye'l repartu alternativu.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Ciclos que tarda un refrescu, mientres los cualos la memoria nun pue usase. Depende muncho de los chips de memoria.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Ciclos ente dos llectures: SCL nel mesmu grupu de bancos, SC nel mesmu rangu, SD n'otru rangu del módulu, DD n'otru módulu.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Ciclos ente dos escrituras: SCL nel mesmu grupu de bancos, SC nel mesmu rangu, SD n'otru rangu del módulu, DD n'otru módulu.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Ciclos ente una llectura y la siguiente escritura.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Ciclos ente una escritura y una llectura n'otru rangu o módulu.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Resistencia de terminación del procesador pa les llinies de datos. Unu de los axustes principales pa la estabilidá a velocidaes altes.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Resistencia de terminación de los chips de memoria: Nom mentanto se lee o escribe otru rangu, Wr mentanto s'escribe esti rangu, Park mentanto ta inactivu. Como fraición de 240 ohmios.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Cola fuerza que'l procesador mueve esti grupu de llinies de señal: el reló, direición y comandu, seleición de chip y control de terminación, o habilitación del reló. Una resistencia más baxa ye una señal más fuerte.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Cuánto se desplaza esti grupu de señales respeuto al reló, afitao pol firmware. Cero ye'l valor predeterminao.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Más altos</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Más baxos</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Más altu per preséu</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Llendes</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Too dientro</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Salú</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Carga</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Potencia</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Reló</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Voltaxe</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilador</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Espandir too</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Contraer too</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Reaniciar mín, máx y media</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Recargar hardware</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Vuelve abrir tolos preseos, por casu dempués de conectar unu. Mín, máx y media empiecen de nuevo.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Llende automática</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Llende crítica</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Amenorgar al zarrar</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Tocante a</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Tocante a Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Basáu en LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor en GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Sitiu web del proyeutu</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Llicencia: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Zarrar</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensores na descripción emergente…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Amuesa los sensores na descripción emergente del iconu del área d'avisos, pa ordenalos o quitalos.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensores na descripción emergente del área d'avisos</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Nun hai nengún sensor escoyíu, polo que la descripción emergente amuesa los sensores fixaos. Pa amestar unu, calca col botón derechu nel árbol de sensores y escueya «Amosar na descripción emergente del área d'avisos».</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Nun ta presente</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Xubir</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Baxar</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Quitar too</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mou de color</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Claru</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Escuru</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Fonte</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Tamañu de la fonte</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Predeterminao</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Midida</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Anovar cada</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Cada cuánto se lleen los sensores. Los intervalos más curtios reaccionen más rápido y cuesten un poco más de tiempu de CPU.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Instalar PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Anovar PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Descarga'l programa d'instalación oficial de github.com/namazso/PawnIO.Setup, comprueba que lu robló namazso y execútalu. Les llectures páranse mentanto y los sensores apaecen ensin reaniciar, a nun ser que la instalación lo pida.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO nun pudo instalase o anovase. Instálalu dende pawnio.eu y reanicia l'aplicación.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO ta instaláu. Reanicia Windows pa que apaezan tolos sensores.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Hardware a lleer</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>El hardware desactiváu nun s'abre nin una vegada, por casu cuando otru programa lo controla o un preséu falla. Los controladores de refrigeración son concentradores de ventiladores, bombes, sensores de fluxu, controladores RGB y refrigeradores AIO conectaos per USB. El cambéu aplícase cola siguiente anovación.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Placa base</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Tarxetes gráfiques</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Unidaes</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Rede</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Controladores de refrigeración</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Fontes d'alimentación</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Bateríes</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monitores de potencia</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Escluyir unidaes USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Les unidaes conectaes per USB nun se lleen. Les de carcasas Thunderbolt o eSATA sí.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>El informe nun pudo copiase: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>El informe nun pudo guardase: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>El informe nun pudo crease: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adautador</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Data de la BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Fabricante de la BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Versión de la BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Triba de bus</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacidá</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Densidá de chip</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Anchor de chip</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Conexón</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Fabricante del controlador</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controlador</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Núcleos</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Fabricante de la DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID del preséu</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Triba d'unidá</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Rama del controlador</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Data del controlador</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Descripción del controlador</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Fornidor del controlador</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Versión del controlador</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Estáu de salú</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Salú</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Llectures del equipu</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Escrituras del equipu</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Triba d'interfaz</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Perfil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Fabricante</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Data de fabricación</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID de preséu coincidente</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Triba de memoria</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modelu</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Fabricante del módulu</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Triba de módulu</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Estáu operativu</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Proteición de sobrecorriente</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Máximu del enllaz PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Númberu de pieza</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Llende de potencia predeterminada</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Llende de potencia</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Núcleos preferíos</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Productu</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rangos</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID del subsistema</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Fíos</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Fabricante</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Introduz un númberu o escueya Ensin llende.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Puertu</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>El puertu al que se coneuten les otres aplicaciones, 8085 por defeutu. Camúdalu si otru programa usa esi puertu.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Anicia Hardware Buddy cuando anicies sesión en Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Escribir cada</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>El tiempu mínimu ente dos llinies del rexistru CSV. Cada llinia contién la llectura d'esi momentu. Cola opción Cada llectura escríbese una llinia en cada anovamientu.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Cada llectura</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Ficheru nuevu</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Cada día empieza un ficheru CSV nuevu, o un solu ficheru contién too dende que s'anicia l'aplicación hasta que s'acaba. Un cambéu nos sensores fixaos empieza siempres un ficheru nuevu.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Cada día</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Por sesión</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historial (caberos {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>L'historial cubre</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Hasta ónde llega p'atrás l'historial nel panel de detalles. Un tiempu más llargu caltién más llectures na memoria.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Riquir aniciu de sesión</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Los veceros tienen de mandar esti nome d'usuariu y esta contraseña. Viaxen ensin cifrar per HTTP, asina que usa una contraseña esclusiva.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Nome d'usuariu</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Afitar</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Hai una contraseña afitada.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Afita un nome d'usuariu y una contraseña. Hasta entós el sirvidor web refuga toa solicitú.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>L'idioma de l'aplicación. Como Windows usa l'idioma de Windows si l'aplicación lu tien y, si nun, inglés. Un idioma nuevu aplícase dende'l siguiente aniciu.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>L'idioma nuevu aplícase dende'l siguiente aniciu de l'aplicación.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Lleer datos de les unidaes</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Cada cuánto se-yos piden a les unidaes los sos datos SMART, que inclúin la temperatura de la mayoría d'unidaes. Entrugar menos a menudo amenorga la carga nes unidaes que responden poco a poco.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>En cada anovamientu</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Cada {0} anovamientos</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Anovamientos</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Instalar automáticamente les versiones nueves</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Busca una versión más nueva en GitHub, comprueba la descarga col hash de la versión, instálala y reanicia l'aplicación. Los axustes y l'aniciu con Windows queden como tán.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Guetar anovamientos</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Cada {0} hores</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Cada día</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Cada selmana</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Personalizáu</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>hores</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Incluyir versiones previes</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Instala tamién compilaciones de prueba que entá nun son versiones definitives.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Anovar agora</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Busca agora una versión más nueva. Si hai una, instálase de siguío y l'aplicación reaníciase.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Guetando una versión más nueva…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>La versión {0} ta anovada. Última comprobación: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Baxando la versión {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>L'anovamientu falló: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>La versión {0} nun s'anició, por casu porque-y falta'l so runtime de .NET. L'aplicación sigue executándose como taba.</value>
+  </data>
+</root>

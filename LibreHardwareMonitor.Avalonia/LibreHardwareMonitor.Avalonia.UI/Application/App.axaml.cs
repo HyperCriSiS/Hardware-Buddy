@@ -409,6 +409,15 @@ public sealed partial class App : AvaloniaApplication
     /// </summary>
     public override void OnFrameworkInitializationCompleted()
     {
+        // Arabic, Persian, Hebrew and Urdu are read from right to left, so every window is mirrored for them.
+        if (CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft)
+        {
+            Styles.Add(new Style(selector => selector.Is<Window>())
+            {
+                Setters = { new Setter(global::Avalonia.Visual.FlowDirectionProperty, global::Avalonia.Media.FlowDirection.RightToLeft) }
+            });
+        }
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             MainWindowViewModel viewModel = new();
