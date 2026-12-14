@@ -1073,10 +1073,13 @@
     <value>How far this group of signals is shifted against the clock, set by the firmware. Zero is the default.</value>
   </data>
   <data name="CategoryHighest" xml:space="preserve">
-    <value>Highest</value>
+    <value>Highest: {0}</value>
   </data>
   <data name="CategoryLowest" xml:space="preserve">
-    <value>Lowest</value>
+    <value>Lowest: {0}</value>
+  </data>
+  <data name="CategoryOutside" xml:space="preserve">
+    <value>Outside limit: {0}</value>
   </data>
   <data name="CategoryLimits" xml:space="preserve">
     <value>Limits</value>

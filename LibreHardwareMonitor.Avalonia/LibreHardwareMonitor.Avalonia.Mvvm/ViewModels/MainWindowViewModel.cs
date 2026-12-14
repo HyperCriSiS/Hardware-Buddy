@@ -2482,10 +2482,11 @@ public sealed class MainWindowViewModel : ObservableObject
         if (sensors.Count == 0)
             return;
 
+        // The sensor and its device go on the left, where a long name is cut short, and only the value on the right.
         List<DetailViewModel> rows =
         [
-            new(LanguageResources.CategoryHighest, Describe(sensors.MaxBy(s => s.Sensor.Snapshot.Value))),
-            new(LanguageResources.CategoryLowest, Describe(sensors.MinBy(s => s.Sensor.Snapshot.Value)))
+            Row(LanguageResources.CategoryHighest, sensors.MaxBy(s => s.Sensor.Snapshot.Value)),
+            Row(LanguageResources.CategoryLowest, sensors.MinBy(s => s.Sensor.Snapshot.Value))
         ];
 
         // Devices that read 0 throughout, such as idle network adapters, are left out; a stopped fan shows as the lowest.
@@ -2493,8 +2494,8 @@ public sealed class MainWindowViewModel : ObservableObject
         if (devices.Count > 1)
             rows.AddRange(devices.Where(device => device.Sensor.Snapshot.Value != 0).Select(device => new DetailViewModel(device.Hardware, Format(device.Sensor))));
 
-        List<string> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(s => Name(s))];
-        rows.Add(new(LanguageResources.CategoryLimits, outside.Count == 0 ? LanguageResources.CategoryLimitsKept : string.Join(", ", outside)));
+        List<DetailViewModel> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(s => Row(LanguageResources.CategoryOutside, s))];
+        rows.AddRange(outside.Count > 0 ? outside : [new(LanguageResources.CategoryLimits, LanguageResources.CategoryLimitsKept)]);
 
         summaries.Add(new SummaryCardViewModel(category.Name, rows));
 
@@ -2504,17 +2505,20 @@ public sealed class MainWindowViewModel : ObservableObject
             {
                 if (child.Kind != SensorTreeNodeKind.Sensor)
                     Collect(child, child.Kind == SensorTreeNodeKind.Hardware ? child.Name : hardware);
-                else if (child.Snapshot.Value.HasValue && (ShowHidden || !child.IsHidden))
+                else if (child.Snapshot.Value.HasValue && (ShowHidden || !child.IsHidden) && !IsLimit(child.Snapshot))
                     sensors.Add((child, hardware));
             }
         }
 
-        static string Name((SensorTreeNodeViewModel Sensor, string Hardware) s) => s.Hardware == null ? s.Sensor.Name : s.Hardware + " " + s.Sensor.Name;
+        // Drives report the temperatures they warn and fail at as sensors; those are limits, not readings.
+        static bool IsLimit(SensorTreeNodeSnapshot sensor) =>
+            sensor.SensorType == SensorType.Temperature && sensor.DefaultName is "Warning Temperature" or "Critical Temperature";
 
         static string Format(SensorTreeNodeViewModel sensor) =>
             Formatting.SensorValueFormatter.Format(sensor.Snapshot.SensorType, sensor.Snapshot.Value, sensor.Snapshot.IsTemperatureDifference);
 
-        static string Describe((SensorTreeNodeViewModel Sensor, string Hardware) s) => Name(s) + ": " + Format(s.Sensor);
+        static DetailViewModel Row(string format, (SensorTreeNodeViewModel Sensor, string Hardware) s) =>
+            new(string.Format(CultureInfo.CurrentCulture, format, s.Hardware == null ? s.Sensor.Name : s.Sensor.Name + ", " + s.Hardware), Format(s.Sensor));
     }
 
     /// <summary>
