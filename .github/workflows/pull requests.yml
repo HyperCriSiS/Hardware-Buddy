@@ -3,6 +3,8 @@ name: pull requests
 on:
   pull_request:
     branches: [master]
+  # The board run starts the checks this way for pull requests opened with its token, which get none otherwise.
+  workflow_dispatch:
 
 jobs:
   build:
