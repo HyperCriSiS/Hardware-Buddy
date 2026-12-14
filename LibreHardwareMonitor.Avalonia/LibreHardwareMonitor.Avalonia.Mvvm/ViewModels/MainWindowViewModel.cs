@@ -2491,12 +2491,15 @@ public sealed class MainWindowViewModel : ObservableObject
             Row(sensors.MinBy(s => s.Sensor.Snapshot.Value))
         ];
 
-        // Devices that read 0 throughout, such as idle network adapters, are left out; a stopped fan shows as the lowest.
-        List<(string Hardware, SensorTreeNodeViewModel Sensor)> devices = [.. sensors.GroupBy(s => s.Hardware).Select(device => (device.Key, device.MaxBy(s => s.Sensor.Snapshot.Value).Sensor))];
+        // Devices that never showed more than 0 since the start or the last reset, such as idle network adapters, are left
+        // out; a stopped fan shows as the lowest. The maximum keeps a device from coming and going with tiny readings.
+        List<IGrouping<string, (SensorTreeNodeViewModel Sensor, string Hardware)>> devices = [.. sensors.GroupBy(s => s.Hardware)];
         if (devices.Count > 1)
         {
+            string zero = Formatting.SensorValueFormatter.Format(category.Snapshot.SensorType, 0);
             rows.Add(Heading(LanguageResources.CategoryDevices));
-            rows.AddRange(devices.Where(device => device.Sensor.Snapshot.Value != 0).Select(device => new DetailViewModel(device.Hardware, Format(device.Sensor))));
+            rows.AddRange(devices.Where(device => device.Any(s => Formatting.SensorValueFormatter.Format(s.Sensor.Snapshot.SensorType, s.Sensor.Snapshot.Max, s.Sensor.Snapshot.IsTemperatureDifference) != zero))
+                                 .Select(device => new DetailViewModel(device.Key, Format(device.MaxBy(s => s.Sensor.Snapshot.Value).Sensor))));
         }
 
         List<DetailViewModel> outside = [.. sensors.Where(s => _outsideLimit.ContainsKey(s.Sensor.Identifier)).Select(Row)];
