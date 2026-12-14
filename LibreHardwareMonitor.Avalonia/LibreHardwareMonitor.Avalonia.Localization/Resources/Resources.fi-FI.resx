@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Anturi</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Arvo</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO ei ole asennettu, joten suorittimen, emolevyn ja muistin anturit jäävät tyhjiksi.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO on vanhentunut, joten jotkin anturit voivat jäädä tyhjiksi.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Anturit</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Aloitusnäkymä</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Käynnistä Windowsin mukana</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Käynnistää sovelluksen järjestelmänvalvojan oikeuksilla kysymättä. Pidä se kansiossa, jota vain järjestelmänvalvojat voivat muuttaa, kuten Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Käynnistä pienennettynä</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Lisää luokka</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Luokan nimi</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Luokittelemattomat</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Poista luokka</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Siirrä ylös</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Siirrä alas</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Siirrä kohteeseen</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Kojelauta</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Kiinnitä kojelautaan</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Poista kojelaudalta</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Mitään ei ole vielä kiinnitetty. Napsauta anturia puussa hiiren kakkospainikkeella ja valitse ”Kiinnitä kojelautaan”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Ulkoasu</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Käynnistys ja ilmoitusalue</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Kiinnitetyt anturit</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Varoitukset</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Muut sovellukset</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Lisää</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Verkkopalvelin</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Tarjoaa anturien arvot data.json-tiedostona muille sovelluksille.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Vain tältä tietokoneelta</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Verkkopalvelinta ei voitu käynnistää: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Kuvake ilmoitusalueella</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Sen työkaluvihje näyttää anturien arvoja: anturit, jotka on valittu napsauttamalla anturia hiiren kakkospainikkeella, muuten kiinnitetyt.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Näytä ilmoitusalueen työkaluvihjeessä</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Ilmoitusalueen kuvakkeen työkaluvihje näyttää tässä valitut anturit, muuten kiinnitetyt. Windows näyttää enintään 127 merkkiä, noin viisi arvoa; lyhyemmät nimet mahtuvat useampia.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Pienennä ilmoitusalueelle</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Näytä/Piilota</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Pienin {0}, suurin {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Lämpötilat °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Näytä pienoisohjelma</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Pieni ikkuna, jossa on kiinnitetyt anturit, aina päällimmäisenä.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy -pienoisohjelma</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Sulje pienoisohjelma</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Kiinnitä antureita puusta, niin ne näkyvät tässä.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Luo raportti…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Laitteistoraportti</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Tämä raportti auttaa lisäämään tuen laitteistollesi. Sarjanumerot, omaisuustunnisteet, UUID-tunnukset, MAC-osoitteet, tietokoneen nimi ja käyttäjänimi on poistettu. Antureille tai laitteille antamasi nimet jäävät mukaan. Tarkista raportti ennen jakamista.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Tallenna…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV-loki</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Kirjoittaa kiinnitettyjen anturien arvot CSV-tiedostoihin.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Avaa kansio</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Valitse kansio…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Käytä oletuskansiota</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Etsitään antureita…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Tunnistetaan laitteistoa…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Päivitetty {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Päivitetty {0} · Laitteistoa ei tunnistettu</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Anturien seuranta ei ole käytettävissä: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Ryhmittele</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Laitteisto</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Anturityyppi</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Valitse laite tai anturi.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Laitteisto</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Anturi</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Luokka</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Tunniste</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Lajittele</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Oletus</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Järjestää laitteet tai anturityypit luettelon yläosassa. Napsautus vaihtaa oletusjärjestyksen ja A–Ö-järjestyksen välillä. Alla olevat anturit lajitellaan sarakeotsikoilla.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Suodata</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Keskiarvo</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Piilota</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Näytä piilotetut</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Näyttää himmennettyinä anturit, jotka olet piilottanut, ja ne, jotka on piilotettu oletuksena.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Yhdistä anturit…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Yhdistä emolevyn anturit</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Tarkoitettu emolevyille, joiden lämpötila-antureilla ei ole nimiä, vain ”Temperature #1” ja niin edelleen. Nimetyt anturit jätetään pois. Mittaa näitä antureita 20 sekuntia lepotilassa ja sitten 60 sekuntia, kun kaikki suorittimen ytimet ovat täydellä kuormalla. Reaktion perusteella ehdotetaan, mitä kukin mittaa: suorittimen lähellä, jännitesäätimien lähellä tai kauempana suorittimesta, mitä ei voi erottaa tarkemmin. Sulje ensin muut raskaat ohjelmat. Emolevyn antureiden lukeminen vaatii järjestelmänvalvojan oikeudet.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Aloita</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Mitataan lepotilassa…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Mitataan suorittimen täydellä kuormalla…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Peruutettu. Suorittimen kuorma on pysäytetty.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Nimeä uudelleen…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Piilota</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Valmis. Nämä ovat yhden mittauksen perusteella tehtyjä ehdotuksia, eivät varmuuksia.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nimeämätöntä emolevyn lämpötilaa ei löytynyt. Joko kaikilla on jo nimet tai sovellus toimii ilman järjestelmänvalvojan oikeuksia.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Todennäköisesti ei kytketty: lukemat ovat epäuskottavia.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Ei muuttunut lainkaan, ei lepotilassa eikä kuormituksessa. Tulo, johon ei ole kytketty mitään, näyttää usein tällaista kiinteää arvoa; suorittimesta kaukana oleva anturi pysyy harvoin näin paikallaan.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Nousi lähes kuten suoritin: todennäköisesti suorittimen kanta tai suorittimen lämpötilatulo.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Lämpeni selvästi suorittimen kuormituksessa: todennäköisesti jännitesäätimien (VRM) tai kannan lähellä.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Reagoi suorittimen kuormaan tuskin lainkaan: todennäköisesti piirisarja, PCIe-paikka, emolevy tai kotelon ilma tai ulkoinen anturi.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Ei voida arvioida, koska suorittimen lämpötila ei noussut tarpeeksi.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Nousu kuormituksessa: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Näyttää saman kuin {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Nimeä uudelleen…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Oletusnimi</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Lajittele tämä ryhmä napsauttamalla</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Asemat</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fyysiset</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Tallennustilat</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuaaliset</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Suodatin- ja järjestelmäajurit</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Irrotettavat</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Muut</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Laajenna kaikki alla</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Tiivistä kaikki alla</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Laajenna tai tiivistä kaikki alla</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Kertoimet</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Käyttösuhde</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Jännitteet</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Virrat</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapasiteetit</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Kellotaajuudet</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Kuorma</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Lämpötilat</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Tuulettimet</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Virtaukset</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Säätimet</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Tasot</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Tehot</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Lukumäärät ja suhteet</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Taajuudet</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Siirtonopeus</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Ajat</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Ajoitukset</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Melutasot</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Johtavuudet</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Kosteustasot</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Kunto</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Kunnossa</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Varoitus</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kriittinen</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Muut</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Esimerkkisuoritin</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Esimerkkigrafiikkapiiri</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Esimerkkimuisti</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Esimerkki-SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Esimerkkiemolevy</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Suorittimen kotelo</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Suorittimen ydin #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Suoritin yhteensä</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Grafiikkapiirin ydin</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Grafiikkakortin tuuletin</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Käytetty muisti</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Aseman lämpötila</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Aseman toiminta</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>Suorittimen ydinjännite</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Suorittimen tuuletin</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Varoita yli…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Varoita yli</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Ei rajaa</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Rajojen ulkopuolella: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>yli {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>alle {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Varoita alle…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Varoita alle</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automaattinen raja ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automaattiset laitteistorajat</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Asemat, jotka ylittävät varoituslämpötilansa (muuten 60 °C (140 °F) kiintolevyillä, 70 °C (158 °F) SSD-asemilla), muisti, joka ylittää lämpöanturinsa rajan (muuten 85 °C (185 °F)), NVIDIA-näytönohjaimet, jotka ylittävät ilmoitetun lämpötilan, jossa niiden laitteisto laskee kellotaajuutta voimakkaasti, virtalähteet kriittisten rajojensa ulkopuolella. Omat rajasi ovat etusijalla. Piilotetut anturit ja anturit, jotka on kytketty pois kontekstivalikosta, varoittavat vain omilla rajoillasi.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART-arvot</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART-arvot</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Mitä asema kertoo itsestään. Arvot, joita valmistaja ei dokumentoi, näytetään pelkkinä lukuina.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nro</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Määrite</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Arvo</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Nykyinen / huonoin / kynnys</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Merkitys</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Ei mitään</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} päivää)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Valmistajan asettama, ei julkista kuvausta.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Varoitukset, jotka asema nostaa itse: varatila vähissä, lämpötila alueen ulkopuolella, luotettavuus heikentynyt, vain luku -tila tai haihtuvan muistin varmuuskopiointi epäonnistunut. Kaikki muu kuin ei mitään vaatii huomiota.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Kun käytettävissä oleva varatila laskee alle tämän osuuden, asema nostaa kriittisen varoituksen.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Varalohkot, jotka ovat vielä vapaina korvaamaan kuluneita tai viallisia. Laskee aseman vanhetessa; matala arvo tarkoittaa, että käyttöikä on lopussa.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Varalohkot, joita on jo käytetty vikaantuneiden korvaamiseen. Pitäisi pysyä nollassa tai nousta hyvin hitaasti.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Kuinka suuri osa valmistajan asemalle määrittämästä kirjoituskestävyydestä on käytetty. Voi ylittää 100; asema voi toimia edelleen, mutta takuun ulkopuolella.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Valmistajan arvioima jäljellä oleva käyttöikä muistisolujen kulumisen perusteella. Laskee luvusta 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Muistisolujen kuluminen. Raaka-arvo on yleensä pyyhkimiskertojen keskimäärä; nykyinen arvo laskee luvusta 100 kohti arvioidun käyttöiän loppua.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Kuinka usein ja kuinka kauan asema hidasti itseään jäähtyäkseen. Nollaa suurempi arvo tarkoittaa, että se kuumenee liikaa kuormituksessa.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Aika, jonka asema oli varoitus- tai kriittisen lämpötilansa yläpuolella. Pitäisi olla nolla.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Aseman mittaama lämpötila. Pitkään jatkuva korkea lämpötila lyhentää sen käyttöikää.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Tietokoneen lähettämien lukukomentojen määrä.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Tietokoneen lähettämien kirjoituskomentojen määrä.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Tietomäärä, jonka tietokone on lukenut asemalta koko sen eliniän aikana.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Tietomäärä, jonka tietokone on kirjoittanut asemalle koko sen eliniän aikana. Kirjoittaminen kuluttaa flash-muistia.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Aika, jonka ohjain oli kiireinen komentojen kanssa.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Kuinka monta kertaa asema on kytketty päälle.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Aika, jonka asema on ollut päällä koko sen eliniän aikana.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Kuinka monta kertaa virta katkesi ilman asianmukaista sammutusta. Jokainen niistä voi maksaa vielä kirjoittamatonta dataa.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Data, jota asema ei pystynyt lukemaan takaisin oikein. Pitäisi olla nolla; nouseva arvo on vakava merkki.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Merkinnät aseman virhelokissa. Monet asemat laskevat myös vaarattomia komentoja, joita ne eivät tue, joten hidas nousu on tavallista.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Varasektoreihin korvatut viallista sektoria. Muutama, joka pysyy samana, on vaaraton; nouseva arvo ennakoi vikaa.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Kuinka usein asema siirsi dataa viallisesta sektorista varasektoriin. Ei pitäisi nousta.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektorit, joita ei voitu lukea ja jotka odottavat tarkistusta tai korvaamista. Pitäisi olla nolla; niissä oleva data voi olla menetetty.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Virheet, joita asema ei pystynyt korjaamaan. Pitäisi olla nolla; kaikki nousu tarkoittaa, että dataa on menetetty tai voi olla menetetty.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Siirtovirheet aseman ja tietokoneen välillä. Syy on lähes aina kaapeli tai liitin, ei asema. Määrä ei koskaan palaa takaisin.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Epäonnistuneet kirjoitusyritykset flash-muistiin. Pitäisi olla nolla tai nousta hyvin hitaasti.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Epäonnistuneet flash-muistin tyhjennysyritykset. Pitäisi olla nolla tai nousta hyvin hitaasti.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Viallisiksi merkityt muistilohkot. Joitakin on tehtaalta asti; nousu käytön aikana on seurattava merkki.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Muistisolujen pyyhkimiskerrat. Jokainen solu kestää vain rajallisen määrän.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Lukuvirheet, jotka virheenkorjaus korjasi. Tiettyyn rajaan asti normaalia; asteikko vaihtelee valmistajien välillä.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Virheet kirjoitettaessa. Jokainen valmistaja skaalaa raaka-arvon eri tavalla; arvioi sitä nykyisen arvon perusteella kynnystä vasten.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Virheet luettaessa. Jokainen valmistaja skaalaa raaka-arvon eri tavalla, ja se voi olla valtava terveessä asemassa; arvioi sitä nykyisen arvon perusteella kynnystä vasten.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Virheet päiden paikoituksessa. Jokainen valmistaja skaalaa raaka-arvon eri tavalla; arvioi sitä nykyisen arvon perusteella kynnystä vasten.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Yritykset, joita tarvittiin levyjen saamiseksi uudelleen nopeuteen. Pitäisi olla nolla; nousu viittaa mekaaniseen tai virransyöttöongelmaan.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Aika, jonka levyt tarvitsevat nopeuteensa päästäkseen. Asema, joka hidastuu tässä, kuluu mekaanisesti.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Kuinka usein levyt käynnistettiin ja pysäytettiin.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Kuinka usein päät parkkeerattiin ja tuotiin takaisin. Asemat on mitoitettu muutamalle sadalle tuhannelle kierrokselle.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Iskut tai tärinä, jonka asema havaitsi toimiessaan.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Data, joka muuttui kulkiessaan aseman oman muistin kautta. Pitäisi olla nolla; nousu on aseman vika.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Komennot, jotka keskeytettiin, koska asema ei vastannut ajoissa. Usein kaapeli tai virtalähde.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Kuinka usein yhteys putosi hitaampaan nopeuteen. Yleensä kaapeli tai liitin.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Hyvä</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Varoitus</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kriittinen</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Mikään arvo ei viittaa ongelmaan.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Asema varoittaa, että sen varatila on loppumassa.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Asema varoittaa, että sen lämpötila on alueen ulkopuolella.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Asema ilmoittaa, ettei se ole enää luotettava.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Asema on siirtynyt vain luku -tilaan.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Haihtuvan muistin varmuuskopiointi on epäonnistunut.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Käytettävissä oleva varatila {0} % on kynnyksen {1} % alapuolella.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Käytettävissä oleva varatila {0} % on saavuttanut kynnyksen {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % arvioidusta kirjoituskestävyydestä on käytetty.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} virhettä datan takaisinluvussa.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: nykyinen arvo {1} on saavuttanut kynnyksen {2}. Aseman odotetaan pettävän.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Pitäisi olla nolla.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Jäljellä oleva käyttöikä {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART-arvot yhdessä arvioidaan tällä tavalla.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} siirtovirhettä: tarkista kaapeli ja liitin. Tämä ei kuulu aseman syyksi.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: noussut arvosta {1:N0} arvoon {2:N0} alkaen {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: laskenut arvosta {1:N0} arvoon {2:N0} alkaen {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Alkaen {0:d} olleella tahdilla arvioitu kirjoituskestävyys kuluu loppuun noin {1:0.#} vuodessa.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Alkaen {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Asemat: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Muistin tiedot</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Muistin ajoitukset</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Käytössä olevat ajoitukset</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Mihin muistiohjain on juuri nyt asetettu, kellojaksoina. Pienempi on nopeampi, kunhan muisti pysyy vakaana.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Moduulit</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Ajoitus</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Merkitys</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Muistin tiedonsiirtonopeus. Kello käy sen puolella nopeudella: DDR4-3600 on 1800 MHz:n kello.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-latenssi: jaksoja lukukomennon ja ensimmäisen datan välillä. Tunnetuin ajoitus ja luokituksen ensimmäinen luku.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Jaksoja rivin avaamisen ja siitä lukemisen tai siihen kirjoittamisen välillä. Luokituksen toinen luku.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Jaksoja rivin sulkemiseen, ennen kuin toinen voidaan avata. Luokituksen kolmas luku.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Lyhin aika, jonka rivin täytyy pysyä auki. Luokituksen neljäs luku.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Lyhin aika rivin avaamisen ja seuraavan avaamisen välillä samassa pankissa: noin tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Kuinka monta jaksoa komentoa pidetään väylällä. 1T on nopeampi, 2T on helpompi pitää vakaana.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Komennot otetaan vastaan vain joka toisella kellon reunalla. Helpottaa vakautta suurilla nopeuksilla; parittomat CAS-latenssit pyöristetään tällöin ylöspäin.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Jaksoja rivien avaamisen välillä kahdessa pankissa: S eri ryhmien pankeille, L samalle ryhmälle.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Ikkuna, jossa enintään neljä riviä saa avata. Rajoittaa piirien ottamaa tehoa.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Jaksoja kirjoituksen ja seuraavan luvun välillä: S eri pankkiryhmille, L samalle ryhmälle.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Jaksoja kirjoituksen jälkeen, ennen kuin rivin saa sulkea.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Jaksoja luvun jälkeen, ennen kuin rivin saa sulkea.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-kirjoituslatenssi: jaksoja kirjoituskomennon ja ensimmäisen datan välillä.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Virkistysaika 2x- ja 4x-virkistystiloissa, jotka virkistävät kaksi tai neljä kertaa useammin, kukin lyhyemmän aikaa. Vain käytössä oleva tila merkitsee.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: jaksoja, jotka saman pankin virkistys kestää. Se virkistää saman pankin jokaisessa pankkiryhmässä, kun muut pankit pysyvät käytettävinä.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Jaksoja kahden virkistyksen välillä. Suurempi arvo jättää enemmän aikaa luvuille ja kirjoituksille, mutta muistin on pysyttävä riittävän viileänä säilyttääkseen datan niin kauan.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Lyhin aika, jonka kellon sallimissignaali pysyy yhdessä tilassa, esimerkiksi kun muisti siirtyy virransäästötilaan tai poistuu siitä.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Jaksoja eri rankien virkistysten välillä, jotta ne eivät kaikki ota virtaa samalla hetkellä.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Jaksoja moditilarekisterin asettamisen jälkeen ennen seuraavaa komentoa. PDA on muunnos, joka osoittaa yksittäisiä piirejä.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Jaksoja kahden moditilarekistereitä asettavan komennon välillä. PDA on muunnos, joka osoittaa yksittäisiä piirejä.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Jaksoja kirjoituksen ja piirien monikäyttörekisterin lukemisen välillä, jota käytetään muistin koulutuksen aikana.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Muistiohjaimen asetus, joka pidättää lukuja (tai kirjoituksia), jotka seuraisivat toisiaan tietyillä lyhyillä etäisyyksillä. 0 on pois päältä.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Rajoittaa, kuinka usein yksi rivi saa avata aikavälin sisällä, suojana row hammer -hyökkäystä vastaan. 0 on pois päältä.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Suorittimen muistiliittymän (PHY) viiveet: WRD kirjoitusdatan välillä, WRL kirjoitusdataan asti, RDL lukudataan asti. Asettuvat koulutuksessa.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Saako muisti siirtyä virransäästötilaan lepotilassa. Pois päältä voi laskea latenssia hieman.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: miten osoitteet jaetaan pankkiryhmien kesken, mikä ratkaisee, mikä voi toimia rinnakkain. Alt on vaihtoehtoinen jako.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Jaksoja, jotka virkistys kestää ja joiden aikana muistia ei voi käyttää. Riippuu voimakkaasti muistipiireistä.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Jaksoja kahden luvun välillä: SCL samassa pankkiryhmässä, SC samalla rankilla, SD moduulin toisella rankilla, DD toisella moduulilla.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Jaksoja kahden kirjoituksen välillä: SCL samassa pankkiryhmässä, SC samalla rankilla, SD moduulin toisella rankilla, DD toisella moduulilla.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Jaksoja luvun ja seuraavan kirjoituksen välillä.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Jaksoja kirjoituksen ja toisen rankin tai moduulin luvun välillä.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Suorittimen päätevastus dataviivoille. Yksi tärkeimmistä asetuksista vakauteen suurilla nopeuksilla.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Muistipiirien päätevastus: Nom, kun toista rankia luetaan tai kirjoitetaan, Wr, kun tähän rankiin kirjoitetaan, Park, kun se on lepotilassa. Osuutena 240 ohmista.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Kuinka voimakkaasti suoritin ohjaa tätä signaalilinjojen ryhmää: kello, osoite ja komento, piirin valinta ja päätteen ohjaus tai kellon salliminen. Pienempi vastus tarkoittaa voimakkaampaa signaalia.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Kuinka paljon tämä signaaliryhmä on siirretty kelloon nähden, laiteohjelmiston asettamana. Nolla on oletus.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Korkeimmat</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Matalimmat</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Korkein laitetta kohti</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Rajat</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Kaikki rajoissa</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Kunto</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Kuorma</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Lämpötila</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Teho</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Kellotaajuus</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Jännite</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Tuuletin</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Laajenna kaikki</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Tiivistä kaikki</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Nollaa min, maks ja keskiarvo</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Lataa laitteisto uudelleen</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Avaa kaikki laitteet uudelleen, esimerkiksi kun olet kytkenyt uuden. Min, maks ja keskiarvo alkavat alusta.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automaattinen raja</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kriittinen raja</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Pienennä suljettaessa</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Tietoja</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Tietoja: Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versio {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Perustuu LibreHardwareMonitoriin, © LibreHardwareMonitor ja avustajat</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor GitHubissa</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Projektin verkkosivusto</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lisenssi: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Anturit työkaluvihjeessä…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Näyttää ilmoitusalueen kuvakkeen työkaluvihjeessä olevat anturit, jotta voit lajitella tai poistaa niitä.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Ilmoitusalueen työkaluvihjeen anturit</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Yhtään anturia ei ole valittu, joten työkaluvihje näyttää kiinnitetyt anturit. Lisää anturi napsauttamalla sitä hiiren kakkospainikkeella anturipuussa ja valitsemalla ”Näytä ilmoitusalueen työkaluvihjeessä”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Esikatselu</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Ei saatavilla</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Siirrä ylös</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Siirrä alas</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Poista kaikki</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Värimuoto</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Kuten Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Fontti</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Fontin koko</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Oletus</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Mittaus</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Päivitysväli</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Kuinka usein anturit luetaan. Lyhyemmät välit reagoivat nopeammin ja kuluttavat hieman enemmän suoritinaikaa.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Asenna PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Päivitä PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Lataa virallisen asennusohjelman osoitteesta github.com/namazso/PawnIO.Setup, tarkistaa, että namazso on allekirjoittanut sen, ja suorittaa sen. Lukemat ovat sillä aikaa tauolla, ja anturit ilmestyvät ilman uudelleenkäynnistystä, ellei asennusohjelma sitä pyydä.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO:ta ei voitu asentaa tai päivittää. Asenna se osoitteesta pawnio.eu ja käynnistä sovellus uudelleen.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO on asennettu. Käynnistä Windows uudelleen, jotta kaikki anturit tulevat näkyviin.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Luettava laitteisto</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Pois kytkettyä laitteistoa ei avata lainkaan, esimerkiksi kun toinen ohjelma ohjaa sitä tai laite toimii virheellisesti. Jäähdytyksen ohjaimia ovat USB:n kautta kytketyt tuuletinjakajat, pumput, virtausanturit, RGB-ohjaimet ja AIO-jäähdyttimet. Muutos tulee voimaan seuraavassa päivityksessä.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Emolevy</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Suoritin</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Näytönohjaimet</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Asemat</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Jäähdytyksen ohjaimet</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Virtalähteet</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Akut</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Virranvalvonta</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Jätä USB-asemat pois</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB:n kautta kytkettyjä asemia ei lueta. Thunderbolt- tai eSATA-kotelojen asemat luetaan edelleen.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Raporttia ei voitu kopioida: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Raporttia ei voitu tallentaa: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Raporttia ei voitu luoda: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Sovitin</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOSin päivämäärä</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOSin toimittaja</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOSin versio</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Väylätyyppi</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapasiteetti</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Piirin tiheys</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Piirin leveys</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Yhteys</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Ohjaimen toimittaja</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Ohjain</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Ytimet</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-valmistaja</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Laitteen tunnus</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Aseman tyyppi</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Ajurin haara</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Ajurin päivämäärä</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Ajurin kuvaus</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Ajurin toimittaja</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Ajurin versio</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Perhe</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Laiteohjelmisto</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Kuntotila</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Kunto</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Isännän lukemat</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Isännän kirjoitukset</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Liitäntätyyppi</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-profiili</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Valmistaja</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Valmistuspäivä</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Vastaava laitteen tunnus</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Muistityyppi</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Malli</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Moduulin valmistaja</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Moduulin tyyppi</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Toimintatila</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Ylivirtasuojaus</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-linkin maksimi</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Osanumero</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Tehorajan oletus</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Tehoraja</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Ensisijaiset ytimet</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Tuote</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rankit</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Alijärjestelmän tunnus</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Säikeet</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Toimittaja</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versio</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Anna luku tai valitse Ei rajaa.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Portti</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Portti, johon muut sovellukset yhdistävät, oletuksena 8085. Vaihda se, jos toinen ohjelma käyttää samaa porttia.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Käynnistää Hardware Buddyn, kun kirjaudut Windowsiin.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Kirjoitusväli</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Lyhin aika CSV-lokin kahden rivin välillä. Jokainen rivi sisältää kyseisen hetken lukeman. Jokainen lukema kirjoittaa rivin joka päivityksellä.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Jokainen lukema</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Uusi tiedosto</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Joka päivä aloittaa uuden CSV-tiedoston, tai yksi tiedosto sisältää kaiken sovelluksen käynnistyksestä sen päättymiseen. Kiinnitettyjen anturien muutos aloittaa aina uuden tiedoston.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Joka päivä</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Istunnoittain</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historia (viimeiset {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Historian pituus</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Kuinka kauas taaksepäin tietoruudun historia ulottuu. Pidempi aika pitää enemmän lukemia muistissa.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Vaadi kirjautuminen</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Asiakkaiden on lähetettävä tämä käyttäjänimi ja salasana. Ne kulkevat salaamattomina HTTP:n yli, joten käytä vain tähän tarkoitettua salasanaa.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Salasana</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Aseta</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Salasana on asetettu.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Aseta käyttäjänimi ja salasana. Siihen asti verkkopalvelin hylkää jokaisen pyynnön.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Sovelluksen kieli. ”Kuten Windows” käyttää Windowsin kieltä, jos sovelluksessa on se, muuten englantia. Uusi kieli tulee voimaan seuraavalla käynnistyksellä.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Kuten Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Uusi kieli tulee voimaan sovelluksen seuraavalla käynnistyksellä.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Lue asemien tiedot</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Kuinka usein asemilta kysytään niiden SMART-tietoja, joihin kuuluu useimpien asemien lämpötila. Harvempi kysely keventää hitaasti vastaavien asemien kuormaa.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Joka päivityksellä</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Joka {0}. päivitys</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Päivitykset</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Asenna uudet versiot automaattisesti</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Etsii uudempaa versiota GitHubista, tarkistaa sen latauksen julkaisun tiivisteen perusteella, asentaa sen ja käynnistää sovelluksen uudelleen. Asetukset ja käynnistys Windowsin mukana säilyvät ennallaan.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Etsi päivityksiä</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Joka {0}. tunti</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Päivittäin</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Viikoittain</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Mukautettu</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>tuntia</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Sisällytä esijulkaisut</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Asentaa myös testiversiot, jotka eivät ole vielä lopullisia julkaisuja.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Päivitä nyt</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Etsii uudempaa versiota nyt. Jos sellainen on, se asennetaan heti ja sovellus käynnistyy uudelleen.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Etsitään uudempaa versiota…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Versio {0} on ajan tasalla. Viimeksi tarkistettu: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Ladataan versiota {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Päivitys epäonnistui: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Versio {0} ei käynnistynyt, esimerkiksi koska sen .NET-ajoympäristö puuttuu. Sovellus jatkaa toimintaa sellaisenaan.</value>
+  </data>
+</root>

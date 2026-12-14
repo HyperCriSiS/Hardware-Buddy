@@ -1,6 +1,6 @@
 # Agent notes
 
-- Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets its German translation: `Resources.resx` and `Resources.de-DE.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`.
+- Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets a translation in each of the 54 other `Resources.<culture>.resx` files next to `Resources.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`, with the placeholders of the English text. German is written by hand, the others are machine translated. A new language also goes into `AppCulture`.
 - This is an independent fork of LibreHardwareMonitor. Its app is shown to users as Hardware Buddy. Open no issues, discussions or pull requests upstream unless the owner asks.
 - New features go into the Avalonia app and the library. The Windows Forms app stays as upstream left it until it is removed.
 - Never rename the program file `LibreHardwareMonitor.Avalonia.exe`, the settings, log and data folders named `LibreHardwareMonitor`, the autostart task, the CSV file prefix, namespaces or settings keys. Installed copies depend on them.

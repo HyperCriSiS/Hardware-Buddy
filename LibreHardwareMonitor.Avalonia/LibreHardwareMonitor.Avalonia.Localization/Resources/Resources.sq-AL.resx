@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensori</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Vlera</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO nuk është i instaluar, ndaj sensorët e CPU-së, të pllakës amë dhe të memories mbeten bosh.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO është i vjetruar, ndaj disa sensorë mund të mbeten bosh.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensorët</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Pamja e nisjes</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>E përdorura e fundit</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Nis me Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>E nis aplikacionin me të drejta administratori pa pyetur. Mbaje në një dosje që mund ta ndryshojnë vetëm administratorët, si Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Nis i minimizuar</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Shto kategori</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Emri i kategorisë</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Pa kategori</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Hiq kategorinë</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Lëviz lart</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Lëviz poshtë</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Lëviz te</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Paneli</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Fiksoje te paneli</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Hiqe nga paneli</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Ende nuk është fiksuar asgjë. Kliko me të djathtën mbi një sensor në pemë dhe zgjidh “Fiksoje te paneli”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opsionet</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Pamja</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Nisja dhe zona e njoftimeve</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Sensorët e fiksuar</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Paralajmërimet</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Aplikacione të tjera</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Më shumë</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Server uebi</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Ofron vlerat e sensorëve si data.json për aplikacione të tjera.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Vetëm nga ky kompjuter</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Serveri i uebit nuk u nis dot: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikona në zonën e njoftimeve</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Këshilla e saj shfaq vlera sensorësh: ato të zgjedhura me klikim të djathtë mbi një sensor, përndryshe ato të fiksuarat.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Shfaq në këshillën e zonës së njoftimeve</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Këshilla e ikonës së zonës së njoftimeve shfaq sensorët e zgjedhur këtu, përndryshe të fiksuarit. Windows shfaq deri në 127 shkronja, rreth pesë vlera. Emrat më të shkurtër lënë vend për më shumë.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimizo në zonën e njoftimeve</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Shfaq/Fshih</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Më e ulëta {0}, më e larta {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperaturat në °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Shfaq gadgetin</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Një dritare e vogël me sensorët e fiksuar, gjithmonë sipër.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadgeti Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Mbyll gadgetin</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Fiksoji sensorët në pemë për t'i shfaqur këtu.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Krijo raport…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Raporti i harduerit</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Ky raport ndihmon për të shtuar mbështetje për harduerin tënd. Numrat serialë, etiketat e pasurisë, UUID-të, adresat MAC, emri i kompjuterit dhe emri i përdoruesit janë hequr. Emrat që u ke dhënë sensorëve ose pajisjeve mbeten. Kontrolloje para se ta ndash.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopjo</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Ruaj…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Mbyll</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Regjistër CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Shkruan vlerat e sensorëve të fiksuar në skedarë CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Hap dosjen</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Zgjidh dosjen…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Përdor dosjen e paracaktuar</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Po kërkohen sensorët…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Po zbulohet hardueri…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Përditësuar {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Përditësuar {0} · Nuk u zbulua hardueri</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Monitorimi i sensorëve nuk është i disponueshëm: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Grupo sipas</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardueri</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Llojit të sensorit</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Detajet</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Zgjidh harduerin ose një sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardueri</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensori</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategoria</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifikuesi</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Rendit sipas</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Paracaktuar</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Përcakton renditjen e pajisjeve ose të llojeve të sensorëve në krye të listës. Një klikim kalon mes renditjes së paracaktuar dhe A deri Zh. Sensorët poshtë renditen me titujt e kolonave.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Emri</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Mesatarja</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Fshih</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Shfaq</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Shfaq të fshehurit</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Shfaq sensorët që ke fshehur dhe ata që fshihen si parazgjedhje, të zbehtë.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Harto sensorët…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Harto sensorët e pllakës amë</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Për pllaka amë ku sensorët e temperaturës nuk kanë emra, vetëm “Temperature #1” e kështu me radhë. Sensorët me emër lihen jashtë. I mat këta sensorë për 20 sekonda në pushim dhe pastaj për 60 sekonda me të gjitha bërthamat e CPU-së të ngarkuara plotësisht. Nga reagimi sugjeron se çfarë mat secili: afër CPU-së, afër rregullatorëve të tensionit, ose larg CPU-së, ku nuk mund t'i dallojë më tej. Mbyll më parë programet e tjera që kërkojnë shumë. Leximi i sensorëve të pllakës amë kërkon të drejta administratori.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Nis</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Anulo</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Po matet në pushim…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Po matet nën ngarkesë të plotë të CPU-së…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>U anulua. Ngarkesa e CPU-së u ndal.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Riemëro…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Fshih</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Përfundoi. Këto janë sugjerime nga një matje, jo siguri.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nuk u gjet asnjë sensor temperature i pllakës amë pa emër. Ose të gjithë kanë emra tashmë, ose aplikacioni punon pa të drejta administratori.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Ndoshta nuk është lidhur: leximet janë të pabesueshme.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Nuk ndryshoi aspak, as në pushim, as nën ngarkesë. Një hyrje pa asgjë të lidhur shpesh lexon një vlerë të tillë të fiksuar. Një sensor larg CPU-së rrallë qëndron kaq i qetë.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>U ngrit pothuajse si CPU-ja: ndoshta priza e CPU-së ose një hyrje e temperaturës së CPU-së.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>U ngroh dukshëm me ngarkesën e CPU-së: ndoshta pranë rregullatorëve të tensionit (VRM) ose prizës.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Pothuajse nuk reagoi ndaj ngarkesës së CPU-së: ndoshta çipseti, folja PCIe, ajri i pllakës ose i kasës, ose një sondë e jashtme.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Nuk mund të gjykohet, sepse temperatura e CPU-së nuk u ngrit mjaftueshëm.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Rritja nën ngarkesë: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Lexon njësoj si {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Riemëro…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Riemëro</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Emri i paracaktuar</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Anulo</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Kliko për ta renditur këtë grup</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Rrjeti</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Disqet</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fizikë</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Grupe ruajtjeje</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtualë</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Drajverë filtri dhe sistemi</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Të lëvizshëm</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Të tjerë</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Zgjero të gjitha poshtë</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Palos të gjitha poshtë</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Zgjero ose palos gjithçka poshtë</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Shumëzuesit</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Të avancuara</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Cikli i punës</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Tensionet</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Rrymat</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapacitetet</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Orët</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Ngarkesa</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperaturat</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventilatorët</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Rrjedhat</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Kontrollet</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Nivelet</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Fuqitë</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Të dhënat</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Numërimet dhe raportet</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekuencat</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Xhiroja</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Kohët</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Tajmingjet</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Nivelet e zhurmës</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Përçueshmëritë</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Nivelet e lagështisë</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Shëndeti</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Mirë</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Paralajmërim</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>I panjohur</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Të tjera</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU shembull</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU shembull</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Memorie shembull</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD shembull</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Pllakë amë shembull</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Paketa e CPU-së</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Bërthama e CPU-së #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU gjithsej</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Bërthama e GPU-së</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ventilatori i GPU-së</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Memoria e përdorur</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Temperatura e diskut</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Aktiviteti i diskut</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ventilatori i CPU-së</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Paralajmëro mbi…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Paralajmëro mbi</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Pa kufi</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Jashtë kufijve: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>mbi {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>nën {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Paralajmëro nën…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Paralajmëro nën</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Kufi automatik ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Kufij automatikë të harduerit</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Disqet mbi temperaturën e tyre të paralajmërimit (përndryshe 60 °C (140 °F) për disqet e ngurtë, 70 °C (158 °F) për SSD-të), memoria mbi kufirin e sensorit të saj termik (përndryshe 85 °C (185 °F)), kartat grafike NVIDIA mbi temperaturën e raportuar në të cilën hardueri i tyre e ul ashpër orën, njësitë e ushqimit jashtë kufijve të tyre kritikë. Kufijtë e tu kanë përparësi. Sensorët e fshehur, dhe ata që janë çaktivizuar në menynë e tyre kontekstuale, paralajmërojnë vetëm te kufijtë e tu.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Vlerat SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Vlerat SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Çfarë raporton disku për veten. Vlerat që prodhuesi nuk i dokumenton shfaqen si numra të thjeshtë.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atributi</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Vlera</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktuale / më e keqja / pragu</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Kuptimi</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Asnjë</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} orë ({1:N0} ditë)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Caktuar nga prodhuesi, pa përshkrim publik.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Paralajmërime që ngre vetë disku: hapësirë rezervë e pakët, temperaturë jashtë diapazonit, besueshmëri e degraduar, modalitet vetëm për lexim ose kopjeruajtje e dështuar e memories së paqëndrueshme. Çdo gjë përveç “asnjë” kërkon vëmendje.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Kur rezerva e disponueshme bie nën këtë pjesë, disku ngre një paralajmërim kritik.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Blloqe rezervë që janë ende të lira për të zëvendësuar blloqe të konsumuara ose të dëmtuara. Bie me plakjen e diskut. Një vlerë e ulët do të thotë se i afrohet fundit të jetës.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Blloqe rezervë të përdorura tashmë për të zëvendësuar blloqe të dëmtuara. Duhet të mbetet zero ose të rritet shumë ngadalë.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Sa nga qëndrueshmëria e shkrimit që prodhuesi i ka dhënë diskut është konsumuar. Mund të kalojë 100. Disku mund të vazhdojë të punojë, por përtej asaj që garantohet.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Jeta e mbetur sipas prodhuesit, nga konsumi i qelizave të memories. Numëron mbrapsht nga 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Konsumi i qelizave të memories. Vlera e papërpunuar është zakonisht numri mesatar i cikleve të fshirjes. Vlera aktuale numëron mbrapsht nga 100 drejt fundit të jetës së vlerësuar.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Sa shpesh dhe sa gjatë e ngadalësoi veten disku për t'u ftohur. Mbi zero do të thotë se nxehet shumë nën ngarkesë.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Koha që disku ka kaluar mbi temperaturën e paralajmërimit ose atë kritike. Duhet të jetë zero.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperatura e matur nga disku. Temperaturat e larta të vazhdueshme shkurtojnë jetën e tij.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Numri i komandave të leximit që dërgoi kompjuteri.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Numri i komandave të shkrimit që dërgoi kompjuteri.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Sasia e të dhënave që kompjuteri ka lexuar nga disku gjatë jetës së tij.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Sasia e të dhënave që kompjuteri ka shkruar në disk gjatë jetës së tij. Shkrimi është ai që konsumon memorien flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Koha që kontrolluesi ishte i zënë me komanda.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Sa herë është ndezur disku.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Koha që disku ka qenë i ndezur gjatë jetës së tij.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Sa herë u ndërpre rryma pa një mbyllje të rregullt. Secila mund të kushtojë të dhëna që ende nuk ishin shkruar.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Të dhëna që disku nuk i lexoi dot saktë. Duhet të jetë zero. Një vlerë në rritje është shenjë serioze.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Hyrje në regjistrin e gabimeve të diskut. Shumë disqe numërojnë edhe komanda të padëmshme që nuk i mbështesin, ndaj një rritje e ngadaltë është e zakonshme.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Sektorë të dëmtuar të zëvendësuar me sektorë rezervë. Disa që mbeten të njëjtë janë të padëmshëm. Një vlerë në rritje paralajmëron një dështim.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Sa herë i zhvendosi disku të dhënat nga një sektor i dëmtuar në një rezervë. Nuk duhet të rritet.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektorë që nuk u lexuan dot dhe presin të kontrollohen ose zëvendësohen. Duhet të jetë zero. Të dhënat në to mund të humbasin.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Gabime që disku nuk i korrigjoi dot. Duhet të jetë zero. Çdo rritje do të thotë se të dhënat janë humbur ose mund të humbasin.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Gabime transferimi mes diskut dhe kompjuterit. Shkaku është pothuajse gjithmonë kablloja ose lidhësi, jo disku. Numërimi nuk kthehet kurrë mbrapsht.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Përpjekje të dështuara për të shkruar në memorien flash. Duhet të jetë zero ose të rritet shumë ngadalë.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Përpjekje të dështuara për të fshirë memorien flash. Duhet të jetë zero ose të rritet shumë ngadalë.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Blloqe memorieje të shënuara si të dëmtuara. Disa ekzistojnë nga fabrika. Një rritje gjatë përdorimit është shenja që duhet ndjekur.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Ciklet e fshirjes së qelizave të memories. Secila qelizë i reziston vetëm një numri të kufizuar.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Gabime leximi që korrigjimi i gabimeve i riparoi. Normale deri në një pikë. Shkalla ndryshon mes prodhuesve.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Gabime gjatë shkrimit. Vlera e papërpunuar shkallëzohet ndryshe nga secili prodhues. Gjykoje sipas vlerës aktuale ndaj pragut.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Gabime gjatë leximit. Vlera e papërpunuar shkallëzohet ndryshe nga secili prodhues dhe mund të jetë e madhe në një disk të shëndetshëm. Gjykoje sipas vlerës aktuale ndaj pragut.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Gabime gjatë pozicionimit të kokave. Vlera e papërpunuar shkallëzohet ndryshe nga secili prodhues. Gjykoje sipas vlerës aktuale ndaj pragut.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Përpjekje që u deshën për të sjellë përsëri pllakat në shpejtësi. Duhet të jetë zero. Një rritje tregon problem mekanik ose të rrymës.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Koha që u duhet pllakave për të arritur shpejtësinë. Një disk që ngadalësohet këtu po konsumohet mekanikisht.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Sa herë u nisën dhe u ndalën pllakat.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Sa herë u parkuan dhe u sollën përsëri kokat. Disqet vlerësohen për disa qindra mijë cikle.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Goditje ose dridhje që disku regjistroi gjatë punës.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Të dhëna që ndryshuan gjatë kalimit nëpër memorien e vetë diskut. Duhet të jetë zero. Një rritje është defekt i diskut.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Komanda që u ndërprenë sepse disku nuk u përgjigj në kohë. Shpesh kablloja ose ushqimi me rrymë.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Sa herë ra lidhja në një shpejtësi më të ulët. Zakonisht kablloja ose lidhësi.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Mirë</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Kujdes</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Asnjë vlerë nuk tregon problem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Disku paralajmëron se hapësira e tij rezervë po mbaron.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Disku paralajmëron se temperatura e tij është jashtë diapazonit.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Disku raporton se nuk është më i besueshëm.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Disku ka kaluar në modalitetin vetëm për lexim.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Kopjeruajtja e memories së paqëndrueshme ka dështuar.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Rezerva e disponueshme {0} % është nën pragun prej {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Rezerva e disponueshme {0} % ka arritur pragun prej {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % e qëndrueshmërisë së vlerësuar të shkrimit është konsumuar.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} gabime gjatë leximit të të dhënave mbrapsht.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: vlera aktuale {1} ka arritur pragun {2}. Disku pret të dështojë.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Duhet të jetë zero.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Jeta e mbetur {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Vlerat SMART së bashku vlerësohen kështu.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} gabime transferimi: kontrollo kabllon dhe lidhësin. Kjo nuk llogaritet kundër diskut.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: u rrit nga {1:N0} në {2:N0} që nga {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: ra nga {1:N0} në {2:N0} që nga {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Me ritmin që nga {0:d}, qëndrueshmëria e vlerësuar e shkrimit konsumohet për rreth {1:0.#} vjet.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Që nga {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Disqet: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Detajet e memories</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Tajmingjet e memories</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Tajmingjet në përdorim</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Si është caktuar tani kontrolluesi i memories, në cikle ore. Më e ulët është më e shpejtë, për sa kohë memoria mbetet e qëndrueshme.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modulet</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Tajmingu</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Kuptimi</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Shpejtësia e të dhënave të memories. Ora punon në gjysmën e saj: DDR4-3600 është një orë 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Vonesa CAS: cikle mes një komande leximi dhe të dhënave të para. Tajmingu më i njohur dhe numri i parë i një vlerësimi.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cikle mes hapjes së një rreshti dhe leximit ose shkrimit në të. Numri i dytë i një vlerësimi.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cikle për mbylljen e një rreshti para se të hapet një tjetër. Numri i tretë i një vlerësimi.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Koha më e shkurtër që një rresht duhet të mbetet i hapur. Numri i katërt i një vlerësimi.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Koha më e shkurtër mes hapjes së një rreshti dhe hapjes së tjetrit në të njëjtin bank: afërsisht tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Sa cikle mbahet një komandë në bus. 1T është më i shpejtë, 2T është më i lehtë për t'u mbajtur i qëndrueshëm.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Komandat pranohen vetëm në çdo skaj të dytë ore. E bën më të lehtë qëndrueshmërinë në shpejtësi të larta. Vonesat CAS me numër tek rrumbullakosen lart.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cikle mes hapjes së rreshtave në dy banka: S për banka në grupe të ndryshme, L për të njëjtin grup.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Dritare ku mund të hapen më së shumti katër rreshta. Kufizon fuqinë që marrin çipat.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cikle mes një shkrimi dhe leximit të radhës: S për grupe bankash të ndryshme, L për të njëjtin grup.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cikle pas një shkrimi para se rreshti të mbyllet.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cikle pas një leximi para se rreshti të mbyllet.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Vonesa CAS e shkrimit: cikle mes një komande shkrimi dhe të dhënave të para.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Koha e rifreskimit në mënyrat e rifreskimit 2x dhe 4x, që rifreskojnë dy ose katër herë më shpesh për kohë më të shkurtër secila. Vlen vetëm mënyra në përdorim.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: cikle që zgjat një rifreskim në të njëjtin bank. Rifreskon të njëjtin bank në çdo grup bankash ndërsa bankat e tjera mbeten të përdorshme.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cikle mes dy rifreskimeve. Një vlerë më e lartë lë më shumë kohë për lexim dhe shkrim, por memoria duhet të mbetet mjaftueshëm e freskët për t'i mbajtur të dhënat aq gjatë.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Koha më e shkurtër që sinjali i aktivizimit të orës qëndron në një gjendje, për shembull kur memoria hyn ose del nga fjetja.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cikle mes rifreskimeve të rankeve të ndryshme, që të mos marrin të gjitha rrymë në të njëjtin çast.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cikle pas caktimit të një regjistri mënyre para komandës së radhës. PDA është varianti që adreson çipa të veçantë.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cikle mes dy komandave që caktojnë regjistra mënyre. PDA është varianti që adreson çipa të veçantë.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cikle mes një shkrimi dhe leximit të regjistrit shumëqëllimësh të çipave, që përdoret gjatë trajnimit të memories.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Një cilësim i kontrolluesit të memories që mban pas leximet (ose shkrimet) që do të ndiqnin njëra-tjetrën në distanca të shkurtra të caktuara. 0 është i çaktivizuar.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Kufizon sa shpesh mund të hapet një rresht brenda një periudhe kohe, si mbrojtje nga row hammer. 0 është i çaktivizuar.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Vonesat e ndërfaqes së memories në procesor (PHY): WRD mes të dhënave të shkrimit, WRL deri te të dhënat e shkrimit, RDL deri te të dhënat e leximit. Caktohen nga trajnimi.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Nëse memoria mund të kalojë në gjendje kursimi energjie kur është e papunë. I çaktivizuar mund ta ulë pak vonesën.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: si shpërndahen adresat nëpër grupet e bankave, që përcakton çfarë mund të ekzekutohet paralelisht. Alt është shpërndarja alternative.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cikle që zgjat një rifreskim, gjatë të cilave memoria nuk mund të përdoret. Varet shumë nga çipat e memories.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cikle mes dy leximeve: SCL në të njëjtin grup bankash, SC në të njëjtin rank, SD në një rank tjetër të modulit, DD në një modul tjetër.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cikle mes dy shkrimeve: SCL në të njëjtin grup bankash, SC në të njëjtin rank, SD në një rank tjetër të modulit, DD në një modul tjetër.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cikle mes një leximi dhe shkrimit të radhës.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cikle mes një shkrimi dhe një leximi në një rank ose modul tjetër.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Rezistenca e terminimit e procesorit për linjat e të dhënave. Një nga cilësimet kryesore për qëndrueshmëri në shpejtësi të larta.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Rezistenca e terminimit e çipave të memories: Nom ndërsa lexohet ose shkruhet një rank tjetër, Wr ndërsa shkruhet ky rank, Park ndërsa është i papunë. Si pjesë e 240 omëve.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Sa fort e drejton procesori këtë grup linjash sinjali: orën, adresën dhe komandën, zgjedhjen e çipit dhe kontrollin e terminimit, ose aktivizimin e orës. Rezistencë më e ulët do të thotë sinjal më i fortë.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Sa është zhvendosur ky grup sinjalesh kundrejt orës, caktuar nga firmueri. Zero është e paracaktuara.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Më të lartat</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Më të ultat</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Më e larta për pajisje</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Kufijtë</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Të gjitha brenda</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Shëndeti</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Ngarkesa</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Fuqia</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Tensioni</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilatori</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Zgjero të gjitha</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Palos të gjitha</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Rivendos min, maks dhe mesataren</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Ringarko harduerin</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Hap sërish të gjitha pajisjet, për shembull pasi të kesh lidhur një. Min, maks dhe mesatarja fillojnë nga e para.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Kufi automatik</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kufi kritik</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimizo kur mbyllet</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Rreth</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Rreth Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versioni {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Bazuar në LibreHardwareMonitor, © LibreHardwareMonitor dhe kontribuesit</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor në GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Faqja e projektit</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licenca: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Mbyll</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensorët në këshillë…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Shfaq sensorët në këshillën e ikonës së zonës së njoftimeve, për t'i renditur ose hequr.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensorët në këshillën e zonës së njoftimeve</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Nuk është zgjedhur asnjë sensor, ndaj këshilla shfaq sensorët e fiksuar. Për të shtuar një, kliko me të djathtën mbi të në pemën e sensorëve dhe zgjidh “Shfaq në këshillën e zonës së njoftimeve”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Pamja paraprake</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Mungon</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Lëviz lart</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Lëviz poshtë</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Hiq</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Hiq të gjitha</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mënyra e ngjyrave</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Si Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>E çelët</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>E errët</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Shkronjat</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Madhësia e shkronjave</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Paracaktuar</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Matja</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Përditëso çdo</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Sa shpesh lexohen sensorët. Intervalet më të shkurtra reagojnë më shpejt dhe kushtojnë pak më shumë kohë CPU-je.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Instalo PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Përditëso PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Shkarkon instaluesin zyrtar nga github.com/namazso/PawnIO.Setup, kontrollon që namazso e ka nënshkruar dhe e nis. Leximet pezullohen ndërkohë, dhe sensorët shfaqen pa rinisje, përveç nëse instaluesi kërkon një.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO nuk u instalua ose nuk u përditësua dot. Instaloje nga pawnio.eu dhe rinis aplikacionin.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO është instaluar. Rinis Windows që të shfaqen të gjithë sensorët.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Lexo harduerin</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardueri që është çaktivizuar nuk hapet fare, për shembull kur një program tjetër e kontrollon ose një pajisje sillet keq. Kontrolluesit e ftohjes janë qendra ventilatorësh, pompa, sensorë rrjedhe, kontrollues RGB dhe ftohës AIO të lidhur përmes USB. Ndryshimi hyn në fuqi me përditësimin e radhës.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Pllaka amë</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Kartat grafike</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Disqet</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Rrjeti</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Kontrolluesit e ftohjes</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Njësitë e ushqimit</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Bateritë</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monitoruesit e fuqisë</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Lër jashtë disqet USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Disqet e lidhur përmes USB nuk lexohen. Disqet në kuti Thunderbolt ose eSATA lexohen ende.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Raporti nuk u kopjua dot: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Raporti nuk u ruajt dot: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Raporti nuk u krijua dot: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Përshtatësi</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Data e BIOS-it</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Shitësi i BIOS-it</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Versioni i BIOS-it</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Lloji i busit</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapaciteti</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Dendësia e çipit</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Gjerësia e çipit</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Lidhja</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Shitësi i kontrolluesit</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Kontrolluesi</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Bërthamat</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Prodhuesi i DRAM-it</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID e pajisjes</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Lloji i diskut</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Dega e drajverit</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Data e drajverit</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Përshkrimi i drajverit</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Ofruesi i drajverit</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Versioni i drajverit</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familja</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmueri</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Gjendja e shëndetit</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Shëndeti</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Leximet nga hosti</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Shkrimet nga hosti</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Lloji i ndërfaqes</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profili JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Prodhuesi</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Data e prodhimit</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID e përputhshme e pajisjes</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Lloji i memories</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Modeli</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Prodhuesi i modulit</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Lloji i modulit</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Gjendja operative</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Mbrojtja nga mbirryma</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Maksimumi i lidhjes PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Numri i pjesës</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Kufiri i paracaktuar i fuqisë</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Kufiri i fuqisë</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Bërthamat e preferuara</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkti</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rankët</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID e nënsistemit</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Fijet</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Shitësi</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versioni</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Shkruaj një numër, ose zgjidh Pa kufi.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Porta ku lidhen aplikacionet e tjera, 8085 si parazgjedhje. Ndrysho atë nëse një program tjetër e përdor këtë portë.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>E nis Hardware Buddy kur hyn në Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Shkruaj çdo</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Koha më e shkurtër mes dy rreshtave të regjistrit CSV. Çdo rresht mban leximin e atij çasti. Çdo lexim shkruan një rresht në çdo përditësim.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Çdo lexim</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Skedar i ri</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Çdo ditë nis një skedar të ri CSV, ose një skedar mban gjithçka nga nisja e aplikacionit deri në mbyllje. Një ndryshim i sensorëve të fiksuar nis gjithmonë një skedar të ri.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Çdo ditë</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Për seancë</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historiku ({0} të fundit)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Historiku përfshin</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Sa larg mbrapa arrin historiku në panelin e detajeve. Një kohë më e gjatë mban më shumë lexime në memorie.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Kërko hyrje</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Klientët duhet të dërgojnë këtë emër përdoruesi dhe fjalëkalim. Ata udhëtojnë të pakriptuar mbi HTTP, ndaj përdor një fjalëkalim të veçantë.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Emri i përdoruesit</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Fjalëkalimi</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Cakto</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Një fjalëkalim është caktuar.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Cakto një emër përdoruesi dhe një fjalëkalim. Deri atëherë serveri i uebit refuzon çdo kërkesë.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Gjuha</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Gjuha e aplikacionit. Si Windows përdor gjuhën e Windows nëse aplikacioni e ka, përndryshe anglisht. Një gjuhë e re zbatohet nga nisja e radhës.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Si Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Gjuha e re zbatohet nga nisja e radhës e aplikacionit.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Lexo të dhënat e disqeve</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Sa shpesh pyeten disqet për të dhënat e tyre SMART, që përfshijnë temperaturën e shumicës së disqeve. Pyetja më rrallë e ul ngarkesën mbi disqet që përgjigjen ngadalë.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Në çdo përditësim</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Çdo {0} përditësime</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Përditësimet</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Instalo versione të reja automatikisht</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Kërkon një version më të ri në GitHub, kontrollon shkarkimin kundrejt hashit të botimit, e instalon dhe e rinis aplikacionin. Cilësimet dhe nisja me Windows mbeten siç janë.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Kërko për përditësime</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Çdo {0} orë</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Çdo ditë</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Çdo javë</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>E personalizuar</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>orë</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Përfshi botimet paraprake</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Instalon edhe ndërtime provë që nuk janë ende botime përfundimtare.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Përditëso tani</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Kërkon tani një version më të ri. Nëse ka një, instalohet menjëherë dhe aplikacioni rinis.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Po kërkohet një version më i ri…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Versioni {0} është i përditësuar. Kontrolli i fundit: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Po shkarkohet versioni {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Përditësimi dështoi: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Versioni {0} nuk u nis, për shembull sepse mungon runtime-i i tij .NET. Aplikacioni vazhdon të punojë siç është.</value>
+  </data>
+</root>

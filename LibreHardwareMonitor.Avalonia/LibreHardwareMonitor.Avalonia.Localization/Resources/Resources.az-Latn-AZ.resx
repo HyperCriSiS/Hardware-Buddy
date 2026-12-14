@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Dəyər</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO quraşdırılmayıb, buna görə CPU, ana plata və yaddaş sensorları boş qalır.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO köhnədir, buna görə bəzi sensorlar boş qala bilər.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensorlar</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Başlanğıc görünüşü</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Sonuncu istifadə olunan</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Mövzu</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Windows ilə başlat</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Tətbiqi soruşmadan administrator hüquqları ilə başladır. Onu yalnız administratorların dəyişə bildiyi qovluqda saxlayın, məsələn, Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Kiçildilmiş başlat</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Kateqoriya əlavə et</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Kateqoriyanın adı</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Kateqoriyasız</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Kateqoriyanı sil</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Yuxarı apar</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Aşağı apar</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Bura apar</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>İdarə paneli</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>İdarə panelinə sancaqla</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>İdarə panelindən sil</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Hələ heç nə sancaqlanmayıb. Ağacda sensora sağ klikləyin və “İdarə panelinə sancaqla” seçin.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Seçimlər</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Görünüş</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Başlanğıc və bildiriş sahəsi</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Sancaqlanmış sensorlar</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Xəbərdarlıqlar</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Digər tətbiqlər</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Daha çox</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Veb server</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Sensor dəyərlərini digər tətbiqlər üçün data.json kimi təqdim edir.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Yalnız bu kompüterdən</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Veb serveri başlatmaq mümkün olmadı: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Bildiriş sahəsində nişan</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Alət ipucu sensor dəyərlərini göstərir: sensora sağ klikləyərək seçilənləri, yoxdursa sancaqlananları.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Bildiriş sahəsinin alət ipucunda göstər</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Bildiriş sahəsi nişanının alət ipucu burada seçilən sensorları, yoxdursa sancaqlananları göstərir. Windows ən çox 127 simvol göstərir, təxminən beş dəyər; qısa adlar daha çoxunu sığdırır.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Bildiriş sahəsinə kiçilt</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Göstər/Gizlət</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Çıxış</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Ən aşağı {0}, ən yüksək {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperaturlar °F ilə</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Qadceti göstər</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Sancaqlanmış sensorları göstərən, həmişə üstdə qalan kiçik pəncərə.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy qadceti</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Qadceti bağla</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Burada göstərmək üçün ağacda sensorları sancaqlayın.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Hesabat yarat…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Avadanlıq hesabatı</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Bu hesabat avadanlığınız üçün dəstək əlavə etməyə kömək edir. Seriya nömrələri, inventar etiketləri, UUID-lər, MAC ünvanları, kompüter adı və istifadəçi adı çıxarılır. Sensorlara və ya cihazlara verdiyiniz adlar hesabatda qalır. Paylaşmazdan əvvəl lütfən yoxlayın.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Saxla…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Bağla</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV jurnalı</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Sancaqlanmış sensorların dəyərlərini CSV fayllarına yazır.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Qovluğu aç</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Qovluq seç…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Susmaya görə qovluqdan istifadə et</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Sensorlar axtarılır…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Avadanlıq aşkarlanır…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Yeniləndi {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Yeniləndi {0} · Avadanlıq aşkarlanmadı</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Sensor monitorinqi əlçatan deyil: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Qruplaşdırma</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Avadanlıq</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Sensor növü</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Təfərrüatlar</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Avadanlıq və ya sensor seçin.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Avadanlıq</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kateqoriya</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>İdentifikator</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Susmaya görə</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Siyahının yuxarısındakı cihazların və ya sensor növlərinin sırasını müəyyən edir. Klik susmaya görə sıra ilə A-dan Z-yə sıra arasında keçid edir. Aşağıdakı sensorlar sütun başlıqları ilə sıralanır.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Gizlət</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Göstər</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Gizlədilənləri göstər</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Gizlətdiyiniz və susmaya görə gizli olan sensorları solğun göstərir.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Sensorları uyğunlaşdır…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Ana plata sensorlarını uyğunlaşdır</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Temperatur sensorlarının adı olmayan, yalnız “Temperature #1” və s. göstərilən ana platalar üçündür. Adlı sensorlar çıxarılır. Bu sensorları boş rejimdə 20 saniyə, sonra bütün CPU nüvələri tam yükdə ikən 60 saniyə ölçür. Reaksiyadan hər birinin nəyi ölçdüyünü təklif edir: CPU yaxınlığını, gərginlik tənzimləyicilərinin yaxınlığını və ya CPU-dan uzağı; sonuncunu daha dəqiq ayıra bilmir. Əvvəlcə digər tələbkar proqramları bağlayın. Ana plata sensorlarını oxumaq administrator hüquqları tələb edir.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Başla</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Ləğv et</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Boş rejimdə ölçülür…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Tam CPU yükü altında ölçülür…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Ləğv edildi. CPU yükü dayandırıldı.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Adını dəyiş…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Gizlət</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Hazırdır. Bunlar bir ölçmədən çıxan təkliflərdir, qəti deyil.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Adsız ana plata temperaturu tapılmadı. Ya hamısının adı artıq var, ya da tətbiq administrator hüquqları olmadan işləyir.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Çox güman ki, qoşulmayıb: oxunuşlar real deyil.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Nə boş rejimdə, nə də yük altında heç dəyişmədi. Heç nəyin qoşulmadığı giriş çox vaxt belə sabit dəyər oxuyur; CPU-dan uzaq sensor nadir hallarda bu qədər sabit qalır.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Demək olar ki, CPU kimi yüksəldi: çox güman ki, CPU yuvası və ya CPU temperatur girişi.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>CPU yükü ilə nəzərəçarpacaq dərəcədə qızdı: çox güman ki, gərginlik tənzimləyicilərinin (VRM) və ya yuvanın yaxınlığında.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>CPU yükünə demək olar ki, reaksiya vermədi: çox güman ki, çipset, PCIe yuvası, plata və ya korpus havası və ya xarici zond.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Qiymətləndirmək mümkün deyil, çünki CPU temperaturu kifayət qədər yüksəlmədi.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Yük altında artım: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>{0} ilə eyni oxunur</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Adını dəyiş…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Adını dəyiş</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Susmaya görə ad</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Ləğv et</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Bu qrupu sıralamaq üçün klikləyin</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Şəbəkə</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Disklər</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fiziki</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Yaddaş hovuzları</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtual</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filtr və sistem drayverləri</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Çıxarıla bilən</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Digər</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Yaddaş</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Aşağıdakıların hamısını aç</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Aşağıdakıların hamısını yığ</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Aşağıdakıların hamısını aç və ya yığ</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Vuruqlar</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Təkmil</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>İş dövrü</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Gərginliklər</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Cərəyanlar</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Tutumlar</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Takt tezlikləri</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Yük</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperaturlar</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Fanlar</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Axınlar</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>İdarəetmələr</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Səviyyələr</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Güclər</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Verilənlər</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Saylar və nisbətlər</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Tezliklər</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Ötürmə sürəti</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Müddətlər</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Gecikmələr</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Səs-küy səviyyələri</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Keçiricilik</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Rütubət səviyyələri</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Sağlamlıq</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Sağlam</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Xəbərdarlıq</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Naməlum</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Digər</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>% {0:F1}</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>% {0:F0}</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Nümunə CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Nümunə GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Nümunə Yaddaş</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Nümunə SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Nümunə Ana Plata</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU Paketi</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU Nüvəsi #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU Cəmi</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU Nüvəsi</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU Fanı</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Yaddaş</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>İstifadə olunan yaddaş</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Disk temperaturu</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Disk fəaliyyəti</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU Fanı</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Bundan yuxarı xəbər ver…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Bundan yuxarı xəbər ver</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Limit yoxdur</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Limitlərdən kənarda: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>{0} üstündə</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>{0} altında</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Bundan aşağı xəbər ver…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Bundan aşağı xəbər ver</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Avtomatik limit ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Avtomatik avadanlıq limitləri</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Xəbərdarlıq temperaturundan yuxarı olan disklər (yoxdursa, sərt disklər üçün 60 °C (140 °F), SSD-lər üçün 70 °C (158 °F)), istilik sensorunun limitindən yuxarı olan yaddaş (yoxdursa, 85 °C (185 °F)), avadanlığının takt tezliyini kəskin azaltdığı bildirilən temperaturdan yuxarı olan NVIDIA qrafik kartları, kritik limitlərindən kənarda olan qida blokları. Öz limitləriniz üstünlük təşkil edir. Gizli sensorlar və kontekst menyusunda söndürülmüş sensorlar yalnız öz limitlərinizdə xəbərdarlıq edir.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART dəyərləri</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART dəyərləri</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Diskin özü haqqında bildirdikləri. İstehsalçının sənədləşdirmədiyi dəyərlər sadə ədəd kimi göstərilir.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Dəyər</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Cari / ən pis / hədd</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Mənası</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Yoxdur</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>% {0}</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} saat ({1:N0} gün)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} dəq</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} san</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>İstehsalçı tərəfindən təyin edilib, açıq təsviri yoxdur.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Diskin özünün verdiyi xəbərdarlıqlar: ehtiyat sahə azdır, temperatur diapazondan kənardadır, etibarlılıq azalıb, yalnız oxumaq rejimi və ya uçucu yaddaşın ehtiyat nüsxəsi alınmayıb. Yoxdan başqa hər dəyər diqqət tələb edir.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Əlçatan ehtiyat bu payın altına düşəndə disk kritik xəbərdarlıq verir.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Köhnəlmiş və ya nasaz blokları əvəz etmək üçün hələ boş olan ehtiyat bloklar. Disk yaşlandıqca azalır; aşağı dəyər ömrünün sonuna yaxın olduğunu bildirir.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Nasaz blokları əvəz etmək üçün artıq istifadə olunmuş ehtiyat bloklar. Sıfır qalmalı və ya çox yavaş artmalıdır.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>İstehsalçının disk üçün nəzərdə tutduğu yazma davamlılığının nə qədərinin istifadə olunduğu. 100-dən yuxarı ola bilər; disk işləməyə davam edə bilər, lakin zəmanət verilənin kənarındadır.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Yaddaş xanalarının aşınmasına əsasən istehsalçının nəzərdə tutduğu qalan ömür. 100-dən geriyə doğru sayır.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Yaddaş xanalarının aşınması. Xam dəyər adətən orta silmə dövrü sayıdır; cari dəyər 100-dən nəzərdə tutulan ömrün sonuna doğru azalır.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Diskin soyumaq üçün özünü nə qədər tez-tez və nə qədər müddətə yavaşıtdığı. Sıfırdan çox olması yük altında həddindən artıq qızdığını bildirir.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Diskin xəbərdarlıq və ya kritik temperaturdan yuxarıda keçirdiyi müddət. Sıfır olmalıdır.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Diskin ölçdüyü temperatur. Uzunmüddətli yüksək temperatur ömrünü qısaldır.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Kompüterin göndərdiyi oxuma əmrlərinin sayı.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Kompüterin göndərdiyi yazma əmrlərinin sayı.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Kompüterin ömrü boyu diskdən oxuduğu verilənlərin miqdarı.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Kompüterin ömrü boyu diskə yazdığı verilənlərin miqdarı. Flash yaddaşı aşındıran yazmadır.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Nəzarətçinin əmrlərlə məşğul olduğu müddət.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Diskin neçə dəfə yandırıldığı.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Diskin ömrü boyu yanıq qaldığı müddət.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Düzgün söndürülmədən enerjinin neçə dəfə kəsildiyi. Hər biri hələ yazılmamış verilənlərin itirilməsinə səbəb ola bilər.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Diskin düzgün geri oxuya bilmədiyi verilənlər. Sıfır olmalıdır; artan dəyər ciddi əlamətdir.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Diskin xəta jurnalındakı qeydlər. Bir çox disk dəstəkləmədiyi zərərsiz əmrləri də sayır, buna görə yavaş artım adi haldır.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Ehtiyat sektorlarla əvəz edilmiş nasaz sektorlar. Dəyişməyən bir neçəsi zərərsizdir; artan dəyər nasazlığı xəbər verir.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Diskin verilənləri nasaz sektordan ehtiyat sektora neçə dəfə köçürdüyü. Artmamalıdır.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Oxuna bilməyən və yoxlanmağı və ya əvəz edilməyi gözləyən sektorlar. Sıfır olmalıdır; onlardakı verilənlər itə bilər.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Diskin düzəldə bilmədiyi xətalar. Sıfır olmalıdır; hər artım verilənlərin itdiyini və ya itə biləcəyini bildirir.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Disk və kompüter arasında ötürmə xətaları. Səbəb demək olar ki, həmişə kabel və ya birləşdiricidir, disk deyil. Sayğac heç vaxt geri getmir.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Flash yaddaşa yazma cəhdlərindən uğursuz olanlar. Sıfır olmalı və ya çox yavaş artmalıdır.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Flash yaddaşı silmə cəhdlərindən uğursuz olanlar. Sıfır olmalı və ya çox yavaş artmalıdır.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Nasaz kimi qeyd edilmiş yaddaş blokları. Bəziləri zavoddan gəlir; istifadə zamanı artım izləməli olduğunuz əlamətdir.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Yaddaş xanalarının silmə dövrləri. Hər xana yalnız məhdud sayda dövrə dözür.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Xəta düzəltmənin bərpa etdiyi oxuma xətaları. Müəyyən həddə qədər normaldır; miqyas istehsalçılar arasında fərqlənir.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Yazma zamanı xətalar. Xam dəyər hər istehsalçıda fərqli miqyaslanır; cari dəyəri həddlə müqayisə edərək qiymətləndirin.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Oxuma zamanı xətalar. Xam dəyər hər istehsalçıda fərqli miqyaslanır və sağlam diskdə çox böyük ola bilər; cari dəyəri həddlə müqayisə edərək qiymətləndirin.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Başlıqları mövqeləndirmə zamanı xətalar. Xam dəyər hər istehsalçıda fərqli miqyaslanır; cari dəyəri həddlə müqayisə edərək qiymətləndirin.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Lövhələri yenidən sürətinə çatdırmaq üçün lazım olan cəhdlərin sayı. Sıfır olmalıdır; artım mexaniki və ya enerji problemini göstərir.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Lövhələrin sürətinə çatması üçün lazım olan müddət. Burada yavaşlayan disk mexaniki olaraq aşınır.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Lövhələrin neçə dəfə işə salınıb dayandırıldığı.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Başlıqların neçə dəfə park edilib geri gətirildiyi. Disklər bir neçə yüz min dövr üçün nəzərdə tutulub.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Diskin işləyərkən qeydə aldığı zərbələr və ya vibrasiya.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Diskin öz yaddaşından keçərkən dəyişən verilənlər. Sıfır olmalıdır; artım diskin nasazlığıdır.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Disk vaxtında cavab vermədiyi üçün ləğv edilən əmrlər. Çox vaxt kabel və ya qida blokudur.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Bağlantının neçə dəfə daha yavaş sürətə düşdüyü. Adətən kabel və ya birləşdiricidir.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Yaxşı</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Ehtiyatlı olun</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Heç bir dəyər problemi göstərmir.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Disk ehtiyat sahəsinin tükəndiyi barədə xəbərdarlıq edir.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Disk temperaturunun diapazondan kənarda olduğu barədə xəbərdarlıq edir.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Disk artıq etibarlı olmadığını bildirir.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Disk yalnız oxumaq rejiminə keçib.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Uçucu yaddaşın ehtiyat nüsxəsi alınmayıb.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Əlçatan ehtiyat % {0}, % {1} həddinin altındadır.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Əlçatan ehtiyat % {0}, % {1} həddinə çatıb.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>Nəzərdə tutulan yazma davamlılığının % {0} hissəsi istifadə olunub.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>Verilənlər geri oxunarkən {0:N0} xəta.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: cari dəyər {1} {2} həddinə çatıb. Diskin sıradan çıxacağı gözlənilir.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Sıfır olmalıdır.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Qalan ömür {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART dəyərləri birlikdə bu cür qiymətləndirilir.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} ötürmə xətası: kabeli və birləşdiricini yoxlayın. Bu diskin əleyhinə sayılmır.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: {3:d} tarixindən bəri {1:N0} dəyərindən {2:N0} dəyərinə yüksəlib.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: {3:d} tarixindən bəri {1:N0} dəyərindən {2:N0} dəyərinə düşüb.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>{0:d} tarixindən bəri olan templə nəzərdə tutulan yazma davamlılığı təxminən {1:0.#} ilə istifadə olunacaq.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>{0:d} tarixindən bəri</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Disklər: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Yaddaş təfərrüatları</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Yaddaş</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Yaddaş gecikmələri</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>İstifadədə olan gecikmələr</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Yaddaş nəzarətçisinin hazırda təyin olunduğu dəyərlər, takt dövrləri ilə. Yaddaş sabit qaldıqca daha aşağı daha sürətlidir.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modullar</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Gecikmə</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Mənası</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Yaddaşın verilən ötürmə sürəti. Takt onun yarısında işləyir: DDR4-3600 1800 MHz takt deməkdir.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS gecikməsi: oxuma əmri ilə ilk verilən arasındakı dövrlər. Ən tanınmış gecikmə və reytinqin birinci rəqəmi.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Sətri açmaqla ondan oxumaq və ya ona yazmaq arasındakı dövrlər. Reytinqin ikinci rəqəmi.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Başqa sətir açılmazdan əvvəl sətri bağlamaq üçün dövrlər. Reytinqin üçüncü rəqəmi.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Sətrin açıq qalmalı olduğu ən qısa müddət. Reytinqin dördüncü rəqəmi.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Eyni bankda sətri açmaqla növbətini açmaq arasındakı ən qısa müddət: təxminən tRAS üstəgəl tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Əmrin şinada neçə dövr saxlandığı. 1T daha sürətlidir, 2T-ni sabit saxlamaq daha asandır.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Əmrlər yalnız hər ikinci takt kənarında qəbul edilir. Yüksək sürətləri sabit saxlamağı asanlaşdırır; tək CAS gecikmələri bu halda yuxarı yuvarlaqlaşdırılır.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>İki bankda sətirlərin açılması arasındakı dövrlər: S fərqli qruplardakı banklar üçün, L eyni qrup üçün.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Ən çox dörd sətrin açıla biləcəyi pəncərə. Çiplərin çəkdiyi gücü məhdudlaşdırır.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Yazma ilə növbəti oxuma arasındakı dövrlər: S fərqli bank qrupları üçün, L eyni qrup üçün.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Yazmadan sonra sətrin bağlanmasına icazə verilənədək dövrlər.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Oxumadan sonra sətrin bağlanmasına icazə verilənədək dövrlər.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS yazma gecikməsi: yazma əmri ilə ilk verilən arasındakı dövrlər.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>İki və dörd dəfə tez-tez, hər dəfə daha qısa müddətə yeniləyən 2x və 4x yeniləmə rejimlərində yeniləmə müddəti. Yalnız istifadədə olan rejim əhəmiyyətlidir.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: eyni bank yeniləməsinin davam etdiyi dövrlər. Hər bank qrupunda eyni bankı yeniləyir, digər banklar isə istifadəyə yararlı qalır.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>İki yeniləmə arasındakı dövrlər. Daha yüksək dəyər oxuma və yazmalara daha çox vaxt qoyur, lakin yaddaş verilənlərini bu qədər uzun saxlamaq üçün kifayət qədər sərin qalmalıdır.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Takt aktivləşdirmə siqnalının bir vəziyyətdə qaldığı ən qısa müddət, məsələn, yaddaş enerji qənaəti rejiminə girəndə və ya çıxanda.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Fərqli rank-ların yeniləmələri arasındakı dövrlər, belə ki, hamısı eyni anda cərəyan çəkməsin.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Rejim registri təyin edildikdən sonra növbəti əmrə qədər dövrlər. PDA tək çipləri ünvanlayan variantdır.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Rejim registrlərini təyin edən iki əmr arasındakı dövrlər. PDA tək çipləri ünvanlayan variantdır.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Yazma ilə çiplərin çoxməqsədli registrinin oxunması arasındakı dövrlər; yaddaş təlimi zamanı istifadə olunur.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Yaddaş nəzarətçisinin müəyyən qısa məsafələrlə bir-birini izləyəcək oxumaları (və ya yazmaları) saxlayan ayarı. 0 söndürülmüş deməkdir.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Bir sətrin müəyyən zaman aralığında nə qədər tez-tez açıla biləcəyini məhdudlaşdırır, row hammer-ə qarşı müdafiə kimi. 0 söndürülmüş deməkdir.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Prosessordakı yaddaş interfeysinin (PHY) gecikmələri: WRD yazma verilənləri arasında, WRL yazma verilənlərinə qədər, RDL oxuma verilənlərinə qədər. Təlimlə təyin edilir.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Yaddaşın boş qalarkən enerji qənaəti vəziyyətinə keçib-keçməyəcəyi. Söndürülməsi gecikməni bir qədər azalda bilər.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: ünvanların bank qruplarına necə paylandığı, nəyin paralel işləyə biləcəyini müəyyən edir. Alt alternativ paylanmadır.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Yeniləmənin davam etdiyi dövrlər, bu müddətdə yaddaşdan istifadə etmək olmur. Yaddaş çiplərindən güclü asılıdır.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>İki oxuma arasındakı dövrlər: SCL eyni bank qrupunda, SC eyni rank-da, SD modulun başqa rank-ında, DD başqa modulda.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>İki yazma arasındakı dövrlər: SCL eyni bank qrupunda, SC eyni rank-da, SD modulun başqa rank-ında, DD başqa modulda.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Oxuma ilə növbəti yazma arasındakı dövrlər.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Yazma ilə başqa rank və ya moduldakı oxuma arasındakı dövrlər.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Prosessorun verilən xətləri üçün sonlandırma müqaviməti. Yüksək sürətlərdə sabitlik üçün əsas ayarlardan biri.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Yaddaş çiplərinin sonlandırma müqaviməti: Nom başqa rank oxunarkən və ya yazılarkən, Wr bu rank yazılarkən, Park boş qalarkən. 240 omun kəsri kimi.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Prosessorun bu siqnal xətləri qrupunu nə qədər güclü idarə etdiyi: takt, ünvan və əmr, çip seçimi və sonlandırma idarəsi və ya takt aktivləşdirmə. Daha aşağı müqavimət daha güclü siqnal deməkdir.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Bu siqnal qrupunun taktə nisbətən nə qədər sürüşdürüldüyü, mikroproqram tərəfindən təyin edilir. Sıfır susmaya görə dəyərdir.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Ən yüksək</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Ən aşağı</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Cihaz başına ən yüksək</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limitlər</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Hamısı daxilində</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Sağlamlıq</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Yük</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Güc</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Takt tezliyi</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Gərginlik</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Hamısını aç</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Hamısını yığ</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min, maks və ortanı sıfırla</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Avadanlığı yenidən yüklə</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Bütün cihazları yenidən açır, məsələn, birini qoşduqdan sonra. Min, maks və orta yenidən başlayır.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Avtomatik limit</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritik limit</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Bağlananda kiçilt</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Haqqında</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Hardware Buddy haqqında</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versiya {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>LibreHardwareMonitor əsasındadır, © LibreHardwareMonitor və Töhfə verənlər</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>GitHub-da LibreHardwareMonitor</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Layihə veb saytı</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lisenziya: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Bağla</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Alət ipucundakı sensorlar…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Bildiriş sahəsi nişanının alət ipucundakı sensorları göstərir, sıralamaq və ya silmək üçün.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Bildiriş sahəsinin alət ipucundakı sensorlar</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Heç bir sensor seçilməyib, buna görə alət ipucu sancaqlanmış sensorları göstərir. Sensor əlavə etmək üçün sensor ağacında ona sağ klikləyin və “Bildiriş sahəsinin alət ipucunda göstər” seçin.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Önbaxış</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Mövcud deyil</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Yuxarı apar</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Aşağı apar</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Hamısını sil</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Rəng rejimi</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Windows kimi</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Açıq</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Tünd</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Şrift</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Şrift ölçüsü</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Susmaya görə</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Ölçmə</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Yeniləmə tezliyi</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Sensorların nə qədər tez-tez oxunduğu. Qısa intervallar daha tez reaksiya verir və bir qədər çox CPU vaxtı aparır.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} san</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO quraşdır</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO yenilə</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Rəsmi quraşdırıcını github.com/namazso/PawnIO.Setup ünvanından endirir, namazso tərəfindən imzalandığını yoxlayır və işə salır. Bu müddətdə oxunuşlar dayanır, quraşdırıcı tələb etməsə sensorlar yenidən başlatmadan görünür.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO quraşdırmaq və ya yeniləmək mümkün olmadı. Onu pawnio.eu ünvanından quraşdırın və tətbiqi yenidən başladın.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO quraşdırıldı. Bütün sensorların görünməsi üçün Windows-u yenidən başladın.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Avadanlığı oxu</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Söndürülmüş avadanlıq ümumiyyətlə açılmır, məsələn, onu başqa proqram idarə edəndə və ya cihaz düzgün işləməyəndə. Soyutma nəzarətçiləri USB ilə qoşulan fan hub-ları, nasoslar, axın sensorları, RGB nəzarətçiləri və AIO soyuducularıdır. Dəyişiklik növbəti yeniləmədə tətbiq olunur.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Ana plata</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Yaddaş</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Qrafik kartları</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Disklər</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Şəbəkə</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Soyutma nəzarətçiləri</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Qida blokları</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batareyalar</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Güc monitorları</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB diskləri kənarda burax</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>USB ilə qoşulan disklər oxunmur. Thunderbolt və ya eSATA korpuslarındakı disklər yenə oxunur.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Hesabatı kopyalamaq mümkün olmadı: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Hesabatı saxlamaq mümkün olmadı: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Hesabatı yaratmaq mümkün olmadı: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS tarixi</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS təchizatçısı</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS versiyası</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Şina növü</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Tutum</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Çip sıxlığı</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Çip eni</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Nəzarətçi təchizatçısı</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Nəzarətçi</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Nüvələr</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM istehsalçısı</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Cihaz ID-si</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Disk növü</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Drayver qolu</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Drayver tarixi</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Drayver təsviri</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Drayver təchizatçısı</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Drayver versiyası</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Ailə</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Mikroproqram</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Sağlamlıq vəziyyəti</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Sağlamlıq</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Host oxumaları</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Host yazmaları</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>İnterfeys növü</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC profili</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>İstehsalçı</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>İstehsal tarixi</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Uyğun cihaz ID-si</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Yaddaş növü</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modul istehsalçısı</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Modul növü</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>İş vəziyyəti</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Həddindən artıq cərəyandan qorunma</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe bağlantısının maksimumu</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Hissə nömrəsi</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Susmaya görə güc limiti</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Güc limiti</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Üstün tutulan nüvələr</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Məhsul</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rank-lar</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Alt sistem ID-si</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Axınlar</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Təchizatçı</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versiya</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Ədəd daxil edin və ya Limit yoxdur seçin.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Digər tətbiqlərin qoşulduğu port, susmaya görə 8085. Başqa proqram bu portdan istifadə edirsə, onu dəyişin.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Windows-a daxil olduğunuz zaman Hardware Buddy-ni başladır.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Yazma tezliyi</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>CSV jurnalının iki sətri arasındakı ən qısa müddət. Hər sətir həmin anın oxunuşunu saxlayır. Hər oxunuş hər yeniləmədə bir sətir yazır.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Hər oxunuş</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Yeni fayl</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Hər gün yeni CSV faylı başladır və ya bir fayl tətbiqin başlamasından bitməsinə qədər hər şeyi saxlayır. Sancaqlanmış sensorların dəyişməsi həmişə yeni fayl başladır.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Hər gün</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Hər sessiyada</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Tarixçə (son {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Tarixçənin əhatəsi</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Təfərrüatlar panelindəki tarixçənin nə qədər geriyə çatdığı. Daha uzun müddət yaddaşda daha çox oxunuş saxlayır.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} dəq</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} saat</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Girişi tələb et</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Müştərilər bu istifadəçi adını və parolu göndərməlidir. Onlar HTTP üzərindən şifrələnmədən ötürülür, buna görə yalnız bunun üçün ayrıca parol istifadə edin.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>İstifadəçi adı</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Parol</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Təyin et</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Parol təyin edilib.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>İstifadəçi adı və parol təyin edin. Bundan əvvəl veb server hər sorğunu rədd edir.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Tətbiqin dili. Windows kimi seçimi tətbiqdə varsa Windows-un dilindən, yoxdursa ingilis dilindən istifadə edir. Yeni dil növbəti başlatmadan etibarən tətbiq olunur.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Windows kimi</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Yeni dil tətbiqin növbəti başladılmasından etibarən tətbiq olunur.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Disk verilənlərini oxu</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Disklərdən SMART verilənlərinin nə qədər tez-tez soruşulduğu, bura əksər disklərin temperaturu daxildir. Daha az soruşmaq yavaş cavab verən disklərin yükünü azaldır.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Hər yeniləmədə</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Hər {0} yeniləmədən bir</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Yeniləmələr</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Yeni versiyaları avtomatik quraşdır</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>GitHub-da daha yeni versiya axtarır, endirməni buraxılışın hash-i ilə yoxlayır, quraşdırır və tətbiqi yenidən başladır. Ayarlar və Windows ilə başlatma olduğu kimi qalır.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Yeniləmələri axtar</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Hər {0} saatdan bir</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Gündəlik</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Həftəlik</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Xüsusi</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>saat</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>İlkin buraxılışları daxil et</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Hələ yekun buraxılış olmayan sınaq yığmalarını da quraşdırır.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>İndi yenilə</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>İndi daha yeni versiya axtarır. Varsa, dərhal quraşdırılır və tətbiq yenidən başlayır.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Daha yeni versiya axtarılır…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>{0} versiyası aktualdır. Son yoxlama: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>{0} versiyası endirilir…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Yeniləmə uğursuz oldu: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>{0} versiyası başlamadı, məsələn, .NET icra mühiti çatışmadığı üçün. Tətbiq olduğu kimi işləməyə davam edir.</value>
+  </data>
+</root>

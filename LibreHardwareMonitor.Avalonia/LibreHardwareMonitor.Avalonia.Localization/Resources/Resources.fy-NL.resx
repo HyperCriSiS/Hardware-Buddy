@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Wearde</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO is net ynstallearre, dêrom bliuwe de sensoren fan de prosessor, it moederboerd en it wurkgeheugen leech.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO is ferâldere, dêrom kinne guon sensoren leech bliuwe.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensoren</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Startwerjefte</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Lêst brûkt</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Starte mei Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Start de app sûnder freegjen mei behearderrjochten. Hâld de app yn in map dy’t allinnich behearders wizigje kinne, lykas Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Minimalisearre starte</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Kategory tafoegje</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Namme fan de kategory</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Sûnder kategory</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Kategory fuortsmite</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Omheech ferpleatse</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Omleech ferpleatse</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Ferpleatse nei</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Dashboerd</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Fêstmeitsje op dashboerd</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Fan dashboerd fuortsmite</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Noch neat fêstmakke. Klik mei de rjochtermûsknop op in sensor yn de beam en kies “Fêstmeitsje op dashboerd”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opsjes</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Uterlik</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start en notifikaasjegebiet</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Fêstmakke sensoren</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warskôgings</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Oare apps</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Mear</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Webserver</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Biedt de sensorwearden oan as data.json foar oare apps.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Allinnich fan dizze kompjûter ôf</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>De webserver koe net starte: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikoan yn it notifikaasjegebiet</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>De tipbalke lit sensorwearden sjen: dy’t keazen binne mei in rjochtsklik op in sensor, oars de fêstmakke.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Toane yn de tipbalke fan it notifikaasjegebiet</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>De tipbalke fan it ikoan yn it notifikaasjegebiet lit de hjir keazen sensoren sjen, oars de fêstmakke. Windows toant maksimaal 127 tekens, sawat fiif wearden; koartere nammen passe der mear yn.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimalisearje nei it notifikaasjegebiet</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Toane/Ferbergje</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Ofslute</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Leechste {0}, heechste {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperatueren yn °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Gadget toane</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>In lyts finster mei de fêstmakke sensoren, altyd boppe-oan.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy-gadget</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Gadget slute</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Meitsje sensoren fêst yn de beam om se hjir te toanen.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Rapport oanmeitsje…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Hardwarerapport</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Dit rapport helpt om stipe foar jo hardware ta te foegjen. Searjenûmers, asset-tags, UUID’s, MAC-adressen, de kompjûternamme en de brûkersnamme wurde fuortsmiten. Nammen dy’t jo oan sensoren of apparaten jûn hawwe, bliuwe deryn stean. Kontrolearje it foardat jo it diele.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopiearje</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Bewarje…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Slute</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV-log</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Skriuwt de wearden fan de fêstmakke sensoren nei CSV-bestannen.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Map iepenje</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Map kieze…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Standertmap brûke</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Sensoren sykje…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Hardware ûntdekke…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Bywurke {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Bywurke {0} · Gjin hardware ûntdutsen</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Sensorbewaking net beskikber: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Groepearje op</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Sensortype</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Selektearje hardware of in sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategory</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sortearje op</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Standert</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Bepaalt de folchoarder fan de apparaten of sensortypen boppe-oan de list. In klik wikselet tusken de standertfolchoarder en A oant Z. De sensoren dêrûnder wurde sortearre mei de kolomkoppen.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Namme</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Gemiddelde</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Ferbergje</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Toane</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Ferburgen toane</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Toant de sensoren dy’t jo ferburgen hawwe en dy’t standert ferburgen binne, ferdofte.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Sensoren yn kaart bringe…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Moederboerdsensoren yn kaart bringe</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Bedoeld foar moederboerden wêrfan de temperatuersensoren gjin nammen hawwe, allinnich “Temperature #1” ensfh. Sensoren mei in namme wurde oerslein. Mjit dizze sensoren 20 sekonden yn rêst en dan 60 sekonden mei alle prosessorkearnen folslein belêste. Op grûn fan de reaksje stelt it foar wat elk mjit: tichtby de prosessor, tichtby de spanningsregulators, of fier fan de prosessor, wat it net fierder ûnderskiede kin. Slute earst oare easken programma’s. Foar it lêzen fan de moederboerdsensoren binne behearderrjochten nedich.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Starte</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Annulearje</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Mjitte yn rêst…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Mjitte ûnder folsleine prosessorbelêsting…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Annulearre. De prosessorbelêsting is stoppe.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Omneame…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Ferbergje</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Klear. Dit binne suggestjes út ien mjitting, gjin wissichheden.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Gjin moederboerdtemperatuer sûnder namme fûn. Of alle hawwe al in namme, of de app draait sûnder behearderrjochten.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Nei alle gedachten net oansletten: de mjittingen binne ûnwierskynlik.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Hielendal net feroare, noch yn rêst noch ûnder belêsting. In ûntfanger dêr’t neat oan oansletten is, lêst faak sa’n fêste wearde; in sensor fier fan de prosessor bliuwt selden sa stil.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Teach hast likegoed op as de prosessor: nei alle gedachten de prosessorsokkel of in ynfier foar de prosessortemperatuer.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Waard merkber waarmer by prosessorbelêsting: nei alle gedachten tichtby de spanningsregulators (VRM) of de sokkel.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Reagearre amper op prosessorbelêsting: nei alle gedachten chipset, PCIe-slot, boerd- of koastlucht, of in eksterne sonde.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Kin net beoardiele wurde, om’t de prosessortemperatuer net genôch stie.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Tanimming ûnder belêsting: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Lêst itselde as {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Omneame…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Omneame</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Standertnamme</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Annulearje</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Klik om dizze groep te sortearjen</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Netwurk</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Skiven</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fysyk</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Opslachpools</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Firtueel</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filter- en systeemstjoerprogramma’s</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Fuortnimber</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Oars</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Ûnthâld</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Alles hjirûnder útklappe</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Alles hjirûnder ynklappe</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Alles hjirûnder út- of ynklappe</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Fermannichfâldigers</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Avansearre</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Wurksyklus</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Spanningen</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Streamen</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapasiteiten</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Klokken</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Belêsting</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperatueren</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Fan-nen</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Stromen</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Bestjoeringen</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Nivo’s</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Fermogens</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Gegevens</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Oantallen en ferhâldingen</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekwinsjes</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Trochfier</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Tiden</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timings</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Lûdnivo’s</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Geliedingen</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Focht</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Sûnens</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Goed</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Warskôging</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritysk</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Unbekend</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Oars</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Foarbyldprosessor</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Foarbyldgrafyske kaart</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Foarbyldûnthâld</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Foarbyld-SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Foarbyldmoederboerd</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Prosessorpakket</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Prosessorkearn #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Prosessor totaal</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU-kearn</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU-fan</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Ûnthâld</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Brûkt ûnthâld</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Skiftemperatuer</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Skifaktiviteit</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Prosessorfan</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Warskôgje boppe…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Warskôgje boppe</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Gjin limyt</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Bûten de limiten: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>boppe {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>ûnder {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warskôgje ûnder…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warskôgje ûnder</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatyske limyt ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatyske hardwarelimiten</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Skiven boppe harren warskôgingstemperatuer (oars 60 °C (140 °F) foar hurde skiven, 70 °C (158 °F) foar SSD’s), ûnthâld boppe de limyt fan syn termyske sensor (oars 85 °C (185 °F)), NVIDIA-grafyske kaarten boppe de rapportearre temperatuer dêr’t har hardware de klok skerp ferleget, stroomfoarsjenningen bûten harren kritike limiten. Eigen limiten hawwe foarrang. Ferburgen sensoren, en sensoren dy’t yn harren kontekstmenu útskeakele binne, warskôgje allinnich by eigen limiten.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART-wearden</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART-wearden</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Wat de skiif oer himsels rapportearret. Wearden dy’t in fabrikant net dokumintearret, wurde as gewoane getallen toand.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Attribút</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Wearde</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktueel / minst / drompel</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Betsjutting</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Gjin</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} oere ({1:N0} dagen)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Ynsteld troch de fabrikant, sûnder iepenbiere beskriuwing.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Warskôgings dy’t de skiif sels jout: min reserveromte, temperatuer bûten it berik, fermindere betrouberens, allinnich-lêzen-modus of mislearre eksimplaar fan it flechtige ûnthâld. Alles útsein gjin freget omtinken.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>As de beskikbere reserve ûnder dit oanpart komt, jout de skiif in kritike warskôging.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Reserveblokken dy’t noch frij binne om fersleten of defekte blokken te ferfangen. Wurdt minder as de skiif âlder wurdt; in lege wearde betsjut dat er tichtby it ein fan syn libbensdoer is.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Reserveblokken dy’t al brûkt binne om defekte blokken te ferfangen. Moat op nul bliuwe of tige stadich tanimme.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Hoefolle fan de skriuwdoarsettings dêr’t de fabrikant de skiif foar beoardiele hat, opbrûkt is. Kin boppe 100 útkomme; de skiif kin trochwurkje, mar boppe wat garandearre is.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Oerbleaun libbensdoer neffens de fabrikant, út de slijtage fan de ûnthâldsellen. Telt del fan 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Slijtage fan de ûnthâldsellen. De rûge wearde is meast it gemiddelde oantal wiskcycli; de aktuele wearde telt del fan 100 nei it ein fan it beoardiele libbensdoer.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Hoe faak en hoe lang de skiif himsels fertrage hat om ôf te koelen. Boppe nul betsjut dat er ûnder belêsting te hjit wurdt.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Tiid dat de skiif boppe syn warskôgings- of kritike temperatuer siet. Moat nul wêze.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperatuer mjitten troch de skiif. Oanhâldend hege temperatueren ferkoartsje syn libbensdoer.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Oantal lêskommando’s dat de kompjûter stjoerd hat.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Oantal skriuwkommando’s dat de kompjûter stjoerd hat.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Hoefolle gegevens de kompjûter yn syn libben fan de skiif lêzen hat.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Hoefolle gegevens de kompjûter yn syn libben nei de skiif skreaun hat. Skriuwen is wat flashûnthâld ferslijt.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Tiid dat de controller dwaande wie mei kommando’s.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Hoe faak de skiif oansetten is.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Tiid dat de skiif yn syn libben oan stien hat.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Hoe faak de stroom fuortfallen is sûnder goed ôfsluten. Eltse kear kin it gegevens kostje dy’t noch net skreaun wiene.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Gegevens dy’t de skiif net goed werom lêze koe. Moat nul wêze; in tanimmende wearde is in serieus teken.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Items yn it flaterlochboek fan de skiif. In protte skiven telle ek ûnskuldige kommando’s dy’t se net stypje, dus in stadige tanimming is gewoan.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Defekte sektoren ferfongen troch reserves. In pear dy’t gelyk bliuwe is ûnskuldich; in tanimmende wearde kundiget in steuring oan.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Hoe faak de skiif gegevens fan in defekte sektor nei in reservesektor ferpleatst hat. Moat net tanimme.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektoren dy’t net lêzen wurde koene en wachtsje op kontrôle of ferfanging. Moat nul wêze; gegevens dêryn kinne ferlern gean.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Flaters dy’t de skiif net korrigearje koe. Moat nul wêze; eltse tanimming betsjut dat gegevens ferlern gien binne of kinne.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Oerdrachtflaters tusken skiif en kompjûter. De oarsaak is hast altyd de kabel of de oansluting, net de skiif. It oantal giet nea werom.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Mislearre besykjen om nei flashûnthâld te skriuwen. Moat nul wêze of tige stadich tanimme.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Mislearre besykjen om flashûnthâld te wiskjen. Moat nul wêze of tige stadich tanimme.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Ûnthâldblokken markearre as defekt. Guon binne der fan de fabryk ôf; in tanimming by gebrûk is it teken om op te letten.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Wiskcycli fan de ûnthâldsellen. Eltse sel hâldt mar in beheind oantal út.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Lêsflaters dy’t de flaterkorreksje hersteld hat. Oant in bepaald punt normaal; de skaal ferskilt tusken fabrikanten.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Flaters by it skriuwen. De rûge wearde wurdt by eltse fabrikant oars skalearre; beoardiel it oan de aktuele wearde tsjin de drompel.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Flaters by it lêzen. De rûge wearde wurdt by eltse fabrikant oars skalearre en kin enoarm wêze by in sûne skiif; beoardiel it oan de aktuele wearde tsjin de drompel.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Flaters by it posisjonearjen fan de koppen. De rûge wearde wurdt by eltse fabrikant oars skalearre; beoardiel it oan de aktuele wearde tsjin de drompel.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Besykjen dy’t nedich wiene om de platers wer op snelheid te bringen. Moat nul wêze; in tanimming wiist op in meganysk of stroomprobleem.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Tiid dy’t de platers nedich hawwe om har snelheid te heljen. In skiif dy’t hjir stadiger wurdt, slijt meganysk.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Hoe faak de platers start en stoppe binne.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Hoe faak de koppen parkearre en werom brocht binne. Skiven binne beoardiele foar in pear hûndert tûzen cycli.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Skokken of trillingen dy’t de skiif by it wurkjen registrearre hat.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Gegevens dy’t feroare binne ûnderweis troch it eigen ûnthâld fan de skiif. Moat nul wêze; in tanimming is in defekt fan de skiif.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Kommando’s dy’t ôfbrutsen binne om’t de skiif net op tiid antwurde. Faak de kabel of de stroomfoarsjenning.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Hoe faak de ferbining weromfallen is nei in legere snelheid. Meastal de kabel of de oansluting.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Goed</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Foarsichtich</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritysk</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Gjin wearde wiist op in probleem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>De skiif warskôget dat syn reserveromte oprekket.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>De skiif warskôget dat syn temperatuer bûten it berik leit.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>De skiif rapportearret dat er net mear betrouber is.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>De skiif is oerskeakele nei allinnich-lêzen-modus.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>It eksimplaar fan it flechtige ûnthâld is mislearre.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>De beskikbere reserve fan {0} % leit ûnder de drompel fan {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>De beskikbere reserve fan {0} % hat de drompel fan {1} % berikt.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % fan de beoardiele skriuwdoarsettings is opbrûkt.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} flaters by it werom lêzen fan gegevens.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: de aktuele wearde {1} hat de drompel {2} berikt. De skiif ferwachtet út te fallen.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Moat nul wêze.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Oerbleaun libbensdoer {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>De SMART-wearden tegearre wurde sa beoardiele.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} oerdrachtflaters: kontrolearje de kabel en de oansluting. Dit telt net mei tsjin de skiif.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: tanommen fan {1:N0} nei {2:N0} sûnt {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: ôfnommen fan {1:N0} nei {2:N0} sûnt {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Op it tempo sûnt {0:d} is de beoardiele skriuwdoarsettings yn sa’n {1:0.#} jier opbrûkt.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Sûnt {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Skiven: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Ûnthâlddetails</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Ûnthâld</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Ûnthâldtimings</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timings yn gebrûk</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Wêrop de ûnthâldcontroller no ynsteld is, yn klokcycli. Leger is flugger, salang’t it ûnthâld stabyl bliuwt.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modules</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Betsjutting</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Gegevenssnelheid fan it ûnthâld. De klok rint op de helte dêrfan: DDR4-3600 is in klok fan 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-latinsje: cycli tusken in lêskommando en de earste gegevens. De bekendste timing en it earste getal fan in beoardieling.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cycli tusken it iepenjen fan in rige en it lêzen of skriuwen dêrfan. It twadde getal fan in beoardieling.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cycli om in rige te sluten foardat in oare iepene wurde kin. It tredde getal fan in beoardieling.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Koartste tiid dat in rige iepen bliuwe moat. It fjirde getal fan in beoardieling.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Koartste tiid tusken it iepenjen fan in rige en it iepenjen fan de folgjende yn deselde bank: sawat tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Hoefolle cycli in kommando op de bus hâlden wurdt. 1T is flugger, 2T is makliker stabyl te hâlden.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Kommando’s wurde allinnich op elke twadde klokrâne oannommen. Makket hege snelheden makliker stabyl te hâlden; ûneven CAS-latinsjes wurde dan omheech ôfrûn.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cycli tusken it iepenjen fan rigen yn twa bankjes: S foar bankjes yn ferskillende groepen, L foar deselde groep.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Finster dêr’t maksimaal fjouwer rigen iepene wurde meie. Beheint it fermogen dat de chips opnimme.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cycli tusken in skriuwaksje en de folgjende lêsaksje: S foar ferskillende bankgroepen, L foar deselde groep.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cycli nei in skriuwaksje foardat de rige sluten wurde mei.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cycli nei in lêsaksje foardat de rige sluten wurde mei.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-skriuwlatinsje: cycli tusken in skriuwkommando en de earste gegevens.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Fernijingstiid yn de 2x- en 4x-fernijingsmodi, dy’t twa- of fjouwerkear sa faak mei elke kear in koartere tiid fernije. Allinnich de brûkte modus telt.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: cycli dy’t in fernijing fan itselde bankje duorret. It fernijt itselde bankje yn elke bankgroep wylst de oare bankjes brûkber bliuwe.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cycli tusken twa fernijings. In hegere wearde lit mear tiid foar lêzen en skriuwen oer, mar it ûnthâld moat koel genôch bliuwe om syn gegevens safolle langer te hâlden.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Koartste tiid dat it klokfrijjeftesinjaal yn ien steat bliuwt, bygelyks as it ûnthâld de enerzjybesparringsstân yngiet of ferlit.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cycli tusken de fernijings fan ferskillende ranks, sadat se net allegear op itselde momint streaming opnimme.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cycli nei it ynstellen fan in modusregister foardat it folgjende kommando komt. PDA is de fariant dy’t ienkele chips adressearret.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cycli tusken twa kommando’s dy’t modusregisters ynstelle. PDA is de fariant dy’t ienkele chips adressearret.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cycli tusken in skriuwaksje en it lêzen fan it multyfunksjeregister fan de chips, dat brûkt wurdt by it trenen fan it ûnthâld.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>In ynstelling fan de ûnthâldcontroller dy’t lêzen (of skriuwen) tebekhâldt dy’t op bepaalde koarte ôfstannen op inoar folgje soene. 0 is út.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Beheint hoe faak ien rige binnen in perioade iepene wurde mei, as beskerming tsjin row hammer. 0 is út.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Fertragings fan de ûnthâldynterface yn de prosessor (PHY): WRD tusken skriuwgegevens, WRL oant skriuwgegevens, RDL oant lêsgegevens. Ynsteld troch treniing.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Oft it ûnthâld yn in enerzjybesparringsstân gean mei as it net brûkt wurdt. Út kin de latinsje in bytsje ferleegje.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: hoe adressen oer de bankgroepen ferspraat wurde, wat bepaalt wat parallel rinne kin. Alt is de alternative ferspriding.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cycli dy’t in fernijing duorret, wêrby’t it ûnthâld net brûkt wurde kin. Hinget sterk ôf fan de ûnthâldchips.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cycli tusken twa lêsaksjes: SCL yn deselde bankgroep, SC op deselde rank, SD op in oare rank fan de module, DD op in oare module.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cycli tusken twa skriuwaksjes: SCL yn deselde bankgroep, SC op deselde rank, SD op in oare rank fan de module, DD op in oare module.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cycli tusken in lêsaksje en de folgjende skriuwaksje.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cycli tusken in skriuwaksje en in lêsaksje op in oare rank of module.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Termynaasjeweerstân fan de prosessor foar de gegevenslinen. Ien fan de wichtichste ynstellingen foar stabiliteit by hege snelheden.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Termynaasjeweerstân fan de ûnthâldchips: Nom wylst in oare rank lêzen of skreaun wurdt, Wr wylst dizze rank skreaun wurdt, Park wylst er net brûkt wurdt. As in diel fan 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Hoe sterk de prosessor dizze groep sinjaallinen oanstjoert: de klok, adres en kommando, chipseleksje en termynaasjebestjoering, of klokfrijjefte. In legere weerstân is in sterker sinjaal.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Hoefier dizze groep sinjalen tsjin de klok ferskood is, ynsteld troch de firmware. Nul is de standert.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Heechste</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Leechste</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Heechste per apparaat</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limiten</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Alles binnen</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Sûnens</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Belêsting</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatuer</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Fermogen</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Klok</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Spanning</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Alles útklappe</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Alles ynklappe</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min, max en gemiddelde weromsette</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Hardware opnij lade</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Iepenet alle apparaten opnij, bygelyks nei it oansluten fan ien. Min, max en gemiddelde begjinne fan foar ôf oan.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatyske limyt</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritike limyt</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimalisearje by slute</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Oer</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Oer Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Ferzje {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Basearre op LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor on GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Projektwebside</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lisinsje: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Slute</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensoren yn de tipbalke…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Toant de sensoren yn de tipbalke fan it ikoan yn it notifikaasjegebiet, om se te sortearjen of fuort te smiten.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensoren yn de tipbalke fan it notifikaasjegebiet</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Der is gjin sensor keazen, dêrom toant de tipbalke de fêstmakke sensoren. Om der ien ta te foegjen, klikje jo mei de rjochtermûsknop op de sensor yn de sensorbeam en kieze jo “Toane yn de tipbalke fan it notifikaasjegebiet”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Foarbyld</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Net oanwêzich</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Omheech ferpleatse</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Omleech ferpleatse</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Fuortsmite</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Alles fuortsmite</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Kleurmodus</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Lykas Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Ljocht</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Tsjuster</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Lettertype</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Lettergrutte</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Standert</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Mjitting</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Bywurkje elke</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Hoe faak de sensoren lêzen wurde. Koartere ynterfallen reagearje flugger en kostje in bytsje mear prosessortiid.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO ynstallearje</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO bywurkje</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Download it offisjele ynstallaasjeprogramma fan github.com/namazso/PawnIO.Setup, kontrolearret dat namazso it ûndertekene hat en fiert it út. De mjittingen pauzearje yntusken, en de sensoren ferskine sûnder opnij starten, útsein as it ynstallaasjeprogramma der om freget.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO koe net ynstallearre of bywurke wurde. Ynstallearje it fan pawnio.eu en start de app opnij.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO is ynstallearre. Start Windows opnij sadat alle sensoren ferskine.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Hardware lêze</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware dy’t útskeakele is, wurdt hielendal net iepene, bygelyks as in oar programma it bestjoert of in apparaat him min gedraacht. Koelingcontrollers binne fanhubs, pompen, streamsensoren, RGB-controllers en AIO-koelers oansletten fia USB. De feroaring wurdt by de folgjende bywurking tapast.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Moederboerd</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Prosessor</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Ûnthâld</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Grafyske kaarten</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Skiven</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Netwurk</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Koelingcontrollers</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Stroomfoarsjenningen</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batterijen</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Fermogensmonitors</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>USB-skiven oerslaan</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Skiven dy’t fia USB oansletten binne, wurde net lêzen. Skiven yn Thunderbolt- of eSATA-behuzingen wurde noch wol lêzen.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>It rapport koe net kopiearre wurde: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>It rapport koe net bewarre wurde: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>It rapport koe net oanmakke wurde: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS-datum</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS-leveransier</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS-ferzje</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Bustype</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapasiteit</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Chiptichtens</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Chipbreedte</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Ferbining</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Controllerleveransier</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Kearnen</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM-fabrikant</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Apparaat-ID</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Skiftype</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Stjoerprogrammatûke</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Stjoerprogrammadatum</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Stjoerprogrammabeskriuwing</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Stjoerprogrammaleveransier</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Stjoerprogrammaferzje</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Famylje</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Sûnenstastân</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Sûnens</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Host-lêsaksjes</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Host-skriuwaksjes</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Ynterfacetype</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC-profyl</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Fabrikant</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Produksjedatum</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Oerienkommende apparaat-ID</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Ûnthâldtype</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Modulefabrikant</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Moduletype</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Wurkstatus</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Oerstreambeskerming</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe-ferbiningsmaksimum</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Ûnderdielnûmer</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Standertfermogenslimyt</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Fermogenslimyt</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Foarkarskearnen</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Subsysteem-ID</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Leveransier</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Ferzje</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Fier in getal yn of kies Gjin limyt.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Poarte</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>De poarte dêr’t oare apps mei ferbine, standert 8085. Feroarje it as in oar programma dy poarte brûkt.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Start Hardware Buddy as jo oanmelde by Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Skriuwe elke</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>De koartste tiid tusken twa rigels fan it CSV-log. Elke rigel befettet de mjitting fan dat momint. Elke mjitting skriuwt by elke bywurking in rigel.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Elke mjitting</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Nij bestân</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Elke dei begjint in nij CSV-bestân, of ien bestân befettet alles fan it starten fan de app oant it ein. In feroaring fan de fêstmakke sensoren begjint altyd in nij bestân.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Elke dei</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Per sesje</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Skiednis (lêste {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Skiednis beslacht</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Hoe fier werom de skiednis yn it detailpaniel komt. In langere tiid hâldt mear mjittingen yn it ûnthâld.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} oere</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Oanmelding fereaskje</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Kliïnten moatte dizze brûkersnamme en dit wachtwurd stjoere. Se reizgje net fersifere oer HTTP, brûk dêrom in apart wachtwurd.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Brûkersnamme</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Wachtwurd</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Ynstelle</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Der is in wachtwurd ynsteld.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Stel in brûkersnamme en in wachtwurd yn. Oant dan wegeret de webserver elk fersyk.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>De taal fan de app. Lykas Windows brûkt de taal fan Windows as de app dy hat, oars Ingelsk. In nije taal wurdt by de folgjende start tapast.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Lykas Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>De nije taal wurdt by de folgjende start fan de app tapast.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Skifgegevens lêze</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Hoe faak skiven nei harren SMART-gegevens frege wurde, wêrûnder de temperatuer fan de measte skiven. Minder faak freegje ferleget de belêsting fan skiven dy’t stadich antwurdzje.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>By elke bywurking</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Elke {0} bywurkingen</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Bywurkingen</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Nije ferzjes automatysk ynstallearje</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Sjocht op GitHub nei in nijere ferzje, kontrolearret de download tsjin de hash fan de útjefte, ynstallearret dy en start de app opnij. Ynstellingen en it starten mei Windows bliuwe sa’t se binne.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Nei bywurkingen sykje</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Elke {0} oeren</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Deistich</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Wyklik</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Oanpast</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>oeren</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Foarútjeften opnimme</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Ynstallearret ek testbuilds dy’t noch gjin definitive útjeften binne.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>No bywurkje</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Sjocht no nei in nijere ferzje. As der ien is, wurdt dy daliks ynstallearre en start de app opnij.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Sykje nei in nijere ferzje…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Ferzje {0} is bywurke. Lêst sjoen: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Ferzje {0} downloade…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>De bywurking is mislearre: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Ferzje {0} is net start, bygelyks om’t it .NET-runtime derfan ûntbrekt. De app bliuwt trochwurkje sa’t er is.</value>
+  </data>
+</root>

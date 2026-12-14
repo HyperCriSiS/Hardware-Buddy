@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Αισθητήρας</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Τιμή</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Ελάχ.</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Μέγ.</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>Το PawnIO δεν είναι εγκατεστημένο, επομένως οι αισθητήρες επεξεργαστή, μητρικής και μνήμης παραμένουν κενοί.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>Το PawnIO είναι παλιό, επομένως ορισμένοι αισθητήρες μπορεί να παραμείνουν κενοί.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Αισθητήρες</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Αρχική προβολή</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Τελευταία χρησιμοποιημένη</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Θέμα</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Εκκίνηση με τα Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Εκκινεί την εφαρμογή με δικαιώματα διαχειριστή χωρίς ερώτηση. Φυλάξτε την σε φάκελο που μπορούν να αλλάξουν μόνο οι διαχειριστές, όπως το Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Εκκίνηση ελαχιστοποιημένη</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Προσθήκη κατηγορίας</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Όνομα της κατηγορίας</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Χωρίς κατηγορία</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Κατάργηση κατηγορίας</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Μετακίνηση επάνω</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Μετακίνηση κάτω</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Μετακίνηση σε</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Πίνακας ελέγχου</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Καρφίτσωμα στον πίνακα ελέγχου</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Κατάργηση από τον πίνακα ελέγχου</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Δεν έχει καρφιτσωθεί τίποτα ακόμη. Κάντε δεξί κλικ σε έναν αισθητήρα στο δέντρο και επιλέξτε «Καρφίτσωμα στον πίνακα ελέγχου».</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Επιλογές</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Εκκίνηση και περιοχή ειδοποιήσεων</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Καρφιτσωμένοι αισθητήρες</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Προειδοποιήσεις</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Άλλες εφαρμογές</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Περισσότερα</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Διακομιστής ιστού</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Παρέχει τις τιμές των αισθητήρων ως data.json σε άλλες εφαρμογές.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Μόνο από αυτόν τον υπολογιστή</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Ο διακομιστής ιστού δεν μπόρεσε να ξεκινήσει: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Εικονίδιο στην περιοχή ειδοποιήσεων</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Η επεξήγησή του εμφανίζει τιμές αισθητήρων: όσους επιλέξατε με δεξί κλικ σε έναν αισθητήρα, αλλιώς τους καρφιτσωμένους.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Εμφάνιση στην επεξήγηση της περιοχής ειδοποιήσεων</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Η επεξήγηση του εικονιδίου της περιοχής ειδοποιήσεων εμφανίζει τους αισθητήρες που επιλέγονται εδώ, αλλιώς τους καρφιτσωμένους. Τα Windows εμφανίζουν έως 127 χαρακτήρες, περίπου πέντε τιμές· τα συντομότερα ονόματα χωρούν περισσότερες.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Ελαχιστοποίηση στην περιοχή ειδοποιήσεων</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Εμφάνιση/Απόκρυψη</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Χαμηλότερη {0}, υψηλότερη {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Θερμοκρασίες σε °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Εμφάνιση gadget</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Ένα μικρό παράθυρο με τους καρφιτσωμένους αισθητήρες, πάντα στο προσκήνιο.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget του Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Κλείσιμο gadget</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Καρφιτσώστε αισθητήρες στο δέντρο για να εμφανιστούν εδώ.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Δημιουργία αναφοράς…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Αναφορά υλικού</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Αυτή η αναφορά βοηθά στην προσθήκη υποστήριξης για το υλικό σας. Οι σειριακοί αριθμοί, οι ετικέτες παγίων, τα UUID, οι διευθύνσεις MAC, το όνομα του υπολογιστή και το όνομα χρήστη αφαιρούνται. Τα ονόματα που δώσατε σε αισθητήρες ή συσκευές παραμένουν. Ελέγξτε την πριν την κοινοποιήσετε.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Αποθήκευση…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Αρχείο καταγραφής CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Γράφει τις τιμές των καρφιτσωμένων αισθητήρων σε αρχεία CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Άνοιγμα φακέλου</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Επιλογή φακέλου…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Χρήση προεπιλεγμένου φακέλου</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Αναζήτηση αισθητήρων…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Ανίχνευση υλικού…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Ενημερώθηκε {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Ενημερώθηκε {0} · Δεν εντοπίστηκε υλικό</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Η παρακολούθηση αισθητήρων δεν είναι διαθέσιμη: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Ομαδοποίηση κατά</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Υλικό</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Τύπο αισθητήρα</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Λεπτομέρειες</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Επιλέξτε υλικό ή αισθητήρα.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Υλικό</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Αισθητήρας</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Κατηγορία</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Αναγνωριστικό</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Ταξινόμηση κατά</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Προεπιλογή</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ορίζει τη σειρά των συσκευών ή των τύπων αισθητήρων στην κορυφή της λίστας. Ένα κλικ εναλλάσσει την προεπιλεγμένη σειρά και την Α έως Ω. Οι αισθητήρες από κάτω ταξινομούνται με τις επικεφαλίδες των στηλών.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Φίλτρο</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Μέσος όρος</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Απόκρυψη</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Εμφάνιση κρυφών</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Εμφανίζει θαμπούς τους αισθητήρες που κρύψατε και αυτούς που είναι κρυφοί από προεπιλογή.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Αντιστοίχιση αισθητήρων…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Αντιστοίχιση αισθητήρων μητρικής</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Προορίζεται για μητρικές των οποίων οι αισθητήρες θερμοκρασίας δεν έχουν ονόματα, μόνο «Temperature #1» κ.ο.κ. Οι αισθητήρες με όνομα παραλείπονται. Μετρά αυτούς τους αισθητήρες για 20 δευτερόλεπτα σε αδράνεια και μετά για 60 δευτερόλεπτα με όλους τους πυρήνες του επεξεργαστή πλήρως φορτωμένους. Από την αντίδραση προτείνει τι μετρά ο καθένας: κοντά στον επεξεργαστή, κοντά στους ρυθμιστές τάσης ή μακριά από τον επεξεργαστή, κάτι που δεν μπορεί να διακρίνει περαιτέρω. Κλείστε πρώτα άλλα απαιτητικά προγράμματα. Η ανάγνωση των αισθητήρων της μητρικής απαιτεί δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Μέτρηση σε αδράνεια…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Μέτρηση υπό πλήρες φορτίο επεξεργαστή…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Ακυρώθηκε. Το φορτίο του επεξεργαστή σταμάτησε.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Μετονομασία…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Απόκρυψη</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Ολοκληρώθηκε. Αυτές είναι προτάσεις από μία μέτρηση, όχι βεβαιότητες.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Δεν βρέθηκε θερμοκρασία μητρικής χωρίς όνομα. Ή έχουν ήδη όλες όνομα, ή η εφαρμογή εκτελείται χωρίς δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Μάλλον δεν είναι συνδεδεμένος: οι ενδείξεις είναι εξωπραγματικές.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Δεν άλλαξε καθόλου, ούτε σε αδράνεια ούτε υπό φορτίο. Μια είσοδος χωρίς τίποτα συνδεδεμένο δείχνει συχνά τέτοια σταθερή τιμή· ένας αισθητήρας μακριά από τον επεξεργαστή σπάνια μένει τόσο ακίνητος.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Ανέβηκε σχεδόν όπως ο επεξεργαστής: μάλλον η υποδοχή του επεξεργαστή ή μια είσοδος θερμοκρασίας επεξεργαστή.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Ζεστάθηκε αισθητά με το φορτίο του επεξεργαστή: μάλλον κοντά στους ρυθμιστές τάσης (VRM) ή στην υποδοχή.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Αντέδρασε ελάχιστα στο φορτίο του επεξεργαστή: μάλλον chipset, υποδοχή PCIe, αέρας μητρικής ή κουτιού, ή εξωτερικός αισθητήρας.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Δεν μπορεί να κριθεί, επειδή η θερμοκρασία του επεξεργαστή δεν ανέβηκε αρκετά.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Άνοδος υπό φορτίο: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Δείχνει το ίδιο με το {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Μετονομασία…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Προεπιλεγμένο όνομα</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Κάντε κλικ για ταξινόμηση αυτής της ομάδας</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Δίκτυο</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Μονάδες</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Φυσικές</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Ομάδες αποθήκευσης</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Εικονικές</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Προγράμματα οδήγησης φίλτρων και συστήματος</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Αφαιρούμενες</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Άλλες</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Ανάπτυξη όλων παρακάτω</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Σύμπτυξη όλων παρακάτω</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Ανάπτυξη ή σύμπτυξη όλων παρακάτω</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Πολλαπλασιαστές</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Για προχωρημένους</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Κύκλος λειτουργίας</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Τάσεις</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Ρεύματα</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Χωρητικότητες</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Ρολόγια</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Φορτίο</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Θερμοκρασίες</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ανεμιστήρες</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Ροές</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Έλεγχοι</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Επίπεδα</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Ισχύς</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Δεδομένα</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Πλήθη και λόγοι</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Συχνότητες</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Ρυθμός μεταφοράς</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Χρόνοι</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Χρονισμοί</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Επίπεδα θορύβου</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Αγωγιμότητες</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Επίπεδα υγρασίας</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Υγεία</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Υγιής</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Προειδοποίηση</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Κρίσιμη</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Άγνωστη</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Άλλα</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Παράδειγμα επεξεργαστή</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Παράδειγμα κάρτας γραφικών</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Παράδειγμα μνήμης</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Παράδειγμα SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Παράδειγμα μητρικής</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU Package</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Πυρήνας CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU συνολικά</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Πυρήνας GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ανεμιστήρας GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Μνήμη σε χρήση</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Θερμοκρασία μονάδας</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Δραστηριότητα μονάδας</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ανεμιστήρας CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Προειδοποίηση πάνω από…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Προειδοποίηση πάνω από</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Χωρίς όριο</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Εκτός ορίων: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>πάνω από {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>κάτω από {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Προειδοποίηση κάτω από…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Προειδοποίηση κάτω από</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Αυτόματο όριο ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Αυτόματα όρια υλικού</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Μονάδες πάνω από τη θερμοκρασία προειδοποίησής τους (αλλιώς 60 °C (140 °F) για σκληρούς δίσκους, 70 °C (158 °F) για SSD), μνήμη πάνω από το όριο του αισθητήρα θερμοκρασίας της (αλλιώς 85 °C (185 °F)), κάρτες γραφικών NVIDIA πάνω από την αναφερόμενη θερμοκρασία στην οποία το υλικό τους μειώνει απότομα το ρολόι, τροφοδοτικά εκτός των κρίσιμων ορίων τους. Τα δικά σας όρια υπερισχύουν. Οι κρυφοί αισθητήρες και οι αισθητήρες που έχουν απενεργοποιηθεί στο μενού περιβάλλοντός τους προειδοποιούν μόνο στα δικά σας όρια.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Τιμές SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Τιμές SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Τι αναφέρει η μονάδα για τον εαυτό της. Οι τιμές που ο κατασκευαστής δεν τεκμηριώνει εμφανίζονται ως απλοί αριθμοί.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Αρ.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Χαρακτηριστικό</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Τιμή</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Τρέχουσα / χειρότερη / κατώφλι</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Σημασία</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Καμία</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} ώρ. ({1:N0} ημέρες)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Ορίζεται από τον κατασκευαστή, χωρίς δημόσια περιγραφή.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Προειδοποιήσεις που εκδίδει η ίδια η μονάδα: λίγος εφεδρικός χώρος, θερμοκρασία εκτός ορίων, μειωμένη αξιοπιστία, λειτουργία μόνο ανάγνωσης ή αποτυχημένο αντίγραφο ασφαλείας της πτητικής μνήμης. Οτιδήποτε εκτός από «καμία» χρειάζεται προσοχή.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Όταν ο διαθέσιμος εφεδρικός χώρος πέσει κάτω από αυτό το ποσοστό, η μονάδα εκδίδει κρίσιμη προειδοποίηση.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Εφεδρικά μπλοκ που είναι ακόμη ελεύθερα για να αντικαταστήσουν φθαρμένα ή ελαττωματικά. Μειώνεται όσο γερνά η μονάδα· χαμηλή τιμή σημαίνει ότι πλησιάζει το τέλος της ζωής της.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Εφεδρικά μπλοκ που έχουν ήδη χρησιμοποιηθεί για να αντικαταστήσουν ελαττωματικά. Πρέπει να μένει στο μηδέν ή να αυξάνεται πολύ αργά.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Πόση από την αντοχή εγγραφής για την οποία ο κατασκευαστής βαθμολογεί τη μονάδα έχει εξαντληθεί. Μπορεί να ξεπεράσει το 100· η μονάδα μπορεί να συνεχίσει να λειτουργεί, αλλά πέρα από το εγγυημένο.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Η εναπομένουσα ζωή όπως την αξιολογεί ο κατασκευαστής, από τη φθορά των κελιών μνήμης. Μετρά αντίστροφα από το 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Φθορά των κελιών μνήμης. Η ακατέργαστη τιμή είναι συνήθως ο μέσος αριθμός κύκλων διαγραφής· η τρέχουσα τιμή μετρά αντίστροφα από το 100 προς το τέλος της αξιολογημένης ζωής.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Πόσο συχνά και για πόση ώρα επιβράδυνε η μονάδα τον εαυτό της για να κρυώσει. Πάνω από το μηδέν σημαίνει ότι ζεσταίνεται υπερβολικά υπό φορτίο.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Ο χρόνος που πέρασε η μονάδα πάνω από τη θερμοκρασία προειδοποίησης ή την κρίσιμη θερμοκρασία. Πρέπει να είναι μηδέν.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Θερμοκρασία που μετρά η μονάδα. Οι διαρκώς υψηλές θερμοκρασίες μειώνουν τη διάρκεια ζωής της.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Αριθμός εντολών ανάγνωσης που έστειλε ο υπολογιστής.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Αριθμός εντολών εγγραφής που έστειλε ο υπολογιστής.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Ποσότητα δεδομένων που έχει διαβάσει ο υπολογιστής από τη μονάδα σε όλη τη ζωή της.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Ποσότητα δεδομένων που έχει γράψει ο υπολογιστής στη μονάδα σε όλη τη ζωή της. Η εγγραφή είναι αυτή που φθείρει τη μνήμη flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Ο χρόνος που ο ελεγκτής ήταν απασχολημένος με εντολές.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Πόσες φορές άνοιξε η μονάδα.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Ο χρόνος που η μονάδα ήταν ενεργοποιημένη σε όλη τη ζωή της.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Πόσες φορές χάθηκε το ρεύμα χωρίς σωστό τερματισμό. Κάθε φορά μπορεί να χαθούν δεδομένα που δεν είχαν γραφεί ακόμη.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Δεδομένα που η μονάδα δεν μπόρεσε να διαβάσει σωστά πίσω. Πρέπει να είναι μηδέν· μια αυξανόμενη τιμή είναι σοβαρό σημάδι.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Καταχωρίσεις στο αρχείο σφαλμάτων της μονάδας. Πολλές μονάδες μετρούν και αβλαβείς εντολές που δεν υποστηρίζουν, επομένως μια αργή αύξηση είναι συνηθισμένη.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Ελαττωματικοί τομείς που αντικαταστάθηκαν από εφεδρικούς. Μερικοί που μένουν σταθεροί είναι αβλαβείς· μια αυξανόμενη τιμή προαναγγέλλει βλάβη.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Πόσες φορές η μονάδα μετέφερε δεδομένα από ελαττωματικό τομέα σε εφεδρικό. Δεν πρέπει να αυξάνεται.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Τομείς που δεν μπόρεσαν να διαβαστούν και περιμένουν έλεγχο ή αντικατάσταση. Πρέπει να είναι μηδέν· τα δεδομένα τους μπορεί να χαθούν.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Σφάλματα που η μονάδα δεν μπόρεσε να διορθώσει. Πρέπει να είναι μηδέν· κάθε αύξηση σημαίνει ότι χάθηκαν ή μπορεί να χάθηκαν δεδομένα.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Σφάλματα μεταφοράς μεταξύ μονάδας και υπολογιστή. Η αιτία είναι σχεδόν πάντα το καλώδιο ή ο σύνδεσμος, όχι η μονάδα. Ο μετρητής δεν επιστρέφει ποτέ πίσω.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Αποτυχημένες απόπειρες εγγραφής σε μνήμη flash. Πρέπει να είναι μηδέν ή να αυξάνεται πολύ αργά.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Αποτυχημένες απόπειρες διαγραφής μνήμης flash. Πρέπει να είναι μηδέν ή να αυξάνεται πολύ αργά.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Μπλοκ μνήμης που έχουν επισημανθεί ως ελαττωματικά. Ορισμένα υπάρχουν από το εργοστάσιο· μια αύξηση κατά τη χρήση είναι το σημάδι που πρέπει να προσέξετε.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Κύκλοι διαγραφής των κελιών μνήμης. Κάθε κελί αντέχει μόνο περιορισμένο αριθμό.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Σφάλματα ανάγνωσης που διόρθωσε η διόρθωση σφαλμάτων. Φυσιολογικά μέχρι ένα σημείο· η κλίμακα διαφέρει ανά κατασκευαστή.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Σφάλματα κατά την εγγραφή. Η ακατέργαστη τιμή κλιμακώνεται διαφορετικά από κάθε κατασκευαστή· κρίνετέ την από την τρέχουσα τιμή σε σχέση με το κατώφλι.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Σφάλματα κατά την ανάγνωση. Η ακατέργαστη τιμή κλιμακώνεται διαφορετικά από κάθε κατασκευαστή και μπορεί να είναι τεράστια σε υγιή μονάδα· κρίνετέ την από την τρέχουσα τιμή σε σχέση με το κατώφλι.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Σφάλματα κατά την τοποθέτηση των κεφαλών. Η ακατέργαστη τιμή κλιμακώνεται διαφορετικά από κάθε κατασκευαστή· κρίνετέ την από την τρέχουσα τιμή σε σχέση με το κατώφλι.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Απόπειρες που χρειάστηκαν για να ξαναφτάσουν οι δίσκοι στις στροφές τους. Πρέπει να είναι μηδέν· μια αύξηση δείχνει μηχανικό πρόβλημα ή πρόβλημα τροφοδοσίας.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Ο χρόνος που χρειάζονται οι δίσκοι για να φτάσουν τις στροφές τους. Μια μονάδα που γίνεται πιο αργή εδώ φθείρεται μηχανικά.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Πόσες φορές ξεκίνησαν και σταμάτησαν οι δίσκοι.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Πόσες φορές παρκαρίστηκαν και επανήλθαν οι κεφαλές. Οι μονάδες αξιολογούνται για μερικές εκατοντάδες χιλιάδες κύκλους.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Κρούσεις ή κραδασμοί που κατέγραψε η μονάδα κατά τη λειτουργία.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Δεδομένα που άλλαξαν καθ' οδόν μέσα από τη δική της μνήμη της μονάδας. Πρέπει να είναι μηδέν· μια αύξηση είναι ελάττωμα της μονάδας.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Εντολές που ακυρώθηκαν επειδή η μονάδα δεν απάντησε εγκαίρως. Συχνά το καλώδιο ή το τροφοδοτικό.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Πόσες φορές η σύνδεση έπεσε σε χαμηλότερη ταχύτητα. Συνήθως το καλώδιο ή ο σύνδεσμος.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Καλή</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Προσοχή</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Κρίσιμη</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Καμία τιμή δεν δείχνει πρόβλημα.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Η μονάδα προειδοποιεί ότι ο εφεδρικός χώρος της εξαντλείται.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Η μονάδα προειδοποιεί ότι η θερμοκρασία της είναι εκτός ορίων.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Η μονάδα αναφέρει ότι δεν είναι πλέον αξιόπιστη.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Η μονάδα πέρασε σε λειτουργία μόνο ανάγνωσης.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Το αντίγραφο ασφαλείας της πτητικής μνήμης απέτυχε.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Ο διαθέσιμος εφεδρικός χώρος {0} % είναι κάτω από το κατώφλι του {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Ο διαθέσιμος εφεδρικός χώρος {0} % έφτασε το κατώφλι του {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>Το {0} % της αξιολογημένης αντοχής εγγραφής έχει εξαντληθεί.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} σφάλματα κατά την ανάγνωση δεδομένων πίσω.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: η τρέχουσα τιμή {1} έφτασε το κατώφλι {2}. Η μονάδα αναμένει να αποτύχει.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Πρέπει να είναι μηδέν.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Εναπομένουσα ζωή {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Οι τιμές SMART μαζί αξιολογούνται έτσι.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} σφάλματα μεταφοράς: ελέγξτε το καλώδιο και τον σύνδεσμο. Αυτό δεν χρεώνεται στη μονάδα.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: αυξήθηκε από {1:N0} σε {2:N0} από τις {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: μειώθηκε από {1:N0} σε {2:N0} από τις {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Με τον ρυθμό από τις {0:d}, η αξιολογημένη αντοχή εγγραφής εξαντλείται σε περίπου {1:0.#} έτη.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Από {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Μονάδες: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Λεπτομέρειες μνήμης</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Χρονισμοί μνήμης</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Χρονισμοί σε χρήση</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Σε τι είναι ρυθμισμένος τώρα ο ελεγκτής μνήμης, σε κύκλους ρολογιού. Χαμηλότερο σημαίνει ταχύτερο, όσο η μνήμη παραμένει σταθερή.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Μονάδες</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Χρονισμός</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Σημασία</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Ρυθμός δεδομένων της μνήμης. Το ρολόι λειτουργεί στο μισό του: το DDR4-3600 έχει ρολόι 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Καθυστέρηση CAS: κύκλοι μεταξύ μιας εντολής ανάγνωσης και των πρώτων δεδομένων. Ο πιο γνωστός χρονισμός και ο πρώτος αριθμός μιας ονομαστικής τιμής.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Κύκλοι μεταξύ του ανοίγματος μιας γραμμής και της ανάγνωσης ή εγγραφής σε αυτήν. Ο δεύτερος αριθμός μιας ονομαστικής τιμής.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Κύκλοι για το κλείσιμο μιας γραμμής πριν ανοίξει άλλη. Ο τρίτος αριθμός μιας ονομαστικής τιμής.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Ο συντομότερος χρόνος που πρέπει να μένει ανοιχτή μια γραμμή. Ο τέταρτος αριθμός μιας ονομαστικής τιμής.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Ο συντομότερος χρόνος μεταξύ του ανοίγματος μιας γραμμής και του ανοίγματος της επόμενης στην ίδια τράπεζα: περίπου tRAS συν tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Πόσους κύκλους κρατιέται μια εντολή στον δίαυλο. Το 1T είναι ταχύτερο, το 2T διατηρείται ευκολότερα σταθερό.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Οι εντολές γίνονται δεκτές μόνο σε κάθε δεύτερη ακμή ρολογιού. Κάνει τις υψηλές ταχύτητες ευκολότερες στη σταθερότητα· οι περιττές καθυστερήσεις CAS στρογγυλοποιούνται τότε προς τα πάνω.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Κύκλοι μεταξύ ανοιγμάτων γραμμών σε δύο τράπεζες: S για τράπεζες σε διαφορετικές ομάδες, L για την ίδια ομάδα.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Παράθυρο στο οποίο μπορούν να ανοίξουν το πολύ τέσσερις γραμμές. Περιορίζει την ισχύ που απορροφούν τα τσιπ.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Κύκλοι μεταξύ μιας εγγραφής και της επόμενης ανάγνωσης: S για διαφορετικές ομάδες τραπεζών, L για την ίδια ομάδα.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Κύκλοι μετά από μια εγγραφή πριν επιτραπεί το κλείσιμο της γραμμής.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Κύκλοι μετά από μια ανάγνωση πριν επιτραπεί το κλείσιμο της γραμμής.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Καθυστέρηση εγγραφής CAS: κύκλοι μεταξύ μιας εντολής εγγραφής και των πρώτων δεδομένων.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Χρόνος ανανέωσης στις λειτουργίες ανανέωσης 2x και 4x, που ανανεώνουν δύο ή τέσσερις φορές συχνότερα για μικρότερο χρόνο η καθεμία. Μετρά μόνο η λειτουργία που χρησιμοποιείται.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: κύκλοι που διαρκεί μια ανανέωση της ίδιας τράπεζας. Ανανεώνει την ίδια τράπεζα σε κάθε ομάδα τραπεζών ενώ οι υπόλοιπες τράπεζες παραμένουν χρησιμοποιήσιμες.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Κύκλοι μεταξύ δύο ανανεώσεων. Μια υψηλότερη τιμή αφήνει περισσότερο χρόνο για αναγνώσεις και εγγραφές, αλλά η μνήμη πρέπει να παραμένει αρκετά δροσερή ώστε να κρατά τα δεδομένα της τόσο πολύ.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Ο συντομότερος χρόνος που το σήμα clock enable μένει σε μία κατάσταση, για παράδειγμα όταν η μνήμη μπαίνει ή βγαίνει από την εξοικονόμηση ενέργειας.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Κύκλοι μεταξύ των ανανεώσεων διαφορετικών ranks, ώστε να μην απορροφούν όλα ρεύμα την ίδια στιγμή.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Κύκλοι μετά τη ρύθμιση ενός καταχωρητή λειτουργίας πριν από την επόμενη εντολή. Το PDA είναι η παραλλαγή που απευθύνεται σε μεμονωμένα τσιπ.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Κύκλοι μεταξύ δύο εντολών που ρυθμίζουν καταχωρητές λειτουργίας. Το PDA είναι η παραλλαγή που απευθύνεται σε μεμονωμένα τσιπ.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Κύκλοι μεταξύ μιας εγγραφής και της ανάγνωσης του καταχωρητή πολλαπλών χρήσεων των τσιπ, που χρησιμοποιείται κατά την εκπαίδευση της μνήμης.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Μια ρύθμιση του ελεγκτή μνήμης που συγκρατεί αναγνώσεις (ή εγγραφές) που θα ακολουθούσαν η μία την άλλη σε ορισμένες μικρές αποστάσεις. Το 0 είναι απενεργοποιημένο.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Περιορίζει πόσο συχνά μπορεί να ανοίξει μία γραμμή μέσα σε ένα χρονικό διάστημα, ως προστασία από το row hammer. Το 0 είναι απενεργοποιημένο.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Καθυστερήσεις της διεπαφής μνήμης στον επεξεργαστή (PHY): WRD μεταξύ δεδομένων εγγραφής, WRL μέχρι τα δεδομένα εγγραφής, RDL μέχρι τα δεδομένα ανάγνωσης. Ορίζονται με εκπαίδευση.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Αν η μνήμη επιτρέπεται να περνά σε κατάσταση εξοικονόμησης ενέργειας όταν είναι αδρανής. Απενεργοποιημένο μπορεί να μειώσει λίγο την καθυστέρηση.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: πώς κατανέμονται οι διευθύνσεις στις ομάδες τραπεζών, κάτι που καθορίζει τι μπορεί να εκτελείται παράλληλα. Το Alt είναι η εναλλακτική κατανομή.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Κύκλοι που διαρκεί μια ανανέωση, κατά τους οποίους η μνήμη δεν μπορεί να χρησιμοποιηθεί. Εξαρτάται έντονα από τα τσιπ μνήμης.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Κύκλοι μεταξύ δύο αναγνώσεων: SCL στην ίδια ομάδα τραπεζών, SC στο ίδιο rank, SD σε άλλο rank της μονάδας, DD σε άλλη μονάδα.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Κύκλοι μεταξύ δύο εγγραφών: SCL στην ίδια ομάδα τραπεζών, SC στο ίδιο rank, SD σε άλλο rank της μονάδας, DD σε άλλη μονάδα.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Κύκλοι μεταξύ μιας ανάγνωσης και της επόμενης εγγραφής.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Κύκλοι μεταξύ μιας εγγραφής και μιας ανάγνωσης σε άλλο rank ή άλλη μονάδα.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Αντίσταση τερματισμού του επεξεργαστή για τις γραμμές δεδομένων. Μία από τις βασικές ρυθμίσεις για τη σταθερότητα σε υψηλές ταχύτητες.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Αντίσταση τερματισμού των τσιπ μνήμης: Nom όταν διαβάζεται ή γράφεται άλλο rank, Wr όταν γράφεται αυτό το rank, Park όταν είναι αδρανές. Ως κλάσμα των 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Πόσο δυνατά οδηγεί ο επεξεργαστής αυτή την ομάδα γραμμών σήματος: το ρολόι, τη διεύθυνση και την εντολή, την επιλογή τσιπ και τον έλεγχο τερματισμού, ή το clock enable. Χαμηλότερη αντίσταση σημαίνει ισχυρότερο σήμα.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Πόσο μετατοπισμένη είναι αυτή η ομάδα σημάτων σε σχέση με το ρολόι, όπως ορίζεται από το υλικολογισμικό. Το μηδέν είναι η προεπιλογή.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Υψηλότερες</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Χαμηλότερες</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Υψηλότερες ανά συσκευή</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Όρια</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Όλα εντός</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Υγεία</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Φορτίο</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Θερμοκρασία</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Ισχύς</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Ρολόι</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Τάση</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ανεμιστήρας</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Ανάπτυξη όλων</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Σύμπτυξη όλων</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Επαναφορά ελάχ., μέγ. και μέσου όρου</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Επαναφόρτωση υλικού</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Ανοίγει ξανά όλες τις συσκευές, για παράδειγμα αφού συνδέσετε μία. Τα ελάχ., μέγ. και ο μέσος όρος ξεκινούν από την αρχή.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Αυτόματο όριο</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Κρίσιμο όριο</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Ελαχιστοποίηση κατά το κλείσιμο</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Πληροφορίες</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Πληροφορίες για το Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Έκδοση {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Βασίζεται στο LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor στο GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Ιστότοπος του έργου</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Άδεια: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Αισθητήρες στην επεξήγηση…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Εμφανίζει τους αισθητήρες στην επεξήγηση του εικονιδίου της περιοχής ειδοποιήσεων, για να τους ταξινομήσετε ή να τους αφαιρέσετε.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Αισθητήρες στην επεξήγηση της περιοχής ειδοποιήσεων</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Δεν έχει επιλεγεί κανένας αισθητήρας, οπότε η επεξήγηση εμφανίζει τους καρφιτσωμένους αισθητήρες. Για να προσθέσετε έναν, κάντε δεξί κλικ σε αυτόν στο δέντρο αισθητήρων και επιλέξτε «Εμφάνιση στην επεξήγηση της περιοχής ειδοποιήσεων».</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Προεπισκόπηση</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Δεν υπάρχει</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Μετακίνηση επάνω</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Μετακίνηση κάτω</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Κατάργηση</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Κατάργηση όλων</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Λειτουργία χρωμάτων</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Όπως τα Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Φωτεινή</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Σκοτεινή</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Γραμματοσειρά</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Μέγεθος γραμματοσειράς</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Προεπιλογή</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Μέτρηση</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Ενημέρωση κάθε</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Πόσο συχνά διαβάζονται οι αισθητήρες. Τα μικρότερα διαστήματα αντιδρούν ταχύτερα και κοστίζουν λίγο περισσότερο χρόνο επεξεργαστή.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Εγκατάσταση PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Ενημέρωση PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Κατεβάζει το επίσημο πρόγραμμα εγκατάστασης από το github.com/namazso/PawnIO.Setup, ελέγχει ότι το έχει υπογράψει ο namazso και το εκτελεί. Οι αναγνώσεις παύουν στο μεταξύ και οι αισθητήρες εμφανίζονται χωρίς επανεκκίνηση, εκτός αν την ζητήσει το πρόγραμμα εγκατάστασης.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>Το PawnIO δεν μπόρεσε να εγκατασταθεί ή να ενημερωθεί. Εγκαταστήστε το από το pawnio.eu και επανεκκινήστε την εφαρμογή.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>Το PawnIO είναι εγκατεστημένο. Επανεκκινήστε τα Windows ώστε να εμφανιστούν όλοι οι αισθητήρες.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Ανάγνωση υλικού</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Το απενεργοποιημένο υλικό δεν ανοίγεται καθόλου, για παράδειγμα όταν το ελέγχει άλλο πρόγραμμα ή μια συσκευή δυσλειτουργεί. Οι ελεγκτές ψύξης είναι hub ανεμιστήρων, αντλίες, αισθητήρες ροής, ελεγκτές RGB και ψύκτες AIO συνδεδεμένοι μέσω USB. Η αλλαγή ισχύει από την επόμενη ενημέρωση.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Μητρική πλακέτα</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Επεξεργαστής</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Κάρτες γραφικών</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Μονάδες</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Δίκτυο</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Ελεγκτές ψύξης</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Τροφοδοτικά</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Μπαταρίες</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Μετρητές ισχύος</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Παράλειψη μονάδων USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Οι μονάδες που είναι συνδεδεμένες μέσω USB δεν διαβάζονται. Οι μονάδες σε περιβλήματα Thunderbolt ή eSATA εξακολουθούν να διαβάζονται.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Η αναφορά δεν μπόρεσε να αντιγραφεί: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Η αναφορά δεν μπόρεσε να αποθηκευτεί: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Η αναφορά δεν μπόρεσε να δημιουργηθεί: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Προσαρμογέας</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Ημερομηνία BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Προμηθευτής BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Έκδοση BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Τύπος διαύλου</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Χωρητικότητα</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Πυκνότητα τσιπ</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Πλάτος τσιπ</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Προμηθευτής ελεγκτή</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Ελεγκτής</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Πυρήνες</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Κατασκευαστής DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Αναγνωριστικό συσκευής</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Τύπος μονάδας</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Κλάδος προγράμματος οδήγησης</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Ημερομηνία προγράμματος οδήγησης</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Περιγραφή προγράμματος οδήγησης</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Πάροχος προγράμματος οδήγησης</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Έκδοση προγράμματος οδήγησης</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Οικογένεια</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Υλικολογισμικό</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Κατάσταση υγείας</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Υγεία</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Αναγνώσεις κεντρικού υπολογιστή</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Εγγραφές κεντρικού υπολογιστή</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Τύπος διεπαφής</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Προφίλ JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Κατασκευαστής</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Ημερομηνία κατασκευής</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Αναγνωριστικό συσκευής που ταιριάζει</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Τύπος μνήμης</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Μοντέλο</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Κατασκευαστής μονάδας</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Τύπος μονάδας</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Κατάσταση λειτουργίας</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Προστασία υπερέντασης</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Μέγιστο PCIe link</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Αριθμός εξαρτήματος</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Προεπιλεγμένο όριο ισχύος</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Όριο ισχύος</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Προτιμώμενοι πυρήνες</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Προϊόν</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranks</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Αναγνωριστικό υποσυστήματος</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Νήματα</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Προμηθευτής</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Έκδοση</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Εισαγάγετε έναν αριθμό ή επιλέξτε Χωρίς όριο.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Θύρα</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Η θύρα στην οποία συνδέονται άλλες εφαρμογές, 8085 από προεπιλογή. Αλλάξτε την αν άλλο πρόγραμμα χρησιμοποιεί αυτή τη θύρα.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Εκκινεί το Hardware Buddy όταν συνδέεστε στα Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Εγγραφή κάθε</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Ο ελάχιστος χρόνος μεταξύ δύο γραμμών του αρχείου καταγραφής CSV. Κάθε γραμμή περιέχει την ένδειξη εκείνης της στιγμής. Η επιλογή Κάθε ανάγνωση γράφει μια γραμμή σε κάθε ενημέρωση.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Κάθε ανάγνωση</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Νέο αρχείο</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Κάθε ημέρα ξεκινά ένα νέο αρχείο CSV, ή ένα αρχείο περιέχει τα πάντα από την εκκίνηση της εφαρμογής μέχρι το τέλος της. Μια αλλαγή των καρφιτσωμένων αισθητήρων ξεκινά πάντα νέο αρχείο.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Κάθε ημέρα</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Ανά συνεδρία</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Ιστορικό (τελευταία {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Το ιστορικό καλύπτει</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Πόσο πίσω φτάνει το ιστορικό στο παράθυρο λεπτομερειών. Ένας μεγαλύτερος χρόνος κρατά περισσότερες ενδείξεις στη μνήμη.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} ώρ.</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Απαίτηση σύνδεσης</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Οι πελάτες πρέπει να στέλνουν αυτό το όνομα χρήστη και τον κωδικό πρόσβασης. Ταξιδεύουν μη κρυπτογραφημένα μέσω HTTP, γι' αυτό χρησιμοποιήστε ξεχωριστό κωδικό πρόσβασης.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Όνομα χρήστη</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Κωδικός πρόσβασης</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Ορισμός</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Έχει οριστεί κωδικός πρόσβασης.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Ορίστε όνομα χρήστη και κωδικό πρόσβασης. Μέχρι τότε ο διακομιστής ιστού απορρίπτει κάθε αίτημα.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Η γλώσσα της εφαρμογής. Η επιλογή Όπως τα Windows χρησιμοποιεί τη γλώσσα των Windows αν την έχει η εφαρμογή, αλλιώς τα αγγλικά. Μια νέα γλώσσα ισχύει από την επόμενη εκκίνηση.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Όπως τα Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Η νέα γλώσσα ισχύει από την επόμενη εκκίνηση της εφαρμογής.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Ανάγνωση δεδομένων μονάδων</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Πόσο συχνά ζητούνται από τις μονάδες τα δεδομένα SMART, που περιλαμβάνουν τη θερμοκρασία των περισσότερων μονάδων. Η αραιότερη ανάγνωση μειώνει το φορτίο σε μονάδες που απαντούν αργά.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Σε κάθε ενημέρωση</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Κάθε {0} ενημερώσεις</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Ενημερώσεις</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Αυτόματη εγκατάσταση νέων εκδόσεων</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Αναζητά νεότερη έκδοση στο GitHub, ελέγχει τη λήψη με το hash της έκδοσης, την εγκαθιστά και επανεκκινεί την εφαρμογή. Οι ρυθμίσεις και η εκκίνηση με τα Windows παραμένουν ως έχουν.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Αναζήτηση ενημερώσεων</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Κάθε {0} ώρες</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Καθημερινά</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Εβδομαδιαία</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Προσαρμοσμένο</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>ώρες</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Συμπερίληψη προδημοσιεύσεων</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Εγκαθιστά επίσης δοκιμαστικές εκδόσεις που δεν είναι ακόμη τελικές.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Ενημέρωση τώρα</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Αναζητά τώρα νεότερη έκδοση. Αν υπάρχει, εγκαθίσταται αμέσως και η εφαρμογή επανεκκινείται.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Αναζήτηση νεότερης έκδοσης…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Η έκδοση {0} είναι ενημερωμένη. Τελευταίος έλεγχος: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Λήψη της έκδοσης {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Η ενημέρωση απέτυχε: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Η έκδοση {0} δεν ξεκίνησε, για παράδειγμα επειδή λείπει το περιβάλλον εκτέλεσης .NET. Η εφαρμογή συνεχίζει να εκτελείται ως έχει.</value>
+  </data>
+</root>

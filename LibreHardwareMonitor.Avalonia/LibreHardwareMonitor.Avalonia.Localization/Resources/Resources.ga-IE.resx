@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Braiteoir</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Luach</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Íosta</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Uasta</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>Níl PawnIO suiteáilte, mar sin fanann braiteoirí an LAP, na máthairchláir agus na cuimhne folamh.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>Tá PawnIO as dáta, mar sin is féidir le roinnt braiteoirí fanacht folamh.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Braiteoirí</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Amharc tosaigh</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>An ceann is déanaí a úsáideadh</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Téama</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Tosaigh le Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Tosaíonn sé an app le cearta riarthóra gan fiafraí. Coinnigh i bhfillteán é nach féidir ach le riarthóirí a athrú, mar Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Tosaigh íoslaghdaithe</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Cuir catagóir leis</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Ainm na catagóire</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Gan chatagóir</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Bain an chatagóir</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Bog suas</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Bog síos</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Bog go</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Painéal</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Bioráin leis an bpainéal</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Bain den phainéal</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Níl aon rud biorántaithe go fóill. Cliceáil ar dheis ar bhraiteoir sa chrann agus roghnaigh “Bioráin leis an bpainéal”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Roghanna</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Cuma</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Tosú agus limistéar fógraí</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Braiteoirí biorántaithe</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Rabhaidh</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Aipeanna eile</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Tuilleadh</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Freastalaí gréasáin</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Soláthraíonn sé luachanna na mbraiteoirí mar data.json d'aipeanna eile.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Ón ríomhaire seo amháin</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Níorbh fhéidir an freastalaí gréasáin a thosú: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Deilbhín sa limistéar fógraí</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Taispeánann a leid uirlisí luachanna braiteoirí: iad siúd a roghnaíodh le cliceáil dheis ar bhraiteoir, nó na cinn bhiorántaithe seachas sin.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Taispeáin i leid uirlisí an limistéir fógraí</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Taispeánann leid uirlisí dheilbhín an limistéir fógraí na braiteoirí a roghnaíodh anseo, nó na cinn bhiorántaithe seachas sin. Taispeánann Windows suas le 127 carachtar, thart ar chúig luach; luíonn níos mó le hainmneacha níos giorra.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Íoslaghdaigh go dtí an limistéar fógraí</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Taispeáin/Folaigh</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Scoir</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Is ísle {0}, is airde {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Teochtaí in °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Taispeáin an giuirléid</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Fuinneog bheag leis na braiteoirí biorántaithe, ar bharr i gcónaí.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Giuirléid Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Dún an ghiuirléid</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Bioráin braiteoirí sa chrann chun iad a thaispeáint anseo.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Cruthaigh tuarascáil…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Tuarascáil crua-earraí</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Cuidíonn an tuarascáil seo le tacaíocht a chur le do chrua-earraí. Baintear uimhreacha sraithe, clibeanna sócmhainne, UUIDanna, seoltaí MAC, ainm an ríomhaire agus ainm an úsáideora. Fanann na hainmneacha a thug tú do bhraiteoirí nó do ghairis ann. Seiceáil í sula roinnfidh tú í.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Cóipeáil</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Sábháil…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Logáil CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Scríobhann sé luachanna na mbraiteoirí biorántaithe i gcomhaid CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Oscail an fillteán</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Roghnaigh fillteán…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Úsáid an fillteán réamhshocraithe</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Ag cuardach braiteoirí…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Ag brath crua-earraí…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Nuashonraithe {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Nuashonraithe {0} · Níor braitheadh aon chrua-earraí</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Níl monatóireacht braiteoirí ar fáil: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Grúpáil de réir</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Crua-earraí</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Cineál braiteora</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Mionsonraí</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Roghnaigh crua-earraí nó braiteoir.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Crua-earraí</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Braiteoir</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Catagóir</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Aitheantóir</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sórtáil de réir</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Réamhshocrú</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ordaíonn sé na gairis nó na cineálacha braiteoirí ag barr an liosta. Athraíonn cliceáil idir an t-ordú réamhshocraithe agus A go Z. Sórtáiltear na braiteoirí thíos le ceannteidil na gcolún.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Ainm</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Scagaire</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Meán</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Folaigh</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Taispeáin</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Taispeáin na cinn fholaithe</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Taispeánann sé na braiteoirí a d'fholaigh tú agus iad siúd atá folaithe de réir réamhshocraithe, i ndath níos éadroime.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Mapáil braiteoirí…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Mapáil braiteoirí an mháthairchláir</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Do mháthairchláir nach bhfuil ainmneacha ar a mbraiteoirí teochta, ach “Temperature #1” agus mar sin de. Fágtar braiteoirí ainmnithe ar lár. Tomhaiseann sé na braiteoirí seo ar feadh 20 soicind ar díomhaoin agus ansin ar feadh 60 soicind agus croíthe uile an LAP ar lánualach. Ón bhfreagairt molann sé cad a thomhaiseann gach ceann: in aice leis an LAP, in aice leis na rialtóirí voltais, nó i bhfad ón LAP, rud nach féidir leis idirdhealú níos mó a dhéanamh air. Dún cláir éilitheacha eile ar dtús. Teastaíonn cearta riarthóra chun braiteoirí an mháthairchláir a léamh.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Tosaigh</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Cealaigh</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Ag tomhas ar díomhaoin…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Ag tomhas faoi lánualach an LAP…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Cealaithe. Stopadh ualach an LAP.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Athainmnigh…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Folaigh</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Déanta. Is moltaí iad seo ó thomhas amháin, ní cinnteachtaí.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Níor aimsíodh aon teocht máthairchláir gan ainm. Tá ainm ar gach ceann acu cheana, nó tá an app ag rith gan cearta riarthóra.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Is dócha nach bhfuil ceangailte: níl na léamha sochreidte.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Níor athraigh sé ar chor ar bith, ar díomhaoin ná faoi ualach. Léann ionchur nach bhfuil aon rud ceangailte leis luach seasta mar seo go minic; is annamh a fhanann braiteoir i bhfad ón LAP chomh socair seo.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>D'éirigh sé beagnach cosúil leis an LAP: is dócha soicéad an LAP nó ionchur teochta LAP.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Théigh sé go suntasach le hualach an LAP: is dócha in aice leis na rialtóirí voltais (VRM) nó leis an soicéad.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Is beag a d'fhreagair sé d'ualach an LAP: is dócha an tsceallchomhla, sliotán PCIe, aer an chláir nó an cháis, nó probe seachtrach.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Ní féidir é a mheas, mar nár éirigh teocht an LAP go leor.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Ardú faoi ualach: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Léann sé mar an gcéanna le {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Athainmnigh…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Athainmnigh</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Ainm réamhshocraithe</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Cealaigh</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Cliceáil chun an grúpa seo a shórtáil</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Líonra</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Tiomántáin</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fisiciúil</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Linnte stórála</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Fíorúil</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Scagairí agus tiománaithe córais</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Inbhainte</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Eile</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Cuimhne</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Leathnaigh gach rud thíos</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Laghdaigh gach rud thíos</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Leathnaigh nó laghdaigh gach rud thíos</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Iolraitheoirí</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Casta</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Timthriall dualgais</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Voltais</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Sruthanna</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Toilleanna</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Clog-ráta</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Ualach</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Teochtaí</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Gaothraitheoirí</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Sreafaí</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Rialuithe</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Leibhéil</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Cumhachtaí</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Sonraí</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Comhaireamh agus cóimheasa</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Minicíochtaí</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Tréchur</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Amanna</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Amanna iarbhír</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Leibhéil torainn</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Seoltacht</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Leibhéil taise</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Sláinte</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Sláintiúil</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Rabhadh</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Criticiúil</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Anaithnid</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Eile</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>LAP samplach</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU samplach</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Cuimhne shamplach</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD samplach</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Máthairchlár samplach</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU Package</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU Core #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU Total</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU Core</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Gaothraitheoir GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Cuimhne</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Cuimhne in úsáid</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Teocht an tiomántáin</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Gníomhaíocht an tiomántáin</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Gaothraitheoir LAP</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Tabhair rabhadh thar…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Tabhair rabhadh thar</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Gan teorainn</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Lasmuigh de theorainneacha: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>thar {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>faoi {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Tabhair rabhadh faoi…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Tabhair rabhadh faoi</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Teorainn uathoibríoch ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Teorainneacha uathoibríocha crua-earraí</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Tiomántáin thar a dteocht rabhaidh (ar shlí eile 60 °C (140 °F) do dhiosca crua, 70 °C (158 °F) do SSDanna), cuimhne thar teorainn a braiteora teirmigh (ar shlí eile 85 °C (185 °F)), cártaí grafaice NVIDIA thar an teocht tuairiscithe ag a laghdaíonn a gcrua-earraí an clog go géar, soláthairtí cumhachta lasmuigh de na teorainneacha criticiúla. Tá tús áite ag do theorainneacha féin. Ní thugann braiteoirí folaithe, agus braiteoirí atá múchta ina roghchlár comhthéacs, rabhadh ach ag do theorainneacha féin.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Luachanna SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Luachanna SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>An rud a thuairiscíonn an tiomántán fúithi féin. Taispeántar luachanna nach ndoiciméadaíonn déantóir mar uimhreacha simplí.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Uimh.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Aitreabúid</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Luach</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Reatha / is measa / tairseach</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Brí</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Easpa</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} u ({1:N0} lá)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} nóim</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Socraithe ag an déantóir, gan cur síos poiblí.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Rabhaidh a ardaíonn an tiomántán é féin: spás cúltaca íseal, teocht lasmuigh den raon, iontaofacht laghdaithe, mód léite amháin nó cúltaca teipthe den chuimhne luaineach. Teastaíonn aird ar aon rud seachas easpa.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Nuair a thiteann an cúltaca atá ar fáil faoi bhun na sciar seo, ardaíonn an tiomántán rabhadh criticiúil.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Bloic chúltaca atá fós saor chun cinn caite nó lochtacha a ionadú. Titeann sé de réir mar a théann an tiomántán in aois; ciallaíonn luach íseal go bhfuil sé gar do dheireadh a shaoil.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Bloic chúltaca a úsáideadh cheana chun cinn lochtacha a ionadú. Ba cheart dó fanacht ag nialas nó ardú an-mhall.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>An méid de chaitheamh na scríbhneoireachta a mheasann an déantóir don tiomántán atá úsáidte suas. Féadann sé dul thar 100; d'fhéadfadh an tiomántán leanúint ag obair, ach thar an méid atá ráthaithe.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>An saol atá fágtha mar a mheasann an déantóir é, ó chaitheamh na gcealla cuimhne. Comhaireann sé síos ó 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Caitheamh na gcealla cuimhne. Is é an luach amh de ghnáth meánlíon na dtimthriallta léirscriosta; comhaireann an luach reatha síos ó 100 i dtreo dheireadh an tsaoil mheasta.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Cé chomh minic agus cé chomh fada a mhoilligh an tiomántán é féin chun fuarú. Ciallaíonn os cionn nialas go dtéann sé róthe faoi ualach.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>An t-am a chaith an tiomántán os cionn a theochta rabhaidh nó criticiúla. Ba cheart dó a bheith nialas.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Teocht a thomhais an tiomántán. Giorraíonn teochtaí arda buana a shaol.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Líon na n-orduithe léite a sheol an ríomhaire.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Líon na n-orduithe scríofa a sheol an ríomhaire.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>An méid sonraí a léigh an ríomhaire ón tiomántán le linn a shaoil.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>An méid sonraí a scríobh an ríomhaire ar an tiomántán le linn a shaoil. Is í an scríobh a chaitheann cuimhne flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>An t-am a bhí an rialaitheoir gnóthach le horduithe.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Cé chomh minic a cuireadh an tiomántán ar siúl.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>An t-am a bhí an tiomántán ar siúl le linn a shaoil.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Cé chomh minic a cailleadh cumhacht gan múchadh ceart. Is féidir le gach ceann sonraí nár scríobhadh go fóill a chostas.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Sonraí nach bhféadfadh an tiomántán a léamh ar ais i gceart. Ba cheart dó a bheith nialas; is comhartha tromchúiseach é luach ag ardú.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Iontrálacha i loga earráide an tiomántáin. Comhaireann go leor tiomántán orduithe neamhdhíobhálacha nach dtacaíonn siad leo freisin, mar sin is gnách ardú mall.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Teascáin lochtacha a ionadaíodh le cinn chúltaca. Tá cúpla ceann a fhanann mar a chéile neamhdhíobhálach; fógraíonn luach ag ardú teip.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Cé chomh minic a bhog an tiomántán sonraí ó theascán lochtach go ceann cúltaca. Níor cheart dó ardú.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Teascáin nach bhféadfaí a léamh agus atá ag fanacht le seiceáil nó ionadú. Ba cheart dó a bheith nialas; d'fhéadfaí sonraí iontu a chailleadh.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Earráidí nach bhféadfadh an tiomántán a cheartú. Ba cheart dó a bheith nialas; ciallaíonn aon ardú gur cailleadh sonraí nó go bhféadfaí iad a chailleadh.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Earráidí aistrithe idir an tiomántán agus an ríomhaire. Is é an cábla nó an ceangail is cúis leo beagnach i gcónaí, ní an tiomántán. Ní théann an comhaireamh ar ais choíche.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Iarrachtaí teipthe ar scríobh i gcuimhne flash. Ba cheart dó a bheith nialas nó ardú an-mhall.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Iarrachtaí teipthe ar léirscriosadh cuimhne flash. Ba cheart dó a bheith nialas nó ardú an-mhall.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Bloic chuimhne marcáilte mar lochtacha. Tá cuid acu ón monarcha; is é ardú le linn úsáide an comhartha le faire.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Timthriallta léirscriosta na gcealla cuimhne. Ní mhaireann gach cill ach líon teoranta acu.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Earráidí léite a d'athchóirigh an cheartú earráidí. Gnách go pointe áirithe; athraíonn an scála idir déantóirí.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Earráidí le linn scríofa. Scálaítear an luach amh go difriúil ag gach déantóir; déan breithiúnas air leis an luach reatha i gcomparáid leis an tairseach.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Earráidí le linn léite. Scálaítear an luach amh go difriúil ag gach déantóir agus is féidir leis a bheith ollmhór ar thiomántán sláintiúil; déan breithiúnas air leis an luach reatha i gcomparáid leis an tairseach.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Earráidí le linn suite na gceann. Scálaítear an luach amh go difriúil ag gach déantóir; déan breithiúnas air leis an luach reatha i gcomparáid leis an tairseach.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Iarrachtaí a tógadh chun na plátaí a thabhairt suas go luas arís. Ba cheart dó a bheith nialas; pointeálann ardú ar fhadhb mheicniúil nó cumhachta.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>An t-am a thógann na plátaí chun a luas a bhaint amach. Tá tiomántán a éiríonn níos moille anseo ag caitheamh go meicniúil.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Cé chomh minic a cuireadh tús agus deireadh leis na plátaí.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Cé chomh minic a páirceáladh na cinn agus a tugadh ar ais iad. Tá tiomántáin rátáilte do chúpla céad míle timthriall.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Turraing nó creathadh a chláraigh an tiomántán agus é ag obair.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Sonraí a d'athraigh ar a mbealach trí chuimhne an tiomántáin féin. Ba cheart dó a bheith nialas; is locht ar an tiomántán é ardú.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Orduithe a tobscoireadh mar nár fhreagair an tiomántán in am. Is minic é an cábla nó an soláthar cumhachta.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Cé chomh minic a thit an nasc siar go luas níos moille. De ghnáth an cábla nó an ceangail.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Go maith</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Aire</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Criticiúil</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Ní pointeálann aon luach ar fhadhb.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Tugann an tiomántán rabhadh go bhfuil a spás cúltaca ag rith amach.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Tugann an tiomántán rabhadh go bhfuil a theocht lasmuigh den raon.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Tuairiscíonn an tiomántán nach bhfuil sé iontaofa a thuilleadh.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Athraigh an tiomántán go mód léite amháin.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Theip ar chúltaca na cuimhne luaineacha.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Tá an cúltaca atá ar fáil {0} % faoi bhun na tairsí {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Shroich an cúltaca atá ar fáil {0} % an tairseach {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>Tá {0} % de chaitheamh scríbhneoireachta measta úsáidte suas.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} earráid agus sonraí á léamh ar ais.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: shroich an luach reatha {1} an tairseach {2}. Tá an tiomántán ag súil le teip.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Ba cheart dó a bheith nialas.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>An saol atá fágtha {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Déantar luachanna SMART le chéile a mheas ar an mbealach seo.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} earráid aistrithe: seiceáil an cábla agus an ceangail. Ní chomhaireamh i gcoinne an tiomántáin é seo.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: d'ardaigh ó {1:N0} go {2:N0} ó {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: thit ó {1:N0} go {2:N0} ó {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Ag an luas ó {0:d}, beidh an caitheamh scríbhneoireachta measta úsáidte suas i gceann thart ar {1:0.#} bliain.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Ó {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Tiomántáin: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Sonraí cuimhne</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Cuimhne</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Amanna iarbhír na cuimhne</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Amanna iarbhír in úsáid</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>An méid atá rialaitheoir na cuimhne socraithe air faoi láthair, i dtimthriallta clog. Is ísle is tapúla, fad a fhanann an chuimhne cobhsaí.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Modúil</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Am iarbhír</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Brí</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Ráta sonraí na cuimhne. Ritheann an clog ag a leath: is clog 1800 MHz é DDR4-3600.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Moill CAS: timthriallta idir ordú léite agus na chéad sonraí. An t-am iarbhír is aitheanta agus an chéad uimhir de rátáil.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Timthriallta idir sraith a oscailt agus léamh uaithi nó scríobh inti. An dara huimhir de rátáil.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Timthriallta chun sraith a dhúnadh sula bhféadfar ceann eile a oscailt. An tríú huimhir de rátáil.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>An t-am is giorra a chaithfidh sraith a fhanacht oscailte. An ceathrú huimhir de rátáil.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>An t-am is giorra idir sraith a oscailt agus an chéad cheann eile sa bhanc céanna a oscailt: thart ar tRAS móide tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Cé mhéad timthriall a choinnítear ordú ar an mbus. Is tapúla 1T, is éasca 2T a choinneáil cobhsaí.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Glactar le horduithe ar gach dara imeall clog amháin. Déanann sé luasanna arda níos éasca a choinneáil cobhsaí; cruinnítear moilleanna CAS corra suas ansin.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Timthriallta idir sraitheanna a oscailt i dhá bhanc: S do bhainc i ngrúpaí éagsúla, L don ghrúpa céanna.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Fuinneog ina bhféadfar ceithre shraith ar a mhéad a oscailt. Cuireann sé teorainn leis an gcumhacht a tharraingíonn na sceallóga.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Timthriallta idir scríobh agus an chéad léamh eile: S do ghrúpaí banc éagsúla, L don ghrúpa céanna.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Timthriallta tar éis scríobh sula bhféadfar an tsraith a dhúnadh.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Timthriallta tar éis léamh sula bhféadfar an tsraith a dhúnadh.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Moill scríofa CAS: timthriallta idir ordú scríofa agus na chéad sonraí.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Am athnuachana sna modhanna athnuachana 2x agus 4x, a athnuaigheann faoi dhó nó faoi cheathair chomh minic ar feadh níos lú ama gach uair. Is é an mód atá in úsáid amháin a thagann i gceist.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: timthriallta a thógann athnuachan ar an mbanc céanna. Athnuaigheann sé an banc céanna i ngach grúpa banc agus fanann na bainc eile in úsáid.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Timthriallta idir dhá athnuachan. Fágann luach níos airde níos mó ama do léamha agus do scríobh, ach ní mór don chuimhne fanacht fuar go leor chun a sonraí a choinneáil an fhad sin.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>An t-am is giorra a fhanann comhartha cumasaithe an chloig in aon staid amháin, mar shampla nuair a théann an chuimhne isteach i gcumhacht-díghníomhachtú nó nuair a fhágann sí é.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Timthriallta idir athnuachana sraitheanna éagsúla, ionas nach dtarraingíonn siad uile sruth ag an nóiméad céanna.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Timthriallta tar éis clár modha a shocrú roimh an chéad ordú eile. Is é PDA an leagan a thugann seoladh do sceallóga aonair.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Timthriallta idir dhá ordú a shocraíonn cláir mhodha. Is é PDA an leagan a thugann seoladh do sceallóga aonair.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Timthriallta idir scríobh agus clár ilchuspóireach na sceallóg a léamh, a úsáidtear agus an chuimhne á hoiliúint.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Socrú de chuid rialaitheoir na cuimhne a choinníonn siar léamha (nó scríobh) a leanfadh a chéile ag achair ghearra áirithe. Is ionann 0 agus múchta.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Cuireann sé teorainn le cé chomh minic is féidir sraith amháin a oscailt laistigh de thréimhse ama, mar chosaint ar row hammer. Is ionann 0 agus múchta.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Moilleanna ar chomhéadan na cuimhne sa phróiseálaí (PHY): WRD idir sonraí scríofa, WRL go dtí sonraí scríofa, RDL go dtí sonraí léite. Socraithe ag oiliúint.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>An bhféadfaidh an chuimhne dul isteach i staid sábhála cumhachta agus í díomhaoin. Is féidir leis an moill a laghdú beagán má tá sé múchta.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: conas a scaiptear seoltaí ar na grúpaí banc, rud a chinneann cad is féidir a rith go comhthreomhar. Is é Alt an scaipeadh malartach.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Timthriallta a thógann athnuachan, agus ní féidir an chuimhne a úsáid le linn. Braitheann sé go mór ar na sceallóga cuimhne.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Timthriallta idir dhá léamh: SCL sa ghrúpa banc céanna, SC ar an tsraith chéanna, SD ar shraith eile den mhodúl, DD ar mhodúl eile.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Timthriallta idir dhá scríobh: SCL sa ghrúpa banc céanna, SC ar an tsraith chéanna, SD ar shraith eile den mhodúl, DD ar mhodúl eile.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Timthriallta idir léamh agus an chéad scríobh eile.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Timthriallta idir scríobh agus léamh ar shraith nó modúl eile.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Friotaíocht foirceanta an phróiseálaí do na línte sonraí. Ceann de na príomhshocruithe do chobhsaíocht ag luasanna arda.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Friotaíocht foirceanta sceallóga na cuimhne: Nom agus sraith eile á léamh nó á scríobh, Wr agus an tsraith seo á scríobh, Park agus í díomhaoin. Mar chodán de 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Cé chomh láidir a thiomáineann an próiseálaí an grúpa seo línte comhartha: an clog, seoladh agus ordú, roghnú sceallóige agus rialú foirceanta, nó cumasú cloig. Is comhartha níos láidre é friotaíocht níos ísle.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Cé mhéad a aistrítear an grúpa seo comharthaí i gcoinne an chloig, socraithe ag an dochtearraí. Is é nialas an réamhshocrú.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Is airde</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Is ísle</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Is airde in aghaidh an ghairis</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Teorainneacha</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Gach rud laistigh de</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Sláinte</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Ualach</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Teocht</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Cumhacht</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Clog</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Voltas</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Gaothraitheoir</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Leathnaigh gach rud</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Laghdaigh gach rud</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Athshocraigh íosta, uasta agus meán</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Athluchtaigh crua-earraí</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Osclaíonn sé gach gléas arís, mar shampla tar éis duit ceann a cheangal. Tosaíonn íosta, uasta agus meán as an nua.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Teorainn uathoibríoch</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Teorainn chriticiúil</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Íoslaghdaigh agus á dhúnadh</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Maidir leis</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Maidir le Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Leagan {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Bunaithe ar LibreHardwareMonitor, © LibreHardwareMonitor agus Rannpháirtithe</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor ar GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Suíomh gréasáin an tionscadail</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Ceadúnas: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Braiteoirí sa leid uirlisí…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Taispeánann sé na braiteoirí i leid uirlisí dheilbhín an limistéir fógraí, chun iad a shórtáil nó a bhaint.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Braiteoirí i leid uirlisí an limistéir fógraí</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Níor roghnaíodh aon bhraiteoir, mar sin taispeánann an leid uirlisí na braiteoirí biorántaithe. Chun ceann a chur leis, cliceáil ar dheis air sa chrann braiteoirí agus roghnaigh “Taispeáin i leid uirlisí an limistéir fógraí”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Réamhamharc</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Gan a bheith i láthair</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Bog suas</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Bog síos</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Bain</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Bain gach rud</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mód datha</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Cosúil le Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Éadrom</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Dorcha</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Cló</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Méid cló</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Réamhshocrú</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Tomhas</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Nuashonraigh gach</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Cé chomh minic a léitear na braiteoirí. Freagraíonn eatraimh ghearra níos tapúla agus costaíonn siad beagán níos mó ama LAP.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Suiteáil PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Nuashonraigh PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Íoslódálann sé an socrú oifigiúil ó github.com/namazso/PawnIO.Setup, seiceálann sé gur shínigh namazso é agus ritheann sé é. Cuirtear na léamha ar sos idir an dá linn, agus tagann na braiteoirí chun solais gan atosú mura n-iarrann an socrú ceann.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>Níorbh fhéidir PawnIO a shuiteáil ná a nuashonrú. Suiteáil ó pawnio.eu é agus atosaigh an app.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>Tá PawnIO suiteáilte. Atosaigh Windows ionas go dtaispeánfar na braiteoirí go léir.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Léigh crua-earraí</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Ní osclaítear crua-earraí atá múchta ar chor ar bith, mar shampla nuair a rialaíonn clár eile é nó nuair a mhíchruthaíonn gléas. Is iad rialaitheoirí fuaraithe ná mol gaothraitheoirí, caidéil, braiteoirí sreafa, rialaitheoirí RGB agus fuaraitheoirí AIO ceangailte trí USB. Cuirtear an t-athrú i bhfeidhm leis an gcéad nuashonrú eile.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Máthairchlár</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>LAP</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Cuimhne</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Cártaí grafaice</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Tiomántáin</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Líonra</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Rialaitheoirí fuaraithe</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Soláthairtí cumhachta</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Ceallraí</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monatóirí cumhachta</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Fág tiomántáin USB ar lár</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Ní léitear tiomántáin atá ceangailte trí USB. Léitear tiomántáin i gcáis Thunderbolt nó eSATA fós.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Níorbh fhéidir an tuarascáil a chóipeáil: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Níorbh fhéidir an tuarascáil a shábháil: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Níorbh fhéidir an tuarascáil a chruthú: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Cuibheoir</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Dáta BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Díoltóir BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Leagan BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Cineál busa</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Toilleadh</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Dlús sceallóige</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Leithead sceallóige</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Nasc</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Díoltóir rialaitheora</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Rialaitheoir</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Croíthe</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Déantóir DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>Aitheantas gléis</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Cineál tiomántáin</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Brainse tiománaí</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Dáta tiománaí</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Cur síos tiománaí</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Soláthraí tiománaí</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Leagan tiománaí</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Teaghlach</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Dochtearraí</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Stádas sláinte</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Sláinte</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Léamha óstach</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Scríobh óstach</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Cineál comhéadain</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Próifíl JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Déantóir</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Dáta déantúsaíochta</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Aitheantas gléis comhoiriúnach</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Cineál cuimhne</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Samhail</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Déantóir modúil</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Cineál modúil</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Stádas oibríochtúil</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Cosaint róshrutha</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Uasmhéid naisc PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Uimhir páirte</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Teorainn chumhachta réamhshocraithe</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Teorainn chumhachta</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Croíthe is fearr leat</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Táirge</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Sraitheanna</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>Aitheantas fochórais</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Snáitheanna</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Díoltóir</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Leagan</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Cuir isteach uimhir, nó roghnaigh Gan teorainn.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>An port a cheanglaíonn aipeanna eile leis, 8085 de réir réamhshocraithe. Athraigh é má úsáideann clár eile an port sin.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Tosaíonn sé Hardware Buddy nuair a shínn tú isteach i Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Scríobh gach</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>An t-am is giorra idir dhá líne den logáil CSV. Coinníonn gach líne léamh na huaire sin. Scríobhann Gach léamh líne ag gach nuashonrú.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Gach léamh</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Comhad nua</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Tosaíonn gach lá comhad CSV nua, nó coinníonn comhad amháin gach rud ó thosach an aip go dtí go dtagann deireadh léi. Tosaíonn athrú ar na braiteoirí biorántaithe comhad nua i gcónaí.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Gach lá</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>In aghaidh an tseisiúin</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Stair ({0} deireanach)</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Clúdaíonn an stair</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>An fhad siar a shroicheann an stair sa phána sonraí. Coinníonn tréimhse níos faide níos mó léamha sa chuimhne.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} nóim</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} u</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Éiligh síniú isteach</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Ní mór do chliaint an t-ainm úsáideora agus an focal faire seo a sheoladh. Taistealaíonn siad gan chriptiú thar HTTP, mar sin úsáid focal faire dá chuid féin.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Ainm úsáideora</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Focal faire</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Socraigh</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Tá focal faire socraithe.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Socraigh ainm úsáideora agus focal faire. Go dtí sin diúltaíonn an freastalaí gréasáin do gach iarratas.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Teanga</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Teanga an aip. Úsáideann Cosúil le Windows teanga Windows má tá sí ag an aip, Béarla seachas sin. Cuirtear teanga nua i bhfeidhm ón gcéad tús eile.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Cosúil le Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Cuirtear an teanga nua i bhfeidhm ón gcéad tús eile den aip.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Léigh sonraí tiomántáin</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Cé chomh minic a iarrtar a gcuid sonraí SMART ar thiomántáin, lena n-áirítear teocht an chuid is mó tiomántán. Laghdaíonn iarraidh níos annamh an t-ualach ar thiomántáin a fhreagraíonn go mall.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Ag gach nuashonrú</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Gach {0} nuashonrú</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Nuashonruithe</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Suiteáil leaganacha nua go huathoibríoch</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Féachann sé le leagan níos nuaí ar GitHub, seiceálann sé a íoslódáil i gcoinne hais an eisiúna, suiteálann sé é agus atosaíonn an app. Fanann na socruithe agus an tosú le Windows mar atá.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Féach le nuashonruithe</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Gach {0} uair an chloig</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Gach lá</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Gach seachtain</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Saincheaptha</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>uair an chloig</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Cuir réamheisiúintí san áireamh</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Suiteálann sé tógálacha tástála freisin nach eisiúintí deiridh iad go fóill.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Nuashonraigh anois</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Féachann sé le leagan níos nuaí anois. Má tá ceann ann, suiteáiltear láithreach é agus atosaíonn an app.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Ag féachaint le leagan níos nuaí…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Tá leagan {0} cothrom le dáta. Féachadh go deireanach: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Ag íoslódáil leagan {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Theip ar an nuashonrú: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Níor thosaigh leagan {0}, mar shampla toisc go bhfuil a ham rite .NET ar iarraidh. Leanann an app ag rith mar atá.</value>
+  </data>
+</root>

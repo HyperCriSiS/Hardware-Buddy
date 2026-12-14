@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>感測器</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>未安裝 PawnIO，因此 CPU、主機板和記憶體的感測器會保持空白。</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO 版本過舊，因此部分感測器可能會保持空白。</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>感測器</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>啟動時的檢視</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>上次使用的檢視</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>佈景主題</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>隨 Windows 啟動</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>以系統管理員權限啟動應用程式，不會詢問。請將它放在只有系統管理員能變更的資料夾，例如 Program Files。</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>啟動時最小化</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>新增類別</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>類別名稱</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>未分類</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>移除類別</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>移至</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>儀表板</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>釘選到儀表板</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>從儀表板移除</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>尚未釘選任何項目。請在樹狀檢視中以滑鼠右鍵按一下感測器，然後選擇「釘選到儀表板」。</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>選項</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>啟動與通知區域</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>已釘選的感測器</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>其他應用程式</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>網頁伺服器</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>將感測器的值以 data.json 提供給其他應用程式。</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>僅限此電腦</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>無法啟動網頁伺服器：{0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>通知區域中的圖示</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>其工具提示會顯示感測器的值：優先顯示以滑鼠右鍵選取的感測器，否則顯示已釘選的感測器。</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>顯示在通知區域工具提示中</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>通知區域圖示的工具提示會顯示在此選取的感測器，否則顯示已釘選的感測器。Windows 最多顯示 127 個字元，約五個值；名稱較短時可顯示更多。</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>最小化到通知區域</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>顯示/隱藏</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>最低 {0}，最高 {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>溫度以 °F 顯示</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>顯示小工具</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>顯示已釘選感測器的小視窗，永遠置頂。</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Hardware Buddy 小工具</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>關閉小工具</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>在樹狀檢視中釘選感測器，即可在此顯示。</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>建立報告…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>硬體報告</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>此報告可協助新增對您硬體的支援。序號、資產標籤、UUID、MAC 位址、電腦名稱和使用者名稱都已移除。您為感測器或裝置取的名稱會保留在內。分享前請先檢查。</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>儲存…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV 記錄</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>將已釘選感測器的值寫入 CSV 檔案。</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>開啟資料夾</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>選擇資料夾…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>使用預設資料夾</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>正在搜尋感測器…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>正在偵測硬體…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>已更新 {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>已更新 {0} · 未偵測到硬體</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>無法使用感測器監控：{0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>群組方式</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>硬體</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>感測器類型</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>詳細資料</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>請選取硬體或感測器。</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>硬體</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>感測器</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>識別碼</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>排序方式</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>排列清單頂端的裝置或感測器類型。按一下可在預設順序與 A 到 Z 之間切換。下方的感測器則依欄位標題排序。</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>平均</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>顯示已隱藏項目</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>以淡色顯示您隱藏的感測器，以及預設即隱藏的感測器。</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>對應感測器…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>對應主機板感測器</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>適用於溫度感測器沒有名稱、只有「Temperature #1」等名稱的主機板。已有名稱的感測器會略過。會先在閒置時量測這些感測器 20 秒，再於 CPU 所有核心全載時量測 60 秒。依其反應推測各感測器量測的位置：靠近 CPU、靠近電壓調節器，或遠離 CPU（無法再進一步區分）。請先關閉其他耗用大量資源的程式。讀取主機板感測器需要系統管理員權限。</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>正在閒置時量測…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>正在 CPU 全載時量測…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>已取消。CPU 負載已停止。</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>重新命名…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>完成。這些是依據單次量測的建議，並非確定的結果。</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>找不到沒有名稱的主機板溫度。可能是全部都已有名稱，或應用程式未以系統管理員權限執行。</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>可能未連接：讀數不合理。</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>完全沒有變化，閒置和負載時都一樣。未連接任何東西的輸入常會顯示這種固定值；遠離 CPU 的感測器很少會如此不變。</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>上升幅度幾乎與 CPU 相同：可能是 CPU 插槽或 CPU 溫度輸入。</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>CPU 負載時明顯升溫：可能靠近電壓調節器 (VRM) 或插槽。</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>對 CPU 負載幾乎沒有反應：可能是晶片組、PCIe 插槽、主機板或機殼內的空氣，或外接探針。</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>無法判斷，因為 CPU 溫度上升不足。</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>負載時的上升幅度：{0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>讀數與 {0} 相同</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>重新命名…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>預設名稱</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>按一下以排序此群組</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>網路</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>磁碟機</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>實體</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>儲存空間集區</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>虛擬</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>篩選器和系統驅動程式</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>卸除式</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>展開以下全部</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>摺疊以下全部</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>展開或摺疊以下所有項目</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>倍頻</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>進階</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>工作週期</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>電壓</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>電流</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>容量</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>時脈</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>負載</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>溫度</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>風扇</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>流量</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>控制</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>位準</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>功率</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>資料</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>計數與比率</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>頻率</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>傳輸量</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>時序</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>噪音等級</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>導電率</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>濕度等級</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>健康狀態</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>嚴重</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>範例 CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>範例 GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>範例記憶體</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>範例 SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>範例主機板</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>CPU 封裝</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>CPU 核心 #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU 總計</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>GPU 核心</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>GPU 風扇</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>已用記憶體</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>磁碟機溫度</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>磁碟機活動</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>CPU 風扇</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>高於時警告…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>高於時警告</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>無限制</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>超出限制：{0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}：{1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>高於 {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>低於 {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>低於時警告…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>低於時警告</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>自動限制 ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>自動硬體限制</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>磁碟機超過其警告溫度（否則硬碟為 60 °C (140 °F)，SSD 為 70 °C (158 °F)）、記憶體超過其溫度感測器的限制（否則為 85 °C (185 °F)）、NVIDIA 顯示卡超過其硬體會大幅降低時脈的回報溫度、電源供應器超出其臨界限制。您自訂的限制優先。已隱藏的感測器，以及在其快顯功能表中關閉的感測器，只會在達到您自訂的限制時警告。</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART 值</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART 值</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>磁碟機自行回報的資訊。製造商未公開說明的值會以純數字顯示。</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>編號</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>屬性</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>目前 / 最差 / 臨界值</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>意義</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} 小時 ({1:N0} 天)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} 分鐘</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} 秒</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>由製造商設定，沒有公開說明。</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>磁碟機自行發出的警告：備用空間不足、溫度超出範圍、可靠性降低、唯讀模式，或揮發性記憶體備份失敗。除了「無」之外都需要注意。</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>當可用備用空間低於此比例時，磁碟機會發出嚴重警告。</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>仍可用來替換磨損或故障區塊的備用區塊。隨磁碟機老化而減少；值偏低表示已接近使用壽命終點。</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>已用來替換故障區塊的備用區塊。應維持為零，或非常緩慢地增加。</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>製造商所評定的寫入耐久度已用掉多少。可能超過 100；磁碟機也許仍能運作，但已超出保證範圍。</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>製造商評定的剩餘壽命，依記憶體單元的磨損計算。由 100 開始遞減。</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>記憶體單元的磨損。原始值通常是平均抹除次數；目前值由 100 開始遞減，直到額定壽命終點。</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>磁碟機為了降溫而自行降速的次數和時間。高於零表示在負載下過熱。</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>磁碟機處於警告或臨界溫度以上的時間。應為零。</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>磁碟機量測到的溫度。長時間高溫會縮短其壽命。</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>電腦傳送的讀取命令數。</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>電腦傳送的寫入命令數。</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>電腦在磁碟機使用期間從中讀取的資料量。</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>電腦在磁碟機使用期間寫入的資料量。寫入正是造成快閃記憶體磨損的原因。</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>控制器忙於處理命令的時間。</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>磁碟機開機的次數。</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>磁碟機在使用期間開機的時間。</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>未正常關機而斷電的次數。每次都可能損失尚未寫入的資料。</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>磁碟機無法正確讀回的資料。應為零；數值上升是嚴重的徵兆。</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>磁碟機錯誤記錄中的項目。許多磁碟機也會把它們不支援的無害命令計入，因此緩慢增加很常見。</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>已由備用磁區替換的故障磁區。少數且不再增加的是無害的；數值上升預示故障。</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>磁碟機將資料從故障磁區移到備用磁區的次數。不應上升。</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>無法讀取、等待檢查或替換的磁區。應為零；其中的資料可能遺失。</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>磁碟機無法更正的錯誤。應為零；任何上升都表示資料已遺失或可能遺失。</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>磁碟機與電腦之間的傳輸錯誤。原因幾乎都是纜線或連接器，而非磁碟機。計數不會歸零。</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>寫入快閃記憶體失敗的次數。應為零，或非常緩慢地增加。</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>抹除快閃記憶體失敗的次數。應為零，或非常緩慢地增加。</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>被標記為故障的記憶體區塊。有些出廠時就有；使用期間增加才是需要留意的徵兆。</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>記憶體單元的抹除次數。每個單元只能承受有限的次數。</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>錯誤更正所修復的讀取錯誤。在一定範圍內屬正常；各製造商的刻度不同。</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>寫入時的錯誤。各製造商對原始值的縮放方式不同；請依目前值與臨界值的比較來判斷。</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>讀取時的錯誤。各製造商對原始值的縮放方式不同，健康的磁碟機上也可能非常大；請依目前值與臨界值的比較來判斷。</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>磁頭定位時的錯誤。各製造商對原始值的縮放方式不同；請依目前值與臨界值的比較來判斷。</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>讓碟片再次達到轉速所嘗試的次數。應為零；上升表示機械或電源有問題。</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>碟片達到轉速所需的時間。這項變慢的磁碟機正在機械磨損。</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>碟片啟動和停止的次數。</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>磁頭停駐和重新載入的次數。磁碟機的額定值為數十萬次循環。</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>磁碟機在運作時偵測到的衝擊或震動。</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>在磁碟機自身記憶體中傳送時發生變化的資料。應為零；上升表示磁碟機有缺陷。</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>因磁碟機未及時回應而中止的命令。通常是纜線或電源供應器的問題。</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>連線降到較低速度的次數。通常是纜線或連接器的問題。</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>注意</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>嚴重</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>沒有任何值顯示有問題。</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>磁碟機警告其備用空間即將用盡。</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>磁碟機警告其溫度超出範圍。</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>磁碟機回報它已不再可靠。</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>磁碟機已切換為唯讀模式。</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>揮發性記憶體的備份失敗。</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>可用備用空間 {0} % 低於臨界值 {1} %。</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>可用備用空間 {0} % 已達到臨界值 {1} %。</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>已用掉額定寫入耐久度的 {0} %。</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>讀回資料時發生 {0:N0} 個錯誤。</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}：目前值 {1} 已達到臨界值 {2}。磁碟機預期會故障。</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}：{1:N0}。應為零。</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>剩餘壽命 {0}。</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART 值整體評定為此結果。</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} 個傳輸錯誤：請檢查纜線和連接器。這不算磁碟機的問題。</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}：自 {3:d} 起由 {1:N0} 上升到 {2:N0}。</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}：自 {3:d} 起由 {1:N0} 下降到 {2:N0}。</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>依自 {0:d} 起的速度，額定寫入耐久度約在 {1:0.#} 年後用盡。</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>自 {0:d} 起</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}：{1}。{2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>磁碟機：{0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>記憶體詳細資料</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>記憶體時序</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>目前使用的時序</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>記憶體控制器目前的設定，以時脈週期計。只要記憶體保持穩定，數值越低越快。</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>模組</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>時序</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>意義</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>記憶體的資料速率。時脈為其一半：DDR4-3600 的時脈是 1800 MHz。</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS 延遲：從讀取命令到第一筆資料之間的週期數。最廣為人知的時序，也是規格標示的第一個數字。</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>從開啟列到可讀取或寫入之間的週期數。規格標示的第二個數字。</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>在能開啟另一列之前，關閉列所需的週期數。規格標示的第三個數字。</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>列必須保持開啟的最短時間。規格標示的第四個數字。</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>同一個 bank 中，從開啟一列到開啟下一列之間的最短時間：約為 tRAS 加 tRP。</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>命令在匯流排上保持的週期數。1T 較快，2T 較容易維持穩定。</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>命令只在每隔一個時脈邊緣接收。可讓高速時更容易維持穩定；此時奇數的 CAS 延遲會進位。</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>開啟兩個 bank 中的列之間的週期數：S 用於不同群組的 bank，L 用於同一群組。</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>最多可開啟四列的時間窗口。用來限制晶片的耗電量。</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>從寫入到下一次讀取之間的週期數：S 用於不同的 bank 群組，L 用於同一群組。</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>寫入之後，列可以關閉之前的週期數。</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>讀取之後，列可以關閉之前的週期數。</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS 寫入延遲：從寫入命令到第一筆資料之間的週期數。</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>2x 和 4x 更新模式下的更新時間，這兩種模式會以兩倍或四倍的頻率更新，每次時間較短。只有使用中的模式才有影響。</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5：同 bank 更新所需的週期數。它會更新每個 bank 群組中相同的 bank，其他 bank 仍可使用。</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>兩次更新之間的週期數。較高的值會留下更多讀寫時間，但記憶體必須保持足夠低溫，才能撐住資料這麼久。</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>時脈啟用訊號停留在同一狀態的最短時間，例如記憶體進入或離開省電狀態時。</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>不同 rank 更新之間的週期數，讓它們不會在同一時刻一起耗電。</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>設定模式暫存器之後，到下一個命令之前的週期數。PDA 是針對單一晶片定址的變體。</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>兩個設定模式暫存器的命令之間的週期數。PDA 是針對單一晶片定址的變體。</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>從寫入到讀取晶片多用途暫存器之間的週期數，該暫存器在記憶體訓練時使用。</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>記憶體控制器的一項設定，會延後在某些短間隔內接連發生的讀取（或寫入）。0 表示關閉。</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>限制一列在一段時間內可開啟的次數，用來防範 row hammer 攻擊。0 表示關閉。</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>處理器內記憶體介面 (PHY) 的延遲：WRD 為寫入資料之間，WRL 為直到寫入資料，RDL 為直到讀取資料。由訓練設定。</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>記憶體在閒置時是否可進入省電狀態。關閉可略為降低延遲。</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank 群組交換：位址如何分散到各 bank 群組，這決定了哪些操作可以平行進行。Alt 是另一種分散方式。</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>更新所需的週期數，這段期間無法使用記憶體。與記憶體晶片關係很大。</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>兩次讀取之間的週期數：SCL 為同一 bank 群組，SC 為同一 rank，SD 為模組上的另一個 rank，DD 為另一個模組。</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>兩次寫入之間的週期數：SCL 為同一 bank 群組，SC 為同一 rank，SD 為模組上的另一個 rank，DD 為另一個模組。</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>從讀取到下一次寫入之間的週期數。</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>在另一個 rank 或模組上，從寫入到讀取之間的週期數。</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>處理器對資料線的終端電阻。是高速穩定性的主要設定之一。</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>記憶體晶片的終端電阻：Nom 為讀寫另一個 rank 時，Wr 為寫入此 rank 時，Park 為閒置時。以 240 歐姆的分數表示。</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>處理器驅動這組訊號線的強度：時脈、位址與命令、晶片選取與終端控制，或時脈啟用。電阻越低，訊號越強。</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>這組訊號相對於時脈的位移量，由韌體設定。零為預設值。</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>各裝置最高</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>限制</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>全部在範圍內</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>健康狀態</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>負載</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>溫度</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>功率</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>時脈</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>電壓</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>風扇</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>全部展開</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>全部摺疊</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>重設最小值、最大值和平均值</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>重新載入硬體</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>重新開啟所有裝置，例如在您連接了新裝置之後。最小值、最大值和平均值會重新開始。</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>自動限制</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>臨界限制</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>關閉時最小化</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>關於 Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>基於 LibreHardwareMonitor，© LibreHardwareMonitor 與貢獻者</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>GitHub 上的 LibreHardwareMonitor</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>專案網站</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>授權：Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>工具提示中的感測器…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>顯示通知區域圖示工具提示中的感測器，可排序或移除。</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>通知區域工具提示中的感測器</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>尚未選取任何感測器，因此工具提示會顯示已釘選的感測器。若要新增，請在感測器樹狀檢視中以滑鼠右鍵按一下感測器，然後選擇「顯示在通知區域工具提示中」。</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>不存在</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>全部移除</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>色彩模式</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>跟隨 Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>字型大小</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>量測</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>更新間隔</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>讀取感測器的頻率。間隔越短反應越快，但會多耗用一點 CPU 時間。</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>安裝 PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>更新 PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>從 github.com/namazso/PawnIO.Setup 下載官方安裝程式，驗證其簽章後執行。讀取會暫停一下，除非安裝程式要求重新啟動，否則感測器無須重新啟動即會出現。</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>無法安裝或更新 PawnIO。請從 pawnio.eu 安裝，然後重新啟動應用程式。</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>已安裝 PawnIO。請重新啟動 Windows，所有感測器才會出現。</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>讀取硬體</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>關閉的硬體完全不會被開啟，例如其他程式正在控制它，或裝置運作異常時。散熱控制器是透過 USB 連接的風扇集線器、幫浦、流量感測器、RGB 控制器和 AIO 水冷。變更會在下次更新時生效。</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>主機板</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>顯示卡</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>磁碟機</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>網路</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>散熱控制器</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>電源供應器</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>電池</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>電源監控器</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>排除 USB 磁碟機</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>不讀取透過 USB 連接的磁碟機。Thunderbolt 或 eSATA 外接盒中的磁碟機仍會讀取。</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>無法複製報告：{0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>無法儲存報告：{0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>無法建立報告：{0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>介面卡</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>BIOS 日期</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>BIOS 廠商</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>BIOS 版本</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>匯流排類型</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>容量</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>晶片密度</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>晶片寬度</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>控制器廠商</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>控制器</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>核心數</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>DRAM 製造商</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>裝置識別碼</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>磁碟機類型</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>驅動程式分支</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>驅動程式日期</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>驅動程式說明</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>驅動程式提供者</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>驅動程式版本</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>系列</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>韌體</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>健康狀態</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>健康狀況</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>主機讀取</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>主機寫入</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>介面類型</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>JEDEC 設定檔</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>製造商</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>製造日期</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>相符的裝置識別碼</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>記憶體類型</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>型號</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>模組製造商</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>模組類型</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>運作狀態</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>過電流保護</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>PCIe 連結上限</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>零件編號</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>預設功率限制</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>功率限制</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>偏好核心</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>產品</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rank 數</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>子系統識別碼</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>執行緒數</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>廠商</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>請輸入數字，或選擇「無限制」。</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>連接埠</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>其他應用程式連線的連接埠，預設為 8085。若其他程式使用該連接埠，請變更它。</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>當您登入 Windows 時啟動 Hardware Buddy。</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>寫入間隔</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>CSV 記錄兩行之間的最短時間。每一行記錄該時刻的讀數。選擇「每次讀取」時，每次更新都會寫入一行。</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>每次讀取</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>新檔案</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>每天開始一個新的 CSV 檔案，或讓一個檔案包含從應用程式啟動到結束的所有內容。已釘選感測器有變動時，一律會開始新檔案。</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>每個工作階段</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>歷程記錄 (最近 {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>歷程記錄範圍</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>詳細資料窗格中的歷程記錄可回溯多久。時間越長，記憶體中保留的讀數越多。</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} 小時</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>需要登入</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>用戶端必須傳送此使用者名稱和密碼。它們以未加密方式透過 HTTP 傳送，因此請使用專用的密碼。</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>使用者名稱</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>已設定密碼。</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>請設定使用者名稱和密碼。在此之前，網頁伺服器會拒絕所有要求。</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>應用程式的語言。「跟隨 Windows」會在應用程式支援時使用 Windows 的語言，否則使用英文。新語言會在下次啟動時生效。</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>跟隨 Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>新語言會在應用程式下次啟動時生效。</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>讀取磁碟機資料</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>向磁碟機查詢其 SMART 資料的頻率，大多數磁碟機的 SMART 資料包含溫度。降低查詢頻率可減輕回應較慢之磁碟機的負擔。</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>每次更新</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>每 {0} 次更新</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>自動安裝新版本</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>在 GitHub 上尋找較新的版本，依發行版的雜湊值檢查其下載內容，安裝後重新啟動應用程式。設定和隨 Windows 啟動的選項會維持不變。</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>每 {0} 小時</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>每週</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>自訂</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>小時</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>包含預先發行版</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>也會安裝尚未成為正式發行版的測試組建。</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>立即尋找較新的版本。若有，會馬上安裝並重新啟動應用程式。</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>正在尋找較新的版本…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>版本 {0} 已是最新。上次檢查：{1}。</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>正在下載版本 {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>更新失敗：{0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>版本 {0} 未能啟動，例如因為缺少其 .NET 執行階段。應用程式會維持原狀繼續執行。</value>
+  </data>
+</root>

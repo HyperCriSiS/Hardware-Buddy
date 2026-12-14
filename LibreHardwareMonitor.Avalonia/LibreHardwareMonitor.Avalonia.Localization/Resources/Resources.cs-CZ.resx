@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO není nainstalován, proto zůstanou senzory procesoru, základní desky a paměti prázdné.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO je zastaralý, proto mohou některé senzory zůstat prázdné.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Senzory</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Zobrazení při spuštění</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Naposledy použité</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Spustit s Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Spustí aplikaci s právy správce bez dotazu. Uložte ji do složky, kterou mohou měnit jen správci, například Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Spustit minimalizovaně</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Přidat kategorii</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Název kategorie</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Bez kategorie</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Odebrat kategorii</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Posunout nahoru</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Posunout dolů</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Přesunout do</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Přehled</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Připnout na přehled</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Odebrat z přehledu</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Zatím nic není připnuto. Klikněte pravým tlačítkem na senzor ve stromu a vyberte „Připnout na přehled“.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Spuštění a oblast oznámení</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Připnuté senzory</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Upozornění</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Jiné aplikace</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Více</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Webový server</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Poskytuje hodnoty senzorů jako data.json pro jiné aplikace.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Pouze z tohoto počítače</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Webový server se nepodařilo spustit: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Ikona v oblasti oznámení</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Její popisek zobrazuje hodnoty senzorů: ty vybrané pravým kliknutím na senzor, jinak připnuté.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Zobrazit v popisku v oblasti oznámení</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Popisek ikony v oblasti oznámení zobrazuje zde vybrané senzory, jinak připnuté. Windows zobrazí nejvýše 127 znaků, asi pět hodnot; kratší názvy se vejdou ve větším počtu.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimalizovat do oblasti oznámení</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Zobrazit/Skrýt</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Ukončit</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Nejnižší {0}, nejvyšší {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Teploty ve °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Zobrazit miniaplikaci</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Malé okno s připnutými senzory, vždy navrchu.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Miniaplikace Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Zavřít miniaplikaci</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Připněte senzory ve stromu a zobrazí se zde.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Vytvořit zprávu…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Zpráva o hardwaru</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Tato zpráva pomáhá přidat podporu pro váš hardware. Sériová čísla, inventární štítky, UUID, adresy MAC, název počítače a uživatelské jméno jsou odstraněny. Názvy, které jste dali senzorům nebo zařízením, v ní zůstanou. Před sdílením ji prosím zkontrolujte.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopírovat</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Uložit…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Protokol CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Zapisuje hodnoty připnutých senzorů do souborů CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Otevřít složku</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Vybrat složku…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Použít výchozí složku</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Hledání senzorů…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Zjišťování hardwaru…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Aktualizováno {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Aktualizováno {0} · Nebyl zjištěn žádný hardware</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Sledování senzorů není k dispozici: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Seskupit podle</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Typ senzoru</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Podrobnosti</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Vyberte hardware nebo senzor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifikátor</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Seřadit podle</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Výchozí</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Řadí zařízení nebo typy senzorů nahoře v seznamu. Kliknutím se přepíná mezi výchozím pořadím a A až Z. Senzory pod nimi se řadí podle záhlaví sloupců.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Průměr</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Skrýt</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Zobrazit skryté</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Zobrazí senzory, které jste skryli, i ty, které jsou ve výchozím stavu skryté, ztlumeně.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Přiřadit senzory…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Přiřazení senzorů základní desky</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Určeno pro základní desky, jejichž teplotní senzory nemají názvy, jen „Temperature #1“ a podobně. Pojmenované senzory se vynechají. Tyto senzory se měří 20 sekund v klidu a poté 60 sekund při plném zatížení všech jader procesoru. Z jejich reakce se navrhne, co který měří: blízkost procesoru, blízkost napěťových regulátorů, nebo místo dále od procesoru, které nelze rozlišit podrobněji. Nejprve zavřete jiné náročné programy. Čtení senzorů základní desky vyžaduje práva správce.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Spustit</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Měření v klidu…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Měření při plném zatížení procesoru…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Zrušeno. Zatížení procesoru bylo zastaveno.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Přejmenovat…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Skrýt</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Hotovo. Jde o návrhy z jednoho měření, nikoli o jistotu.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nebyla nalezena žádná teplota základní desky bez názvu. Buď mají všechny název, nebo aplikace běží bez práv správce.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Pravděpodobně není připojen: hodnoty jsou nevěrohodné.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Vůbec se nezměnil, ani v klidu, ani při zátěži. Vstup, ke kterému nic není připojeno, často ukazuje takovou pevnou hodnotu; senzor daleko od procesoru se takto málo mění jen zřídka.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Rostl téměř jako procesor: pravděpodobně patice procesoru nebo vstup teploty procesoru.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Při zatížení procesoru znatelně zteplal: pravděpodobně v blízkosti napěťových regulátorů (VRM) nebo patice.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Na zatížení procesoru téměř nereagoval: pravděpodobně čipová sada, slot PCIe, vzduch v desce nebo ve skříni, nebo externí sonda.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Nelze posoudit, protože teplota procesoru dostatečně nevzrostla.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Nárůst při zátěži: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Ukazuje stejně jako {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Přejmenovat…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Výchozí název</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Kliknutím seřadíte tuto skupinu</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Síť</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Disky</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fyzické</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Fondy úložiště</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuální</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filtry a systémové ovladače</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Vyměnitelné</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Jiné</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Paměť</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Rozbalit vše níže</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Sbalit vše níže</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Rozbalit nebo sbalit vše níže</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Násobiče</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Upřesnit</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Střída</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Napětí</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Proudy</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapacity</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Takty</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Zatížení</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Teploty</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventilátory</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Průtoky</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Ovládání</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Úrovně</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Výkony</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Počty a poměry</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekvence</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Propustnost</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Časy</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Časování</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Hladiny hluku</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Vodivosti</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Hladiny vlhkosti</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>V pořádku</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Varování</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritický</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Neznámý</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Jiné</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Ukázkový procesor</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Ukázková grafická karta</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Ukázková paměť</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Ukázkový SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Ukázková základní deska</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Procesor (balíček)</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Jádro procesoru č. 1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Procesor celkem</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Jádro GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ventilátor GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Paměť</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Využitá paměť</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Teplota disku</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Aktivita disku</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>VCore procesoru</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ventilátor procesoru</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Upozornit nad…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Upozornit nad</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Bez limitu</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Mimo limity: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>nad {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>pod {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Upozornit pod…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Upozornit pod</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Automatický limit ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Automatické limity hardwaru</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Disky nad jejich varovnou teplotou (jinak 60 °C (140 °F) u pevných disků, 70 °C (158 °F) u SSD), paměť nad limitem jejího teplotního senzoru (jinak 85 °C (185 °F)), grafické karty NVIDIA nad hlášenou teplotou, při které jejich hardware výrazně sníží takt, napájecí zdroje mimo kritické limity. Vlastní limity mají přednost. Skryté senzory a senzory vypnuté v kontextové nabídce upozorňují jen při vlastních limitech.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Hodnoty SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Hodnoty SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Co disk hlásí sám o sobě. Hodnoty, které výrobce nezdokumentoval, se zobrazí jako prosté číslo.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Č.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktuální / nejhorší / práh</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Význam</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Žádná</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} dní)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Nastaveno výrobcem, bez veřejného popisu.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Varování, která disk vyvolá sám: málo rezervního místa, teplota mimo rozsah, snížená spolehlivost, režim jen pro čtení nebo selhání zálohy nestálé paměti. Vše kromě žádného varování vyžaduje pozornost.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Když dostupná rezerva klesne pod tento podíl, disk vyvolá kritické varování.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Rezervní bloky, které jsou stále volné pro nahrazení opotřebovaných nebo vadných. S věkem disku klesá; nízká hodnota znamená, že se blíží konec životnosti.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Rezervní bloky již použité k nahrazení vadných. Mělo by zůstat nula nebo růst velmi pomalu.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Kolik z odolnosti proti zápisu, na kterou výrobce disk dimenzoval, je vyčerpáno. Může přesáhnout 100; disk může dál fungovat, ale nad rámec záruky.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Zbývající životnost podle výrobce, odvozená z opotřebení paměťových buněk. Odpočítává se od 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Opotřebení paměťových buněk. Surová hodnota bývá průměrný počet mazacích cyklů; aktuální hodnota se odpočítává od 100 ke konci jmenovité životnosti.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Jak často a jak dlouho se disk sám zpomalil, aby se ochladil. Hodnota nad nulou znamená, že se při zátěži příliš zahřívá.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Doba, po kterou byl disk nad varovnou nebo kritickou teplotou. Mělo by být nula.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Teplota naměřená diskem. Trvale vysoké teploty zkracují jeho životnost.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Počet příkazů ke čtení, které počítač odeslal.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Počet příkazů k zápisu, které počítač odeslal.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Množství dat, která počítač za dobu životnosti z disku přečetl.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Množství dat, která počítač za dobu životnosti na disk zapsal. Právě zápis opotřebovává paměť flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Doba, po kterou byl řadič zaneprázdněn příkazy.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Kolikrát byl disk zapnut.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Doba, po kterou byl disk za svou životnost zapnut.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Kolikrát došlo k výpadku napájení bez řádného vypnutí. Každý může stát data, která ještě nebyla zapsána.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Data, která disk nedokázal správně přečíst zpět. Mělo by být nula; rostoucí hodnota je vážné znamení.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Záznamy v chybovém protokolu disku. Mnoho disků počítá i neškodné příkazy, které nepodporují, takže pomalý růst je běžný.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Vadné sektory nahrazené rezervními. Několik, které se nemění, je neškodných; rostoucí hodnota ohlašuje poruchu.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Kolikrát disk přesunul data z vadného sektoru do rezervního. Nemělo by růst.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektory, které nešlo přečíst a čekají na kontrolu nebo výměnu. Mělo by být nula; data v nich mohou být ztracena.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Chyby, které disk nedokázal opravit. Mělo by být nula; jakýkoli růst znamená, že data byla nebo mohla být ztracena.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Chyby přenosu mezi diskem a počítačem. Příčinou je téměř vždy kabel nebo konektor, ne disk. Počet se nikdy nevrací zpět.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Neúspěšné pokusy o zápis do paměti flash. Mělo by být nula nebo růst velmi pomalu.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Neúspěšné pokusy o vymazání paměti flash. Mělo by být nula nebo růst velmi pomalu.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Paměťové bloky označené jako vadné. Některé jsou již z výroby; růst během používání je znamení, které je třeba sledovat.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Mazací cykly paměťových buněk. Každá buňka vydrží jen omezený počet.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Chyby čtení, které oprava chyb napravila. Do určité míry normální; měřítko se mezi výrobci liší.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Chyby při zápisu. Surovou hodnotu každý výrobce škáluje jinak; posuzujte ji podle aktuální hodnoty vůči prahu.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Chyby při čtení. Surovou hodnotu každý výrobce škáluje jinak a u zdravého disku může být obrovská; posuzujte ji podle aktuální hodnoty vůči prahu.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Chyby při polohování hlav. Surovou hodnotu každý výrobce škáluje jinak; posuzujte ji podle aktuální hodnoty vůči prahu.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Počet pokusů, které bylo třeba k opětovnému roztočení plotnů na otáčky. Mělo by být nula; růst ukazuje na mechanický problém nebo problém s napájením.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Doba, kterou plotny potřebují k dosažení otáček. Disk, který je zde pomalejší, se mechanicky opotřebovává.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Kolikrát byly plotny roztočeny a zastaveny.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Kolikrát byly hlavy zaparkovány a vráceny zpět. Disky jsou dimenzovány na několik set tisíc cyklů.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Nárazy nebo vibrace, které disk zaznamenal za provozu.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Data, která se změnila na cestě vlastní pamětí disku. Mělo by být nula; růst je vada disku.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Příkazy zrušené proto, že disk neodpověděl včas. Často kabel nebo napájecí zdroj.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Kolikrát se připojení vrátilo na nižší rychlost. Obvykle kabel nebo konektor.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Dobrý</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Pozor</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritický</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Žádná hodnota neukazuje na problém.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Disk varuje, že mu dochází rezervní místo.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Disk varuje, že jeho teplota je mimo rozsah.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Disk hlásí, že už není spolehlivý.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Disk přešel do režimu jen pro čtení.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Záloha nestálé paměti selhala.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Dostupná rezerva {0} % je pod prahem {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Dostupná rezerva {0} % dosáhla prahu {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % jmenovité odolnosti proti zápisu je vyčerpáno.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} chyb při zpětném čtení dat.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: aktuální hodnota {1} dosáhla prahu {2}. Disk očekává selhání.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Mělo by být nula.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Zbývající životnost {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Hodnoty SMART dohromady jsou hodnoceny takto.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} chyb přenosu: zkontrolujte kabel a konektor. Disku se to nepřičítá.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: vzrostlo z {1:N0} na {2:N0} od {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: kleslo z {1:N0} na {2:N0} od {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Při tempu od {0:d} bude jmenovitá odolnost proti zápisu vyčerpána asi za {1:0.#} let.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Od {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Disky: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Podrobnosti o paměti</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Paměť</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Časování paměti</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Používané časování</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Na co je paměťový řadič právě nastaven, v taktech. Nižší je rychlejší, pokud zůstane paměť stabilní.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Moduly</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Časování</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Význam</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Přenosová rychlost paměti. Takt běží na polovině: DDR4-3600 má takt 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Latence CAS: takty mezi příkazem čtení a prvními daty. Nejznámější časování a první číslo ve značení.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Takty mezi otevřením řádku a čtením z něj nebo zápisem do něj. Druhé číslo ve značení.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Takty k zavření řádku, než lze otevřít jiný. Třetí číslo ve značení.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Nejkratší doba, po kterou musí řádek zůstat otevřený. Čtvrté číslo ve značení.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Nejkratší doba mezi otevřením řádku a otevřením dalšího ve stejné bance: přibližně tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Kolik taktů je příkaz držen na sběrnici. 1T je rychlejší, 2T se snáze udrží stabilní.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Příkazy se přijímají jen při každé druhé hraně taktu. Usnadňuje stabilitu při vysokých rychlostech; liché latence CAS se pak zaokrouhlují nahoru.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Takty mezi otevřením řádků ve dvou bankách: S pro banky v různých skupinách, L pro stejnou skupinu.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Okno, ve kterém lze otevřít nejvýše čtyři řádky. Omezuje příkon čipů.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Takty mezi zápisem a dalším čtením: S pro různé skupiny bank, L pro stejnou skupinu.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Takty po zápisu, než lze řádek zavřít.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Takty po čtení, než lze řádek zavřít.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Latence zápisu CAS: takty mezi příkazem zápisu a prvními daty.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Doba obnovy v režimech obnovy 2x a 4x, které obnovují dvakrát nebo čtyřikrát častěji, pokaždé kratší dobu. Záleží jen na použitém režimu.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: takty, které trvá obnova stejné banky. Obnovuje stejnou banku v každé skupině bank, zatímco ostatní banky zůstávají použitelné.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Takty mezi dvěma obnovami. Vyšší hodnota nechává více času na čtení a zápis, ale paměť musí zůstat dostatečně chladná, aby tak dlouho udržela data.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Nejkratší doba, po kterou signál povolení taktu zůstává v jednom stavu, například když paměť vstupuje do úsporného režimu nebo z něj vychází.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Takty mezi obnovami různých ranků, aby neodebíraly proud všechny ve stejném okamžiku.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Takty po nastavení registru režimu před dalším příkazem. PDA je varianta, která adresuje jednotlivé čipy.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Takty mezi dvěma příkazy, které nastavují registry režimu. PDA je varianta, která adresuje jednotlivé čipy.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Takty mezi zápisem a čtením víceúčelového registru čipů, který se používá při trénování paměti.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Nastavení paměťového řadiče, které zadržuje čtení (nebo zápisy), jež by po sobě následovaly v určitých krátkých odstupech. 0 je vypnuto.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Omezuje, jak často lze jeden řádek otevřít v časovém úseku, jako ochranu proti row hammeru. 0 je vypnuto.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Zpoždění paměťového rozhraní v procesoru (PHY): WRD mezi zapisovanými daty, WRL do zapisovaných dat, RDL do čtených dat. Nastavuje se tréninkem.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Zda smí paměť přejít do úsporného stavu, když je nečinná. Vypnutí může mírně snížit latenci.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Výměna skupin bank: jak jsou adresy rozloženy mezi skupiny bank, což určuje, co může běžet paralelně. Alt je alternativní rozložení.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Takty, které trvá obnova a během nichž nelze paměť používat. Silně závisí na paměťových čipech.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Takty mezi dvěma čteními: SCL ve stejné skupině bank, SC na stejném ranku, SD na jiném ranku modulu, DD na jiném modulu.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Takty mezi dvěma zápisy: SCL ve stejné skupině bank, SC na stejném ranku, SD na jiném ranku modulu, DD na jiném modulu.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Takty mezi čtením a dalším zápisem.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Takty mezi zápisem a čtením na jiném ranku nebo modulu.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Zakončovací odpor procesoru pro datové linky. Jedno z hlavních nastavení pro stabilitu při vysokých rychlostech.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Zakončovací odpor paměťových čipů: Nom při čtení nebo zápisu jiného ranku, Wr při zápisu tohoto ranku, Park v nečinnosti. Jako zlomek 240 ohmů.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Jak silně procesor řídí tuto skupinu signálových linek: takt, adresu a příkazy, výběr čipu a řízení zakončení, nebo povolení taktu. Nižší odpor znamená silnější signál.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>O kolik je tato skupina signálů posunuta vůči taktu, nastaveno firmwarem. Nula je výchozí.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Nejvyšší</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Nejnižší</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Nejvyšší podle zařízení</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limity</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Vše v rámci</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Zatížení</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Teplota</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Výkon</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Napětí</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilátor</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Rozbalit vše</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Sbalit vše</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Obnovit min, max a průměr</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Znovu načíst hardware</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Znovu otevře všechna zařízení, například po připojení nového. Min, max a průměr začnou znovu.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Automatický limit</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritický limit</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimalizovat při zavření</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>O aplikaci</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>O aplikaci Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Vychází z LibreHardwareMonitor, © LibreHardwareMonitor a přispěvatelé</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor na GitHubu</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Webové stránky projektu</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licence: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Senzory v popisku…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Zobrazuje senzory v popisku ikony v oblasti oznámení, abyste je mohli seřadit nebo odebrat.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Senzory v popisku v oblasti oznámení</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Není vybrán žádný senzor, takže popisek zobrazuje připnuté senzory. Chcete-li nějaký přidat, klikněte na něj pravým tlačítkem ve stromu senzorů a vyberte „Zobrazit v popisku v oblasti oznámení“.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Náhled</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Není k dispozici</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Posunout nahoru</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Posunout dolů</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Odebrat vše</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Barevný režim</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Podle Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Písmo</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Velikost písma</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Výchozí</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Měření</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Aktualizovat každých</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Jak často se senzory čtou. Kratší intervaly reagují rychleji a stojí o něco více výkonu procesoru.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Nainstalovat PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Aktualizovat PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Stáhne oficiální instalační program z github.com/namazso/PawnIO.Setup, ověří jeho podpis a spustí jej. Čtení mezitím na chvíli přestane a senzory se objeví bez restartu, pokud instalační program nepožaduje restart.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO se nepodařilo nainstalovat nebo aktualizovat. Nainstalujte jej z pawnio.eu a aplikaci restartujte.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO je nainstalován. Restartujte Windows, aby se objevily všechny senzory.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Číst hardware</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Vypnutý hardware se vůbec neotevírá, například když jej ovládá jiný program nebo se zařízení chová nesprávně. Řadiče chlazení jsou rozbočovače ventilátorů, čerpadla, snímače průtoku, řadiče RGB a chladiče AIO připojené přes USB. Změna se projeví při další aktualizaci.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Základní deska</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Procesor</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Paměť</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Grafické karty</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Disky</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Síť</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Řadiče chlazení</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Napájecí zdroje</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Baterie</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monitory napájení</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Vynechat disky USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Disky připojené přes USB se nečtou. Disky v pouzdrech Thunderbolt nebo eSATA se čtou i nadále.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Zprávu se nepodařilo zkopírovat: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Zprávu se nepodařilo uložit: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Zprávu se nepodařilo vytvořit: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adaptér</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Datum BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Dodavatel BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Verze BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Typ sběrnice</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapacita</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Hustota čipu</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Šířka čipu</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Připojení</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Dodavatel řadiče</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Řadič</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Jádra</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Výrobce DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID zařízení</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Typ disku</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Větev ovladače</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Datum ovladače</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Popis ovladače</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Poskytovatel ovladače</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Verze ovladače</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Rodina</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Stav zdraví</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Čtení hostitele</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Zápisy hostitele</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Typ rozhraní</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Výrobce</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Datum výroby</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Odpovídající ID zařízení</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Typ paměti</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Výrobce modulu</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Typ modulu</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Provozní stav</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Nadproudová ochrana</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Maximum linky PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Číslo dílu</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Výchozí limit výkonu</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Limit výkonu</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Preferovaná jádra</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranky</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID subsystému</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Vlákna</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Dodavatel</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Verze</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Zadejte číslo nebo vyberte Bez limitu.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Port, ke kterému se připojují jiné aplikace, ve výchozím stavu 8085. Změňte jej, pokud tento port používá jiný program.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Spustí Hardware Buddy při přihlášení do Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Zapisovat každých</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Nejkratší doba mezi dvěma řádky protokolu CSV. Každý řádek obsahuje hodnotu z daného okamžiku. Každé čtení zapíše řádek při každé aktualizaci.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Každé čtení</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Nový soubor</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Každý den začne nový soubor CSV, nebo jeden soubor obsahuje vše od spuštění aplikace do jejího ukončení. Změna připnutých senzorů vždy začne nový soubor.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Každý den</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Na relaci</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historie (posledních {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Historie zahrnuje</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Jak daleko do minulosti sahá historie v podokně podrobností. Delší doba uchovává v paměti více hodnot.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Vyžadovat přihlášení</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Klienti musí odeslat toto uživatelské jméno a heslo. Putují nešifrovaně přes HTTP, proto použijte samostatné heslo.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Nastavit</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Heslo je nastaveno.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Nastavte uživatelské jméno a heslo. Do té doby webový server odmítá všechny požadavky.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Jazyk aplikace. Podle Windows použije jazyk Windows, pokud jej aplikace obsahuje, jinak angličtinu. Nový jazyk se použije od příštího spuštění.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Podle Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Nový jazyk se použije od příštího spuštění aplikace.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Číst data disků</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Jak často se disků ptáme na jejich data SMART, která u většiny disků zahrnují teplotu. Méně časté dotazy snižují zátěž disků, které odpovídají pomalu.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Při každé aktualizaci</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Každých {0} aktualizací</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Instalovat nové verze automaticky</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Vyhledá novější verzi na GitHubu, zkontroluje její stažení podle hashe vydání, nainstaluje ji a aplikaci restartuje. Nastavení a spuštění s Windows zůstanou zachovány.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Hledat aktualizace</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Každých {0} hodin</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Denně</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Týdně</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>hodin</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Zahrnout předběžné verze</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Nainstaluje i testovací sestavení, která ještě nejsou finálními vydáními.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Aktualizovat nyní</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Hned vyhledá novější verzi. Pokud nějaká je, okamžitě se nainstaluje a aplikace se restartuje.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Hledání novější verze…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Verze {0} je aktuální. Naposledy zkontrolováno: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Stahování verze {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Aktualizace se nezdařila: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Verze {0} se nespustila, například proto, že chybí její běhové prostředí .NET. Aplikace běží dál beze změny.</value>
+  </data>
+</root>

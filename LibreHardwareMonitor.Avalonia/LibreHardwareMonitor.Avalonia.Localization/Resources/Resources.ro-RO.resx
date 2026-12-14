@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Valoare</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO nu este instalat, de aceea senzorii procesorului, ai plăcii de bază și ai memoriei rămân goi.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO este învechit, de aceea unii senzori pot rămâne goi.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Senzori</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Vizualizare la pornire</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Ultima folosită</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Pornește cu Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Pornește aplicația cu drepturi de administrator, fără a întreba. Păstrați-o într-un dosar pe care îl pot modifica doar administratorii, de exemplu Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Pornește minimizat</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Adaugă categorie</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Numele categoriei</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Fără categorie</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Elimină categoria</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Mută în sus</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Mută în jos</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Mută în</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Panou</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Fixează pe panou</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Elimină de pe panou</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Nimic fixat încă. Faceți clic dreapta pe un senzor din arbore și alegeți „Fixează pe panou”.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opțiuni</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Pornire și zona de notificare</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Senzori fixați</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Avertismente</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Alte aplicații</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Mai mult</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Server web</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Oferă valorile senzorilor ca data.json pentru alte aplicații.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Doar de pe acest computer</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Serverul web nu a putut porni: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Pictogramă în zona de notificare</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Descrierea ei afișează valorile senzorilor: cei aleși cu clic dreapta pe un senzor, altfel cei fixați.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Afișează în descrierea din zona de notificare</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Descrierea pictogramei din zona de notificare afișează senzorii aleși aici, altfel pe cei fixați. Windows afișează până la 127 de caractere, aproximativ cinci valori; numele mai scurte încap mai multe.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Minimizează în zona de notificare</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Afișează/Ascunde</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Minim {0}, maxim {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperaturi în °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Afișează gadgetul</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>O fereastră mică cu senzorii fixați, mereu deasupra.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Închide gadgetul</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Fixați senzori în arbore pentru a-i afișa aici.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Creează raport…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Raport hardware</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Acest raport ajută la adăugarea suportului pentru hardware-ul dvs. Numerele de serie, etichetele de inventar, UUID-urile, adresele MAC, numele computerului și numele de utilizator sunt eliminate. Numele pe care le-ați dat senzorilor sau dispozitivelor rămân în el. Verificați-l înainte de a-l partaja.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Salvează…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Jurnal CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Scrie valorile senzorilor fixați în fișiere CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Deschide dosarul</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Alege dosarul…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Folosește dosarul implicit</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Se caută senzori…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Se detectează hardware-ul…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Actualizat {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Actualizat {0} · Niciun hardware detectat</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Monitorizarea senzorilor nu este disponibilă: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Grupare după</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Tip de senzor</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Selectați un dispozitiv sau un senzor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Senzor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Categorie</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identificator</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sortare după</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Implicit</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ordonează dispozitivele sau tipurile de senzori din partea de sus a listei. Un clic comută între ordinea implicită și A–Z. Senzorii de dedesubt se sortează cu titlurile coloanelor.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtru</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Medie</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Ascunde</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Afișează</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Afișează cei ascunși</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Afișează estompați senzorii pe care i-ați ascuns și pe cei ascunși implicit.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Mapează senzorii…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Mapează senzorii plăcii de bază</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Destinat plăcilor de bază ale căror senzori de temperatură nu au nume, doar „Temperature #1” și așa mai departe. Senzorii cu nume sunt omiși. Măsoară acești senzori 20 de secunde în repaus, apoi 60 de secunde cu toate nucleele procesorului încărcate complet. Din reacție sugerează ce măsoară fiecare: lângă procesor, lângă regulatoarele de tensiune sau departe de procesor, pe care nu le poate deosebi mai departe. Închideți mai întâi alte programe solicitante. Citirea senzorilor plăcii de bază necesită drepturi de administrator.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Pornește</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Se măsoară în repaus…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Se măsoară la încărcare completă a procesorului…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Anulat. Încărcarea procesorului a fost oprită.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Redenumește…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Ascunde</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Gata. Acestea sunt sugestii dintr-o singură măsurătoare, nu certitudini.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Nu s-a găsit nicio temperatură a plăcii de bază fără nume. Fie toate au deja nume, fie aplicația rulează fără drepturi de administrator.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Probabil neconectat: valorile citite nu sunt plauzibile.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Nu s-a schimbat deloc, nici în repaus, nici sub încărcare. O intrare fără nimic conectat citește adesea o astfel de valoare fixă; un senzor departe de procesor rareori rămâne atât de stabil.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>A crescut aproape ca procesorul: probabil soclul procesorului sau o intrare pentru temperatura procesorului.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>S-a încălzit vizibil la încărcarea procesorului: probabil lângă regulatoarele de tensiune (VRM) sau soclu.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>A reacționat abia la încărcarea procesorului: probabil chipset, slot PCIe, placa sau aerul din carcasă ori o sondă externă.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Nu poate fi evaluat, deoarece temperatura procesorului nu a crescut suficient.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Creștere sub încărcare: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Citește la fel ca {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Redenumește…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Nume implicit</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Faceți clic pentru a sorta acest grup</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Rețea</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Unități</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fizice</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Pool-uri de stocare</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Virtuale</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Drivere de filtrare și de sistem</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Amovibile</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Altele</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Extinde tot de mai jos</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Restrânge tot de mai jos</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Extinde sau restrânge tot ce este mai jos</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Multiplicatori</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Ciclu de lucru</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Tensiuni</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Curenți</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Capacități</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Frecvențe de ceas</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperaturi</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Ventilatoare</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Debite</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Comenzi</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Niveluri</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Puteri</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Numere și rapoarte</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frecvențe</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Debit de date</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Durate</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Temporizări</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Niveluri de zgomot</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Conductivități</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Niveluri de umiditate</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Stare de sănătate</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Bună</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Avertisment</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Critică</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Necunoscută</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Altele</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>CPU exemplu</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>GPU exemplu</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Memorie exemplu</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>SSD exemplu</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Placă de bază exemplu</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Pachet CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Nucleu CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU total</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Nucleu GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Ventilator GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Memorie utilizată</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Temperatura unității</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Activitatea unității</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Ventilator CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Avertizează peste…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Avertizează peste</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Fără limită</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>În afara limitelor: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>peste {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>sub {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Avertizează sub…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Avertizează sub</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Limită automată ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Limite hardware automate</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Unități peste temperatura lor de avertizare (altfel 60 °C (140 °F) pentru hard diskuri, 70 °C (158 °F) pentru SSD-uri), memorie peste limita senzorului său termic (altfel 85 °C (185 °F)), plăci video NVIDIA peste temperatura raportată la care hardware-ul lor reduce brusc frecvența, surse de alimentare în afara limitelor lor critice. Limitele proprii au prioritate. Senzorii ascunși și cei dezactivați în meniul lor contextual avertizează doar la limitele proprii.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Valori SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Valori SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Ce raportează unitatea despre ea însăși. Valorile pe care un producător nu le documentează sunt afișate ca numere simple.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Valoare</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Curentă / cea mai slabă / prag</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Semnificație</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Niciuna</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} zile)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Stabilit de producător, fără descriere publică.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Avertismente pe care unitatea le emite singură: spațiu de rezervă redus, temperatură în afara intervalului, fiabilitate degradată, mod doar în citire sau copie de siguranță eșuată a memoriei volatile. Orice în afară de „niciuna” necesită atenție.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Când rezerva disponibilă scade sub acest procent, unitatea emite un avertisment critic.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Blocuri de rezervă încă libere pentru a le înlocui pe cele uzate sau defecte. Scade pe măsură ce unitatea îmbătrânește; o valoare mică înseamnă că este aproape de sfârșitul duratei de viață.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Blocuri de rezervă deja folosite pentru a le înlocui pe cele defecte. Ar trebui să rămână la zero sau să crească foarte lent.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Cât din rezistența la scriere pentru care producătorul a evaluat unitatea este consumată. Poate depăși 100; unitatea poate continua să funcționeze, dar peste ce este garantat.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Durata de viață rămasă, evaluată de producător, după uzura celulelor de memorie. Scade de la 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Uzura celulelor de memorie. Valoarea brută este de obicei numărul mediu de cicluri de ștergere; valoarea curentă scade de la 100 spre sfârșitul duratei de viață evaluate.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Cât de des și cât timp s-a încetinit unitatea singură pentru a se răci. Peste zero înseamnă că se încălzește prea tare sub încărcare.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Timpul în care unitatea a fost peste temperatura de avertizare sau critică. Ar trebui să fie zero.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Temperatura măsurată de unitate. Temperaturile ridicate de durată îi scurtează viața.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Numărul de comenzi de citire trimise de computer.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Numărul de comenzi de scriere trimise de computer.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Cantitatea de date pe care computerul le-a citit de pe unitate de-a lungul vieții.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Cantitatea de date pe care computerul le-a scris pe unitate de-a lungul vieții. Scrierea este ceea ce uzează memoria flash.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Timpul în care controlerul a fost ocupat cu comenzi.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>De câte ori a fost pornită unitatea.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Timpul cât unitatea a fost pornită de-a lungul vieții.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>De câte ori s-a pierdut alimentarea fără o oprire corectă. Fiecare poate costa date care nu fuseseră scrise încă.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Date pe care unitatea nu le-a putut citi corect. Ar trebui să fie zero; o valoare în creștere este un semn grav.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Intrări în jurnalul de erori al unității. Multe unități numără și comenzi inofensive pe care nu le acceptă, așa că o creștere lentă este obișnuită.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Sectoare defecte înlocuite cu cele de rezervă. Câteva care rămân neschimbate sunt inofensive; o valoare în creștere anunță o defecțiune.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>De câte ori unitatea a mutat date dintr-un sector defect într-unul de rezervă. Nu ar trebui să crească.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sectoare care nu au putut fi citite și așteaptă să fie verificate sau înlocuite. Ar trebui să fie zero; datele din ele se pot pierde.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Erori pe care unitatea nu le-a putut corecta. Ar trebui să fie zero; orice creștere înseamnă că datele au fost sau pot fi pierdute.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Erori de transfer între unitate și computer. Cauza este aproape întotdeauna cablul sau conectorul, nu unitatea. Numărul nu scade niciodată.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Încercări eșuate de a scrie în memoria flash. Ar trebui să fie zero sau să crească foarte lent.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Încercări eșuate de a șterge memoria flash. Ar trebui să fie zero sau să crească foarte lent.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Blocuri de memorie marcate ca defecte. Unele există din fabrică; o creștere în timpul utilizării este semnul de urmărit.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Cicluri de ștergere ale celulelor de memorie. Fiecare celulă rezistă doar un număr limitat.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Erori de citire pe care corecția de erori le-a reparat. Normal până la un punct; scara diferă între producători.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Erori la scriere. Valoarea brută este scalată diferit de fiecare producător; evaluați-o după valoarea curentă față de prag.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Erori la citire. Valoarea brută este scalată diferit de fiecare producător și poate fi uriașă la o unitate sănătoasă; evaluați-o după valoarea curentă față de prag.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Erori la poziționarea capetelor. Valoarea brută este scalată diferit de fiecare producător; evaluați-o după valoarea curentă față de prag.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Încercările necesare pentru a readuce discurile la turație. Ar trebui să fie zero; o creștere indică o problemă mecanică sau de alimentare.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Timpul de care au nevoie discurile pentru a atinge turația. O unitate care devine mai lentă aici se uzează mecanic.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>De câte ori au fost pornite și oprite discurile.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>De câte ori au fost parcate și readuse capetele. Unitățile sunt evaluate pentru câteva sute de mii de cicluri.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Șocuri sau vibrații înregistrate de unitate în timpul funcționării.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Date care s-au modificat pe drumul prin memoria proprie a unității. Ar trebui să fie zero; o creștere indică un defect al unității.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Comenzi întrerupte deoarece unitatea nu a răspuns la timp. Adesea cablul sau sursa de alimentare.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>De câte ori conexiunea a revenit la o viteză mai mică. De obicei cablul sau conectorul.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Bună</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Atenție</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Critică</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Nicio valoare nu indică o problemă.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Unitatea avertizează că spațiul de rezervă se epuizează.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Unitatea avertizează că temperatura este în afara intervalului.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Unitatea raportează că nu mai este fiabilă.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Unitatea a trecut în modul doar în citire.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Copia de siguranță a memoriei volatile a eșuat.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Rezerva disponibilă de {0} % este sub pragul de {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Rezerva disponibilă de {0} % a atins pragul de {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % din rezistența la scriere evaluată este consumată.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} erori la recitirea datelor.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: valoarea curentă {1} a atins pragul {2}. Unitatea se așteaptă să cedeze.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Ar trebui să fie zero.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Durată de viață rămasă {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Valorile SMART luate împreună sunt evaluate astfel.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} erori de transfer: verificați cablul și conectorul. Acestea nu se înregistrează în defavoarea unității.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: a crescut de la {1:N0} la {2:N0} din {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: a scăzut de la {1:N0} la {2:N0} din {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>În ritmul de la {0:d}, rezistența la scriere evaluată se consumă în aproximativ {1:0.#} ani.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Din {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Unități: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Detalii memorie</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Temporizări memorie</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Temporizări utilizate</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Cum este setat acum controlerul de memorie, în cicluri de ceas. Mai mic înseamnă mai rapid, atâta timp cât memoria rămâne stabilă.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Temporizare</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Semnificație</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Rata de transfer a memoriei. Ceasul funcționează la jumătate din ea: DDR4-3600 înseamnă un ceas de 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>Latența CAS: cicluri între o comandă de citire și primele date. Cea mai cunoscută temporizare și primul număr al unei evaluări.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cicluri între deschiderea unui rând și citirea sau scrierea în el. Al doilea număr al unei evaluări.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cicluri pentru închiderea unui rând înainte de a putea deschide altul. Al treilea număr al unei evaluări.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Cel mai scurt timp cât un rând trebuie să rămână deschis. Al patrulea număr al unei evaluări.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Cel mai scurt timp între deschiderea unui rând și deschiderea următorului în aceeași bancă: aproximativ tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Câte cicluri este ținută o comandă pe magistrală. 1T este mai rapid, 2T este mai ușor de menținut stabil.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Comenzile sunt preluate doar la fiecare al doilea front de ceas. Face vitezele mari mai ușor de menținut stabile; latențele CAS impare sunt apoi rotunjite în sus.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cicluri între deschiderea rândurilor în două bănci: S pentru bănci din grupuri diferite, L pentru același grup.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Fereastra în care pot fi deschise cel mult patru rânduri. Limitează puterea consumată de cipuri.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cicluri între o scriere și următoarea citire: S pentru grupuri de bănci diferite, L pentru același grup.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cicluri după o scriere înainte ca rândul să poată fi închis.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cicluri după o citire înainte ca rândul să poată fi închis.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>Latența CAS la scriere: cicluri între o comandă de scriere și primele date.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Timpul de reîmprospătare în modurile de reîmprospătare 2x și 4x, care reîmprospătează de două sau de patru ori mai des, pentru un timp mai scurt de fiecare dată. Contează doar modul utilizat.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: cicluri cât durează o reîmprospătare în aceeași bancă. Reîmprospătează aceeași bancă în fiecare grup de bănci, în timp ce celelalte bănci rămân utilizabile.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cicluri între două reîmprospătări. O valoare mai mare lasă mai mult timp pentru citiri și scrieri, dar memoria trebuie să rămână suficient de rece ca să își păstreze datele atât de mult.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Cel mai scurt timp cât semnalul de activare a ceasului rămâne într-o stare, de exemplu când memoria intră în sau iese din oprirea alimentării.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cicluri între reîmprospătările diferitelor rank-uri, pentru ca ele să nu consume curent toate în același moment.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cicluri după setarea unui registru de mod înainte de următoarea comandă. PDA este varianta care adresează cipuri individuale.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cicluri între două comenzi care setează registre de mod. PDA este varianta care adresează cipuri individuale.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cicluri între o scriere și citirea registrului multifuncțional al cipurilor, folosit în timpul antrenării memoriei.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>O setare a controlerului de memorie care reține citirile (sau scrierile) ce s-ar succeda la anumite distanțe scurte. 0 înseamnă dezactivat.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Limitează cât de des poate fi deschis un rând într-un interval de timp, ca protecție împotriva row hammer. 0 înseamnă dezactivat.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Întârzierile interfeței de memorie din procesor (PHY): WRD între datele de scriere, WRL până la datele de scriere, RDL până la datele de citire. Stabilite prin antrenare.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Dacă memoria poate trece într-o stare de economisire a energiei cât timp este inactivă. Dezactivat poate reduce puțin latența.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: cum sunt distribuite adresele pe grupurile de bănci, ceea ce decide ce poate rula în paralel. Alt este distribuția alternativă.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cicluri cât durează o reîmprospătare, timp în care memoria nu poate fi utilizată. Depinde puternic de cipurile de memorie.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cicluri între două citiri: SCL în același grup de bănci, SC pe același rank, SD pe alt rank al modulului, DD pe alt modul.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cicluri între două scrieri: SCL în același grup de bănci, SC pe același rank, SD pe alt rank al modulului, DD pe alt modul.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cicluri între o citire și următoarea scriere.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cicluri între o scriere și o citire pe alt rank sau alt modul.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Rezistența de terminare a procesorului pentru liniile de date. Una dintre setările principale pentru stabilitate la viteze mari.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Rezistența de terminare a cipurilor de memorie: Nom cât timp se citește sau se scrie alt rank, Wr cât timp se scrie acest rank, Park cât timp este inactiv. Ca fracție din 240 ohmi.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Cât de puternic comandă procesorul acest grup de linii de semnal: ceasul, adresa și comanda, selecția cipului și controlul terminării sau activarea ceasului. O rezistență mai mică înseamnă un semnal mai puternic.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Cât de mult este deplasat acest grup de semnale față de ceas, stabilit de firmware. Zero este valoarea implicită.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Cele mai mari</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Cele mai mici</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Cea mai mare pe dispozitiv</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limite</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Toate în limite</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Stare de sănătate</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatură</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Putere</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Frecvență</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Tensiune</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Ventilator</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Extinde tot</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Restrânge tot</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Resetează min, max și media</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Reîncarcă hardware-ul</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Deschide din nou toate dispozitivele, de exemplu după ce ați conectat unul. Min, max și media încep de la capăt.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Limită automată</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Limită critică</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Minimizează la închidere</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Despre</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Despre Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Versiunea {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Bazat pe LibreHardwareMonitor, © LibreHardwareMonitor and Contributors</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor on GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Site-ul proiectului</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licență: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Senzori în descriere…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Afișează senzorii din descrierea pictogramei din zona de notificare, pentru a-i sorta sau elimina.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Senzori în descrierea din zona de notificare</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Niciun senzor nu este ales, deci descrierea afișează senzorii fixați. Pentru a adăuga unul, faceți clic dreapta pe el în arborele de senzori și alegeți „Afișează în descrierea din zona de notificare”.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Previzualizare</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Absent</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Mută în sus</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Mută în jos</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Elimină tot</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Mod de culoare</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Ca Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Luminos</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Întunecat</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Dimensiune font</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Implicit</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Măsurare</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Actualizează la fiecare</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Cât de des sunt citiți senzorii. Intervalele mai scurte reacționează mai repede și costă puțin mai mult timp de procesor.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Instalează PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Actualizează PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Descarcă programul de instalare oficial de la github.com/namazso/PawnIO.Setup, verifică dacă namazso l-a semnat și îl rulează. Citirile se întrerup între timp, iar senzorii apar fără repornire, cu excepția cazului în care programul de instalare cere una.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO nu a putut fi instalat sau actualizat. Instalați-l de la pawnio.eu și reporniți aplicația.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO este instalat. Reporniți Windows pentru ca toți senzorii să apară.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Citește hardware</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware-ul dezactivat nu este deschis deloc, de exemplu când îl controlează alt program sau când un dispozitiv se comportă defectuos. Controlerele de răcire sunt huburi de ventilatoare, pompe, senzori de debit, controlere RGB și răcitoare AIO conectate prin USB. Modificarea se aplică la următoarea actualizare.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Placă de bază</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Plăci video</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Unități</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Rețea</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Controlere de răcire</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Surse de alimentare</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Baterii</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Monitoare de putere</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Omite unitățile USB</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Unitățile conectate prin USB nu sunt citite. Unitățile din carcase Thunderbolt sau eSATA sunt citite în continuare.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Raportul nu a putut fi copiat: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Raportul nu a putut fi salvat: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Raportul nu a putut fi creat: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adaptor</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Data BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Furnizor BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Versiune BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Tip de magistrală</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Capacitate</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Densitatea cipului</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Lățimea cipului</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Conexiune</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Furnizor controler</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Controler</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Nuclee</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Producător DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID dispozitiv</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Tip de unitate</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Ramură driver</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Data driverului</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Descrierea driverului</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Furnizor driver</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Versiune driver</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Stare de sănătate</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Sănătate</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Citiri gazdă</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Scrieri gazdă</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Tip de interfață</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Producător</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Data fabricației</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>ID dispozitiv corespunzător</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Tip de memorie</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Producător modul</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Tip de modul</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Stare operațională</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Protecție la supracurent</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Maximul legăturii PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Număr de piesă</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Limită de putere implicită</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Limită de putere</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Nuclee preferate</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produs</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Rank-uri</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID subsistem</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Fire de execuție</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Furnizor</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Versiune</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Introduceți un număr sau alegeți Fără limită.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Portul la care se conectează alte aplicații, implicit 8085. Schimbați-l dacă alt program folosește acel port.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Pornește Hardware Buddy când vă conectați la Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Scrie la fiecare</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Cel mai scurt timp dintre două linii ale jurnalului CSV. Fiecare linie conține valoarea citită în acel moment. Fiecare citire scrie o linie la fiecare actualizare.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Fiecare citire</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Fișier nou</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Fiecare zi începe un fișier CSV nou sau un singur fișier conține tot de la pornirea aplicației până la închiderea ei. O modificare a senzorilor fixați începe întotdeauna un fișier nou.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>În fiecare zi</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Pe sesiune</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Istoric (ultimele {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Istoricul acoperă</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Cât de departe în urmă ajunge istoricul din panoul de detalii. Un timp mai lung păstrează mai multe valori în memorie.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Necesită autentificare</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Clienții trebuie să trimită acest nume de utilizator și această parolă. Ele circulă necriptat prin HTTP, deci folosiți o parolă separată.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Nume de utilizator</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Parolă</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Setează</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>O parolă este setată.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Setați un nume de utilizator și o parolă. Până atunci serverul web refuză orice cerere.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Limba aplicației. Ca Windows folosește limba din Windows dacă aplicația o are, altfel engleza. O limbă nouă se aplică de la următoarea pornire.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Ca Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Limba nouă se aplică de la următoarea pornire a aplicației.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Citește datele unităților</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Cât de des sunt interogate unitățile pentru datele lor SMART, care includ temperatura majorității unităților. Interogarea mai rară reduce încărcarea unităților care răspund lent.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>La fiecare actualizare</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>La fiecare {0} actualizări</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Actualizări</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Instalează automat versiunile noi</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Caută o versiune mai nouă pe GitHub, verifică descărcarea față de hash-ul versiunii, o instalează și repornește aplicația. Setările și pornirea cu Windows rămân neschimbate.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Caută actualizări</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>La fiecare {0} ore</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Zilnic</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Săptămânal</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Personalizat</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Include versiunile preliminare</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Instalează și versiuni de test care nu sunt încă versiuni finale.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Actualizează acum</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Caută acum o versiune mai nouă. Dacă există una, este instalată imediat și aplicația repornește.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Se caută o versiune mai nouă…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Versiunea {0} este la zi. Ultima verificare: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Se descarcă versiunea {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Actualizarea a eșuat: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Versiunea {0} nu a pornit, de exemplu deoarece îi lipsește runtime-ul .NET. Aplicația continuă să ruleze ca până acum.</value>
+  </data>
+</root>

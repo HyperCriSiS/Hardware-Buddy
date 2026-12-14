@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Gódnota</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO njejo instalěrowany, togodla sensory CPU, głowneje platy a pomjatka wóstanu prozne.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO jo zestarjony, togodla někotare sensory mógu wóstaś prozne.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Sensory</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Startowy naglěd</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Slědny wužywany</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Drastwa</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Z Windows startowaś</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Startujo nałoženje z pšawami administratora bźez pšašanja. Źarž jo w zapisu, kótaryž mógu jano administratory změniś, na pśikład Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Minimiměrowany startowaś</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Kategoriju pśidaś</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Mě kategorije</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Bźez kategorije</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Kategoriju wótpóraś</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Górjej pśesunuś</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Dołoj pśesunuś</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Pśesunuś do</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Na dashboard pśipěś</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Z dashboarda wótpóraś</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Hyšći nic njejo pśipěte. Klikni z pšawym tastom na sensor w bomje a wubjeŕ „Na dashboard pśipěś“.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opcije</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Zwenkowny naglěd</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Start a powěsćowy wobcerk</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Pśipěte sensory</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Warnowanja</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Druge nałoženja</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Wěcej</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Webserwer</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Poskićujo gódnoty sensorow ako data.json za druge nałoženja.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Jano z toś togo licadła</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Webserwer njejo se dał startowaś: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Symbol w powěsćowem wobcerku</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Jogo pomocny tekst pokazujo gódnoty sensorow: te, kótarež su se z klikom z pšawym tastom na sensor wubrali, howac te pśipěte.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>W pomocnem teksśe powěsćowego wobcerka pokazaś</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Pomocny tekst symbola powěsćowego wobcerka pokazujo sensory, kótarež su se how wubrali, howac te pśipěte. Windows pokazujo až do 127 znamuškow, něźi pěś gódnotow. Krotše mjenja maju městno za wěcej.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Do powěsćowego wobcerka minimiměrowaś</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Pokazaś/Schowaś</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Skóńcyś</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Nejniźšy {0}, nejwušy {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Temperatury w °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Gadget pokazaś</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Małe wokno z pśipětymi sensorami, pśecej nad wšym drugim.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Gadget Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Gadget zacyniś</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Pśipěj sensory w bomje, aby se how pokazali.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Rozpšawu napóraś…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Rozpšawa wó hardwarje</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Ta rozpšawa pomaga pódpěru za twój hardware pśidaś. Seriske licby, wobsedźeńske znamjenja, UUID, adrese MAC, mě licadła a wužywarske mě su wótpórane. Mjenja, kótarež sy sensoram abo gratam dał, wóstanu. Pśespytaj ju, nježli až ju źěliš.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Kopěrowaś</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Składowaś…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Zacyniś</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>Protokol CSV</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Piše gódnoty pśipětych sensorow do datajow CSV.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Zapis wócyniś</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Zapis wubraś…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Standardny zapis wužywaś</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Sensory se pytaju…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Hardware se wótkšywa…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Aktualizěrowany {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Aktualizěrowany {0} · Žedna hardware wótkšyta</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Pśespytowanje sensorow njejo k dispoziciji: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Kupkowaś pó</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Družina sensora</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Drobnostki</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Wubjeŕ hardware abo sensor.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sortěrowaś pó</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Postajijo rěd gratow abo družinow sensorow górjejce w lisćinje. Kliknjenje pśeměnjujo mjazy standardnym rědom a A do Ž. Sensory dołojce se z napisami špaltow sortěruju.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Mě</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Filtrowaś</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Pśerězk</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Schowaś</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Pokazaś</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Schowane pokazaś</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Pokazujo sensory, kótarež sy schował, a te, kótarež se pó standarźe chowaju, zacmjone.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Sensory pśirědowaś…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Sensory głowneje platy pśirědowaś</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Mysleny za głowne platy, kótarychž sensory temperatury njamaju mjenja, jano „Temperature #1“ a tak dalej. Sensory z mjenim se wuwóstajaju. Měri toś te sensory 20 sekundow w pokoju a pótom 60 sekundow z połnym wuśěženim wšych jadrow CPU. Z reakcije pśedłožujo, což kužde měri: blisko CPU, blisko napěśowych regulatorow abo daloko wót CPU, což njamóžo dalej rozeznaś. Zacyń nejpjerwjej druge žedane programy. Cytanje sensorow głowneje platy pominajo pšawa administratora.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Startowaś</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Pśetergnuś</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Měri se w pokoju…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Měri se pśi połnem wuśěženju CPU…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Pśetergnjone. Wuśěženje CPU jo se zastajiło.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Pśemjeniś…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Schowaś</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Gótowe. To su pśedłogi z jadnogo měrjenja, nic wěstosći.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Žeden sensor temperatury głowneje platy bźez mjenja njejo se namakał. Abo maju wšykne južo mjenja, abo nałoženje běžy bźez pšawow administratora.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Nejskerjej njejo zwězany: cytanja njejsu wěrjepódobne.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Njejo se ani w pokoju ani pód wuśěženim změnił. Zawód, na kótaryž nic njejo zwězane, cesto take stajne gódnotu cyta. Sensor daloko wót CPU rědko tak měrny wóstanjo.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Jo skoro ako CPU stupił: nejskerjej patoka CPU abo zawód za temperaturu CPU.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Jo se z wuśěženim CPU wuraznje zgrěł: nejskerjej blisko napěśowych regulatorow (VRM) abo patoki.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Jo na wuśěženje CPU jano malsnje reagował: nejskerjej cipowa sajźba, sloćik PCIe, wětšyk platy abo kašća, abo eksterna sonda.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Njedajo se pósuźiś, dokulaž temperatura CPU njejo dosć stupiła.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Pśirost pśi wuśěženju: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Cyta samske ako {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Pśemjeniś…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Pśemjeniś</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Standardne mě</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Pśetergnuś</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Klikni, aby se ta kupka sortěrowała</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Seś</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Mechaniki</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Fizikaliske</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Składowe pooly</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Wirtuelne</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Filtrowe a systemowe zawóźeńki</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Wuměnjajobne</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Druge</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Pomjatk</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Wšykno dołojce rozšyriś</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Wšykno dołojce zwinuś</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Wšykno dołojce rozšyriś abo zwinuś</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Multiplikatory</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Rozšyrjone</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Źěłowy cyklus</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Napěśa</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Proudy</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Kapacity</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Takty</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Wuśěženje</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Temperatury</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Wentilatory</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Pśecyki</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Zrědowanja</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Rowniny</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Wukony</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Daty</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Licby a wótnosy</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Frekwency</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Pśepušćenje</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Case</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Timingi</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Głosowe rowniny</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Pśewodnosći</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Wlažnosći</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Strowota</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Strowy</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Warnowanje</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Kritiski</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Njeznaty</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Druge</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Pśikładny CPU</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Pśikładny GPU</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Pśikładny pomjatk</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Pśikładny SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Pśikładna głowna plata</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Paket CPU</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Jadro CPU #1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>CPU gromaźe</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Jadro GPU</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Wentilator GPU</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Pomjatk</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Wužywany pomjatk</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Temperatura mechaniki</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Aktiwita mechaniki</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>CPU VCore</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Wentilator CPU</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Warnowaś nad…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Warnowaś nad</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Žeden limit</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Zwenka limitow: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>nad {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>pód {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Warnowaś pód…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Warnowaś pód</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Awtomatiski limit ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Awtomatiske limity hardwary</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Mechaniki nad swóju warnowańsku temperaturu (howac 60 °C (140 °F) pśi twjerdych diskach, 70 °C (158 °F) pśi SSD), pomjatk nad limitom swójogo termalnego sensora (howac 85 °C (185 °F)), grafikowe kórty NVIDIA nad zdźělonu temperaturu, pśi kótarejž jich hardware takt jano znižujo, śěgowe źěle zwenka swójich kritiskich limitow. Twóje swójske limity maju pśednosć. Schowane sensory a sensory, kótarež su se w kontekstowem meniju wupinuli, warnuju jano pśi twójich limitach.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>Gódnoty SMART</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>Gódnoty SMART</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Což mechanika wó sebje zdźěliwa. Gódnoty, kótarež wuwónjaŕ njedokumentěrujo, se ako jadnore licby pokazuju.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Atribut</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Gódnota</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Aktualnje / nejgórjej / prag</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Zmysł</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Žedna</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} h ({1:N0} dnjow)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} min</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} s</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Wót wuwónjarja postajone, bźez zjawnego wopisanja.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Warnowanja, kótarež mechanika sama wudawa: mało rezerwy, temperatura zwenka wobcerka, znižona zawěsćonosć, modus jano za cytanje abo njeraźone zawěsćenje lotkego pomjatka. Wšykno druge ako žedne pominajo glědanje.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Gaž se k dispoziciji stojeca rezerwa pód ten źěl spadnjo, mechanika kritiske warnowanje wudawa.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Rezerwowe bloki, kótarež su hyšći swobodne, aby spórane abo wadne narownali. Spadnjo, gaž mechanika staršejo. Niska gódnota woznamjenijo, až se kóńc žywjenja pśibližujo.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Rezerwowe bloki, kótarež su se južo wužyli, aby wadne narownali. Měła na nuli wóstaś abo jano pomałem rosć.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Kak wjele z pisańskeje wuduraśe, kótaruž wuwónjaŕ za mechaniku pódawa, jo se wužyło. Móžo nad 100 hyś. Mechanika móžo dalej źěłaś, ale zwenka togo, což jo zawěsćone.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Zbytne žywjenje pó pódaśu wuwónjarja, ze spórańa pomjatkowych kałow. Licy slědk wót 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Spórańe pomjatkowych kałow. Surowa gódnota jo zwětšego pśerězna licba zgašenjow. Aktualna gódnota licy slědk wót 100 do kóńca pódanego žywjenja.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Kak cesto a kak dłujko jo se mechanika sama pomałšyła, aby se wuchłodźiła. Nad nulu woznamjenijo, až se pśi wuśěženju pśewjele zgrewa.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Cas, kótaryž mechanika nad swójeju warnowańskeju abo kritiskeju temperaturu pśebywaše. Měł byś nul.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Wót mechaniki změrjona temperatura. Trajnje wusoke temperatury jeje žywjenje skrotšuju.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Licba cytańskich pśikazow, kótarež jo licadło pósłało.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Licba pisańskich pśikazow, kótarež jo licadło pósłało.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Kwanta datow, kótaruž jo licadło za cełe žywjenje z mechaniki cytało.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Kwanta datow, kótaruž jo licadło za cełe žywjenje na mechaniku pisało. Pisanje jo to, což flash-pomjatk spórajo.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Cas, w kótarymž běšo kontroler z pśikazami zajaty.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Kak cesto jo se mechanika zapinała.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Cas, kótaryž jo mechanika za cełe žywjenje zapinana była.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Kak cesto jo se źěłowy proud bźez pórědnego wupinanja pśetergnuł. Kužde móžo daty płaśiś, kótarež hyšći njejsu pisane byli.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Daty, kótarež mechanika njejo mógła pórědnje slědk cytaś. Měła byś nul. Rosćeca gódnota jo kśapne znamuško.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Zapise w zmólkowem protokolu mechaniki. Wjele mechanikow licy teke nješkódne pśikazy, kótarež njepódpěraju, togodla jo pomałe rośe zwucone.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Wadne sektory, kótarež su se pśez rezerwowe narownali. Někotare, kótarež se njezměnjaju, su nješkódne. Rosćeca gódnota zdźěliwa zwrěšćenje.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Kak cesto jo mechanika daty z wadnego sektora do rezerwowego pśesunuła. Njeměło rosć.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Sektory, kótarež njejsu se mógli cytaś a kótarež cakaju na pśespytanje abo narownanje. Měli byś nul. Daty w nich se mógu zgubiś.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Zmólki, kótarež mechanika njejo mógła korigěrowaś. Měli byś nul. Kužde rośe woznamjenijo, až su daty zgubjone abo se mógu zgubiś.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Pśenosowe zmólki mjazy mechaniku a licadłom. Pśicyna jo skoro pśecej kabel abo zawód, nic mechanika. Licba se njewrośijo.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Njeraźone wopyty na flash-pomjatk pisaś. Měli byś nul abo jano pomałem rosć.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Njeraźone wopyty flash-pomjatk zgasyś. Měli byś nul abo jano pomałem rosć.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Pomjatkowe bloki, kótarež su ako wadne woznamjenjone. Někotare z fabriki dochadaju. Rośe pśi wužywanju jo znamuško, kótaremuž dej se glědanje daś.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Zgašeńske cykle pomjatkowych kałow. Kužda kała jano wobgranicowanu licbu pśetrajijo.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Cytańske zmólki, kótarež jo korektura zmólkow porědziła. Až do wěsteje měry normalne. Skala se mjazy wuwónjarjami rozeznawa.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Zmólki pśi pisanju. Surowa gódnota se wót kuždego wuwónjarja hynac skalěrujo. Pósuź ju pó aktualnej gódnośe w pśirownanju z pragom.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Zmólki pśi cytanju. Surowa gódnota se wót kuždego wuwónjarja hynac skalěrujo a móžo pśi strowej mechanice wjelika byś. Pósuź ju pó aktualnej gódnośe w pśirownanju z pragom.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Zmólki pśi pozicioněrowanju głowow. Surowa gódnota se wót kuždego wuwónjarja hynac skalěrujo. Pósuź ju pó aktualnej gódnośe w pśirownanju z pragom.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Wopyty, kótarež běchu trjebne, aby se taflicki zasej na malsnosć pśinjasli. Měli byś nul. Pśirost pokazujo na mechaniski abo energijowy problem.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Cas, kótaryž taflicki trjebaju, aby swóju malsnosć dojśli. Mechanika, kótaraž se how pomałšujo, se mechaniski spórajo.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Kak cesto su se taflicki startowali a zastajili.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Kak cesto su se głowy parkowali a slědk pśinjasli. Mechaniki su za někotare sta tysac cyklusow wótpówědne.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Tśasenja abo wibracije, kótarež jo mechanika pśi źěle registrěrowała.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Daty, kótarež su se na puśu pśez swójski pomjatk mechaniki změnili. Měli byś nul. Rośe jo wada mechaniki.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Pśikazy, kótarež su se pśetergnuli, dokulaž mechanika njejo wótmołwiła w case. Cesto kabel abo śěgowy źěl.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Kak cesto jo zwězanje na pomałšu malsnosć spadnuło. Zwětšego kabel abo zawód.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Dobry</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Glědanje</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Kritiski</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Žedna gódnota njepokazujo na problem.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Mechanika warnujo, až jeje rezerwa se kóńcy.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Mechanika warnujo, až jeje temperatura jo zwenka wobcerka.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Mechanika zdźěliwa, až južo njejo zawěsćona.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Mechanika jo do modusa jano za cytanje pśešła.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Zawěsćenje lotkego pomjatka jo se njeraźiło.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>K dispoziciji stojeca rezerwa {0} % jo pód pragom {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>K dispoziciji stojeca rezerwa {0} % jo prag {1} % dojšła.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % pódaneje pisańskeje wuduraśe jo se wužyło.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} zmólkow pśi slědkcytanju datow.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: aktualna gódnota {1} jo prag {2} dojšła. Mechanika wócakujo zwrěšćenje.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Měło byś nul.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Zbytne žywjenje {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>Gódnoty SMART se gromaźe tak pósuźuju.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} pśenosowych zmólkow: pśespytaj kabel a zawód. To se pśeśiwo mechaniki njelicy.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: jo wót {1:N0} na {2:N0} stupiła wót {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: jo wót {1:N0} na {2:N0} spadnuła wót {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>Pśi tempje wót {0:d} jo pódana pisańska wuduraśe za něźi {1:0.#} lět wužyta.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>Wót {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Mechaniki: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Drobnostki pomjatka</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Pomjatk</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Timingi pomjatka</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Timingi we wužywanju</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Na což jo kontroler pomjatka něnto nastajony, w taktowych cyklusach. Niźšy jo malsnjejšy, tak dłujko ako pomjatk stabilny wóstanjo.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Moduly</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Zmysł</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Datowa rata pomjatka. Takt běžy z połojcu: DDR4-3600 jo takt 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS-latenca: cykle mjazy cytańskim pśikazom a prědnymi datami. Nejlěpjej znaty timing a prědna licba pódaśa.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Cykle mjazy wócynjenim rědki a cytanim z njeje abo pisanim do njeje. Druga licba pódaśa.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Cykle za zacynjenje rědki, nježli až se druga wócynijo. Tśeśa licba pódaśa.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Nejkrotšy cas, kótaryž dej rědka wócynjona wóstaś. Stwórta licba pódaśa.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Nejkrotšy cas mjazy wócynjenim rědki a wócynjenim pśiducej w samskej bance: něźi tRAS plus tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Kak wjele cyklusow se pśikaz na zběrnicy źarži. 1T jo malsnjejšy, 2T jo lažčej stabilny źaržaś.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Pśikazy se jano pśi kuždej drugej taktowej klinje pśejmaju. Cyni wusoke malsnosći lažčej stabilne. Njerowne CAS-latency se pótom zaokrugluju.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Cykle mjazy wócynjenim rědkow w dweju bankowu: S za banki w rozdźělnych kupkach, L za samsnu kupku.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Wokno, w kótaremž se maksimalnje styri rědki wócynijo. Wobgranicujo energiju, kótaruž cipy bjaru.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Cykle mjazy pisanim a pśiducym cytanim: S za rozdźělne bankowe kupki, L za samsnu kupku.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Cykle pó pisanju, nježli až se rědka zacynijo.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Cykle pó cytanju, nježli až se rědka zacynijo.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS-pisańska latenca: cykle mjazy pisańskim pśikazom a prědnymi datami.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Wobnowjeński cas w modusoma wobnowjenja 2x a 4x, kótarejž dwójcy abo styrikrośe cesćej wobnowjatej, kužda za krotšy cas. Jano wužywany modus jo wažny.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: cykle, kótarež wobnowjenje w samskej bance traje. Wobnowja samsku banku w kuždej bankowej kupce, mjaztym až druge banki wužywajobne wóstanu.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Cykle mjazy dweju wobnowjenjoma. Wušša gódnota wóstajijo wěcej casa za cytanje a pisanje, ale pomjatk dej dosć chłodny wóstaś, aby daty tak dłujko źaržał.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Nejkrotšy cas, kótaryž signal za zapinanje takta w jadnem stawje wóstanjo, na pśikład gaž pomjatk do spara energije źějo abo z njogo wuźějo.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Cykle mjazy wobnowjenjami rozdźělnych rankow, aby njebychu wšykne proud w samskem wokomiku bjarali.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Cykle pó nastajenju modusowego registra, nježli až pśiduce pśikaz. PDA jo wariańta, kótaraž jadnotliwe cipy adresěrujo.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Cykle mjazy dweju pśikazoma, kótarejž modusowe registry nastajatej. PDA jo wariańta, kótaraž jadnotliwe cipy adresěrujo.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Cykle mjazy pisanim a cytanim wěcejzaměrnego registra cipow, kótaryž se pśi trenowanju pomjatka wužywa.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Nastajenje kontrolera pomjatka, kótarež cytanja (abo pisanja) zajźaržujo, kótarež bychu se w wěstych krotkich wótdalenosćach slědowali. 0 jo wupinjone.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Wobgranicujo, kak cesto móžo se jadna rědka w casu wócyniś, ako šćit pśeśiwo row hammer. 0 jo wupinjone.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Zajźaržanja pomjatkowego zwězowańskego zawóda w procesoru (PHY): WRD mjazy pisańskimi datami, WRL až k pisańskim datam, RDL až k cytańskim datam. Pśez trenowanje nastajone.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Lěc móžo pomjatk do stawa spara energije pśejś, gaž jo njewužywany. Wupinjone móžo latencu klěnk znižyś.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: kak se adrese pśez bankowe kupki rozdźěluju, což postajijo, což móžo paralelnje běžaś. Alt jo alternatiwne rozdźělenje.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Cykle, kótarež wobnowjenje traje, a w kótarychž pomjatk njedajo se wužywaś. Wót pomjatkowych cipow wjelgin wótwisujo.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Cykle mjazy dweju cytanjoma: SCL w samskej bankowej kupce, SC na samskem ranku, SD na drugem ranku modula, DD na drugem modulu.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Cykle mjazy dweju pisanjoma: SCL w samskej bankowej kupce, SC na samskem ranku, SD na drugem ranku modula, DD na drugem modulu.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Cykle mjazy cytanim a pśiducym pisanim.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Cykle mjazy pisanim a cytanim na drugem ranku abo modulu.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Zakóńcowy wótpór procesora za datowe linije. Jaden z głownych nastajenjow za stabilnosć pśi wusokich malsnosćach.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Zakóńcowy wótpór pomjatkowych cipow: Nom mjaztym až se drugi rank cyta abo pisa, Wr mjaztym až se toś ten rank pisa, Park mjaztym až jo njewužywany. Ako źěl wót 240 ohm.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Kak mócnje procesor toś tu kupku signalnych linijow wódzi: takt, adresa a pśikaz, wuběraśe cipa a zrědowanje zakóńcenja abo zapinanje takta. Niźšy wótpór woznamjenijo mócnjejšy signal.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Kak daloko jo ta kupka signalow pśeśiwo taktoju pśesunjona, wót firmwary nastajona. Nul jo standard.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Nejwušy</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Nejniźšy</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Nejwušy na grat</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Limity</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Wšykne nutśka</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Strowota</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Wuśěženje</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Wukon</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Napěśe</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Wentilator</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Wšykno rozšyriś</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Wšykno zwinuś</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Min, max a pśerězk slědk stajiś</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Hardware znowa zacytaś</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Wócynijo wšykne grate znowa, na pśikład pó tom, až sy jaden pśizamknuł. Min, max a pśerězk se znowa zachopiju.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Awtomatiski limit</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Kritiski limit</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Pśi zacynjenju minimiměrowaś</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Wó programje</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Wó Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Wersija {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Na zakładźe LibreHardwareMonitor, © LibreHardwareMonitor a sobuźěłaśerje</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor na GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Websedło projekta</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Licenca: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Zacyniś</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Sensory w pomocnem teksśe…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Pokazujo sensory w pomocnem teksśe symbola powěsćowego wobcerka, aby se sortěrowali abo wótpórali.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Sensory w pomocnem teksśe powěsćowego wobcerka</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Žeden sensor njejo wubrany, togodla pomocny tekst pśipěte sensory pokazujo. Aby se jaden pśidał, klikni z pšawym tastom na njen w bomje sensorow a wubjeŕ „W pomocnem teksśe powěsćowego wobcerka pokazaś“.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Pśeglěd</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Njejo pśituny</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Górjej pśesunuś</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Dołoj pśesunuś</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Wótpóraś</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Wšykno wótpóraś</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Barwowy modus</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Ako Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Swětły</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Śamny</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Pismo</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Wjelikosć pisma</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Měrjenje</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Aktualizěrowaś kuždy</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Kak cesto se sensory cytaju. Krotše interwale malsnjej reaguju a płaśe trochu wěcej CPU-casa.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>PawnIO instalěrowaś</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>PawnIO aktualizěrowaś</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Śěgnjo ofcialne nałoženje z github.com/namazso/PawnIO.Setup, pśespytujo, lěc jo namazso jo pódpisał, a startujo jo. Cytanja mjaztym pśestawaju, a sensory se bźez znowastartowanja pokazuju, snaź až nałoženje to žada.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO njedajo se instalěrowaś abo aktualizěrowaś. Instalěruj jen z pawnio.eu a startuj nałoženje znowa.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO jo instalěrowany. Startuj Windows znowa, aby se wšykne sensory pokazali.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Hardware cytaś</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Hardware, kótaryž jo wupinjony, se zwězom njewócynijo, na pśikład gaž jen drugi program kontrolěrujo abo grat se wopak zadźaržujo. Chłodźeńske kontrolery su wentilatorowe huby, pumpy, pśecykowe sensory, RGB-kontrolery a AIO-chłodźidła, kótarež su pśez USB zwězane. Změna se z pśiducym aktualizěrowanim nałožujo.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Głowna plata</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Pomjatk</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Grafikowe kórty</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Mechaniki</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Seś</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Chłodźeńske kontrolery</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Śěgowe źěle</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Batterije</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Wukonowe monitory</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Mechaniki USB wuwóstajiś</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Mechaniki, kótarež su pśez USB zwězane, se njecytaju. Mechaniki w kašćikach Thunderbolt abo eSATA se hyšći cytaju.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Rozpšawa njedajo se kopěrowaś: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Rozpšawa njedajo se składowaś: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Rozpšawa njedajo se napóraś: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Datum BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Poskićowaŕ BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Wersija BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Družina zběrnice</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Kapacita</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Gustosć cipa</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Šyrokosć cipa</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Zwězanje</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Poskićowaŕ kontrolera</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Kontroler</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Jadra</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Wuwónjaŕ DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID grata</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Družina mechaniki</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Gałuza zawóźeńka</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Datum zawóźeńka</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Wopisanje zawóźeńka</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Poskićowaŕ zawóźeńka</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Wersija zawóźeńka</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Familija</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Staw strowoty</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Strowota</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Cytanja gostaŕa</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Pisanja gostaŕa</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Družina zwězowańskego zawóda</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Profil JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Wuwónjaŕ</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Datum wuroby</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Pasujuca ID grata</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Družina pomjatka</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Wuwónjaŕ modula</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Družina modula</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Źěłowy staw</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Šćit pśeśiwo pśewjelikemu proudoju</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Maksimum zwězanja PCIe</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Cysło dźěla</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Standardny wukonowy limit</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Wukonowy limit</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Preferowane jadra</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ranki</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Stepping</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID pódsystema</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Nitki</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Poskićowaŕ</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Wersija</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Zapisaj licbu abo wubjeŕ Žeden limit.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Port, na kótaryž druge nałoženja zwězuju, pó standarźe 8085. Změń jen, jolic drugi program toś ten port wužywa.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Startujo Hardware Buddy, gaž se do Windows pśizjawjaš.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Pisaś kuždy</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Nejkrotšy cas mjazy dweju linijoma protokola CSV. Kužda linija wopśimujo cytanje togo wokomika. Kužde cytanje piše pśi kuždem aktualizěrowanju linijku.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Kužde cytanje</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Nowa dataja</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Kuždy źeń zachopijo nowu dataju CSV, abo jadna dataja wopśimujo wšykno wót startowanja nałoženja až do jogo kóńca. Změna pśipětych sensorow pśecej nowu dataju zachopijo.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Kuždy źeń</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>Na pósejźenje</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>Historija (slědne {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Historija wopśimujo</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Kak daloko do zagronitosći historija w drobnem woknje sega. Dlejšy cas wěcej cytanjow w pomjatku źarži.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Pśizjawjenje žadaś</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Klienty dejsa toś te wužywarske mě a gronidło pósłaś. Wóni se njezašyfrěrowane pśez HTTP pśenosu, togodla wužyj swójske gronidło.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Wužywarske mě</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Gronidło</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Nastajiś</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Gronidło jo nastajone.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Nastaj wužywarske mě a gronidło. Až do togo webserwer wšykne napšašanja wótpokazujo.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Rěc</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Rěc nałoženja. Ako Windows wužywa rěc Windows, jolic nałoženje ju ma, howac engelšćinu. Nowa rěc se wót pśiducego startowanja nałožujo.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Ako Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Nowa rěc se wót pśiducego startowanja nałoženja nałožujo.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Daty mechanikow cytaś</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Kak cesto se mechaniki wó swóje daty SMART pšašaju, kótarež temperaturu pśisłušnych mechanikow zapśimuju. Rědšej pšašanje wuśěženje na pomałem wótmołwjajucych mechanikach znižujo.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>Pśi kuždem aktualizěrowanju</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>Kužde {0} aktualizacije</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Aktualizacije</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Nowe wersije awtomatiski instalěrowaś</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Pytajo za nowšeju wersiju na GitHub, pśespytujo ześěgnjenje pśeśiwo hashoju wersije, instalěrujo ju a startujo nałoženje znowa. Nastajenja a start z Windows wóstanu, ako su.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Za aktualizacijami pytaś</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Kužde {0} góźin</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Kuždy źeń</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Kuždy tyźeń</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Swójske</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>góźin</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Pśedwersije zapśimjeś</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Instalěrujo teke testowe wersije, kótarež hyšći njejsu kóńcne wersije.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Něnto aktualizěrowaś</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Pytajo něnto za nowšeju wersiju. Jolic jadna jo, se pśecej instalěrujo a nałoženje se znowa startujo.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Pytajo se za nowšeju wersiju…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Wersija {0} jo aktualna. Slědne pśespytowanje: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Wersija {0} se ześěgujo…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Aktualizacija jo se njeraźiła: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Wersija {0} njejo se startowała, na pśikład dokulaž jeje wuwjedźeński cas .NET felujo. Nałoženje dalej běžy, ako jo.</value>
+  </data>
+</root>

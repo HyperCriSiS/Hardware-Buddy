@@ -9,6 +9,7 @@
 [![License](https://img.shields.io/github/license/HyperCriSiS/Hardware-Buddy?label=License)](LICENSE)
 [![Windows](https://img.shields.io/badge/Windows-x64%20%7C%20x86%20%7C%20ARM64-0078D4?logo=windows&logoColor=white)](#-installation)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![Languages](https://img.shields.io/badge/Languages-55-2EA44F)](#%EF%B8%8F-configuration)
 
 This is an independent fork of [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). It started from upstream commit [9e2d677](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/commit/9e2d677cefff5c614ecc38da88fbc447eb478e2a) of November 11, 2026, and is developed on its own from there. Hardware Buddy is its desktop app. It grew out of upstream's Avalonia app, which was still marked as in development at that point and showed only the sensor tree with value, minimum and maximum. I adapted it to my own needs, wherever the original got in my way: drives get a health verdict in plain words, sensors warn at their limits, memory timings and module profiles are readable at a glance, and the sensor tree can be grouped, sorted, filtered, renamed and pinned to a dashboard.
 
@@ -21,7 +22,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 
 - Reads motherboards, Intel and AMD processors, NVIDIA, AMD and Intel graphics cards, memory, drives, network adapters, power supplies, batteries, fan and pump controllers and power monitors through the LibreHardwareMonitor library
 - Sensor tree with value, minimum, maximum and average, grouped by hardware or by sensor type, to sort, filter, rename and hide
-- Details pane with a summary of each device, its properties and the last five minutes of the selected sensor
+- Details pane with a summary of each device, its properties and the history of the selected sensor
 - Dashboard with tiles of pinned sensors, a gadget that stays on top and an icon in the notification area whose tooltip shows the sensors you choose
 - Warnings above and below limits of your own and at the limits the hardware reports
 - Health verdict for drives from their SMART values, with a SMART window and a daily history
@@ -29,7 +30,8 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 - CSV log of the pinned sensors and a read-only web server for other apps
 - Sensor mapping assistant and board files to name the sensors of a motherboard
 - Hardware report for support requests, with serial numbers and names removed
-- Start with Windows, start minimized, temperatures in °F, English and German
+- Start with Windows, start minimized, temperatures in °F
+- 55 languages, among them Arabic, Hebrew, Persian and Urdu from right to left
 - Optional automatic updates from the GitHub releases, checked against their SHA-256 hash
 - Two designs, Golden Times and Classic, each light, dark or like Windows, with a font of your choice
 
@@ -58,7 +60,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 
 | Option | Default | Effect |
 |---|---|---|
-| Language | Like Windows | English or German, or the language of Windows if the app has it; applies from the next start |
+| Language | Like Windows | One of 55 languages, or the language of Windows if the app has it; applies from the next start. All but English and German are machine translated |
 | Theme | Golden Times | Golden Times, or Classic, the upstream look |
 | Color mode | Like Windows | Shows the design light or dark, or like the mode of Windows |
 | Font | Default | A font and a font size for the whole program |
@@ -100,7 +102,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Hidden by default | Sensors that are hidden by default, such as the NVIDIA throttle reasons and PCIe link values, show only with Show hidden; details such as the PCIe link maximum are listed under Advanced in the details |
 | Expand and collapse | One button in the toolbar expands or collapses the whole tree, with a plus while any node is collapsed and a minus otherwise, Expand all below and Collapse all below in the context menu; the tree remembers expanded and collapsed nodes between sessions, after hardware changes and for hardware that was gone for a while |
 | Fan duty cycle | Each fan with a matching control shows it as Duty cycle below its speed; other controls stay under Controls |
-| Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, an overview of a sensor type with its highest and lowest reading per device and the sensors outside their limits, and the last five minutes of the selected sensor as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
+| Details pane | Properties of the selected device or sensor, a summary of each device with its current load, temperatures and power, an overview of a sensor type with its highest and lowest reading per device and the sensors outside their limits, and the history of the selected sensor over 1 minute to 1 hour as a line with its lowest and highest reading. Drag its edge to resize it; in narrow windows it moves below the tree |
 | Dashboard | Pin sensors from the context menu and see them as tiles with the current value and the last 60 updates as a line, a minute at the default interval; arrange the tiles in categories of your own and move them by drag and drop |
 | Gadget | A small window with the pinned sensors that stays on top; drag it anywhere, its place is kept |
 | Notification area | An icon with sensor values as tooltip, those you choose in the context menu, in an order you set in Options, or else the pinned ones, as many whole lines as fit in the 127 characters Windows shows; a menu to show or hide the window and to exit, and minimizing to the notification area |
@@ -121,7 +123,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Font | A font and a font size for the whole program |
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Color mode | Light, dark or like Windows, for Golden Times and for Classic |
-| Language | English or German chosen in the options, instead of always the language of Windows |
+| Language | 55 languages instead of English and German, chosen in the options instead of always the language of Windows; right to left for Arabic, Hebrew, Persian and Urdu |
 | Updates | Looks for a newer release on GitHub every 6 or 12 hours, daily, weekly or at an interval of your own, checks the download against the SHA-256 hash of the release, replaces itself and starts again; off by default, with pre-releases as an option |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 

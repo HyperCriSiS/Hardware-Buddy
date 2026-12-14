@@ -1,0 +1,1576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Hardware Buddy</value>
+  </data>
+  <data name="ColumnSensor" xml:space="preserve">
+    <value>Сензор</value>
+  </data>
+  <data name="ColumnValue" xml:space="preserve">
+    <value>Стойност</value>
+  </data>
+  <data name="ColumnMinimum" xml:space="preserve">
+    <value>Мин.</value>
+  </data>
+  <data name="ColumnMaximum" xml:space="preserve">
+    <value>Макс.</value>
+  </data>
+  <data name="WarningPawnIoMissing" xml:space="preserve">
+    <value>PawnIO не е инсталиран, затова сензорите за процесора, дънната платка и паметта остават празни.</value>
+  </data>
+  <data name="WarningPawnIoOutdated" xml:space="preserve">
+    <value>PawnIO е остарял, затова някои сензори може да останат празни.</value>
+  </data>
+  <data name="SensorsLabel" xml:space="preserve">
+    <value>Сензори</value>
+  </data>
+  <data name="StartViewLabel" xml:space="preserve">
+    <value>Начален изглед</value>
+  </data>
+  <data name="StartViewLast" xml:space="preserve">
+    <value>Последно използван</value>
+  </data>
+  <data name="ThemeLabel" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="ThemeClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeGoldenTimes" xml:space="preserve">
+    <value>Golden Times</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Стартиране с Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Стартира приложението с права на администратор, без да пита. Дръжте го в папка, която могат да променят само администратори, например Program Files.</value>
+  </data>
+  <data name="StartMinimized" xml:space="preserve">
+    <value>Стартиране минимизирано</value>
+  </data>
+  <data name="DashboardAddCategory" xml:space="preserve">
+    <value>Добавяне на категория</value>
+  </data>
+  <data name="DashboardCategoryName" xml:space="preserve">
+    <value>Име на категорията</value>
+  </data>
+  <data name="DashboardUncategorized" xml:space="preserve">
+    <value>Без категория</value>
+  </data>
+  <data name="DashboardRemoveCategory" xml:space="preserve">
+    <value>Премахване на категорията</value>
+  </data>
+  <data name="DashboardMoveUp" xml:space="preserve">
+    <value>Нагоре</value>
+  </data>
+  <data name="DashboardMoveDown" xml:space="preserve">
+    <value>Надолу</value>
+  </data>
+  <data name="DashboardMoveTo" xml:space="preserve">
+    <value>Преместване в</value>
+  </data>
+  <data name="DashboardLabel" xml:space="preserve">
+    <value>Табло</value>
+  </data>
+  <data name="DashboardPin" xml:space="preserve">
+    <value>Закачане към таблото</value>
+  </data>
+  <data name="DashboardUnpin" xml:space="preserve">
+    <value>Премахване от таблото</value>
+  </data>
+  <data name="DashboardEmpty" xml:space="preserve">
+    <value>Още нищо не е закачено. Щракнете с десния бутон върху сензор в дървото и изберете „Закачане към таблото“.</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Опции</value>
+  </data>
+  <data name="OptionsAppearance" xml:space="preserve">
+    <value>Външен вид</value>
+  </data>
+  <data name="OptionsStart" xml:space="preserve">
+    <value>Стартиране и област за известяване</value>
+  </data>
+  <data name="OptionsPinned" xml:space="preserve">
+    <value>Закачени сензори</value>
+  </data>
+  <data name="OptionsWarnings" xml:space="preserve">
+    <value>Предупреждения</value>
+  </data>
+  <data name="OptionsOtherApps" xml:space="preserve">
+    <value>Други приложения</value>
+  </data>
+  <data name="MoreLabel" xml:space="preserve">
+    <value>Още</value>
+  </data>
+  <data name="WebServerEnabled" xml:space="preserve">
+    <value>Уеб сървър</value>
+  </data>
+  <data name="WebServerHint" xml:space="preserve">
+    <value>Предоставя стойностите на сензорите като data.json за други приложения.</value>
+  </data>
+  <data name="WebServerLocalOnly" xml:space="preserve">
+    <value>Само от този компютър</value>
+  </data>
+  <data name="WebServerFailedFormat" xml:space="preserve">
+    <value>Уеб сървърът не можа да стартира: {0}</value>
+  </data>
+  <data name="TrayIconEnabled" xml:space="preserve">
+    <value>Икона в областта за известяване</value>
+  </data>
+  <data name="TrayIconHint" xml:space="preserve">
+    <value>Подсказката ѝ показва стойности на сензори: избраните с десен бутон върху сензор, иначе закачените.</value>
+  </data>
+  <data name="TrayTooltipShow" xml:space="preserve">
+    <value>Показване в подсказката в областта за известяване</value>
+  </data>
+  <data name="TrayTooltipHint" xml:space="preserve">
+    <value>Подсказката на иконата в областта за известяване показва избраните тук сензори, иначе закачените. Windows показва до 127 знака, около пет стойности; по-кратките имена позволяват повече.</value>
+  </data>
+  <data name="MinimizeToTray" xml:space="preserve">
+    <value>Минимизиране в областта за известяване</value>
+  </data>
+  <data name="TrayShowHide" xml:space="preserve">
+    <value>Показване/скриване</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Изход</value>
+  </data>
+  <data name="HistoryRangeFormat" xml:space="preserve">
+    <value>Най-ниска {0}, най-висока {1}</value>
+  </data>
+  <data name="UseFahrenheit" xml:space="preserve">
+    <value>Температури в °F</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="GadgetEnabled" xml:space="preserve">
+    <value>Показване на джаджа</value>
+  </data>
+  <data name="GadgetHint" xml:space="preserve">
+    <value>Малък прозорец със закачените сензори, винаги отгоре.</value>
+  </data>
+  <data name="GadgetTitle" xml:space="preserve">
+    <value>Джаджа на Hardware Buddy</value>
+  </data>
+  <data name="GadgetClose" xml:space="preserve">
+    <value>Затваряне на джаджата</value>
+  </data>
+  <data name="GadgetEmpty" xml:space="preserve">
+    <value>Закачете сензори в дървото, за да се показват тук.</value>
+  </data>
+  <data name="ReportOpen" xml:space="preserve">
+    <value>Създаване на отчет…</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Отчет за хардуера</value>
+  </data>
+  <data name="ReportHint" xml:space="preserve">
+    <value>Този отчет помага да се добави поддръжка за вашия хардуер. Серийните номера, инвентарните етикети, UUID, MAC адресите, името на компютъра и потребителското име са премахнати. Имената, които сте дали на сензори или устройства, остават. Моля, прегледайте го, преди да го споделите.</value>
+  </data>
+  <data name="ReportCopy" xml:space="preserve">
+    <value>Копиране</value>
+  </data>
+  <data name="ReportSave" xml:space="preserve">
+    <value>Запазване…</value>
+  </data>
+  <data name="ReportClose" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="LoggingEnabled" xml:space="preserve">
+    <value>CSV дневник</value>
+  </data>
+  <data name="LoggingHint" xml:space="preserve">
+    <value>Записва стойностите на закачените сензори в CSV файлове.</value>
+  </data>
+  <data name="LoggingOpenFolder" xml:space="preserve">
+    <value>Отваряне на папката</value>
+  </data>
+  <data name="LoggingChooseFolder" xml:space="preserve">
+    <value>Избор на папка…</value>
+  </data>
+  <data name="LoggingDefaultFolder" xml:space="preserve">
+    <value>Папка по подразбиране</value>
+  </data>
+  <data name="StatusSearching" xml:space="preserve">
+    <value>Търсене на сензори…</value>
+  </data>
+  <data name="LoadingHardware" xml:space="preserve">
+    <value>Откриване на хардуера…</value>
+  </data>
+  <data name="StatusUpdatedFormat" xml:space="preserve">
+    <value>Обновено {0}</value>
+  </data>
+  <data name="StatusUpdatedNoHardwareFormat" xml:space="preserve">
+    <value>Обновено {0} · Не е открит хардуер</value>
+  </data>
+  <data name="StatusMonitoringUnavailableFormat" xml:space="preserve">
+    <value>Наблюдението на сензорите не е налично: {0}</value>
+  </data>
+  <data name="GroupingLabel" xml:space="preserve">
+    <value>Групиране по</value>
+  </data>
+  <data name="GroupingHardware" xml:space="preserve">
+    <value>Хардуер</value>
+  </data>
+  <data name="GroupingSensorType" xml:space="preserve">
+    <value>Тип сензор</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="DetailsEmpty" xml:space="preserve">
+    <value>Изберете хардуер или сензор.</value>
+  </data>
+  <data name="DetailHardware" xml:space="preserve">
+    <value>Хардуер</value>
+  </data>
+  <data name="DetailSensor" xml:space="preserve">
+    <value>Сензор</value>
+  </data>
+  <data name="DetailCategory" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="DetailIdentifier" xml:space="preserve">
+    <value>Идентификатор</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Подреждане по</value>
+  </data>
+  <data name="SortDefault" xml:space="preserve">
+    <value>По подразбиране</value>
+  </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Подрежда устройствата или типовете сензори най-горе в списъка. Щракване превключва между реда по подразбиране и от А до Я. Сензорите отдолу се подреждат със заглавията на колоните.</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Име</value>
+  </data>
+  <data name="FilterPlaceholder" xml:space="preserve">
+    <value>Филтър</value>
+  </data>
+  <data name="ColumnAverage" xml:space="preserve">
+    <value>Средно</value>
+  </data>
+  <data name="HideSensors" xml:space="preserve">
+    <value>Скриване</value>
+  </data>
+  <data name="ShowSensors" xml:space="preserve">
+    <value>Показване</value>
+  </data>
+  <data name="ShowHiddenSensors" xml:space="preserve">
+    <value>Показване на скритите</value>
+  </data>
+  <data name="ShowHiddenSensorsHint" xml:space="preserve">
+    <value>Показва приглушени сензорите, които сте скрили, и тези, които са скрити по подразбиране.</value>
+  </data>
+  <data name="MappingOpen" xml:space="preserve">
+    <value>Съпоставяне на сензори…</value>
+  </data>
+  <data name="MappingTitle" xml:space="preserve">
+    <value>Съпоставяне на сензорите на дънната платка</value>
+  </data>
+  <data name="MappingIntroduction" xml:space="preserve">
+    <value>Предназначено за дънни платки, чиито температурни сензори нямат имена, а само „Temperature #1“ и т.н. Сензорите с имена се пропускат. Измерва тези сензори 20 секунди в покой и после 60 секунди при пълно натоварване на всички ядра на процесора. По реакцията предлага какво измерва всеки: близо до процесора, близо до регулаторите на напрежение или далеч от процесора, като не може да разграничи това по-нататък. Първо затворете други натоварващи програми. За четене на сензорите на дънната платка са нужни права на администратор.</value>
+  </data>
+  <data name="MappingStart" xml:space="preserve">
+    <value>Старт</value>
+  </data>
+  <data name="MappingCancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="MappingIdle" xml:space="preserve">
+    <value>Измерване в покой…</value>
+  </data>
+  <data name="MappingLoad" xml:space="preserve">
+    <value>Измерване при пълно натоварване на процесора…</value>
+  </data>
+  <data name="MappingCanceled" xml:space="preserve">
+    <value>Отказано. Натоварването на процесора е спряно.</value>
+  </data>
+  <data name="MappingRename" xml:space="preserve">
+    <value>Преименуване…</value>
+  </data>
+  <data name="MappingHide" xml:space="preserve">
+    <value>Скриване</value>
+  </data>
+  <data name="MappingDone" xml:space="preserve">
+    <value>Готово. Това са предположения от едно измерване, а не сигурни факти.</value>
+  </data>
+  <data name="MappingNoSensors" xml:space="preserve">
+    <value>Не е открит температурен сензор на дънната платка без име. Или всички вече имат имена, или приложението работи без права на администратор.</value>
+  </data>
+  <data name="MappingNotConnected" xml:space="preserve">
+    <value>Вероятно не е свързан: показанията са неправдоподобни.</value>
+  </data>
+  <data name="MappingConstant" xml:space="preserve">
+    <value>Не се промени изобщо, нито в покой, нито при натоварване. Вход без нищо свързано често показва такава постоянна стойност; сензор далеч от процесора рядко стои толкова неподвижен.</value>
+  </data>
+  <data name="MappingFollowsCpu" xml:space="preserve">
+    <value>Нарасна почти като процесора: вероятно гнездото на процесора или вход за температурата на процесора.</value>
+  </data>
+  <data name="MappingWarmsWithCpu" xml:space="preserve">
+    <value>Затопли се забележимо при натоварване на процесора: вероятно близо до регулаторите на напрежение (VRM) или гнездото.</value>
+  </data>
+  <data name="MappingIndependentOfCpu" xml:space="preserve">
+    <value>Почти не реагира на натоварването на процесора: вероятно чипсетът, PCIe слотът, платката, въздухът в кутията или външна сонда.</value>
+  </data>
+  <data name="MappingUnknown" xml:space="preserve">
+    <value>Не може да се прецени, защото температурата на процесора не се повиши достатъчно.</value>
+  </data>
+  <data name="MappingRiseFormat" xml:space="preserve">
+    <value>Повишение при натоварване: {0}</value>
+  </data>
+  <data name="MappingSameValueFormat" xml:space="preserve">
+    <value>Показва същото като {0}</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Преименуване…</value>
+  </data>
+  <data name="RenameTitle" xml:space="preserve">
+    <value>Преименуване</value>
+  </data>
+  <data name="RenameDefault" xml:space="preserve">
+    <value>Име по подразбиране</value>
+  </data>
+  <data name="RenameOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="RenameCancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="SortColumnHint" xml:space="preserve">
+    <value>Щракнете, за да подредите тази група</value>
+  </data>
+  <data name="FamilyNetwork" xml:space="preserve">
+    <value>Мрежа</value>
+  </data>
+  <data name="FamilyStorage" xml:space="preserve">
+    <value>Дискове</value>
+  </data>
+  <data name="KindPhysical" xml:space="preserve">
+    <value>Физически</value>
+  </data>
+  <data name="KindPool" xml:space="preserve">
+    <value>Пулове за съхранение</value>
+  </data>
+  <data name="KindVirtual" xml:space="preserve">
+    <value>Виртуални</value>
+  </data>
+  <data name="KindFilter" xml:space="preserve">
+    <value>Филтър и системни драйвери</value>
+  </data>
+  <data name="KindSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="KindHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="KindRemovable" xml:space="preserve">
+    <value>Сменяеми</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Други</value>
+  </data>
+  <data name="FamilyMemory" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Разгъване на всичко отдолу</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Свиване на всичко отдолу</value>
+  </data>
+  <data name="ToggleAllHint" xml:space="preserve">
+    <value>Разгъване или свиване на всичко отдолу</value>
+  </data>
+  <data name="GroupMultipliers" xml:space="preserve">
+    <value>Множители</value>
+  </data>
+  <data name="DetailsAdvanced" xml:space="preserve">
+    <value>Допълнително</value>
+  </data>
+  <data name="FanDutyCycle" xml:space="preserve">
+    <value>Работен цикъл</value>
+  </data>
+  <data name="GroupVoltages" xml:space="preserve">
+    <value>Напрежения</value>
+  </data>
+  <data name="GroupCurrents" xml:space="preserve">
+    <value>Токове</value>
+  </data>
+  <data name="GroupCapacities" xml:space="preserve">
+    <value>Капацитети</value>
+  </data>
+  <data name="GroupClocks" xml:space="preserve">
+    <value>Честоти на такта</value>
+  </data>
+  <data name="GroupLoad" xml:space="preserve">
+    <value>Натоварване</value>
+  </data>
+  <data name="GroupTemperatures" xml:space="preserve">
+    <value>Температури</value>
+  </data>
+  <data name="GroupFans" xml:space="preserve">
+    <value>Вентилатори</value>
+  </data>
+  <data name="GroupFlows" xml:space="preserve">
+    <value>Дебити</value>
+  </data>
+  <data name="GroupControls" xml:space="preserve">
+    <value>Управления</value>
+  </data>
+  <data name="GroupLevels" xml:space="preserve">
+    <value>Нива</value>
+  </data>
+  <data name="GroupPowers" xml:space="preserve">
+    <value>Мощности</value>
+  </data>
+  <data name="GroupData" xml:space="preserve">
+    <value>Данни</value>
+  </data>
+  <data name="GroupFactors" xml:space="preserve">
+    <value>Бройки и съотношения</value>
+  </data>
+  <data name="GroupFrequencies" xml:space="preserve">
+    <value>Честоти</value>
+  </data>
+  <data name="GroupThroughput" xml:space="preserve">
+    <value>Пропускателна способност</value>
+  </data>
+  <data name="GroupTimes" xml:space="preserve">
+    <value>Времена</value>
+  </data>
+  <data name="GroupTimings" xml:space="preserve">
+    <value>Тайминги</value>
+  </data>
+  <data name="GroupNoise" xml:space="preserve">
+    <value>Нива на шум</value>
+  </data>
+  <data name="GroupConductivities" xml:space="preserve">
+    <value>Проводимости</value>
+  </data>
+  <data name="GroupHumidity" xml:space="preserve">
+    <value>Нива на влажност</value>
+  </data>
+  <data name="GroupHealth" xml:space="preserve">
+    <value>Състояние</value>
+  </data>
+  <data name="ValueHealthy" xml:space="preserve">
+    <value>Изправен</value>
+  </data>
+  <data name="ValueHealthWarning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="ValueHealthCritical" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="ValueHealthUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="GroupOther" xml:space="preserve">
+    <value>Други</value>
+  </data>
+  <data name="ValueUnavailable" xml:space="preserve">
+    <value>–</value>
+  </data>
+  <data name="ValueVoltageFormat" xml:space="preserve">
+    <value>{0:F3} V</value>
+  </data>
+  <data name="ValueCurrentFormat" xml:space="preserve">
+    <value>{0:F3} A</value>
+  </data>
+  <data name="ValuePowerFormat" xml:space="preserve">
+    <value>{0:F1} W</value>
+  </data>
+  <data name="ValueClockFormat" xml:space="preserve">
+    <value>{0:F1} MHz</value>
+  </data>
+  <data name="ValueTemperatureFormat" xml:space="preserve">
+    <value>{0:F1} °C</value>
+  </data>
+  <data name="ValuePercentFormat" xml:space="preserve">
+    <value>{0:F1} %</value>
+  </data>
+  <data name="ValueFanFormat" xml:space="preserve">
+    <value>{0:F0} RPM</value>
+  </data>
+  <data name="ValueFlowFormat" xml:space="preserve">
+    <value>{0:F1} L/h</value>
+  </data>
+  <data name="ValueFactorFormat" xml:space="preserve">
+    <value>{0:F3}</value>
+  </data>
+  <data name="ValueFrequencyFormat" xml:space="preserve">
+    <value>{0:F1} Hz</value>
+  </data>
+  <data name="ValueTimingFormat" xml:space="preserve">
+    <value>{0:F3} ns</value>
+  </data>
+  <data name="ValueEnergyFormat" xml:space="preserve">
+    <value>{0:F0} mWh</value>
+  </data>
+  <data name="ValueNoiseFormat" xml:space="preserve">
+    <value>{0:F0} dBA</value>
+  </data>
+  <data name="ValueConductivityFormat" xml:space="preserve">
+    <value>{0:F1} µS/cm</value>
+  </data>
+  <data name="ValueHumidityFormat" xml:space="preserve">
+    <value>{0:F0} %</value>
+  </data>
+  <data name="ValueNumberFormat" xml:space="preserve">
+    <value>{0:F1}</value>
+  </data>
+  <data name="ValueDataFormat" xml:space="preserve">
+    <value>{0:F1} {1}</value>
+  </data>
+  <data name="ValueThroughputFormat" xml:space="preserve">
+    <value>{0:F1} {1}/s</value>
+  </data>
+  <data name="UnitBytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="UnitKilobytes" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="UnitMegabytes" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="UnitGigabytes" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="UnitTerabytes" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="UnitPetabytes" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="MockComputer" xml:space="preserve">
+    <value>DESIGN-PC</value>
+  </data>
+  <data name="MockCpu" xml:space="preserve">
+    <value>Примерен процесор</value>
+  </data>
+  <data name="MockGpu" xml:space="preserve">
+    <value>Примерна графична карта</value>
+  </data>
+  <data name="MockMemoryHardware" xml:space="preserve">
+    <value>Примерна памет</value>
+  </data>
+  <data name="MockStorage" xml:space="preserve">
+    <value>Примерен SSD</value>
+  </data>
+  <data name="MockMotherboard" xml:space="preserve">
+    <value>Примерна дънна платка</value>
+  </data>
+  <data name="MockCpuPackage" xml:space="preserve">
+    <value>Корпус на процесора</value>
+  </data>
+  <data name="MockCpuCore" xml:space="preserve">
+    <value>Ядро на процесора №1</value>
+  </data>
+  <data name="MockCpuTotal" xml:space="preserve">
+    <value>Процесор общо</value>
+  </data>
+  <data name="MockGpuCore" xml:space="preserve">
+    <value>Ядро на графичния процесор</value>
+  </data>
+  <data name="MockGpuFan" xml:space="preserve">
+    <value>Вентилатор на графичната карта</value>
+  </data>
+  <data name="MockMemoryLoad" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="MockMemoryUsed" xml:space="preserve">
+    <value>Използвана памет</value>
+  </data>
+  <data name="MockDriveTemperature" xml:space="preserve">
+    <value>Температура на диска</value>
+  </data>
+  <data name="MockDriveActivity" xml:space="preserve">
+    <value>Активност на диска</value>
+  </data>
+  <data name="MockCpuVcore" xml:space="preserve">
+    <value>Напрежение на ядрото на процесора</value>
+  </data>
+  <data name="MockCpuFan" xml:space="preserve">
+    <value>Вентилатор на процесора</value>
+  </data>
+  <data name="LimitSet" xml:space="preserve">
+    <value>Предупреждение над…</value>
+  </data>
+  <data name="LimitTitle" xml:space="preserve">
+    <value>Предупреждение над</value>
+  </data>
+  <data name="LimitNone" xml:space="preserve">
+    <value>Без ограничение</value>
+  </data>
+  <data name="LimitWarningFormat" xml:space="preserve">
+    <value>Извън границите: {0}</value>
+  </data>
+  <data name="LimitItemFormat" xml:space="preserve">
+    <value>{0}: {1} ({2})</value>
+  </data>
+  <data name="LimitAboveFormat" xml:space="preserve">
+    <value>над {0}</value>
+  </data>
+  <data name="LimitBelowFormat" xml:space="preserve">
+    <value>под {0}</value>
+  </data>
+  <data name="LimitLowSet" xml:space="preserve">
+    <value>Предупреждение под…</value>
+  </data>
+  <data name="LimitLowTitle" xml:space="preserve">
+    <value>Предупреждение под</value>
+  </data>
+  <data name="LimitAutomaticFormat" xml:space="preserve">
+    <value>Автоматична граница ({0})</value>
+  </data>
+  <data name="AutomaticLimitsEnabled" xml:space="preserve">
+    <value>Автоматични граници на хардуера</value>
+  </data>
+  <data name="AutomaticLimitsHint" xml:space="preserve">
+    <value>Дискове над предупредителната им температура (иначе 60 °C (140 °F) за твърди дискове, 70 °C (158 °F) за SSD), памет над границата на нейния термосензор (иначе 85 °C (185 °F)), графични карти NVIDIA над отчетената температура, при която хардуерът им рязко намалява тактовата честота, захранвания извън критичните им граници. Вашите собствени граници имат предимство. Скритите сензори и сензорите, изключени в контекстното им меню, предупреждават само при собствени граници.</value>
+  </data>
+  <data name="SmartOpen" xml:space="preserve">
+    <value>SMART стойности</value>
+  </data>
+  <data name="SmartTitle" xml:space="preserve">
+    <value>SMART стойности</value>
+  </data>
+  <data name="SmartHint" xml:space="preserve">
+    <value>Какво съобщава дискът за себе си. Стойностите, които производителят не документира, се показват като обикновени числа.</value>
+  </data>
+  <data name="SmartColumnId" xml:space="preserve">
+    <value>№</value>
+  </data>
+  <data name="SmartColumnName" xml:space="preserve">
+    <value>Атрибут</value>
+  </data>
+  <data name="SmartColumnValue" xml:space="preserve">
+    <value>Стойност</value>
+  </data>
+  <data name="SmartColumnNormalized" xml:space="preserve">
+    <value>Текуща / най-лоша / праг</value>
+  </data>
+  <data name="SmartColumnDescription" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="SmartValueNone" xml:space="preserve">
+    <value>Няма</value>
+  </data>
+  <data name="SmartPercentFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="SmartHoursFormat" xml:space="preserve">
+    <value>{0:N0} ч ({1:N0} дни)</value>
+  </data>
+  <data name="SmartMinutesFormat" xml:space="preserve">
+    <value>{0:N0} мин</value>
+  </data>
+  <data name="SmartSecondsFormat" xml:space="preserve">
+    <value>{0:N0} с</value>
+  </data>
+  <data name="SmartDescUnknown" xml:space="preserve">
+    <value>Зададено от производителя, без публично описание.</value>
+  </data>
+  <data name="SmartDescCriticalWarning" xml:space="preserve">
+    <value>Предупреждения, които дискът издава сам: малко резервно място, температура извън обхвата, влошена надеждност, режим само за четене или неуспешно архивиране на енергозависимата памет. Всичко освен „няма“ изисква внимание.</value>
+  </data>
+  <data name="SmartDescSpareThreshold" xml:space="preserve">
+    <value>Когато наличният резерв падне под този дял, дискът издава критично предупреждение.</value>
+  </data>
+  <data name="SmartDescSpare" xml:space="preserve">
+    <value>Резервни блокове, които още са свободни да заменят износени или дефектни. Намалява с остаряването на диска; ниска стойност означава, че краят на живота е близо.</value>
+  </data>
+  <data name="SmartDescUsedReserved" xml:space="preserve">
+    <value>Резервни блокове, вече използвани за замяна на дефектни. Трябва да остава нула или да расте много бавно.</value>
+  </data>
+  <data name="SmartDescPercentageUsed" xml:space="preserve">
+    <value>Каква част от заявената от производителя издръжливост при запис е изразходвана. Може да надхвърли 100; дискът може да продължи да работи, но извън гарантираното.</value>
+  </data>
+  <data name="SmartDescRemainingLife" xml:space="preserve">
+    <value>Оставащ живот според производителя, по износването на паметните клетки. Отброява от 100.</value>
+  </data>
+  <data name="SmartDescWearLeveling" xml:space="preserve">
+    <value>Износване на паметните клетки. Суровата стойност обикновено е средният брой цикли на изтриване; текущата стойност отброява от 100 към края на заявения живот.</value>
+  </data>
+  <data name="SmartDescThermalManagement" xml:space="preserve">
+    <value>Колко често и за колко време дискът сам се е забавил, за да се охлади. Над нула означава, че се прегрява при натоварване.</value>
+  </data>
+  <data name="SmartDescTemperatureTime" xml:space="preserve">
+    <value>Време, през което дискът е бил над предупредителната или критичната си температура. Трябва да е нула.</value>
+  </data>
+  <data name="SmartDescTemperature" xml:space="preserve">
+    <value>Температура, измерена от диска. Продължително високите температури скъсяват живота му.</value>
+  </data>
+  <data name="SmartDescReadCommands" xml:space="preserve">
+    <value>Брой команди за четене, изпратени от компютъра.</value>
+  </data>
+  <data name="SmartDescWriteCommands" xml:space="preserve">
+    <value>Брой команди за запис, изпратени от компютъра.</value>
+  </data>
+  <data name="SmartDescHostReads" xml:space="preserve">
+    <value>Количество данни, прочетени от компютъра от диска през целия му живот.</value>
+  </data>
+  <data name="SmartDescHostWrites" xml:space="preserve">
+    <value>Количество данни, записани от компютъра на диска през целия му живот. Записът е това, което износва флаш паметта.</value>
+  </data>
+  <data name="SmartDescBusyTime" xml:space="preserve">
+    <value>Време, през което контролерът е бил зает с команди.</value>
+  </data>
+  <data name="SmartDescPowerCycles" xml:space="preserve">
+    <value>Колко пъти дискът е бил включван.</value>
+  </data>
+  <data name="SmartDescPowerOnHours" xml:space="preserve">
+    <value>Време, през което дискът е бил включен през целия му живот.</value>
+  </data>
+  <data name="SmartDescUnsafeShutdowns" xml:space="preserve">
+    <value>Колко пъти захранването е спирало без правилно изключване. Всяко от тях може да струва данни, които още не са били записани.</value>
+  </data>
+  <data name="SmartDescMediaErrors" xml:space="preserve">
+    <value>Данни, които дискът не е могъл да прочете правилно. Трябва да е нула; растяща стойност е сериозен признак.</value>
+  </data>
+  <data name="SmartDescErrorLog" xml:space="preserve">
+    <value>Записи в журнала за грешки на диска. Много дискове броят и безвредни команди, които не поддържат, така че бавното нарастване е обичайно.</value>
+  </data>
+  <data name="SmartDescReallocated" xml:space="preserve">
+    <value>Дефектни сектори, заменени с резервни. Няколко, които не се променят, са безвредни; растяща стойност предвещава повреда.</value>
+  </data>
+  <data name="SmartDescReallocationEvents" xml:space="preserve">
+    <value>Колко пъти дискът е преместил данни от дефектен сектор в резервен. Не трябва да расте.</value>
+  </data>
+  <data name="SmartDescPending" xml:space="preserve">
+    <value>Сектори, които не са могли да бъдат прочетени и чакат проверка или замяна. Трябва да е нула; данните в тях може да са изгубени.</value>
+  </data>
+  <data name="SmartDescUncorrectable" xml:space="preserve">
+    <value>Грешки, които дискът не е могъл да коригира. Трябва да е нула; всяко нарастване означава, че данни са загубени или може да са загубени.</value>
+  </data>
+  <data name="SmartDescCrcErrors" xml:space="preserve">
+    <value>Грешки при пренос между диска и компютъра. Причината почти винаги е кабелът или конекторът, а не дискът. Броят никога не намалява.</value>
+  </data>
+  <data name="SmartDescProgramFail" xml:space="preserve">
+    <value>Неуспешни опити за запис във флаш паметта. Трябва да е нула или да расте много бавно.</value>
+  </data>
+  <data name="SmartDescEraseFail" xml:space="preserve">
+    <value>Неуспешни опити за изтриване на флаш паметта. Трябва да е нула или да расте много бавно.</value>
+  </data>
+  <data name="SmartDescBadBlocks" xml:space="preserve">
+    <value>Блокове памет, маркирани като дефектни. Някои съществуват от завода; нарастване по време на употреба е признакът, който трябва да се следи.</value>
+  </data>
+  <data name="SmartDescEraseCount" xml:space="preserve">
+    <value>Цикли на изтриване на паметните клетки. Всяка клетка издържа само ограничен брой.</value>
+  </data>
+  <data name="SmartDescEcc" xml:space="preserve">
+    <value>Грешки при четене, поправени от коригирането на грешки. До известна степен е нормално; скалата се различава между производителите.</value>
+  </data>
+  <data name="SmartDescWriteErrorRate" xml:space="preserve">
+    <value>Грешки при запис. Суровата стойност се мащабира различно от всеки производител; преценявайте я по текущата стойност спрямо прага.</value>
+  </data>
+  <data name="SmartDescReadErrorRate" xml:space="preserve">
+    <value>Грешки при четене. Суровата стойност се мащабира различно от всеки производител и може да е огромна при здрав диск; преценявайте я по текущата стойност спрямо прага.</value>
+  </data>
+  <data name="SmartDescSeekErrorRate" xml:space="preserve">
+    <value>Грешки при позиционирането на главите. Суровата стойност се мащабира различно от всеки производител; преценявайте я по текущата стойност спрямо прага.</value>
+  </data>
+  <data name="SmartDescSpinRetry" xml:space="preserve">
+    <value>Опити, които са били нужни, за да се върнат пластините до скорост. Трябва да е нула; нарастването сочи механичен проблем или проблем със захранването.</value>
+  </data>
+  <data name="SmartDescSpinUp" xml:space="preserve">
+    <value>Време, което пластините отнемат, за да достигнат скорост. Диск, който тук става по-бавен, се износва механично.</value>
+  </data>
+  <data name="SmartDescStartStop" xml:space="preserve">
+    <value>Колко пъти пластините са били стартирани и спирани.</value>
+  </data>
+  <data name="SmartDescLoadCycles" xml:space="preserve">
+    <value>Колко пъти главите са били паркирани и върнати. Дисковете са проектирани за няколкостотин хиляди цикъла.</value>
+  </data>
+  <data name="SmartDescShock" xml:space="preserve">
+    <value>Удари или вибрации, регистрирани от диска по време на работа.</value>
+  </data>
+  <data name="SmartDescEndToEnd" xml:space="preserve">
+    <value>Данни, променени по пътя им през собствената памет на диска. Трябва да е нула; нарастването е дефект на диска.</value>
+  </data>
+  <data name="SmartDescCommandTimeout" xml:space="preserve">
+    <value>Команди, прекъснати, защото дискът не е отговорил навреме. Често е кабелът или захранването.</value>
+  </data>
+  <data name="SmartDescDownshift" xml:space="preserve">
+    <value>Колко пъти връзката е падала до по-ниска скорост. Обикновено е кабелът или конекторът.</value>
+  </data>
+  <data name="SmartVerdictGood" xml:space="preserve">
+    <value>Добро</value>
+  </data>
+  <data name="SmartVerdictCaution" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="SmartVerdictBad" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="SmartReasonNone" xml:space="preserve">
+    <value>Никоя стойност не сочи проблем.</value>
+  </data>
+  <data name="SmartReasonSpareWarning" xml:space="preserve">
+    <value>Дискът предупреждава, че резервното му място привършва.</value>
+  </data>
+  <data name="SmartReasonTemperatureWarning" xml:space="preserve">
+    <value>Дискът предупреждава, че температурата му е извън обхвата.</value>
+  </data>
+  <data name="SmartReasonReliability" xml:space="preserve">
+    <value>Дискът съобщава, че вече не е надежден.</value>
+  </data>
+  <data name="SmartReasonReadOnly" xml:space="preserve">
+    <value>Дискът е преминал в режим само за четене.</value>
+  </data>
+  <data name="SmartReasonBackup" xml:space="preserve">
+    <value>Архивирането на енергозависимата памет е неуспешно.</value>
+  </data>
+  <data name="SmartReasonSpareBelow" xml:space="preserve">
+    <value>Наличният резерв {0} % е под прага от {1} %.</value>
+  </data>
+  <data name="SmartReasonSpareAt" xml:space="preserve">
+    <value>Наличният резерв {0} % е достигнал прага от {1} %.</value>
+  </data>
+  <data name="SmartReasonUsed" xml:space="preserve">
+    <value>{0} % от заявената издръжливост при запис е изразходвана.</value>
+  </data>
+  <data name="SmartReasonMediaErrors" xml:space="preserve">
+    <value>{0:N0} грешки при четене на данни.</value>
+  </data>
+  <data name="SmartReasonBelowThreshold" xml:space="preserve">
+    <value>{0}: текущата стойност {1} е достигнала прага {2}. Очаква се дискът да откаже.</value>
+  </data>
+  <data name="SmartReasonNonZero" xml:space="preserve">
+    <value>{0}: {1:N0}. Трябва да е нула.</value>
+  </data>
+  <data name="SmartReasonLife" xml:space="preserve">
+    <value>Оставащ живот {0}.</value>
+  </data>
+  <data name="SmartReasonLibrary" xml:space="preserve">
+    <value>SMART стойностите заедно се оценяват по този начин.</value>
+  </data>
+  <data name="SmartNoteCrc" xml:space="preserve">
+    <value>{0:N0} грешки при пренос: проверете кабела и конектора. Това не се отнася за диска.</value>
+  </data>
+  <data name="SmartReasonRisen" xml:space="preserve">
+    <value>{0}: нараснало от {1:N0} до {2:N0} от {3:d}.</value>
+  </data>
+  <data name="SmartReasonFallen" xml:space="preserve">
+    <value>{0}: намаляло от {1:N0} до {2:N0} от {3:d}.</value>
+  </data>
+  <data name="SmartNoteWear" xml:space="preserve">
+    <value>При темпа от {0:d} насам заявената издръжливост при запис се изразходва след около {1:0.#} години.</value>
+  </data>
+  <data name="SmartColumnChange" xml:space="preserve">
+    <value>От {0:d}</value>
+  </data>
+  <data name="SmartDriveWarningFormat" xml:space="preserve">
+    <value>{0}: {1}. {2}</value>
+  </data>
+  <data name="SmartDrivesFormat" xml:space="preserve">
+    <value>Дискове: {0}</value>
+  </data>
+  <data name="SmartDriveItemFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="MemoryOpen" xml:space="preserve">
+    <value>Подробности за паметта</value>
+  </data>
+  <data name="MemoryTitle" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="MemorySummary" xml:space="preserve">
+    <value>Тайминги на паметта</value>
+  </data>
+  <data name="MemoryTimingsTitle" xml:space="preserve">
+    <value>Използвани тайминги</value>
+  </data>
+  <data name="MemoryTimingsHint" xml:space="preserve">
+    <value>Как в момента е настроен контролерът на паметта, в такта на часовника. По-ниско е по-бързо, стига паметта да остава стабилна.</value>
+  </data>
+  <data name="MemoryModulesTitle" xml:space="preserve">
+    <value>Модули</value>
+  </data>
+  <data name="MemoryColumnTiming" xml:space="preserve">
+    <value>Тайминг</value>
+  </data>
+  <data name="MemoryColumnDescription" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="MemoryDescSpeed" xml:space="preserve">
+    <value>Скорост на предаване на паметта. Тактът е наполовина от нея: DDR4-3600 е такт 1800 MHz.</value>
+  </data>
+  <data name="MemoryDescCl" xml:space="preserve">
+    <value>CAS латентност: цикли между команда за четене и първите данни. Най-известният тайминг и първото число на обозначението.</value>
+  </data>
+  <data name="MemoryDescRcd" xml:space="preserve">
+    <value>Цикли между отварянето на ред и четенето или записа в него. Второто число на обозначението.</value>
+  </data>
+  <data name="MemoryDescRp" xml:space="preserve">
+    <value>Цикли за затваряне на ред, преди да може да се отвори друг. Третото число на обозначението.</value>
+  </data>
+  <data name="MemoryDescRas" xml:space="preserve">
+    <value>Най-краткото време, през което редът трябва да остане отворен. Четвъртото число на обозначението.</value>
+  </data>
+  <data name="MemoryDescRc" xml:space="preserve">
+    <value>Най-краткото време между отварянето на ред и отварянето на следващия в същата банка: приблизително tRAS плюс tRP.</value>
+  </data>
+  <data name="MemoryDescCommandRate" xml:space="preserve">
+    <value>Колко цикъла командата се държи на шината. 1T е по-бързо, 2T е по-лесно за стабилност.</value>
+  </data>
+  <data name="MemoryDescGearDown" xml:space="preserve">
+    <value>Командите се приемат само на всеки втори фронт на такта. Улеснява стабилността при високи скорости; нечетните CAS латентности тогава се закръглят нагоре.</value>
+  </data>
+  <data name="MemoryDescRrd" xml:space="preserve">
+    <value>Цикли между отварянето на редове в две банки: S за банки в различни групи, L за същата група.</value>
+  </data>
+  <data name="MemoryDescFaw" xml:space="preserve">
+    <value>Прозорец, в който най-много четири реда могат да се отворят. Ограничава мощността, която чиповете консумират.</value>
+  </data>
+  <data name="MemoryDescWtr" xml:space="preserve">
+    <value>Цикли между запис и следващо четене: S за различни групи банки, L за същата група.</value>
+  </data>
+  <data name="MemoryDescWr" xml:space="preserve">
+    <value>Цикли след запис, преди редът да може да се затвори.</value>
+  </data>
+  <data name="MemoryDescRtp" xml:space="preserve">
+    <value>Цикли след четене, преди редът да може да се затвори.</value>
+  </data>
+  <data name="MemoryDescCwl" xml:space="preserve">
+    <value>CAS латентност при запис: цикли между команда за запис и първите данни.</value>
+  </data>
+  <data name="MemoryDescRfcFgr" xml:space="preserve">
+    <value>Време за опресняване в режимите на опресняване 2x и 4x, които опресняват два или четири пъти по-често за по-кратко време всеки път. Значение има само използваният режим.</value>
+  </data>
+  <data name="MemoryDescRfcSb" xml:space="preserve">
+    <value>DDR5: цикли, които отнема опресняване на същата банка. То опреснява същата банка във всяка група банки, докато останалите банки остават използваеми.</value>
+  </data>
+  <data name="MemoryDescRefi" xml:space="preserve">
+    <value>Цикли между две опреснявания. По-висока стойност оставя повече време за четене и запис, но паметта трябва да остава достатъчно хладна, за да пази данните толкова дълго.</value>
+  </data>
+  <data name="MemoryDescCke" xml:space="preserve">
+    <value>Най-краткото време, през което сигналът за разрешаване на такта остава в едно състояние, например когато паметта влиза или излиза от режим на пестене на енергия.</value>
+  </data>
+  <data name="MemoryDescStag" xml:space="preserve">
+    <value>Цикли между опресняванията на различни ранкове, за да не консумират ток едновременно.</value>
+  </data>
+  <data name="MemoryDescMod" xml:space="preserve">
+    <value>Цикли след задаване на регистър на режима, преди следващата команда. PDA е вариантът, който адресира отделни чипове.</value>
+  </data>
+  <data name="MemoryDescMrd" xml:space="preserve">
+    <value>Цикли между две команди, които задават регистри на режима. PDA е вариантът, който адресира отделни чипове.</value>
+  </data>
+  <data name="MemoryDescWrmpr" xml:space="preserve">
+    <value>Цикли между запис и четене на многоцелевия регистър на чиповете, който се използва при обучението на паметта.</value>
+  </data>
+  <data name="MemoryDescBan" xml:space="preserve">
+    <value>Настройка на контролера на паметта, която задържа четения (или записи), които биха следвали един друг на определени къси разстояния. 0 е изключено.</value>
+  </data>
+  <data name="MemoryDescRcpage" xml:space="preserve">
+    <value>Ограничава колко често един ред може да се отваря в рамките на период от време, като защита срещу row hammer. 0 е изключено.</value>
+  </data>
+  <data name="MemoryDescPhy" xml:space="preserve">
+    <value>Закъснения на интерфейса на паметта в процесора (PHY): WRD между данните за запис, WRL до данните за запис, RDL до данните за четене. Задава се от обучението.</value>
+  </data>
+  <data name="MemoryDescPowerDown" xml:space="preserve">
+    <value>Дали паметта може да премине в състояние на пестене на енергия, докато е в покой. Изключено може да намали малко латентността.</value>
+  </data>
+  <data name="MemoryDescBgs" xml:space="preserve">
+    <value>Bank group swap: как адресите се разпределят между групите банки, което определя какво може да работи паралелно. Alt е алтернативното разпределение.</value>
+  </data>
+  <data name="MemoryDescRfc" xml:space="preserve">
+    <value>Цикли, които отнема опресняването, през които паметта не може да се използва. Зависи силно от чиповете на паметта.</value>
+  </data>
+  <data name="MemoryDescRdrd" xml:space="preserve">
+    <value>Цикли между две четения: SCL в същата група банки, SC в същия ранк, SD в друг ранк на модула, DD в друг модул.</value>
+  </data>
+  <data name="MemoryDescWrwr" xml:space="preserve">
+    <value>Цикли между два записа: SCL в същата група банки, SC в същия ранк, SD в друг ранк на модула, DD в друг модул.</value>
+  </data>
+  <data name="MemoryDescRdwr" xml:space="preserve">
+    <value>Цикли между четене и следващ запис.</value>
+  </data>
+  <data name="MemoryDescWrrd" xml:space="preserve">
+    <value>Цикли между запис и четене в друг ранк или модул.</value>
+  </data>
+  <data name="MemoryDescProcOdt" xml:space="preserve">
+    <value>Терминиращо съпротивление на процесора за линиите за данни. Една от основните настройки за стабилност при високи скорости.</value>
+  </data>
+  <data name="MemoryDescRtt" xml:space="preserve">
+    <value>Терминиращо съпротивление на чиповете на паметта: Nom, докато се чете или записва друг ранк, Wr, докато се записва този ранк, Park, докато е в покой. Като част от 240 ома.</value>
+  </data>
+  <data name="MemoryDescDrvStr" xml:space="preserve">
+    <value>Колко силно процесорът задвижва тази група сигнални линии: такта, адреса и командите, избора на чип и управлението на терминирането, или разрешаването на такта. По-ниско съпротивление означава по-силен сигнал.</value>
+  </data>
+  <data name="MemoryDescSetup" xml:space="preserve">
+    <value>Колко е изместена тази група сигнали спрямо такта, зададено от фърмуера. Нула е стойността по подразбиране.</value>
+  </data>
+  <data name="CategoryHighest" xml:space="preserve">
+    <value>Най-високи</value>
+  </data>
+  <data name="CategoryLowest" xml:space="preserve">
+    <value>Най-ниски</value>
+  </data>
+  <data name="CategoryDevices" xml:space="preserve">
+    <value>Най-високи по устройство</value>
+  </data>
+  <data name="CategoryLimits" xml:space="preserve">
+    <value>Граници</value>
+  </data>
+  <data name="CategoryLimitsKept" xml:space="preserve">
+    <value>Всички в границите</value>
+  </data>
+  <data name="SummaryHealth" xml:space="preserve">
+    <value>Състояние</value>
+  </data>
+  <data name="SummaryLoad" xml:space="preserve">
+    <value>Натоварване</value>
+  </data>
+  <data name="SummaryTemperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="SummaryPower" xml:space="preserve">
+    <value>Мощност</value>
+  </data>
+  <data name="SummaryClock" xml:space="preserve">
+    <value>Такт</value>
+  </data>
+  <data name="SummaryVoltage" xml:space="preserve">
+    <value>Напрежение</value>
+  </data>
+  <data name="SummaryFan" xml:space="preserve">
+    <value>Вентилатор</value>
+  </data>
+  <data name="ExpandTree" xml:space="preserve">
+    <value>Разгъване на всичко</value>
+  </data>
+  <data name="CollapseTree" xml:space="preserve">
+    <value>Свиване на всичко</value>
+  </data>
+  <data name="ResetValues" xml:space="preserve">
+    <value>Нулиране на мин., макс. и средно</value>
+  </data>
+  <data name="ResetHardware" xml:space="preserve">
+    <value>Презареждане на хардуера</value>
+  </data>
+  <data name="ResetHardwareHint" xml:space="preserve">
+    <value>Отваря отново всички устройства, например след като сте свързали ново. Мин., макс. и средно започват отначало.</value>
+  </data>
+  <data name="DetailAutomaticLimit" xml:space="preserve">
+    <value>Автоматична граница</value>
+  </data>
+  <data name="DetailCriticalLimit" xml:space="preserve">
+    <value>Критична граница</value>
+  </data>
+  <data name="MinimizeOnClose" xml:space="preserve">
+    <value>Минимизиране при затваряне</value>
+  </data>
+  <data name="AboutOpen" xml:space="preserve">
+    <value>Относно</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Относно Hardware Buddy</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="AboutCopyright" xml:space="preserve">
+    <value>Базирано на LibreHardwareMonitor, © LibreHardwareMonitor и сътрудници</value>
+  </data>
+  <data name="AboutUpstream" xml:space="preserve">
+    <value>LibreHardwareMonitor в GitHub</value>
+  </data>
+  <data name="AboutAuthor" xml:space="preserve">
+    <value>© 2026 HyperCriSiS</value>
+  </data>
+  <data name="AboutProject" xml:space="preserve">
+    <value>Уебсайт на проекта</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Лиценз: Mozilla Public License 2.0</value>
+  </data>
+  <data name="AboutClose" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="TrayTooltipListOpen" xml:space="preserve">
+    <value>Сензори в подсказката…</value>
+  </data>
+  <data name="TrayTooltipListHint" xml:space="preserve">
+    <value>Показва сензорите в подсказката на иконата в областта за известяване, за да ги подредите или премахнете.</value>
+  </data>
+  <data name="TrayTooltipListTitle" xml:space="preserve">
+    <value>Сензори в подсказката в областта за известяване</value>
+  </data>
+  <data name="TrayTooltipListEmpty" xml:space="preserve">
+    <value>Няма избран сензор, затова подсказката показва закачените сензори. За да добавите такъв, щракнете с десния бутон върху него в дървото на сензорите и изберете „Показване в подсказката в областта за известяване“.</value>
+  </data>
+  <data name="TrayTooltipListPreview" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="TrayTooltipListMissing" xml:space="preserve">
+    <value>Не присъства</value>
+  </data>
+  <data name="TrayTooltipMoveUp" xml:space="preserve">
+    <value>Нагоре</value>
+  </data>
+  <data name="TrayTooltipMoveDown" xml:space="preserve">
+    <value>Надолу</value>
+  </data>
+  <data name="TrayTooltipRemove" xml:space="preserve">
+    <value>Премахване</value>
+  </data>
+  <data name="TrayTooltipRemoveAll" xml:space="preserve">
+    <value>Премахване на всички</value>
+  </data>
+  <data name="ThemeModeLabel" xml:space="preserve">
+    <value>Цветови режим</value>
+  </data>
+  <data name="ThemeModeSystem" xml:space="preserve">
+    <value>Като Windows</value>
+  </data>
+  <data name="ThemeModeLight" xml:space="preserve">
+    <value>Светъл</value>
+  </data>
+  <data name="ThemeModeDark" xml:space="preserve">
+    <value>Тъмен</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Размер на шрифта</value>
+  </data>
+  <data name="FontDefault" xml:space="preserve">
+    <value>По подразбиране</value>
+  </data>
+  <data name="OptionsMeasurement" xml:space="preserve">
+    <value>Измерване</value>
+  </data>
+  <data name="PollIntervalLabel" xml:space="preserve">
+    <value>Обновяване на всеки</value>
+  </data>
+  <data name="PollIntervalHint" xml:space="preserve">
+    <value>Колко често се четат сензорите. По-кратките интервали реагират по-бързо и струват малко повече процесорно време.</value>
+  </data>
+  <data name="SecondsFormat" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="PawnIoInstall" xml:space="preserve">
+    <value>Инсталиране на PawnIO</value>
+  </data>
+  <data name="PawnIoUpdate" xml:space="preserve">
+    <value>Обновяване на PawnIO</value>
+  </data>
+  <data name="PawnIoInstallHint" xml:space="preserve">
+    <value>Изтегля официалната инсталация от github.com/namazso/PawnIO.Setup, проверява дали namazso я е подписал, и я изпълнява. Показанията се прекъсват междувременно, а сензорите се появяват без рестарт, освен ако инсталацията не поиска такъв.</value>
+  </data>
+  <data name="WarningPawnIoInstallFailed" xml:space="preserve">
+    <value>PawnIO не можа да бъде инсталиран или обновен. Инсталирайте го от pawnio.eu и рестартирайте приложението.</value>
+  </data>
+  <data name="WarningPawnIoRestart" xml:space="preserve">
+    <value>PawnIO е инсталиран. Рестартирайте Windows, за да се появят всички сензори.</value>
+  </data>
+  <data name="HardwareLabel" xml:space="preserve">
+    <value>Четене на хардуер</value>
+  </data>
+  <data name="HardwareHint" xml:space="preserve">
+    <value>Изключеният хардуер изобщо не се отваря, например когато друга програма го управлява или устройство се държи неправилно. Контролери за охлаждане са хъбове за вентилатори, помпи, сензори за дебит, RGB контролери и AIO охладители, свързани през USB. Промяната се прилага при следващото обновяване.</value>
+  </data>
+  <data name="HardwareMotherboard" xml:space="preserve">
+    <value>Дънна платка</value>
+  </data>
+  <data name="HardwareCpu" xml:space="preserve">
+    <value>Процесор</value>
+  </data>
+  <data name="HardwareMemory" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="HardwareGpu" xml:space="preserve">
+    <value>Графични карти</value>
+  </data>
+  <data name="HardwareStorage" xml:space="preserve">
+    <value>Дискове</value>
+  </data>
+  <data name="HardwareNetwork" xml:space="preserve">
+    <value>Мрежа</value>
+  </data>
+  <data name="HardwareController" xml:space="preserve">
+    <value>Контролери за охлаждане</value>
+  </data>
+  <data name="HardwarePsu" xml:space="preserve">
+    <value>Захранвания</value>
+  </data>
+  <data name="HardwareBattery" xml:space="preserve">
+    <value>Батерии</value>
+  </data>
+  <data name="HardwarePowerMonitor" xml:space="preserve">
+    <value>Монитори на захранването</value>
+  </data>
+  <data name="ExcludeUsbDrives" xml:space="preserve">
+    <value>Пропускане на USB дисковете</value>
+  </data>
+  <data name="ExcludeUsbDrivesHint" xml:space="preserve">
+    <value>Дисковете, свързани през USB, не се четат. Дисковете в Thunderbolt или eSATA кутии все още се четат.</value>
+  </data>
+  <data name="ReportCopyFailedFormat" xml:space="preserve">
+    <value>Отчетът не можа да бъде копиран: {0}</value>
+  </data>
+  <data name="ReportSaveFailedFormat" xml:space="preserve">
+    <value>Отчетът не можа да бъде запазен: {0}</value>
+  </data>
+  <data name="ReportFailedFormat" xml:space="preserve">
+    <value>Отчетът не можа да бъде създаден: {0}</value>
+  </data>
+  <data name="PropertyAdapter" xml:space="preserve">
+    <value>Адаптер</value>
+  </data>
+  <data name="PropertyBIOSDate" xml:space="preserve">
+    <value>Дата на BIOS</value>
+  </data>
+  <data name="PropertyBIOSVendor" xml:space="preserve">
+    <value>Производител на BIOS</value>
+  </data>
+  <data name="PropertyBIOSVersion" xml:space="preserve">
+    <value>Версия на BIOS</value>
+  </data>
+  <data name="PropertyBusType" xml:space="preserve">
+    <value>Тип шина</value>
+  </data>
+  <data name="PropertyCapacity" xml:space="preserve">
+    <value>Капацитет</value>
+  </data>
+  <data name="PropertyChipDensity" xml:space="preserve">
+    <value>Плътност на чипа</value>
+  </data>
+  <data name="PropertyChipWidth" xml:space="preserve">
+    <value>Ширина на чипа</value>
+  </data>
+  <data name="PropertyConnection" xml:space="preserve">
+    <value>Връзка</value>
+  </data>
+  <data name="PropertyControllerVendor" xml:space="preserve">
+    <value>Производител на контролера</value>
+  </data>
+  <data name="PropertyController" xml:space="preserve">
+    <value>Контролер</value>
+  </data>
+  <data name="PropertyCores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="PropertyDRAMManufacturer" xml:space="preserve">
+    <value>Производител на DRAM</value>
+  </data>
+  <data name="PropertyDeviceID" xml:space="preserve">
+    <value>ID на устройството</value>
+  </data>
+  <data name="PropertyDriveType" xml:space="preserve">
+    <value>Тип на диска</value>
+  </data>
+  <data name="PropertyDriverBranch" xml:space="preserve">
+    <value>Клон на драйвера</value>
+  </data>
+  <data name="PropertyDriverDate" xml:space="preserve">
+    <value>Дата на драйвера</value>
+  </data>
+  <data name="PropertyDriverDescription" xml:space="preserve">
+    <value>Описание на драйвера</value>
+  </data>
+  <data name="PropertyDriverProvider" xml:space="preserve">
+    <value>Доставчик на драйвера</value>
+  </data>
+  <data name="PropertyDriverVersion" xml:space="preserve">
+    <value>Версия на драйвера</value>
+  </data>
+  <data name="PropertyFamily" xml:space="preserve">
+    <value>Семейство</value>
+  </data>
+  <data name="PropertyFirmware" xml:space="preserve">
+    <value>Фърмуер</value>
+  </data>
+  <data name="PropertyHealthStatus" xml:space="preserve">
+    <value>Състояние на здравето</value>
+  </data>
+  <data name="PropertyHealth" xml:space="preserve">
+    <value>Здраве</value>
+  </data>
+  <data name="PropertyHostReads" xml:space="preserve">
+    <value>Четения от хоста</value>
+  </data>
+  <data name="PropertyHostWrites" xml:space="preserve">
+    <value>Записи от хоста</value>
+  </data>
+  <data name="PropertyInterfaceType" xml:space="preserve">
+    <value>Тип интерфейс</value>
+  </data>
+  <data name="PropertyJEDECProfile" xml:space="preserve">
+    <value>Профил JEDEC</value>
+  </data>
+  <data name="PropertyManufacturer" xml:space="preserve">
+    <value>Производител</value>
+  </data>
+  <data name="PropertyManufacturingDate" xml:space="preserve">
+    <value>Дата на производство</value>
+  </data>
+  <data name="PropertyMatchingDeviceID" xml:space="preserve">
+    <value>Съответстващо ID на устройството</value>
+  </data>
+  <data name="PropertyMemoryType" xml:space="preserve">
+    <value>Тип памет</value>
+  </data>
+  <data name="PropertyModel" xml:space="preserve">
+    <value>Модел</value>
+  </data>
+  <data name="PropertyModuleManufacturer" xml:space="preserve">
+    <value>Производител на модула</value>
+  </data>
+  <data name="PropertyModuleType" xml:space="preserve">
+    <value>Тип модул</value>
+  </data>
+  <data name="PropertyOperationalStatus" xml:space="preserve">
+    <value>Работно състояние</value>
+  </data>
+  <data name="PropertyOverCurrentProtection" xml:space="preserve">
+    <value>Защита от свръхток</value>
+  </data>
+  <data name="PropertyPCIeLinkMaximum" xml:space="preserve">
+    <value>Максимум на PCIe връзката</value>
+  </data>
+  <data name="PropertyPartNumber" xml:space="preserve">
+    <value>Номер на частта</value>
+  </data>
+  <data name="PropertyPowerLimitDefault" xml:space="preserve">
+    <value>Граница на мощността по подразбиране</value>
+  </data>
+  <data name="PropertyPowerLimit" xml:space="preserve">
+    <value>Граница на мощността</value>
+  </data>
+  <data name="PropertyPreferredCores" xml:space="preserve">
+    <value>Предпочитани ядра</value>
+  </data>
+  <data name="PropertyProduct" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="PropertyRanks" xml:space="preserve">
+    <value>Ранкове</value>
+  </data>
+  <data name="PropertyStepping" xml:space="preserve">
+    <value>Степинг</value>
+  </data>
+  <data name="PropertySubsystemID" xml:space="preserve">
+    <value>ID на подсистемата</value>
+  </data>
+  <data name="PropertyThreads" xml:space="preserve">
+    <value>Нишки</value>
+  </data>
+  <data name="PropertyVendor" xml:space="preserve">
+    <value>Доставчик</value>
+  </data>
+  <data name="PropertyVersion" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="LimitInvalid" xml:space="preserve">
+    <value>Въведете число или изберете „Без ограничение“.</value>
+  </data>
+  <data name="WebServerPortLabel" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="WebServerPortHint" xml:space="preserve">
+    <value>Портът, към който се свързват други приложения, по подразбиране 8085. Сменете го, ако друга програма използва този порт.</value>
+  </data>
+  <data name="StartupTaskDescription" xml:space="preserve">
+    <value>Стартира Hardware Buddy, когато влезете в Windows.</value>
+  </data>
+  <data name="LogIntervalLabel" xml:space="preserve">
+    <value>Запис на всеки</value>
+  </data>
+  <data name="LogIntervalHint" xml:space="preserve">
+    <value>Най-краткото време между два реда на CSV дневника. Всеки ред съдържа показанието от този момент. „Всяко показание“ записва ред при всяко обновяване.</value>
+  </data>
+  <data name="LogIntervalEveryReading" xml:space="preserve">
+    <value>Всяко показание</value>
+  </data>
+  <data name="LogFileLabel" xml:space="preserve">
+    <value>Нов файл</value>
+  </data>
+  <data name="LogFileHint" xml:space="preserve">
+    <value>Всеки ден започва нов CSV файл или един файл съдържа всичко от стартирането до затварянето на приложението. Промяна на закачените сензори винаги започва нов файл.</value>
+  </data>
+  <data name="LogFilePerDay" xml:space="preserve">
+    <value>Всеки ден</value>
+  </data>
+  <data name="LogFilePerSession" xml:space="preserve">
+    <value>За сесия</value>
+  </data>
+  <data name="HistoryLabelFormat" xml:space="preserve">
+    <value>История (последните {0})</value>
+  </data>
+  <data name="HistoryWindowLabel" xml:space="preserve">
+    <value>Историята обхваща</value>
+  </data>
+  <data name="HistoryWindowHint" xml:space="preserve">
+    <value>Докъде назад стига историята в панела с подробности. По-дълъг период държи повече показания в паметта.</value>
+  </data>
+  <data name="MinutesFormat" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="HoursFormat" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="WebServerSignIn" xml:space="preserve">
+    <value>Изискване на вход</value>
+  </data>
+  <data name="WebServerSignInHint" xml:space="preserve">
+    <value>Клиентите трябва да изпращат това потребителско име и парола. Те се предават некриптирани през HTTP, затова използвайте отделна парола.</value>
+  </data>
+  <data name="WebServerUserName" xml:space="preserve">
+    <value>Потребителско име</value>
+  </data>
+  <data name="WebServerPassword" xml:space="preserve">
+    <value>Парола</value>
+  </data>
+  <data name="WebServerPasswordSet" xml:space="preserve">
+    <value>Задаване</value>
+  </data>
+  <data name="WebServerPasswordStored" xml:space="preserve">
+    <value>Паролата е зададена.</value>
+  </data>
+  <data name="WebServerSignInIncomplete" xml:space="preserve">
+    <value>Задайте потребителско име и парола. Дотогава уеб сървърът отказва всяка заявка.</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Език</value>
+  </data>
+  <data name="LanguageHint" xml:space="preserve">
+    <value>Езикът на приложението. „Като Windows“ използва езика на Windows, ако приложението го има, иначе английски. Нов език се прилага от следващото стартиране.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Като Windows</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Новият език се прилага от следващото стартиране на приложението.</value>
+  </data>
+  <data name="SmartIntervalLabel" xml:space="preserve">
+    <value>Четене на данните на дисковете</value>
+  </data>
+  <data name="SmartIntervalHint" xml:space="preserve">
+    <value>Колко често дисковете се питат за SMART данните си, които включват температурата на повечето дискове. По-рядкото питане намалява натоварването на дисковете, които отговарят бавно.</value>
+  </data>
+  <data name="SmartIntervalEveryUpdate" xml:space="preserve">
+    <value>При всяко обновяване</value>
+  </data>
+  <data name="SmartIntervalFormat" xml:space="preserve">
+    <value>На всеки {0} обновявания</value>
+  </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Обновявания</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Автоматично инсталиране на нови версии</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Търси по-нова версия в GitHub, проверява изтеглянето ѝ спрямо хеша на изданието, инсталира я и рестартира приложението. Настройките и стартирането с Windows остават непроменени.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Търсене на обновявания</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>На всеки {0} часа</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Ежедневно</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Ежеседмично</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Персонализирано</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>часа</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Включване на предварителни издания</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Инсталира и тестови версии, които още не са окончателни издания.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Обновяване сега</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Търси по-нова версия сега. Ако има такава, тя се инсталира веднага и приложението се рестартира.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Търсене на по-нова версия…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Версия {0} е актуална. Последна проверка: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Изтегляне на версия {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>Обновяването не успя: {0}</value>
+  </data>
+  <data name="UpdateNotStartedFormat" xml:space="preserve">
+    <value>Версия {0} не стартира, например защото липсва нейната среда за изпълнение .NET. Приложението продължава да работи както е.</value>
+  </data>
+</root>
