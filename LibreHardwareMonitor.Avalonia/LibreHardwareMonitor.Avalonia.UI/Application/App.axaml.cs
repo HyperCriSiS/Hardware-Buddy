@@ -147,6 +147,74 @@ public sealed partial class App : AvaloniaApplication
     }
 
     /// <summary>
+    /// Looks whether a newer version is due a minute after the start and then every ten minutes, so the interval also
+    /// holds across restarts and sleep.
+    /// </summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static void StartUpdates(MainWindowViewModel viewModel, IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        Task.Run(AppUpdater.DeleteLeftovers);
+        viewModel.UpdateRequested += () => Update(viewModel, desktop);
+        void UpdateWhenDue()
+        {
+            if (viewModel.IsAutoUpdateEnabled &&
+                (viewModel.LastUpdateCheck is not { } last || DateTime.UtcNow - last >= TimeSpan.FromHours(viewModel.UpdateIntervalHours)))
+                Update(viewModel, desktop);
+        }
+
+        DispatcherTimer.RunOnce(UpdateWhenDue, TimeSpan.FromMinutes(1));
+        DispatcherTimer.Run(() =>
+        {
+            UpdateWhenDue();
+            return true;
+        }, TimeSpan.FromMinutes(10));
+    }
+
+    /// <summary>
+    /// Looks for a newer version and, if there is one, downloads it, checks it and ends the app so that the new version
+    /// replaces it and starts again.
+    /// </summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static async void Update(MainWindowViewModel viewModel, IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        if (viewModel.IsUpdating)
+            return;
+
+        viewModel.IsUpdating = true;
+        viewModel.UpdateStatus = LanguageResources.UpdateChecking;
+        try
+        {
+            AppRelease release = await AppUpdater.FindNewerAsync(viewModel.IncludePreReleases);
+            viewModel.LastUpdateCheck = DateTime.UtcNow;
+            viewModel.SaveSettings();
+            if (release is null)
+            {
+                viewModel.UpdateStatus = string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateUpToDateFormat, AppUpdater.CurrentVersion,
+                    DateTime.Now.ToString("g", CultureInfo.CurrentCulture));
+                return;
+            }
+
+            viewModel.UpdateStatus = string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateDownloadingFormat, release.Version);
+            string exe = await Task.Run(() => AppUpdater.DownloadAsync(release));
+
+            // The app comes back as it was: in the notification area or minimized if its window was not in view.
+            bool minimized = desktop.MainWindow is not { IsVisible: true } window || window.WindowState == WindowState.Minimized;
+            AppUpdater.StartApply(exe, minimized);
+            desktop.Shutdown();
+        }
+        catch (Exception exception) when (exception is HttpRequestException or IOException or UnauthorizedAccessException or
+                                              System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException or
+                                              OperationCanceledException or System.ComponentModel.Win32Exception)
+        {
+            viewModel.UpdateStatus = string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateFailedFormat, exception.Message);
+        }
+        finally
+        {
+            viewModel.IsUpdating = false;
+        }
+    }
+
+    /// <summary>
     /// The text sizes of their own, such as headings, at the default font size, by resource key.
     /// </summary>
     private static readonly (string Key, double Size)[] ScaledFontSizes =
@@ -364,7 +432,7 @@ public sealed partial class App : AvaloniaApplication
 
             // The gadget and warning windows close with the main window instead of keeping the app running without it.
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
-            desktop.MainWindow = new MainWindow(viewModel);
+            desktop.MainWindow = new MainWindow(viewModel, OperatingSystem.IsWindows() && desktop.Args?.Contains(AppUpdater.MinimizedArgument) == true);
             SingleInstance.OnShowRequested(() => Dispatcher.UIThread.Post(() => (desktop.MainWindow as MainWindow)?.Restore()));
 
             _monitor = new SensorMonitor(new JsonSettings(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -428,6 +496,9 @@ public sealed partial class App : AvaloniaApplication
             };
 
             _monitor.Start();
+
+            if (OperatingSystem.IsWindows())
+                StartUpdates(viewModel, desktop);
         }
 
         base.OnFrameworkInitializationCompleted();

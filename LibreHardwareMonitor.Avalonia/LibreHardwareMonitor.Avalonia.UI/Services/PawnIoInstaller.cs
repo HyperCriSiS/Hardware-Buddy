@@ -45,17 +45,8 @@ internal static class PawnIoInstaller
         string folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         try
         {
-            // The setup runs with administrator rights and loads libraries from its own folder, so the folder admits
-            // only administrators: other programs of the user cannot place a library there.
-            DirectorySecurity security = new();
-            security.SetAccessRuleProtection(true, false);
-            foreach (WellKnownSidType sid in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
-            {
-                security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid, null), FileSystemRights.FullControl,
-                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
-            }
-
-            security.CreateDirectory(folder);
+            // The setup runs with administrator rights and loads libraries from its own folder.
+            CreateAdministratorFolder(folder);
             string path = Path.Combine(folder, "PawnIO_setup.exe");
 
             using (CancellationTokenSource timeout = new(TimeSpan.FromMinutes(2)))
@@ -102,6 +93,29 @@ internal static class PawnIoInstaller
                 // A leftover setup in the temp folder does no harm.
             }
         }
+    }
+
+    /// <summary>
+    /// Creates a folder that admits only administrators, so that other programs of the user cannot place a library in
+    /// it for a program that runs from there with administrator rights.
+    /// </summary>
+    /// <param name="folder">The folder to create, which must not exist yet.</param>
+    /// <returns>The folder.</returns>
+    internal static string CreateAdministratorFolder(string folder)
+    {
+        if (Directory.Exists(folder))
+            throw new IOException("The folder exists already.");
+
+        DirectorySecurity security = new();
+        security.SetAccessRuleProtection(true, false);
+        foreach (WellKnownSidType sid in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+        {
+            security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid, null), FileSystemRights.FullControl,
+                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+        }
+
+        security.CreateDirectory(folder);
+        return folder;
     }
 
     /// <summary>

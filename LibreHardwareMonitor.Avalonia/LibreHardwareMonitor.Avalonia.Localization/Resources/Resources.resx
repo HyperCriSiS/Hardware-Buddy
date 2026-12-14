@@ -1516,4 +1516,55 @@
   <data name="SmartIntervalFormat" xml:space="preserve">
     <value>Every {0} updates</value>
   </data>
+  <data name="OptionsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="AutoUpdateEnabled" xml:space="preserve">
+    <value>Install new versions automatically</value>
+  </data>
+  <data name="AutoUpdateHint" xml:space="preserve">
+    <value>Looks for a newer version on GitHub, checks its download against the hash of the release, installs it and restarts the app. Settings and the start with Windows stay as they are.</value>
+  </data>
+  <data name="UpdateIntervalLabel" xml:space="preserve">
+    <value>Look for updates</value>
+  </data>
+  <data name="UpdateEveryHoursFormat" xml:space="preserve">
+    <value>Every {0} hours</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="UpdateCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="UpdateCustomHours" xml:space="preserve">
+    <value>Hours between two looks</value>
+  </data>
+  <data name="IncludePreReleases" xml:space="preserve">
+    <value>Include pre-releases</value>
+  </data>
+  <data name="IncludePreReleasesHint" xml:space="preserve">
+    <value>Also installs test builds that are not final releases yet.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="UpdateNowHint" xml:space="preserve">
+    <value>Looks for a newer version now. If there is one, it is installed right away and the app restarts.</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Looking for a newer version…</value>
+  </data>
+  <data name="UpdateUpToDateFormat" xml:space="preserve">
+    <value>Version {0} is up to date. Last looked: {1}.</value>
+  </data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve">
+    <value>Downloading version {0}…</value>
+  </data>
+  <data name="UpdateFailedFormat" xml:space="preserve">
+    <value>The update failed: {0}</value>
+  </data>
 </root>

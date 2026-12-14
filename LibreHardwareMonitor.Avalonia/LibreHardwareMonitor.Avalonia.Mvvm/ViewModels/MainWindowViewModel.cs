@@ -45,6 +45,12 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _isMinimizeToTray;
     private bool _isMinimizeOnClose;
     private bool _startMinimized;
+    private bool _isAutoUpdateEnabled;
+    private bool _includePreReleases;
+    private Choice<int> _selectedUpdateInterval = null!;
+    private int _customUpdateInterval = 24;
+    private string _updateStatus;
+    private bool _isUpdating;
     private readonly List<string> _categories = [];
     private StartViewOption _selectedStartView = null!;
     private ThemeOption _selectedTheme = null!;
@@ -120,6 +126,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _selectedPollInterval = PollIntervals[1];
         _selectedLogInterval = LogIntervals[0];
         _selectedLogFile = LogFiles[0];
+        _selectedUpdateInterval = UpdateIntervals[2];
         _selectedHistoryWindow = HistoryWindows[1];
         _selectedSmartInterval = SmartIntervals[0];
         _selectedSortOrder = SortOrders[0];
@@ -147,6 +154,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action InstallPawnIoRequested;
 
     /// <summary>
+    /// Occurs when the user asks to look for a newer version now.
+    /// </summary>
+    public event Action UpdateRequested;
+
+    /// <summary>
     /// Resets the minimum, maximum and average values of all sensors.
     /// </summary>
     public void ResetValues()
@@ -168,6 +180,14 @@ public sealed class MainWindowViewModel : ObservableObject
     public void InstallPawnIo()
     {
         InstallPawnIoRequested?.Invoke();
+    }
+
+    /// <summary>
+    /// Looks for a newer version now and installs it if there is one.
+    /// </summary>
+    public void Update()
+    {
+        UpdateRequested?.Invoke();
     }
 
     /// <summary>
@@ -311,6 +331,13 @@ public sealed class MainWindowViewModel : ObservableObject
         SelectedHistoryWindow = HistoryWindows.FirstOrDefault(choice => choice.Value == settings.HistoryWindow) ?? HistoryWindows[1];
         SelectedSmartInterval = SmartIntervals.FirstOrDefault(choice => choice.Value == settings.SmartInterval) ?? SmartIntervals[0];
         StartMinimized = settings.StartMinimized;
+        IsAutoUpdateEnabled = settings.IsAutoUpdateEnabled;
+        IncludePreReleases = settings.IncludePreReleases;
+        // An interval that is none of the choices is a custom one.
+        int hours = Math.Clamp(settings.UpdateIntervalHours, 1, 8760);
+        CustomUpdateInterval = hours;
+        SelectedUpdateInterval = UpdateIntervals.FirstOrDefault(choice => choice.Value == hours) ?? UpdateIntervals[^1];
+        LastUpdateCheck = settings.LastUpdateCheck;
         IsDashboardVisible = settings.StartView switch
         {
             StartView.Sensors => false,
@@ -418,6 +445,10 @@ public sealed class MainWindowViewModel : ObservableObject
             HistoryWindow = SelectedHistoryWindow.Value,
             SmartInterval = SelectedSmartInterval.Value,
             StartMinimized = StartMinimized,
+            IsAutoUpdateEnabled = IsAutoUpdateEnabled,
+            UpdateIntervalHours = UpdateIntervalHours,
+            IncludePreReleases = IncludePreReleases,
+            LastUpdateCheck = LastUpdateCheck,
             PinnedSensors = Tiles.Select(tile => tile.Identifier).ToList(),
             DashboardCategories = _categories.ToList(),
             TileCategories = Tiles.Where(tile => tile.Category.Length > 0).ToDictionary(tile => tile.Identifier, tile => tile.Category),
@@ -1313,6 +1344,112 @@ public sealed class MainWindowViewModel : ObservableObject
                 SettingsChanged?.Invoke();
             }
         }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the app looks for a newer version on its own and installs it.
+    /// </summary>
+    public bool IsAutoUpdateEnabled
+    {
+        get { return _isAutoUpdateEnabled; }
+        set
+        {
+            if (SetProperty(ref _isAutoUpdateEnabled, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether pre-releases count as newer versions.
+    /// </summary>
+    public bool IncludePreReleases
+    {
+        get { return _includePreReleases; }
+        set
+        {
+            if (SetProperty(ref _includePreReleases, value))
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the choices for the time between two looks for a newer version, in hours. Zero stands for a custom time.
+    /// </summary>
+    public IReadOnlyList<Choice<int>> UpdateIntervals { get; } =
+    [
+        new(6, string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateEveryHoursFormat, 6)),
+        new(12, string.Format(CultureInfo.CurrentCulture, LanguageResources.UpdateEveryHoursFormat, 12)),
+        new(24, LanguageResources.UpdateDaily),
+        new(168, LanguageResources.UpdateWeekly),
+        new(0, LanguageResources.UpdateCustom)
+    ];
+
+    /// <summary>
+    /// Gets or sets the chosen time between two looks for a newer version.
+    /// </summary>
+    public Choice<int> SelectedUpdateInterval
+    {
+        get { return _selectedUpdateInterval; }
+        set
+        {
+            if (value != null && SetProperty(ref _selectedUpdateInterval, value))
+            {
+                OnPropertyChanged(nameof(IsCustomUpdateInterval));
+                SettingsChanged?.Invoke();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the time between two looks for a newer version is a custom one.
+    /// </summary>
+    public bool IsCustomUpdateInterval
+    {
+        get { return SelectedUpdateInterval.Value == 0; }
+    }
+
+    /// <summary>
+    /// Gets or sets the custom time between two looks for a newer version, in hours.
+    /// </summary>
+    public int CustomUpdateInterval
+    {
+        get { return _customUpdateInterval; }
+        set
+        {
+            if (value is > 0 and <= 8760 && SetProperty(ref _customUpdateInterval, value) && IsCustomUpdateInterval)
+                SettingsChanged?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Gets the time between two looks for a newer version, in hours.
+    /// </summary>
+    public int UpdateIntervalHours
+    {
+        get { return IsCustomUpdateInterval ? CustomUpdateInterval : SelectedUpdateInterval.Value; }
+    }
+
+    /// <summary>
+    /// Gets or sets when the app last looked for a newer version, in UTC, or null if never.
+    /// </summary>
+    public DateTime? LastUpdateCheck { get; set; }
+
+    /// <summary>
+    /// Gets or sets the outcome of the last look for a newer version, or null before the first.
+    /// </summary>
+    public string UpdateStatus
+    {
+        get { return _updateStatus; }
+        set { SetProperty(ref _updateStatus, value); }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the app is looking for, or downloading, a newer version.
+    /// </summary>
+    public bool IsUpdating
+    {
+        get { return _isUpdating; }
+        set { SetProperty(ref _isUpdating, value); }
     }
 
     /// <summary>

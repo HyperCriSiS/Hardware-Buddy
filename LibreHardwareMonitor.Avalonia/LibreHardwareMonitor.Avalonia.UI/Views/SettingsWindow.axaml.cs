@@ -65,6 +65,15 @@ public sealed partial class SettingsWindow : Window
     }
 
     /// <summary>
+    /// Looks for a newer version now and installs it if there is one.
+    /// </summary>
+    private void OnUpdateClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.Update();
+    }
+
+    /// <summary>
     /// Opens the folder with the CSV logs in the file manager.
     /// </summary>
     private void OnOpenLogFolderClick(object sender, RoutedEventArgs e)
