@@ -1,6 +1,6 @@
 name: upstream
 
-# Lists upstream commits that are newer than the last reviewed one in a single issue.
+# Lists upstream commits that are newer than the last reviewed one in the run summary.
 # After a review, put the newest reviewed upstream commit into .github/upstream-reviewed.
 
 on:
@@ -14,14 +14,11 @@ jobs:
   check:
     permissions:
       contents: read
-      issues: write
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       UPSTREAM: LibreHardwareMonitor/LibreHardwareMonitor
-      LABEL: upstream-review
-      TITLE: Upstream changes to review
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # 6.0.2
 
@@ -51,10 +48,8 @@ jobs:
             fi
           done
 
-          issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
           if [ -z "$head" ]; then
-            echo "No upstream commits after $base."
-            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Upstream has no commits after the last reviewed one."; fi
+            echo "No upstream commits after $base." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
@@ -67,11 +62,5 @@ jobs:
               if [ -s "$file" ]; then echo; echo "### ${group#*|}"; echo; cat "$file"; fi
             done
           } > body.md
-          cat body.md
-
-          if [ -n "$issue" ]; then
-            gh issue edit "$issue" --body-file body.md
-          else
-            gh label create "$LABEL" --color 1d76db --description "New upstream commits to review" --force
-            gh issue create --title "$TITLE" --label "$LABEL" --body-file body.md
-          fi
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::$(jq '.commits | length' compare.json) upstream commits to review, see the run summary."

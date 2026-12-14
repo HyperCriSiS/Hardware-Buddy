@@ -226,7 +226,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - `tools/SuperIOBoardData` formats and checks the board data file and records the board configuration before and after a refactor; the pull request build runs its check. Two scripts in the same folder generated the Gigabyte and lm-sensors board data.
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files, [docs/hawk-port.md](docs/hawk-port.md) what is left to adopt upstream's HAWK driver.
 - Releases and test builds, as pre-releases, are published on GitHub.
-- Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in one issue, and issue and pull request templates and `AGENTS.md` describe how to contribute.
+- Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in its run summary, and issue and pull request templates and `AGENTS.md` describe how to contribute.
 - The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, the new Health sensor type in its web server, and the new namespace of the PawnIO class.
 
 ## 🛠️ Development
