@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -298,11 +298,11 @@
   <data name="SortDefault" xml:space="preserve">
     <value>Standard</value>
   </data>
+  <data name="SortHint" xml:space="preserve">
+    <value>Ordnet die Geräte oder Sensortypen oben in der Liste. Ein Klick wechselt zwischen der Standardreihenfolge und A bis Z. Die Sensoren darunter sortieren die Spaltenüberschriften.</value>
+  </data>
   <data name="SortName" xml:space="preserve">
     <value>Name</value>
-  </data>
-  <data name="SortValue" xml:space="preserve">
-    <value>Höchster Wert</value>
   </data>
   <data name="FilterPlaceholder" xml:space="preserve">
     <value>Filtern</value>
@@ -396,15 +396,6 @@
   </data>
   <data name="RenameCancel" xml:space="preserve">
     <value>Abbrechen</value>
-  </data>
-  <data name="SortValueAscending" xml:space="preserve">
-    <value>Niedrigster Wert</value>
-  </data>
-  <data name="SortMax" xml:space="preserve">
-    <value>Höchstes Maximum</value>
-  </data>
-  <data name="SortAverage" xml:space="preserve">
-    <value>Höchster Durchschnitt</value>
   </data>
   <data name="SortColumnHint" xml:space="preserve">
     <value>Klicken, um diese Gruppe zu sortieren</value>
@@ -1446,9 +1437,6 @@
   </data>
   <data name="StartupTaskDescription" xml:space="preserve">
     <value>Startet Hardware Buddy, wenn du dich bei Windows anmeldest.</value>
-  </data>
-  <data name="GroupingSensorTypeAlphabetical" xml:space="preserve">
-    <value>Sensortyp, A bis Z</value>
   </data>
   <data name="LogIntervalLabel" xml:space="preserve">
     <value>Schreiben alle</value>

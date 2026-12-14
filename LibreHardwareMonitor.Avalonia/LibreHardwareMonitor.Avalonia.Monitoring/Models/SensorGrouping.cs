@@ -18,7 +18,8 @@ public enum SensorGrouping
     SensorType,
 
     /// <summary>
-    /// Sensors of all hardware devices are listed below their measurement type, the types in alphabetical order.
+    /// Former arrangement by measurement type with the types in alphabetical order. It is kept so stored settings
+    /// still load, and is shown as <see cref="SensorType" /> ordered by name.
     /// </summary>
     SensorTypeAlphabetical
 }

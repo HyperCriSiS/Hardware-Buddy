@@ -72,7 +72,7 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly HashSet<string> _hiddenSensors = new();
     private bool _showHidden;
     private readonly Dictionary<string, SensorSortOrder> _groupSortOrders = new();
-    private SensorSortOption _selectedSortOrder;
+    private bool _isSortedByName;
     private string _status = LanguageResources.StatusSearching;
     private bool _isLoading = true;
     private string _hardwareWarning;
@@ -123,7 +123,6 @@ public sealed class MainWindowViewModel : ObservableObject
         _selectedLogFile = LogFiles[0];
         _selectedHistoryWindow = HistoryWindows[1];
         _selectedSmartInterval = SmartIntervals[0];
-        _selectedSortOrder = SortOrders[0];
     }
 
     /// <summary>
@@ -272,8 +271,11 @@ public sealed class MainWindowViewModel : ObservableObject
         _hiddenSensors.Clear();
         _hiddenSensors.UnionWith(settings.HiddenSensors ?? []);
 
-        SelectedGrouping = Groupings.FirstOrDefault(option => option.Grouping == settings.Grouping) ?? Groupings[0];
-        SelectedSortOrder = SortOrders.FirstOrDefault(option => option.SortOrder == settings.SortOrder) ?? SortOrders[0];
+        // The former grouping by sensor type A to Z became the grouping by sensor type ordered by name. Stored orders
+        // by value, minimum, maximum or average moved to the column captions, so they load as the default order.
+        SensorGrouping grouping = settings.Grouping == SensorGrouping.SensorTypeAlphabetical ? SensorGrouping.SensorType : settings.Grouping;
+        SelectedGrouping = Groupings.FirstOrDefault(option => option.Grouping == grouping) ?? Groupings[0];
+        IsSortedByName = settings.SortOrder == SensorSortOrder.Name || settings.Grouping == SensorGrouping.SensorTypeAlphabetical;
         // Show hidden took over the former switch Advanced values, so a stored Advanced values turns it on once.
         ShowHidden = settings.ShowHidden || settings.ShowAdvanced;
         IsDetailsVisible = settings.IsDetailsVisible;
@@ -382,7 +384,7 @@ public sealed class MainWindowViewModel : ObservableObject
         return new ViewSettings
         {
             Grouping = SelectedGrouping.Grouping,
-            SortOrder = SelectedSortOrder.SortOrder,
+            SortOrder = IsSortedByName ? SensorSortOrder.Name : SensorSortOrder.Default,
             ShowHidden = ShowHidden,
             IsDetailsVisible = IsDetailsVisible,
             DetailsWidth = DetailsWidth,
@@ -440,8 +442,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public IReadOnlyList<SensorGroupingOption> Groupings { get; } =
     [
         new(SensorGrouping.Hardware, LanguageResources.GroupingHardware),
-        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType),
-        new(SensorGrouping.SensorTypeAlphabetical, LanguageResources.GroupingSensorTypeAlphabetical)
+        new(SensorGrouping.SensorType, LanguageResources.GroupingSensorType)
     ];
 
     /// <summary>
@@ -461,19 +462,6 @@ public sealed class MainWindowViewModel : ObservableObject
             }
         }
     }
-
-    /// <summary>
-    /// Gets the available sensor orders.
-    /// </summary>
-    public IReadOnlyList<SensorSortOption> SortOrders { get; } =
-    [
-        new(SensorSortOrder.Default, LanguageResources.SortDefault),
-        new(SensorSortOrder.Name, LanguageResources.SortName),
-        new(SensorSortOrder.ValueDescending, LanguageResources.SortValue),
-        new(SensorSortOrder.ValueAscending, LanguageResources.SortValueAscending),
-        new(SensorSortOrder.MaxDescending, LanguageResources.SortMax),
-        new(SensorSortOrder.AverageDescending, LanguageResources.SortAverage)
-    ];
 
     /// <summary>
     /// Changes the order of the sensors below one row: descending, ascending, then back to the general order.
@@ -532,20 +520,27 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets the order of the sensors within their parent.
+    /// Gets or sets whether the main categories of the tree, devices or sensor types, are ordered by name instead of
+    /// the default order. The sensors below them keep their order.
     /// </summary>
-    public SensorSortOption SelectedSortOrder
+    public bool IsSortedByName
     {
-        get { return _selectedSortOrder; }
+        get { return _isSortedByName; }
         set
         {
-            if (value != null && SetProperty(ref _selectedSortOrder, value))
+            if (SetProperty(ref _isSortedByName, value))
             {
+                OnPropertyChanged(nameof(SortOrderName));
                 UpdateTree();
                 SettingsChanged?.Invoke();
             }
         }
     }
+
+    /// <summary>
+    /// Gets the localized name of the current order of the main categories.
+    /// </summary>
+    public string SortOrderName => IsSortedByName ? LanguageResources.SortName : LanguageResources.SortDefault;
 
     /// <summary>
     /// Gets or sets the text that hardware or sensor names must contain.
@@ -2320,7 +2315,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             IReadOnlyList<SensorTreeNodeSnapshot> roots = SensorTreeGrouping.GetRoots(_snapshot, SelectedGrouping.Grouping);
 
-            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, SelectedSortOrder.SortOrder, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowHidden));
+            SensorTreeReconciler.Reconcile(Hardware, SensorTreeFilter.Apply(roots, FilterText, IsSortedByName ? SensorSortOrder.Name : SensorSortOrder.Default, ShowHidden ? null : _hiddenSensors, _groupSortOrders, ShowHidden));
             MarkHidden(Hardware);
             SetCaptions(Hardware);
             UpdateDetails();
