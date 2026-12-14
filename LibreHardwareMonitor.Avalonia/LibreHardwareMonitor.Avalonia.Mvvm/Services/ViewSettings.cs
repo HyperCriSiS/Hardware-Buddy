@@ -169,6 +169,16 @@ public sealed class ViewSettings
     public List<string> PinnedSensors { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the names of the dashboard categories, in display order.
+    /// </summary>
+    public List<string> DashboardCategories { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the category of each pinned sensor that has one, by sensor identifier.
+    /// </summary>
+    public Dictionary<string, string> TileCategories { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets whether an icon in the notification area shows sensor values in its tooltip.
     /// </summary>
     public bool IsTrayIconEnabled { get; set; } = true;

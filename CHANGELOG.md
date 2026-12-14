@@ -4,6 +4,7 @@
 
 ### Added
 
+- Categories on the dashboard: Add category creates one, and the context menu of its title renames it, moves it up or down or removes it, which puts its tiles back under Uncategorized. Tiles move by drag and drop, within a category and between categories, or with Move to in their context menu. The categories and the order of the tiles are kept between sessions.
 - Language (Options, Appearance): English or German, or like Windows as before, which takes the language of Windows if the app has it and else English. The new language applies from the next start, which the options say right after the change.
 - CSV log options (Options, Pinned sensors): Write every sets the least time between two lines, from every reading to once an hour, and New file starts a file every day or keeps one file per session, as in LibreHardwareMonitor's Windows Forms app. Each line holds the reading of that moment. A change of the pinned sensors still starts a new file.
 - History covers (Options, Measurement): the history in the details pane reaches back 1, 5, 10 or 30 minutes or 1 hour instead of always 5 minutes, like the time window of LibreHardwareMonitor's Windows Forms app. Its caption names the time. A shorter time drops the older readings with the next update; a longer one fills up from then on.
