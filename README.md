@@ -227,7 +227,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files, [docs/hawk-port.md](docs/hawk-port.md) what is left to adopt upstream's HAWK driver.
 - Releases and test builds, as pre-releases, are published on GitHub.
 - Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in its run summary and ports motherboards that are new to the board data, which merge and ship as a pre-release on their own when nothing else changed, and issue and pull request templates and `AGENTS.md` describe how to contribute.
-- The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, the new Health sensor type in its web server, and the new namespace of the PawnIO class.
+- The Windows Forms app and its Aga.Controls tree view are removed, along with its browser page and its build artifacts. Hardware Buddy is the only app in this repository.
 
 ## 🛠️ Development
 

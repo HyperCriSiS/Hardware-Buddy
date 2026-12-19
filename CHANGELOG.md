@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Removed
+
+- LibreHardwareMonitor's Windows Forms app, with its browser page and its build artifacts. Releases of Hardware Buddy never contained it. Nothing changes in the app or its settings.
+
 ## 0.9.7 (December 14, 2026)
 
 The first release of Hardware Buddy. Everything below is new since the fork from LibreHardwareMonitor 0.9.6.

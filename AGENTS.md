@@ -2,7 +2,7 @@
 
 - Language for code, comments, UI texts, commits and docs: American English. Every UI text also gets a translation in each of the 54 other `Resources.<culture>.resx` files next to `Resources.resx` in `LibreHardwareMonitor.Avalonia/LibreHardwareMonitor.Avalonia.Localization/Resources`, with the placeholders of the English text. German is written by hand, the others are machine translated. A new language also goes into `AppCulture`.
 - This is an independent fork of LibreHardwareMonitor. Its app is shown to users as Hardware Buddy. Open no issues, discussions or pull requests upstream unless the owner asks.
-- New features go into the Avalonia app and the library. The Windows Forms app stays as upstream left it until it is removed.
+- The repository holds the Avalonia app and the library. Upstream's Windows Forms app is removed; changes to it are not adopted.
 - Never rename the program file `LibreHardwareMonitor.Avalonia.exe`, the settings, log and data folders named `LibreHardwareMonitor`, the autostart task, the CSV file prefix, namespaces or settings keys. Installed copies depend on them.
 - Every user-visible change gets an entry under Unreleased in `CHANGELOG.md`. The README section 🔀 Differences from upstream stays a complete list of what differs from upstream commit 9e2d677.
 
