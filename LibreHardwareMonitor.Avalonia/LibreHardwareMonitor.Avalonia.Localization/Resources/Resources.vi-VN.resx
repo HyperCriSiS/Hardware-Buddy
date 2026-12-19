@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Nhập một số hợp lệ vào mỗi ô.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Điều khiển tự động</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Chu kỳ làm việc cố định…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Chu kỳ làm việc cố định</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Quạt hoặc bơm giữ chu kỳ làm việc này bất kể nhiệt độ ra sao, kể cả sau lần khởi động ứng dụng tiếp theo. Giá trị quá thấp có thể gây quá nhiệt và làm hỏng phần cứng của bạn. Thoát ứng dụng hoặc chọn Điều khiển tự động sẽ trả quyền điều khiển lại cho phần cứng. Không dùng tính năng này cùng với chương trình điều khiển quạt khác.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Nhập một số từ {0} đến {1}.</value>
+  </data>
 </root>

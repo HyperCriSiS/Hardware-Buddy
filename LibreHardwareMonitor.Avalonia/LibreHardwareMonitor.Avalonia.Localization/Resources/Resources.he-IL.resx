@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>הזן מספר תקין בכל תיבה.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>בקרה אוטומטית</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>מחזור עבודה קבוע…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>מחזור עבודה קבוע</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>המאוורר או המשאבה שומרים על מחזור עבודה זה ללא קשר לטמפרטורות, גם לאחר ההפעלה הבאה של היישום. ערך נמוך מדי עלול לגרום להתחממות יתר ולפגוע בחומרה שלך. יציאה מהיישום או בחירה ב"בקרה אוטומטית" מחזירות את השליטה לחומרה. אל תשתמש בזה יחד עם תוכנה אחרת לשליטה במאווררים.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>הזן מספר מ-{0} עד {1}.</value>
+  </data>
 </root>

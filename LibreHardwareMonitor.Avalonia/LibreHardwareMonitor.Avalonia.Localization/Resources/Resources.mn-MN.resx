@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Нүд бүрт зөв тоо оруулна уу.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Автомат удирдлага</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Тогтмол ажлын мөчлөг…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Тогтмол ажлын мөчлөг</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Сэнс эсвэл насос температур ямар ч байсан, аппыг дараа нь эхлүүлсний дараа ч энэ ажлын мөчлөгийг хадгална. Хэт бага утга хэт халалт үүсгэж, таны техник хангамжийг гэмтээж болно. Аппаас гарах эсвэл Автомат удирдлага сонгох нь удирдлагыг техник хангамжид буцаана. Үүнийг сэнсний удирдлагын өөр програмтай хамт бүү ашигла.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0}-аас {1} хүртэлх тоо оруулна уу.</value>
+  </data>
 </root>

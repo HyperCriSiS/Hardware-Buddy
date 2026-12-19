@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Introduce un número válido en cada casilla.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Control automático</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Ciclo de trabajo fijo…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Ciclo de trabajo fijo</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>El ventilador o la bomba mantiene este ciclo de trabajo hagan lo que hagan las temperaturas, también después del próximo inicio de la aplicación. Un valor demasiado bajo puede sobrecalentar y dañar tu hardware. Al salir de la aplicación o elegir Control automático, el control se devuelve al hardware. No lo uses junto con otro programa de control de ventiladores.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Introduce un número de {0} a {1}.</value>
+  </data>
 </root>

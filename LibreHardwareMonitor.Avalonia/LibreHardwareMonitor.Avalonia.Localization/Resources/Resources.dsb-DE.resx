@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Zapišćo płaśiwu licbu do kuždego póla.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Awtomatiska kontrola</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fiksny źěłowy cyklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fiksny źěłowy cyklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Wětrak abo pumpa wobchowujo toś ten źěłowy cyklus njewótwisnje wót temperaturow, teke pó pśiducem startowanju nałoženja. Pśeniska gódnota móžo k pśegrěśoju wjasć a waš hardware wobškóźiś. Skóńcenje nałoženja abo wuběranje Awtomatiska kontrola dajo kontrolu slědk na hardware. Njenałožujśo to zrownju z drugim programom za kontrolu wětrakow.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Zapišćo licbu wót {0} do {1}.</value>
+  </data>
 </root>

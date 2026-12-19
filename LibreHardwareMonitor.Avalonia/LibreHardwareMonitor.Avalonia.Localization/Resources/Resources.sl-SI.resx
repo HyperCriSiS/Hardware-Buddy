@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>V vsako polje vnesite veljavno število.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Samodejno upravljanje</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fiksni delovni cikel…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fiksni delovni cikel</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ventilator ali črpalka obdrži ta delovni cikel ne glede na temperature, tudi po naslednjem zagonu aplikacije. Prenizka vrednost lahko povzroči pregrevanje in poškoduje vašo strojno opremo. Z izhodom iz aplikacije ali izbiro možnosti Samodejno upravljanje se upravljanje vrne strojni opremi. Tega ne uporabljajte skupaj z drugim programom za upravljanje ventilatorjev.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Vnesite število od {0} do {1}.</value>
+  </data>
 </root>

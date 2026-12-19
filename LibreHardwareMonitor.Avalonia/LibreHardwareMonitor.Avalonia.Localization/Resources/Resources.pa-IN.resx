@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>ਹਰ ਬਾਕਸ ਵਿੱਚ ਜਾਇਜ਼ ਨੰਬਰ ਦਰਜ ਕਰੋ।</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ ਕੰਟਰੋਲ</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>ਨਿਸ਼ਚਿਤ ਡਿਊਟੀ ਸਾਈਕਲ…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>ਨਿਸ਼ਚਿਤ ਡਿਊਟੀ ਸਾਈਕਲ</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ ਕੁਝ ਵੀ ਕਰਨ, ਐਪ ਦੇ ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਪੱਖਾ ਜਾਂ ਪੰਪ ਇਹ ਡਿਊਟੀ ਸਾਈਕਲ ਬਣਾਈ ਰੱਖਦਾ ਹੈ। ਬਹੁਤ ਘੱਟ ਮੁੱਲ ਨਾਲ ਜ਼ਿਆਦਾ ਗਰਮੀ ਹੋ ਸਕਦੀ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਹਾਰਡਵੇਅਰ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚ ਸਕਦਾ ਹੈ। ਐਪ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ਜਾਂ ਆਟੋਮੈਟਿਕ ਕੰਟਰੋਲ ਚੁਣਨ ਨਾਲ ਕੰਟਰੋਲ ਹਾਰਡਵੇਅਰ ਨੂੰ ਵਾਪਸ ਮਿਲ ਜਾਂਦਾ ਹੈ। ਇਸਨੂੰ ਪੱਖਾ ਕੰਟਰੋਲ ਵਾਲੇ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨਾਲ ਇਕੱਠੇ ਨਾ ਵਰਤੋ।</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} ਤੋਂ {1} ਤੱਕ ਦਾ ਨੰਬਰ ਦਰਜ ਕਰੋ।</value>
+  </data>
 </root>

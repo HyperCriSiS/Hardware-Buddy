@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Shkruaj një numër të vlefshëm në çdo kuti.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Kontroll automatik</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Cikël pune i fiksuar…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Cikël pune i fiksuar</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ventilatori ose pompa e mban këtë cikël pune pavarësisht nga temperaturat, edhe pas nisjes së radhës të aplikacionit. Një vlerë shumë e ulët mund të shkaktojë mbinxehje dhe të dëmtojë pajisjet e tua. Dalja nga aplikacioni ose zgjedhja e Kontroll automatik ia kthen kontrollin pajisjes. Mos e përdor këtë bashkë me një program tjetër për kontrollin e ventilatorëve.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Shkruaj një numër nga {0} deri në {1}.</value>
+  </data>
 </root>

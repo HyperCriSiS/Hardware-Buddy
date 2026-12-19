@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>請在每個方塊中輸入有效的數字。</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>自動控制</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>固定工作週期…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>固定工作週期</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>無論溫度如何變化，風扇或水泵都會維持此工作週期，應用程式下次啟動後也是如此。數值過低可能導致過熱並損壞您的硬體。結束應用程式或選擇「自動控制」後，控制權會交還給硬體。請勿與其他風扇控制程式同時使用。</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>請輸入 {0} 到 {1} 之間的數字。</value>
+  </data>
 </root>

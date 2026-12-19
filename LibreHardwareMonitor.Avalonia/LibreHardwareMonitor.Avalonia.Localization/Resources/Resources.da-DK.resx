@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Angiv et gyldigt tal i hvert felt.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatisk styring</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fast duty cycle…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fast duty cycle</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Blæseren eller pumpen beholder denne duty cycle, uanset hvad temperaturerne gør, også efter næste start af appen. En for lav værdi kan give overophedning og beskadige din hardware. Afslutter du appen eller vælger Automatisk styring, gives styringen tilbage til hardwaren. Brug ikke dette sammen med et andet program til blæserstyring.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Angiv et tal fra {0} til {1}.</value>
+  </data>
 </root>

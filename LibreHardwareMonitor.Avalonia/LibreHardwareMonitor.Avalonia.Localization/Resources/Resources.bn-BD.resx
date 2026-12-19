@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>প্রতিটি বক্সে একটি বৈধ সংখ্যা লিখুন।</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>স্বয়ংক্রিয় নিয়ন্ত্রণ</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>নির্দিষ্ট ডিউটি সাইকেল…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>নির্দিষ্ট ডিউটি সাইকেল</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>তাপমাত্রা যাই হোক না কেন, অ্যাপ পরবর্তীবার চালু হওয়ার পরেও ফ্যান বা পাম্প এই ডিউটি সাইকেল ধরে রাখে। খুব কম মান হলে অতিরিক্ত গরম হয়ে আপনার হার্ডওয়্যারের ক্ষতি হতে পারে। অ্যাপ থেকে প্রস্থান করলে বা স্বয়ংক্রিয় নিয়ন্ত্রণ বেছে নিলে নিয়ন্ত্রণ হার্ডওয়্যারের কাছে ফিরে যায়। এটি অন্য কোনো ফ্যান নিয়ন্ত্রণ প্রোগ্রামের সঙ্গে একসাথে ব্যবহার করবেন না।</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} থেকে {1} এর মধ্যে একটি সংখ্যা লিখুন।</value>
+  </data>
 </root>

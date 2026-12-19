@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Sekcem amḍan ameɣtu deg yal tanaka.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Aḍeggal awurman</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Aḥezzeb n umahil yettwasbadu…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Aḥezzeb n umahil yettwasbadu</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Anafag neɣ tapompe yettεassa aḥezzeb-a n umahil ur yeḥsib ara iẓẓayen, daɣen ticki yebda usnas tikelt i d-iteddun. Azal ddaw-n ugar yezmer ad yesseḥmu aṭas yerr aɣawas-ik yeḥrec. Ma tffɣeḍ seg usnas neɣ tferneḍ Aḍeggal awurman, aḍeggal yettuɣal ɣer uɣawas. Ur tesseqdacet ara aya akked ukayad nniḍen n uḍeggal n unafag.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Sekcem amḍan seg {0} ɣer {1}.</value>
+  </data>
 </root>

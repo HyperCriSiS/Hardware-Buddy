@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>ہر خانے میں درست عدد درج کریں۔</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>خودکار کنٹرول</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>مقررہ ڈیوٹی سائیکل…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>مقررہ ڈیوٹی سائیکل</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>درجہ حرارت چاہے کچھ بھی ہو، ایپ کے اگلی بار شروع ہونے کے بعد بھی پنکھا یا پمپ یہ ڈیوٹی سائیکل برقرار رکھتا ہے۔ بہت کم قدر سے زیادہ گرمی ہو سکتی ہے اور آپ کے ہارڈویئر کو نقصان پہنچ سکتا ہے۔ ایپ سے باہر نکلنے یا خودکار کنٹرول منتخب کرنے سے کنٹرول ہارڈویئر کو واپس مل جاتا ہے۔ اسے پنکھے کے کنٹرول کے کسی دوسرے پروگرام کے ساتھ استعمال نہ کریں۔</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} سے {1} تک کا عدد درج کریں۔</value>
+  </data>
 </root>

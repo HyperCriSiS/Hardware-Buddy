@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Masukkan angka yang valid di setiap kotak.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Kontrol otomatis</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Siklus kerja tetap…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Siklus kerja tetap</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Kipas atau pompa mempertahankan siklus kerja ini apa pun yang terjadi pada suhu, juga setelah aplikasi dimulai berikutnya. Nilai yang terlalu rendah dapat menyebabkan panas berlebih dan merusak perangkat keras Anda. Keluar dari aplikasi atau memilih Kontrol otomatis mengembalikan kendali ke perangkat keras. Jangan gunakan ini bersama program pengendali kipas lain.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Masukkan angka dari {0} sampai {1}.</value>
+  </data>
 </root>

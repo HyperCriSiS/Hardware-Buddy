@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Masukkan nombor yang sah dalam setiap kotak.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Kawalan automatik</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Kitar tugas tetap…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Kitar tugas tetap</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Kipas atau pam mengekalkan kitar tugas ini walau apa pun yang berlaku pada suhu, juga selepas aplikasi dimulakan seterusnya. Nilai yang terlalu rendah boleh menyebabkan terlalu panas dan merosakkan perkakasan anda. Keluar daripada aplikasi atau memilih Kawalan automatik menyerahkan semula kawalan kepada perkakasan. Jangan gunakan ini bersama program kawalan kipas yang lain.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Masukkan nombor dari {0} hingga {1}.</value>
+  </data>
 </root>

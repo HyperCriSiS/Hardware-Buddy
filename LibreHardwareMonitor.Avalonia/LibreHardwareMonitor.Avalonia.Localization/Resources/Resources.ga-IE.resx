@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Cuir isteach uimhir bhailí i ngach bosca.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Rialú uathoibríoch</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Timthriall dualgais seasta…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Timthriall dualgais seasta</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Coinníonn an lucht aeir nó an caidéal an timthriall dualgais seo is cuma cad a dhéanann na teochtaí, fiú tar éis an chéad tosaithe eile den aip. D'fhéadfadh luach atá róíseal róthéamh agus damáiste a dhéanamh do do chrua-earraí. Nuair a scoireann tú den aip nó nuair a roghnaíonn tú Rialú uathoibríoch, tugtar an rialú ar ais do na crua-earraí. Ná húsáid é seo in éineacht le clár eile rialaithe lucht aeir.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Cuir isteach uimhir ó {0} go {1}.</value>
+  </data>
 </root>

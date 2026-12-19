@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Введите допустимое число в каждое поле.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Автоматическое управление</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Фиксированный коэффициент заполнения…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Фиксированный коэффициент заполнения</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Вентилятор или помпа сохраняет этот коэффициент заполнения независимо от температур, в том числе после следующего запуска приложения. Слишком низкое значение может привести к перегреву и повреждению оборудования. Выход из приложения или выбор пункта Автоматическое управление возвращает управление оборудованию. Не используйте это вместе с другой программой управления вентиляторами.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Введите число от {0} до {1}.</value>
+  </data>
 </root>

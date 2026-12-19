@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Fier yn elk fak in jildich getal yn.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatyske bestjoering</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fêste wurksyklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fêste wurksyklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>De fentilator of pomp hâldt dizze wurksyklus oan, wat de temperatueren ek dogge, ek nei de folgjende start fan de app. In te lege wearde kin oerferhitting feroarsaakje en jo hardware beskeadigje. As jo de app ofslute of Automatyske bestjoering kieze, wurdt de bestjoering weromjûn oan de hardware. Brûk dit net tegearre mei in oar programma foar fentilatorbestjoering.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Fier in getal fan {0} oant {1} yn.</value>
+  </data>
 </root>
