@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>వెర్షన్ {0} ప్రారంభం కాలేదు, ఉదాహరణకు దాని .NET రన్‌టైమ్ లేకపోవడం వల్ల. యాప్ ఉన్నది ఉన్నట్లుగా నడుస్తూనే ఉంటుంది.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>రీడింగ్‌ను సరిదిద్దండి…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>రీడింగ్‌ను సరిదిద్దండి</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>ప్రతి పెట్టెలో చెల్లుబాటు అయ్యే సంఖ్యను నమోదు చేయండి.</value>
+  </data>
 </root>

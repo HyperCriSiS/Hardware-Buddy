@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Níor thosaigh leagan {0}, mar shampla toisc go bhfuil a ham rite .NET ar iarraidh. Leanann an app ag rith mar atá.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Ceartaigh an léamh…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Ceartaigh an léamh</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Cuir isteach uimhir bhailí i ngach bosca.</value>
+  </data>
 </root>

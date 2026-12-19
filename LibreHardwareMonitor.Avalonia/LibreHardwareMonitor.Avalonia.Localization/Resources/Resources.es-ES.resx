@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>La versión {0} no se inició, por ejemplo porque falta su entorno de ejecución .NET. La aplicación sigue ejecutándose tal como está.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Corregir lectura…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Corregir lectura</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Introduce un número válido en cada casilla.</value>
+  </data>
 </root>

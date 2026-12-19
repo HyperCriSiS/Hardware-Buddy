@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Različica {0} se ni zagnala, na primer ker manjka njeno izvajalno okolje .NET. Aplikacija teče naprej, kot je.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Popravi odčitek…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Popravi odčitek</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>V vsako polje vnesite veljavno število.</value>
+  </data>
 </root>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Verzia {0} sa nespustila, napríklad preto, že chýba jej runtime .NET. Aplikácia beží ďalej bez zmeny.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Opraviť hodnotu…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Opraviť hodnotu</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Do každého poľa zadajte platné číslo.</value>
+  </data>
 </root>

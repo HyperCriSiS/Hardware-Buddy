@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versi {0} tidak dapat dimulai, misalnya karena runtime .NET-nya tidak ada. Aplikasi tetap berjalan seperti semula.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Koreksi pembacaan…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Koreksi pembacaan</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Masukkan angka yang valid di setiap kotak.</value>
+  </data>
 </root>

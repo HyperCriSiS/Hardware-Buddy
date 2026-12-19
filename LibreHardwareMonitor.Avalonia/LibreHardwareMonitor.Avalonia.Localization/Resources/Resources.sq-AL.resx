@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versioni {0} nuk u nis, për shembull sepse mungon runtime-i i tij .NET. Aplikacioni vazhdon të punojë siç është.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Korrigjo leximin…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Korrigjo leximin</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Shkruaj një numër të vlefshëm në çdo kuti.</value>
+  </data>
 </root>

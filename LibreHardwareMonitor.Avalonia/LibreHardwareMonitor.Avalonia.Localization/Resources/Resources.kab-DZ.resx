@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Lqem {0} ur yebdi ara, amedya acku yelha wulac .NET runtime-is. Asnas yettkemmil i wakken yella.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Ṣeḥḥ taɣuri…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Ṣeḥḥ taɣuri</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Sekcem amḍan ameɣtu deg yal tanaka.</value>
+  </data>
 </root>

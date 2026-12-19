@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Verzija {0} nije se pokrenula, na primjer jer joj nedostaje .NET runtime. Aplikacija nastavlja raditi kakva jeste.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Ispravi očitanje…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Ispravi očitanje</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Unesite važeći broj u svako polje.</value>
+  </data>
 </root>

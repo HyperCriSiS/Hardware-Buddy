@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Wersija {0} njejo se startowała, na pśikład dokulaž jeje wuwjedźeński cas .NET felujo. Nałoženje dalej běžy, ako jo.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Cytańsku korigěrowaś…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Cytańsku korigěrowaś</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Zapišćo płaśiwu licbu do kuždego póla.</value>
+  </data>
 </root>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Версія {0} не запустилася, наприклад через відсутність її середовища виконання .NET. Програма продовжує працювати як є.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Скоригувати показання…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Скоригувати показання</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Введіть припустиме число в кожне поле.</value>
+  </data>
 </root>

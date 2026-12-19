@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versiunea {0} nu a pornit, de exemplu deoarece îi lipsește runtime-ul .NET. Aplicația continuă să ruleze ca până acum.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Corectează valoarea citită…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Corectează valoarea citită</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Introduceți un număr valid în fiecare casetă.</value>
+  </data>
 </root>

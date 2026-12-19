@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>La version {0} n'a pas démarré, par exemple parce que son runtime .NET est absent. L'application continue de fonctionner telle quelle.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Corriger la valeur mesurée…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Corriger la valeur mesurée</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Saisissez un nombre valide dans chaque champ.</value>
+  </data>
 </root>
