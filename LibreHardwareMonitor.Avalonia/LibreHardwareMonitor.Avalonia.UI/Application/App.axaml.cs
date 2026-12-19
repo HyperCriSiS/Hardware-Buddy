@@ -458,6 +458,7 @@ public sealed partial class App : AvaloniaApplication
             _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
             viewModel.SettingsChanged += () => _monitor.SetHardware(viewModel.DisabledHardware, viewModel.ExcludeUsbDrives);
             viewModel.RenameRequested += _monitor.Rename;
+            viewModel.CorrectionRequested += _monitor.Correct;
             viewModel.ResetValuesRequested += _monitor.ResetValues;
             viewModel.ResetHardwareRequested += _monitor.ResetHardware;
             viewModel.ReportProvider = _monitor.CreateReportAsync;

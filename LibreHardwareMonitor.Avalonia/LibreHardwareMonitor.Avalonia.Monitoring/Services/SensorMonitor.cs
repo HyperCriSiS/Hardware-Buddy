@@ -34,6 +34,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<(string Identifier, string Name)> _renames = new();
 
     /// <summary>
+    /// Holds corrections requested by the user until the polling thread applies them.
+    /// </summary>
+    private readonly ConcurrentQueue<(string Identifier, IReadOnlyList<float> Values)> _corrections = new();
+
+    /// <summary>
     /// The folder with the board files, or null to use none.
     /// </summary>
     private readonly string _boardDirectory;
@@ -174,6 +179,17 @@ public sealed class SensorMonitor : IDisposable
     public void Rename(string identifier, string name)
     {
         _renames.Enqueue((identifier, name?.Trim() ?? string.Empty));
+    }
+
+    /// <summary>
+    /// Sets the parameters that correct the reading of a sensor. They are applied on the polling thread and stored in the
+    /// settings.
+    /// </summary>
+    /// <param name="identifier">The identifier of the sensor.</param>
+    /// <param name="values">The values in the order of the parameters. A default value is not stored.</param>
+    public void Correct(string identifier, IReadOnlyList<float> values)
+    {
+        _corrections.Enqueue((identifier, values));
     }
 
     /// <summary>
@@ -392,6 +408,39 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
+    /// Applies the requested corrections.
+    /// </summary>
+    private void ApplyCorrections()
+    {
+        while (_corrections.TryDequeue(out (string Identifier, IReadOnlyList<float> Values) correction))
+        {
+            foreach (ISensor sensor in _computer.Hardware.SelectMany(GetSensors).Where(sensor => sensor.Identifier.ToString() == correction.Identifier))
+            {
+                for (int i = 0; i < Math.Min(sensor.Parameters.Count, correction.Values.Count); i++)
+                {
+                    if (correction.Values[i] == sensor.Parameters[i].DefaultValue)
+                        sensor.Parameters[i].IsDefault = true;
+                    else
+                        sensor.Parameters[i].Value = correction.Values[i];
+                }
+
+                // The readings so far were taken with the old correction.
+                sensor.ResetMin();
+                sensor.ResetMax();
+                _statistics.Remove(sensor);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the sensors of a device and its child devices.
+    /// </summary>
+    private static IEnumerable<ISensor> GetSensors(IHardware hardware)
+    {
+        return hardware.Sensors.Concat(hardware.SubHardware.SelectMany(GetSensors));
+    }
+
+    /// <summary>
     /// Renames the hardware, one of its sensors or one of its child devices with the given identifier.
     /// </summary>
     private static void Rename(IHardware hardware, string identifier, string name)
@@ -496,6 +545,7 @@ public sealed class SensorMonitor : IDisposable
                         _valuesReset = true;
                     }
 
+                    ApplyCorrections();
                     foreach (IHardware hardware in _computer.Hardware)
                     {
                         UpdateHardware(hardware);
@@ -546,7 +596,10 @@ public sealed class SensorMonitor : IDisposable
         {
             // Closed hardware has no sensors to take a name; the rename would only mark the default name as chosen.
             if (!closed)
+            {
+                ApplyCorrections();
                 ApplyRenames();
+            }
 
             CloseQuietly();
             _settings?.SaveIfChanged();
@@ -715,7 +768,12 @@ public sealed class SensorMonitor : IDisposable
                     criticalLimits?.CriticalLowLimit,
                     criticalLimits?.CriticalHighLimit,
                     IsTemperatureDifference(sensor),
-                    sensor.DefaultName));
+                    sensor.DefaultName)
+                {
+                    Parameters = sensor.Parameters.Count == 0
+                        ? null
+                        : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList()
+                });
             }
 
             children.Add(new SensorTreeNodeSnapshot(hardware.Identifier + "/" + group.Key,
