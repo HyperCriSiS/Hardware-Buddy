@@ -726,6 +726,20 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Asks for the numbers that correct the reading of the selected sensor.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private async void OnCorrectClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel { SelectedNode: { Snapshot.Parameters: { } parameters } node } viewModel &&
+            await new CorrectionWindow(node.Name, parameters).ShowDialog<IReadOnlyList<float>>(this) is { } values)
+        {
+            viewModel.Correct(node, values);
+        }
+    }
+
+    /// <summary>
     /// Asks for the limit above which the selected sensor raises a warning.
     /// </summary>
     /// <param name="sender">The menu item.</param>
@@ -795,6 +809,8 @@ public sealed partial class MainWindow : DecoratedWindow
         {
             if (item.Name == "RenameItem")
                 item.IsEnabled = single && MainWindowViewModel.CanRename(viewModel.SelectedNode);
+            else if (item.Name == "CorrectItem")
+                item.IsVisible = single && viewModel.SelectedNode?.Snapshot.Parameters != null;
             else if (item.Name is "LimitItem" or "LowLimitItem")
                 item.IsEnabled = single && MainWindowViewModel.CanSetLimit(viewModel.SelectedNode);
         }

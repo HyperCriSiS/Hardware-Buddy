@@ -155,6 +155,11 @@ public sealed class SensorTreeNodeSnapshot
     public IReadOnlyList<SensorTreeNodeSnapshot> Children { get; }
 
     /// <summary>
+    /// Gets the numbers that correct the reading of a sensor, or null if it has none.
+    /// </summary>
+    public IReadOnlyList<SensorParameter> Parameters { get; init; }
+
+    /// <summary>
     /// Gets the static hardware properties, or null for other nodes.
     /// </summary>
     public IReadOnlyDictionary<string, string> Properties { get; }

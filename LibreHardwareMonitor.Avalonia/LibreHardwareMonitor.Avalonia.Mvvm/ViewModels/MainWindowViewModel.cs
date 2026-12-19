@@ -139,6 +139,12 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action<string, string> RenameRequested;
 
     /// <summary>
+    /// Occurs when the user corrects the reading of a sensor. The arguments are the identifier and the values of its
+    /// parameters.
+    /// </summary>
+    public event Action<string, IReadOnlyList<float>> CorrectionRequested;
+
+    /// <summary>
     /// Occurs when the user resets the minimum, maximum and average values of all sensors.
     /// </summary>
     public event Action ResetValuesRequested;
@@ -248,6 +254,16 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             RenameRequested?.Invoke(GetSourceIdentifier(node), name ?? string.Empty);
         }
+    }
+
+    /// <summary>
+    /// Corrects the reading of a sensor.
+    /// </summary>
+    /// <param name="node">The sensor.</param>
+    /// <param name="values">The values of its parameters.</param>
+    public void Correct(SensorTreeNodeViewModel node, IReadOnlyList<float> values)
+    {
+        CorrectionRequested?.Invoke(node.Identifier, values);
     }
 
     /// <summary>

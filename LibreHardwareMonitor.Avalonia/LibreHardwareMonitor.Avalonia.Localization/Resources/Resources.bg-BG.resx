@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Версия {0} не стартира, например защото липсва нейната среда за изпълнение .NET. Приложението продължава да работи както е.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Коригиране на показанието…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Коригиране на показанието</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Въведете валидно число във всяко поле.</value>
+  </data>
 </root>

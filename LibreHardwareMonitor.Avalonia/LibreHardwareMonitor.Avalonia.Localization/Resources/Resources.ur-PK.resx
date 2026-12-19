@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>ورژن {0} شروع نہیں ہوا، مثلاً اس کے .NET رن ٹائم کے موجود نہ ہونے کی وجہ سے۔ ایپ جوں کی توں چلتی رہتی ہے۔</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>ریڈنگ درست کریں…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>ریڈنگ درست کریں</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>ہر خانے میں درست عدد درج کریں۔</value>
+  </data>
 </root>

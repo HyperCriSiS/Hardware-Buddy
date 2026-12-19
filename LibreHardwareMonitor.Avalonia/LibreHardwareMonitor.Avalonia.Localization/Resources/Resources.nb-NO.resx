@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versjon {0} startet ikke, for eksempel fordi .NET-kjøretiden mangler. Appen fortsetter å kjøre som den er.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Korriger avlesning…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Korriger avlesning</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Skriv inn et gyldig tall i hver boks.</value>
+  </data>
 </root>

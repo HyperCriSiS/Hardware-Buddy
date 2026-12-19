@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Version {0} ist nicht gestartet, etwa weil ihre .NET-Laufzeit fehlt. Die App läuft unverändert weiter.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Messwert korrigieren…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Messwert korrigieren</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Gib in jedes Feld eine gültige Zahl ein.</value>
+  </data>
 </root>

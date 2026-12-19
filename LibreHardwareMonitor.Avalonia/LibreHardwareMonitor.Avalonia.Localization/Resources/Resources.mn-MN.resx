@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Хувилбар {0} эхэлсэнгүй, жишээлбэл түүний .NET орчин байхгүйн улмаас. Апп хэвээр ажиллаж байна.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Заалтыг засах…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Заалтыг засах</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Нүд бүрт зөв тоо оруулна уу.</value>
+  </data>
 </root>

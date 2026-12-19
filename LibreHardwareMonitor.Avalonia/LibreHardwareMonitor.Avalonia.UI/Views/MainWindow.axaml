@@ -386,6 +386,9 @@
                               Header="{x:Static language:Resources.Rename}"
                               InputGesture="F2"
                               Click="OnRenameClick"/>
+                    <MenuItem Name="CorrectItem"
+                              Header="{x:Static language:Resources.CorrectionSet}"
+                              Click="OnCorrectClick"/>
                     <MenuItem Header="{x:Static language:Resources.HideSensors}"
                               InputGesture="Delete"
                               Click="OnHideClick"/>

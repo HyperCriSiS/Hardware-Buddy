@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>{0} versiyası başlamadı, məsələn, .NET icra mühiti çatışmadığı üçün. Tətbiq olduğu kimi işləməyə davam edir.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Göstəricini düzəlt…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Göstəricini düzəlt</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Hər xanaya düzgün ədəd daxil edin.</value>
+  </data>
 </root>

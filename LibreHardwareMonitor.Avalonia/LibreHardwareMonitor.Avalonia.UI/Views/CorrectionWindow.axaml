@@ -1,0 +1,36 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<Window x:Class="LibreHardwareMonitor.Avalonia.UI.Views.CorrectionWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
+        Title="{x:Static language:Resources.CorrectionTitle}"
+        Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+        Width="380"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="16" Spacing="12">
+        <TextBlock x:Name="MessageText"
+                   IsVisible="False"
+                   Text="{x:Static language:Resources.CorrectionInvalid}"
+                   TextWrapping="Wrap"/>
+        <StackPanel x:Name="Rows"
+                    Spacing="8"/>
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button Content="{x:Static language:Resources.SortDefault}"
+                    Click="OnDefaultClick"/>
+            <Button Content="{x:Static language:Resources.RenameOk}"
+                    IsDefault="True"
+                    Click="OnOkClick"/>
+            <Button Content="{x:Static language:Resources.RenameCancel}"
+                    IsCancel="True"
+                    Click="OnCancelClick"/>
+        </StackPanel>
+    </StackPanel>
+
+</Window>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versio {0} ei käynnistynyt, esimerkiksi koska sen .NET-ajoympäristö puuttuu. Sovellus jatkaa toimintaa sellaisenaan.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Korjaa lukema…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Korjaa lukema</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Anna kelvollinen luku jokaiseen kenttään.</value>
+  </data>
 </root>

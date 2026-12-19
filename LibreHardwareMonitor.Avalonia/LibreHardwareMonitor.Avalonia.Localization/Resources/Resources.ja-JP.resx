@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>バージョン {0} は起動しませんでした。たとえば、.NET ランタイムがないためです。アプリはそのまま動作し続けます。</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>測定値を補正…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>測定値を補正</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>すべてのボックスに有効な数値を入力してください。</value>
+  </data>
 </root>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Version {0} startade inte, till exempel för att dess .NET-körmiljö saknas. Appen fortsätter att köras som den är.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Korrigera avläsning…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Korrigera avläsning</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Ange ett giltigt tal i varje ruta.</value>
+  </data>
 </root>

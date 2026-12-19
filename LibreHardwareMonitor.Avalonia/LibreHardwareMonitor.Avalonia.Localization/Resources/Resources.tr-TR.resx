@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>{0} sürümü başlamadı, örneğin .NET çalışma zamanı eksik olduğu için. Uygulama olduğu gibi çalışmaya devam ediyor.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Okumayı düzelt…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Okumayı düzelt</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Her kutuya geçerli bir sayı girin.</value>
+  </data>
 </root>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>La versión {0} nun s'anició, por casu porque-y falta'l so runtime de .NET. L'aplicación sigue executándose como taba.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Corregir la llectura…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Corregir la llectura</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Introduz un númberu válidu en cada caxa.</value>
+  </data>
 </root>
