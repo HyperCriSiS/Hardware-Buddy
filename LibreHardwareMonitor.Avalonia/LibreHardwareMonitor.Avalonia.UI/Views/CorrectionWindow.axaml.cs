@@ -78,7 +78,8 @@ public sealed partial class CorrectionWindow : Window
     }
 
     /// <summary>
-    /// Returns the numbers, or asks again if one is invalid. The reference resistance Rf divides, so it cannot be 0.
+    /// Returns the numbers, or asks again if one is invalid. The reference resistance Rf and the impulse rate of a flow
+    /// meter divide, so they cannot be 0.
     /// </summary>
     private void OnOkClick(object sender, RoutedEventArgs e)
     {
@@ -87,7 +88,7 @@ public sealed partial class CorrectionWindow : Window
         {
             if (!float.TryParse(_boxes[i].Text, NumberStyles.Float, CultureInfo.CurrentCulture, out float value) ||
                 !float.IsFinite(value) ||
-                value == 0 && _parameters[i].Name.StartsWith("Rf ", StringComparison.Ordinal))
+                value == 0 && _parameters[i].Name is "Rf [kΩ]" or "Impulse Rate")
             {
                 this.FindControl<TextBlock>("MessageText").IsVisible = true;
                 _boxes[i].Focus();
@@ -98,7 +99,8 @@ public sealed partial class CorrectionWindow : Window
             values.Add(value);
         }
 
-        Close(values);
+        // Unchanged numbers change nothing, so the minimum, maximum and average of the sensor stay.
+        Close(values.SequenceEqual(_parameters.Select(parameter => parameter.Value)) ? null : values);
     }
 
     /// <summary>
