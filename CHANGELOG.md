@@ -5,6 +5,7 @@
 ### Added
 
 - Correct reading, in the context menu of a sensor, changes the numbers the hardware library uses for its value, as Parameters does in LibreHardwareMonitor's Windows Forms app: the offset of a motherboard temperature, the divider of a motherboard voltage, TjMax and slope of an Intel CPU. The minimum, maximum and average of the sensor start over, and Default brings the original numbers back.
+- Fan control, in the context menu of a fan or its duty cycle: Fixed duty cycle holds a percentage you enter after a warning, Automatic control hands the fan or pump back to the hardware. Exiting the app hands it back too, and the next start fixes it again.
 
 ### Removed
 
