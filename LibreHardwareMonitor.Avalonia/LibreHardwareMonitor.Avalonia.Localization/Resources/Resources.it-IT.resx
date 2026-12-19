@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Inserisci un numero valido in ogni casella.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Controllo automatico</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Duty cycle fisso…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Duty cycle fisso</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>La ventola o la pompa mantiene questo duty cycle indipendentemente dalle temperature, anche dopo il prossimo avvio dell'app. Un valore troppo basso può causare surriscaldamento e danneggiare l'hardware. Uscendo dall'app o scegliendo Controllo automatico, il controllo torna all'hardware. Non usarlo insieme a un altro programma di controllo delle ventole.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Inserisci un numero da {0} a {1}.</value>
+  </data>
 </root>

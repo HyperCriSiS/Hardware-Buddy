@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Sartu baliozko zenbaki bat koadro bakoitzean.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Kontrol automatikoa</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Lan-ziklo finkoa…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Lan-ziklo finkoa</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Haizagailuak edo ponpak lan-ziklo hau mantentzen du tenperaturek zer egin ere, baita aplikazioaren hurrengo abiaraztearen ondoren ere. Balio baxuegi batek gehiegi berotu eta zure hardwarea honda dezake. Aplikaziotik irtetean edo Kontrol automatikoa aukeratzean, kontrola hardwareari itzultzen zaio. Ez erabili hau haizagailuak kontrolatzeko beste programa batekin batera.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Sartu {0} eta {1} arteko zenbaki bat.</value>
+  </data>
 </root>

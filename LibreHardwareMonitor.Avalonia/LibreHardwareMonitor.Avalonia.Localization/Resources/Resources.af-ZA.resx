@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Voer in elke blokkie 'n geldige getal in.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Outomatiese beheer</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Vaste werksiklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Vaste werksiklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Die waaier of pomp behou hierdie werksiklus, wat ook al die temperature doen, ook ná die volgende begin van die toepassing. 'n Waarde wat te laag is, kan oorverhit en jou hardeware beskadig. As jy die toepassing verlaat of Outomatiese beheer kies, gee dit die beheer terug aan die hardeware. Moenie dit saam met 'n ander waaierbeheerprogram gebruik nie.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Voer 'n getal van {0} tot {1} in.</value>
+  </data>
 </root>

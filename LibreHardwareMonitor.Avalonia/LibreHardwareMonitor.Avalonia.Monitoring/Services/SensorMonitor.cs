@@ -39,6 +39,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<(string Identifier, IReadOnlyList<float> Values)> _corrections = new();
 
     /// <summary>
+    /// Holds duty cycles requested by the user until the polling thread applies them.
+    /// </summary>
+    private readonly ConcurrentQueue<(string Identifier, float? Value)> _dutyCycles = new();
+
+    /// <summary>
     /// The folder with the board files, or null to use none.
     /// </summary>
     private readonly string _boardDirectory;
@@ -190,6 +195,17 @@ public sealed class SensorMonitor : IDisposable
     public void Correct(string identifier, IReadOnlyList<float> values)
     {
         _corrections.Enqueue((identifier, values));
+    }
+
+    /// <summary>
+    /// Fixes the duty cycle of a fan or pump, or hands it back to the hardware. It is applied on the polling thread and
+    /// stored in the settings. Closing the hardware hands every duty cycle back, opening it fixes the stored ones again.
+    /// </summary>
+    /// <param name="identifier">The identifier of the duty cycle sensor.</param>
+    /// <param name="value">The duty cycle in percent, or null for the control by the hardware.</param>
+    public void SetDutyCycle(string identifier, float? value)
+    {
+        _dutyCycles.Enqueue((identifier, value));
     }
 
     /// <summary>
@@ -433,6 +449,46 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
+    /// Applies the requested duty cycles.
+    /// </summary>
+    private void ApplyDutyCycles()
+    {
+        while (_dutyCycles.TryDequeue(out (string Identifier, float? Value) request))
+        {
+            foreach (ISensor sensor in _computer.Hardware.SelectMany(GetSensors).Where(sensor => sensor.Identifier.ToString() == request.Identifier))
+            {
+                if (GetControl(sensor) is not { } control)
+                    continue;
+
+                // A device that fails here must not close all others, and at exit every fan still has to be handed back.
+                try
+                {
+                    if (request.Value is { } value)
+                        control.SetSoftware(Math.Clamp(value, control.MinSoftwareValue, control.MaxSoftwareValue));
+                    else
+                        control.SetDefault();
+                }
+                catch (Exception exception) when (exception is not OutOfMemoryException)
+                {
+                    ErrorOccurred?.Invoke(exception.Message);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the control of a duty cycle on a motherboard or graphics card. The library does not hand the fans of USB
+    /// coolers, fan controllers and power monitors back to the device reliably, so their duty cycle is only shown.
+    /// </summary>
+    private static IControl GetControl(ISensor sensor)
+    {
+        return sensor.SensorType == SensorType.Control &&
+               sensor.Hardware.HardwareType is HardwareType.SuperIO or HardwareType.GpuNvidia or HardwareType.GpuAmd
+            ? sensor.Control
+            : null;
+    }
+
+    /// <summary>
     /// Gets the sensors of a device and its child devices.
     /// </summary>
     private static IEnumerable<ISensor> GetSensors(IHardware hardware)
@@ -471,11 +527,12 @@ public sealed class SensorMonitor : IDisposable
     {
         _cancellation.Cancel();
 
-        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting a little keeps
-        // the process from ending in the middle of a bus access, without letting a hanging device block the exit.
+        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting keeps the
+        // process from ending in the middle of a bus access or before the fans are handed back, without letting a hanging
+        // device block the exit for good.
         try
         {
-            _worker?.Wait(TimeSpan.FromSeconds(3));
+            _worker?.Wait(TimeSpan.FromSeconds(10));
         }
         catch (AggregateException)
         {
@@ -546,6 +603,7 @@ public sealed class SensorMonitor : IDisposable
                     }
 
                     ApplyCorrections();
+                    ApplyDutyCycles();
                     foreach (IHardware hardware in _computer.Hardware)
                     {
                         UpdateHardware(hardware);
@@ -595,13 +653,21 @@ public sealed class SensorMonitor : IDisposable
         finally
         {
             // Closed hardware has no sensors to take a name; the rename would only mark the default name as chosen.
-            if (!closed)
+            try
             {
-                ApplyCorrections();
-                ApplyRenames();
+                if (!closed)
+                {
+                    ApplyCorrections();
+                    ApplyDutyCycles();
+                    ApplyRenames();
+                }
+            }
+            finally
+            {
+                // Always, because closing hands the fans back to the hardware.
+                CloseQuietly();
             }
 
-            CloseQuietly();
             _settings?.SaveIfChanged();
 
             // A report asked for during the exit gets no answer anymore.
@@ -772,7 +838,10 @@ public sealed class SensorMonitor : IDisposable
                 {
                     Parameters = sensor.Parameters.Count == 0
                         ? null
-                        : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList()
+                        : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList(),
+                    Control = GetControl(sensor) is { } control
+                        ? new SensorControl(control.MinSoftwareValue, control.MaxSoftwareValue, control.ControlMode == ControlMode.Software ? control.SoftwareValue : null)
+                        : null
                 });
             }
 

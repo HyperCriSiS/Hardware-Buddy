@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>შეიყვანეთ სწორი რიცხვი თითოეულ ველში.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>ავტომატური მართვა</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>ფიქსირებული სამუშაო ციკლი…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>ფიქსირებული სამუშაო ციკლი</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>ვენტილატორი ან ტუმბო ინარჩუნებს ამ სამუშაო ციკლს ტემპერატურის მიუხედავად, აპლიკაციის შემდეგი გაშვების შემდეგაც. ძალიან დაბალმა მნიშვნელობამ შეიძლება გადახურება გამოიწვიოს და თქვენი აპარატურა დააზიანოს. აპლიკაციიდან გასვლა ან არჩევა ავტომატური მართვა მართვას აპარატურას უბრუნებს. ნუ გამოიყენებთ ამას ვენტილატორების მართვის სხვა პროგრამასთან ერთად.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>შეიყვანეთ რიცხვი {0}-დან {1}-მდე.</value>
+  </data>
 </root>

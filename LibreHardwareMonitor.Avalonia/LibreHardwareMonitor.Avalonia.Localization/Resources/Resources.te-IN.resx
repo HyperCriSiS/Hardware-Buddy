@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>ప్రతి పెట్టెలో చెల్లుబాటు అయ్యే సంఖ్యను నమోదు చేయండి.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>స్వయంచాలక నియంత్రణ</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>స్థిర డ్యూటీ సైకిల్…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>స్థిర డ్యూటీ సైకిల్</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>ఉష్ణోగ్రతలు ఎలా ఉన్నా, యాప్ తదుపరిసారి ప్రారంభమైన తర్వాత కూడా ఫ్యాన్ లేదా పంప్ ఈ డ్యూటీ సైకిల్‌ను కొనసాగిస్తుంది. చాలా తక్కువ విలువ వల్ల ఎక్కువగా వేడెక్కి మీ హార్డ్‌వేర్ దెబ్బతినవచ్చు. యాప్ నుండి నిష్క్రమించడం లేదా స్వయంచాలక నియంత్రణ ఎంచుకోవడం వల్ల నియంత్రణ హార్డ్‌వేర్‌కు తిరిగి అప్పగించబడుతుంది. దీన్ని మరొక ఫ్యాన్ నియంత్రణ ప్రోగ్రామ్‌తో కలిపి ఉపయోగించకండి.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} నుండి {1} వరకు ఒక సంఖ్యను నమోదు చేయండి.</value>
+  </data>
 </root>

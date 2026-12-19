@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>모든 입력란에 올바른 숫자를 입력하십시오.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>자동 제어</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>고정 듀티 사이클…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>고정 듀티 사이클</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>팬 또는 펌프는 온도와 관계없이, 앱을 다음에 시작한 후에도 이 듀티 사이클을 유지합니다. 값이 너무 낮으면 과열되어 하드웨어가 손상될 수 있습니다. 앱을 끝내거나 자동 제어를 선택하면 제어가 하드웨어로 돌아갑니다. 다른 팬 제어 프로그램과 함께 사용하지 마십시오.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0}에서 {1} 사이의 숫자를 입력하십시오.</value>
+  </data>
 </root>

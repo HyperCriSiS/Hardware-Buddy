@@ -389,6 +389,14 @@
                     <MenuItem Name="CorrectItem"
                               Header="{x:Static language:Resources.CorrectionSet}"
                               Click="OnCorrectClick"/>
+                    <MenuItem Name="ControlAutomaticItem"
+                              Header="{x:Static language:Resources.ControlAutomatic}"
+                              ToggleType="Radio"
+                              Click="OnControlAutomaticClick"/>
+                    <MenuItem Name="ControlSetItem"
+                              Header="{x:Static language:Resources.ControlSet}"
+                              ToggleType="Radio"
+                              Click="OnControlSetClick"/>
                     <MenuItem Header="{x:Static language:Resources.HideSensors}"
                               InputGesture="Delete"
                               Click="OnHideClick"/>

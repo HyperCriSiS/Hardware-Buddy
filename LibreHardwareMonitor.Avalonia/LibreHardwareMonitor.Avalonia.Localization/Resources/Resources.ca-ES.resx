@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Introduïu un nombre vàlid a cada casella.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Control automàtic</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Cicle de treball fix…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Cicle de treball fix</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>El ventilador o la bomba manté aquest cicle de treball passi el que passi amb les temperatures, també després del proper inici de l'aplicació. Un valor massa baix pot sobreescalfar i malmetre el maquinari. En sortir de l'aplicació o triar Control automàtic, el control es retorna al maquinari. No ho feu servir juntament amb un altre programa de control de ventiladors.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Introduïu un nombre de {0} a {1}.</value>
+  </data>
 </root>

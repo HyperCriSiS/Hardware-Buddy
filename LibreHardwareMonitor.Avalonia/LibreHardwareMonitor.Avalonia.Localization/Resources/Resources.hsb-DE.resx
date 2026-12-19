@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Zapisajće płaćiwe čisło do kóždeho pola.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Awtomatiska kontrola</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fiksny dźěłowy cyklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fiksny dźěłowy cyklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Wětrak abo pumpa wobchowuje tutón dźěłowy cyklus njewotwisnje wot temperaturow, tež po přichodnym startowanju nałoženja. Přeniska hódnota móže k přehrěću wjesć a waš hardware wobškodźić. Skónčenje nałoženja abo wuběranje Awtomatiska kontrola da kontrolu wróćo na hardware. Njewužiwajće to hromadźe z druhim programom za kontrolu wětrakow.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Zapisajće čisło wot {0} do {1}.</value>
+  </data>
 </root>

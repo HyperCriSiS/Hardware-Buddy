@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Introduza um número válido em cada caixa.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Controlo automático</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Ciclo de trabalho fixo…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Ciclo de trabalho fixo</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>A ventoinha ou a bomba mantém este ciclo de trabalho, independentemente das temperaturas, inclusive após o próximo arranque da aplicação. Um valor demasiado baixo pode causar sobreaquecimento e danificar o seu hardware. Sair da aplicação ou escolher Controlo automático devolve o controlo ao hardware. Não use isto em conjunto com outro programa de controlo de ventoinhas.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Introduza um número de {0} a {1}.</value>
+  </data>
 </root>

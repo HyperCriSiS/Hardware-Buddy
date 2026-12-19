@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Wpisz poprawną liczbę w każdym polu.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Sterowanie automatyczne</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Stałe wypełnienie…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Stałe wypełnienie</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Wentylator lub pompa utrzymuje to wypełnienie niezależnie od temperatur, także po następnym uruchomieniu aplikacji. Zbyt niska wartość może spowodować przegrzanie i uszkodzenie sprzętu. Zamknięcie aplikacji lub wybranie opcji Sterowanie automatyczne oddaje sterowanie z powrotem sprzętowi. Nie używaj tego razem z innym programem do sterowania wentylatorami.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Wpisz liczbę od {0} do {1}.</value>
+  </data>
 </root>

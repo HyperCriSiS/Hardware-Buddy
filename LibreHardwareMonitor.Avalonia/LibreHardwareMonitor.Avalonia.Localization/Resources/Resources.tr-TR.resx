@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Her kutuya geçerli bir sayı girin.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Otomatik denetim</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Sabit görev döngüsü…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Sabit görev döngüsü</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Fan veya pompa, sıcaklıklar ne olursa olsun, uygulamanın bir sonraki başlatılmasından sonra da bu görev döngüsünü korur. Çok düşük bir değer aşırı ısınmaya ve donanımınızın zarar görmesine yol açabilir. Uygulamadan çıkmak veya Otomatik denetim seçeneğini seçmek denetimi donanıma geri verir. Bunu başka bir fan denetim programıyla birlikte kullanmayın.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} ile {1} arasında bir sayı girin.</value>
+  </data>
 </root>

@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Ange ett giltigt tal i varje ruta.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatisk styrning</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fast arbetscykel…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fast arbetscykel</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Fläkten eller pumpen behåller denna arbetscykel oavsett vad temperaturerna gör, även efter nästa start av appen. Ett för lågt värde kan orsaka överhettning och skada din hårdvara. Om du avslutar appen eller väljer Automatisk styrning lämnas styrningen tillbaka till hårdvaran. Använd inte detta tillsammans med ett annat program för fläktstyrning.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Ange ett tal från {0} till {1}.</value>
+  </data>
 </root>

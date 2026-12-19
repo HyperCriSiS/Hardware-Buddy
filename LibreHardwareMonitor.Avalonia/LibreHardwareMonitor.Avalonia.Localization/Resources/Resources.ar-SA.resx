@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>أدخل رقمًا صالحًا في كل مربع.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>تحكم تلقائي</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>دورة تشغيل ثابتة…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>دورة تشغيل ثابتة</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>تحتفظ المروحة أو المضخة بدورة التشغيل هذه مهما كانت درجات الحرارة، وكذلك بعد التشغيل التالي للتطبيق. قد تؤدي القيمة المنخفضة جدًا إلى ارتفاع الحرارة وتلف الأجهزة لديك. عند الخروج من التطبيق أو اختيار «تحكم تلقائي» يعود التحكم إلى الجهاز. لا تستخدم هذا الخيار مع برنامج آخر للتحكم بالمراوح.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>أدخل رقمًا من {0} إلى {1}.</value>
+  </data>
 </root>

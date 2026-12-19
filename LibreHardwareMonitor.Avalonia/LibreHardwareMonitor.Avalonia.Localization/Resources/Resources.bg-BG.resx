@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Въведете валидно число във всяко поле.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Автоматично управление</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Фиксиран работен цикъл…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Фиксиран работен цикъл</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Вентилаторът или помпата запазва този работен цикъл независимо от температурите, дори след следващото стартиране на приложението. Твърде ниска стойност може да доведе до прегряване и повреда на хардуера. Излизането от приложението или изборът на Автоматично управление връща управлението на хардуера. Не използвайте това заедно с друга програма за управление на вентилатори.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Въведете число от {0} до {1}.</value>
+  </data>
 </root>

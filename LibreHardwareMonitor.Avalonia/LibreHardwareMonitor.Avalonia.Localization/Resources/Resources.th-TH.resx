@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>ป้อนตัวเลขที่ถูกต้องในทุกช่อง</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>ควบคุมอัตโนมัติ</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>ดิวตี้ไซเคิลคงที่…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>ดิวตี้ไซเคิลคงที่</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>พัดลมหรือปั๊มจะคงดิวตี้ไซเคิลนี้ไว้ไม่ว่าอุณหภูมิจะเป็นอย่างไร รวมถึงหลังจากเริ่มแอปครั้งถัดไป ค่าที่ต่ำเกินไปอาจทำให้ร้อนเกินและทำให้ฮาร์ดแวร์เสียหายได้ การออกจากแอปหรือเลือก ควบคุมอัตโนมัติ จะคืนการควบคุมให้ฮาร์ดแวร์ อย่าใช้ร่วมกับโปรแกรมควบคุมพัดลมอื่น</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>ป้อนตัวเลขตั้งแต่ {0} ถึง {1}</value>
+  </data>
 </root>

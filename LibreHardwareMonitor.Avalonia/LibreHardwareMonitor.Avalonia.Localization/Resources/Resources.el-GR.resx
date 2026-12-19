@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Εισαγάγετε έγκυρο αριθμό σε κάθε πλαίσιο.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Αυτόματος έλεγχος</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Σταθερός κύκλος λειτουργίας…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Σταθερός κύκλος λειτουργίας</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ο ανεμιστήρας ή η αντλία διατηρεί αυτόν τον κύκλο λειτουργίας ανεξάρτητα από τις θερμοκρασίες, ακόμη και μετά την επόμενη εκκίνηση της εφαρμογής. Μια πολύ χαμηλή τιμή μπορεί να προκαλέσει υπερθέρμανση και βλάβη στο υλικό σας. Με έξοδο από την εφαρμογή ή επιλογή του Αυτόματος έλεγχος, ο έλεγχος επιστρέφει στο υλικό. Μην το χρησιμοποιείτε μαζί με άλλο πρόγραμμα ελέγχου ανεμιστήρων.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Εισαγάγετε έναν αριθμό από {0} έως {1}.</value>
+  </data>
 </root>

@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Voer in elk vak een geldig getal in.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatische regeling</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Vaste dutycycle…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Vaste dutycycle</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>De ventilator of pomp behoudt deze dutycycle wat de temperaturen ook doen, ook na de volgende start van de app. Een te lage waarde kan oververhitting veroorzaken en je hardware beschadigen. Als je de app afsluit of Automatische regeling kiest, wordt de regeling teruggegeven aan de hardware. Gebruik dit niet samen met een ander programma voor ventilatorregeling.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Voer een getal van {0} tot {1} in.</value>
+  </data>
 </root>

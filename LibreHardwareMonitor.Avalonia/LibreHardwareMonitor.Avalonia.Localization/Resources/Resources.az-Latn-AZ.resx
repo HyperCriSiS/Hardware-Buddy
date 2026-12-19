@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Hər xanaya düzgün ədəd daxil edin.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Avtomatik idarəetmə</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Sabit iş dövrü…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Sabit iş dövrü</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ventilyator və ya nasos temperaturlardan asılı olmayaraq, tətbiq növbəti dəfə başladıldıqdan sonra da bu iş dövrünü saxlayır. Çox aşağı dəyər həddindən artıq qızmaya və avadanlığın zədələnməsinə səbəb ola bilər. Tətbiqdən çıxmaq və ya Avtomatik idarəetməni seçmək idarəetməni avadanlığa qaytarır. Bunu başqa ventilyator idarəetmə proqramı ilə birlikdə istifadə etməyin.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} ilə {1} arasında ədəd daxil edin.</value>
+  </data>
 </root>

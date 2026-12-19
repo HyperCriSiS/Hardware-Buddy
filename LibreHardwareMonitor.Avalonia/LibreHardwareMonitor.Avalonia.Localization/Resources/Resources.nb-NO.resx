@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Skriv inn et gyldig tall i hver boks.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatisk styring</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fast driftssyklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fast driftssyklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Viften eller pumpen beholder denne driftssyklusen uansett hva temperaturene gjør, også etter neste oppstart av appen. En for lav verdi kan føre til overoppheting og skade maskinvaren din. Avslutter du appen eller velger Automatisk styring, gis styringen tilbake til maskinvaren. Ikke bruk dette sammen med et annet program for viftestyring.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Skriv inn et tall fra {0} til {1}.</value>
+  </data>
 </root>

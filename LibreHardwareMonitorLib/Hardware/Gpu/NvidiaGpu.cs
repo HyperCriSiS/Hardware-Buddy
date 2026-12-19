@@ -1813,13 +1813,18 @@ internal sealed class NvidiaGpu : GenericGpu
 
         if (_fanControls != null)
         {
-            for (int i = 0; i < _fanControls.Length; i++)
+            foreach (Control control in _fanControls)
             {
-                _fanControls[i].ControlModeChanged -= ControlModeChanged;
-                _fanControls[i].SoftwareControlValueChanged -= SoftwareControlValueChanged;
+                // A fan without a status has no control.
+                if (control == null)
+                    continue;
 
-                if (_fanControls[i].ControlMode != ControlMode.Undefined)
-                    RestoreDefaultFanBehavior(i);
+                control.ControlModeChanged -= ControlModeChanged;
+                control.SoftwareControlValueChanged -= SoftwareControlValueChanged;
+
+                // The sensor index is the cooler ID, which does not have to start at 0.
+                if (control.ControlMode != ControlMode.Undefined)
+                    RestoreDefaultFanBehavior(control.Sensor.Index);
             }
         }
 

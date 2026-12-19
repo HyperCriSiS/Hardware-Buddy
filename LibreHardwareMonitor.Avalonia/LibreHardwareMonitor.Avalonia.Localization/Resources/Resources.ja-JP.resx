@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>すべてのボックスに有効な数値を入力してください。</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>自動制御</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>固定デューティ比…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>固定デューティ比</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>ファンまたはポンプは、温度に関係なく、アプリの次回起動後もこのデューティ比を保持します。値が低すぎると過熱してハードウェアが損傷するおそれがあります。アプリを終了するか、自動制御を選ぶと、制御がハードウェアに戻ります。他のファン制御プログラムと併用しないでください。</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>{0} から {1} までの数値を入力してください。</value>
+  </data>
 </root>

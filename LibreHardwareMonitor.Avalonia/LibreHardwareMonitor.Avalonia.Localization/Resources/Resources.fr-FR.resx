@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Saisissez un nombre valide dans chaque champ.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Contrôle automatique</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Rapport cyclique fixe…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Rapport cyclique fixe</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Le ventilateur ou la pompe conserve ce rapport cyclique quelles que soient les températures, y compris après le prochain démarrage de l'application. Une valeur trop basse peut provoquer une surchauffe et endommager votre matériel. Quitter l'application ou choisir Contrôle automatique rend le contrôle au matériel. Ne l'utilisez pas avec un autre programme de contrôle des ventilateurs.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Saisissez un nombre de {0} à {1}.</value>
+  </data>
 </root>

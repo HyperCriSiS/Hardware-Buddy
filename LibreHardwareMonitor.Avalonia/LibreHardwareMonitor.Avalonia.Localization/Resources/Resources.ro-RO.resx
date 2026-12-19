@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Introduceți un număr valid în fiecare casetă.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Control automat</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Ciclu de lucru fix…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Ciclu de lucru fix</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ventilatorul sau pompa păstrează acest ciclu de lucru indiferent de temperaturi, inclusiv după următoarea pornire a aplicației. O valoare prea mică poate supraîncălzi și deteriora hardware-ul. Ieșirea din aplicație sau alegerea opțiunii Control automat returnează controlul hardware-ului. Nu folosiți această opțiune împreună cu un alt program de control al ventilatoarelor.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Introduceți un număr de la {0} la {1}.</value>
+  </data>
 </root>

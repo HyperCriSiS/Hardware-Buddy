@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Do každého poľa zadajte platné číslo.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatické riadenie</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Pevný pracovný cyklus…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Pevný pracovný cyklus</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Ventilátor alebo čerpadlo si tento pracovný cyklus udrží bez ohľadu na teploty, aj po ďalšom spustení aplikácie. Príliš nízka hodnota môže spôsobiť prehriatie a poškodiť váš hardvér. Ukončením aplikácie alebo voľbou Automatické riadenie sa riadenie vráti hardvéru. Nepoužívajte to spolu s iným programom na riadenie ventilátorov.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Zadajte číslo od {0} do {1}.</value>
+  </data>
 </root>

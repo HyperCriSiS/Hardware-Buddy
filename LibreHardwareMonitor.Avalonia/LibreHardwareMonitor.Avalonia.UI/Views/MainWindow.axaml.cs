@@ -740,6 +740,49 @@ public sealed partial class MainWindow : DecoratedWindow
     }
 
     /// <summary>
+    /// Hands the duty cycle of the selected fan or pump back to the hardware.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private void OnControlAutomaticClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel && MainWindowViewModel.GetControl(viewModel.SelectedNode) is { } sensor)
+            viewModel.SetDutyCycle(sensor, null);
+    }
+
+    /// <summary>
+    /// Warns of the risk and asks for a fixed duty cycle of the selected fan or pump. An invalid entry is asked again.
+    /// </summary>
+    /// <param name="sender">The menu item.</param>
+    /// <param name="e">The click event.</param>
+    private async void OnControlSetClick(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel viewModel || MainWindowViewModel.GetControl(viewModel.SelectedNode) is not { Control: { } control } sensor)
+            return;
+
+        // Starts with the duty cycle in use, rounded up, so confirming unchanged does not slow the fan down. A fan that
+        // stands still starts with an empty box, so confirming does not keep it stopped.
+        float current = MathF.Ceiling(control.FixedValue ?? sensor.Value ?? 0);
+        string text = current > 0 ? current.ToString("0", CultureInfo.CurrentCulture) : string.Empty;
+
+        // The control tells its own name when it differs from the row, since it decides which fan changes.
+        string name = viewModel.SelectedNode.Name;
+        string title = LanguageResources.ControlTitle + ": " + (string.Equals(name, sensor.DefaultName, StringComparison.OrdinalIgnoreCase) ? name : name + " (" + sensor.DefaultName + ")");
+        string message = LanguageResources.ControlWarning;
+
+        while ((text = await new RenameWindow(text, title, string.Empty, message).ShowDialog<string>(this)) != null)
+        {
+            if (int.TryParse(text, NumberStyles.None, CultureInfo.CurrentCulture, out int value) && value >= control.Min && value <= control.Max)
+            {
+                viewModel.SetDutyCycle(sensor, value);
+                return;
+            }
+
+            message = string.Format(CultureInfo.CurrentCulture, LanguageResources.ControlInvalid, control.Min, control.Max);
+        }
+    }
+
+    /// <summary>
     /// Asks for the limit above which the selected sensor raises a warning.
     /// </summary>
     /// <param name="sender">The menu item.</param>
@@ -805,12 +848,18 @@ public sealed partial class MainWindow : DecoratedWindow
 
         // Renaming and limits work on one row; limits only on sensors that measure something a limit makes sense for.
         bool single = _selectedNodes.Count <= 1;
+        SensorControl control = single ? MainWindowViewModel.GetControl(viewModel.SelectedNode)?.Control : null;
         foreach (MenuItem item in menu.Items.OfType<MenuItem>())
         {
             if (item.Name == "RenameItem")
                 item.IsEnabled = single && MainWindowViewModel.CanRename(viewModel.SelectedNode);
             else if (item.Name == "CorrectItem")
                 item.IsVisible = single && viewModel.SelectedNode?.Snapshot.Parameters != null;
+            else if (item.Name is "ControlAutomaticItem" or "ControlSetItem")
+            {
+                item.IsVisible = control != null;
+                item.IsChecked = control != null && control.FixedValue.HasValue == (item.Name == "ControlSetItem");
+            }
             else if (item.Name is "LimitItem" or "LowLimitItem")
                 item.IsEnabled = single && MainWindowViewModel.CanSetLimit(viewModel.SelectedNode);
         }

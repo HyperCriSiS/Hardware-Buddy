@@ -46,7 +46,9 @@ public static class SensorTreeFanControls
 
             List<SensorTreeNodeSnapshot> fanSensors = fans.Children.Select(fan =>
             {
-                if (GetIndex(fan) is { } index && controlsByIndex.TryGetValue(index, out SensorTreeNodeSnapshot control))
+                // A control named after another fan drives that one, although its index matches this one.
+                if (GetIndex(fan) is { } index && controlsByIndex.TryGetValue(index, out SensorTreeNodeSnapshot control) &&
+                    !fans.Children.Any(other => other != fan && other.DefaultName == control.DefaultName && other.DefaultName != fan.DefaultName))
                 {
                     moved.Add(control.Identifier);
                     return Copy(fan, [Copy(control, [], LanguageResources.FanDutyCycle)], fan.Name);
@@ -97,6 +99,6 @@ public static class SensorTreeFanControls
             node.CriticalLowLimit,
             node.CriticalHighLimit,
             node.IsTemperatureDifference,
-            node.DefaultName) { Parameters = node.Parameters };
+            node.DefaultName) { Parameters = node.Parameters, Control = node.Control };
     }
 }
