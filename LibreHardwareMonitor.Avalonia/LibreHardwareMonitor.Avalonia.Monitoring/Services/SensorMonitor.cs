@@ -457,15 +457,35 @@ public sealed class SensorMonitor : IDisposable
         {
             foreach (ISensor sensor in _computer.Hardware.SelectMany(GetSensors).Where(sensor => sensor.Identifier.ToString() == request.Identifier))
             {
-                if (sensor.Control is not { } control)
+                if (GetControl(sensor) is not { } control)
                     continue;
 
-                if (request.Value is { } value)
-                    control.SetSoftware(Math.Clamp(value, control.MinSoftwareValue, control.MaxSoftwareValue));
-                else
-                    control.SetDefault();
+                // A device that fails here must not close all others, and at exit every fan still has to be handed back.
+                try
+                {
+                    if (request.Value is { } value)
+                        control.SetSoftware(Math.Clamp(value, control.MinSoftwareValue, control.MaxSoftwareValue));
+                    else
+                        control.SetDefault();
+                }
+                catch (Exception exception) when (exception is not OutOfMemoryException)
+                {
+                    ErrorOccurred?.Invoke(exception.Message);
+                }
             }
         }
+    }
+
+    /// <summary>
+    /// Gets the control of a duty cycle on a motherboard or graphics card. The library does not hand the fans of USB
+    /// coolers, fan controllers and power monitors back to the device reliably, so their duty cycle is only shown.
+    /// </summary>
+    private static IControl GetControl(ISensor sensor)
+    {
+        return sensor.SensorType == SensorType.Control &&
+               sensor.Hardware.HardwareType is HardwareType.SuperIO or HardwareType.GpuNvidia or HardwareType.GpuAmd
+            ? sensor.Control
+            : null;
     }
 
     /// <summary>
@@ -507,11 +527,12 @@ public sealed class SensorMonitor : IDisposable
     {
         _cancellation.Cancel();
 
-        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting a little keeps
-        // the process from ending in the middle of a bus access, without letting a hanging device block the exit.
+        // The polling thread applies the last renames, closes the hardware and saves the names. Waiting keeps the
+        // process from ending in the middle of a bus access or before the fans are handed back, without letting a hanging
+        // device block the exit for good.
         try
         {
-            _worker?.Wait(TimeSpan.FromSeconds(3));
+            _worker?.Wait(TimeSpan.FromSeconds(10));
         }
         catch (AggregateException)
         {
@@ -632,14 +653,21 @@ public sealed class SensorMonitor : IDisposable
         finally
         {
             // Closed hardware has no sensors to take a name; the rename would only mark the default name as chosen.
-            if (!closed)
+            try
             {
-                ApplyCorrections();
-                ApplyDutyCycles();
-                ApplyRenames();
+                if (!closed)
+                {
+                    ApplyCorrections();
+                    ApplyDutyCycles();
+                    ApplyRenames();
+                }
+            }
+            finally
+            {
+                // Always, because closing hands the fans back to the hardware.
+                CloseQuietly();
             }
 
-            CloseQuietly();
             _settings?.SaveIfChanged();
 
             // A report asked for during the exit gets no answer anymore.
@@ -811,7 +839,7 @@ public sealed class SensorMonitor : IDisposable
                     Parameters = sensor.Parameters.Count == 0
                         ? null
                         : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList(),
-                    Control = sensor.Control is { } control
+                    Control = GetControl(sensor) is { } control
                         ? new SensorControl(control.MinSoftwareValue, control.MaxSoftwareValue, control.ControlMode == ControlMode.Software ? control.SoftwareValue : null)
                         : null
                 });

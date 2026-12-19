@@ -4,8 +4,14 @@
 
 ### Added
 
-- Correct reading, in the context menu of a sensor, changes the numbers the hardware library uses for its value, as Parameters does in LibreHardwareMonitor's Windows Forms app: the offset of a motherboard temperature, the divider of a motherboard voltage, TjMax and slope of an Intel CPU. The minimum, maximum and average of the sensor start over, and Default brings the original numbers back.
-- Fan control, in the context menu of a fan or its duty cycle: Fixed duty cycle holds a percentage you enter after a warning, Automatic control hands the fan or pump back to the hardware. Exiting the app hands it back too, and the next start fixes it again.
+- Correct reading, in the context menu of a sensor, changes the numbers the hardware library uses for its value, as Parameters does in LibreHardwareMonitor's Windows Forms app, such as the offset of a motherboard temperature, the divider of a motherboard voltage, TjMax and slope of an Intel CPU. The minimum, maximum and average of the sensor start over, and Default brings the original numbers back.
+- Fan control, in the context menu of a fan or pump on the motherboard or graphics card: Fixed duty cycle holds a percentage you enter after a warning, Automatic control hands the fan or pump back to the hardware. Exiting the app hands it back too, and the next start fixes it again.
+
+### Fixed
+
+- Closing the hardware hands every fan of an NVIDIA card back to the card, also when its fans are not numbered from 0.
+- Setting or handing back a motherboard fan waits up to a second for the bus instead of giving up when another monitoring program uses it.
+- A duty cycle is no longer shown below a fan when its name belongs to another fan, as on the ASUS P8P67.
 
 ### Removed
 

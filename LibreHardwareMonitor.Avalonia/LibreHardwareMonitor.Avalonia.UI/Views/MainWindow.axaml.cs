@@ -760,14 +760,19 @@ public sealed partial class MainWindow : DecoratedWindow
         if (DataContext is not MainWindowViewModel viewModel || MainWindowViewModel.GetControl(viewModel.SelectedNode) is not { Control: { } control } sensor)
             return;
 
-        // Starts with the duty cycle in use, so confirming unchanged does not slow the fan down.
-        string text = (control.FixedValue ?? sensor.Value)?.ToString("0", CultureInfo.CurrentCulture) ?? string.Empty;
-        string title = LanguageResources.ControlTitle + ": " + viewModel.SelectedNode.Name;
+        // Starts with the duty cycle in use, rounded up, so confirming unchanged does not slow the fan down. A fan that
+        // stands still starts with an empty box, so confirming does not keep it stopped.
+        float current = MathF.Ceiling(control.FixedValue ?? sensor.Value ?? 0);
+        string text = current > 0 ? current.ToString("0", CultureInfo.CurrentCulture) : string.Empty;
+
+        // The control tells its own name when it differs from the row, since it decides which fan changes.
+        string name = viewModel.SelectedNode.Name;
+        string title = LanguageResources.ControlTitle + ": " + (string.Equals(name, sensor.DefaultName, StringComparison.OrdinalIgnoreCase) ? name : name + " (" + sensor.DefaultName + ")");
         string message = LanguageResources.ControlWarning;
 
         while ((text = await new RenameWindow(text, title, string.Empty, message).ShowDialog<string>(this)) != null)
         {
-            if (float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float value) && value >= control.Min && value <= control.Max)
+            if (int.TryParse(text, NumberStyles.None, CultureInfo.CurrentCulture, out int value) && value >= control.Min && value <= control.Max)
             {
                 viewModel.SetDutyCycle(sensor, value);
                 return;

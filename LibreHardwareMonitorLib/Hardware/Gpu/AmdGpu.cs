@@ -249,7 +249,9 @@ internal sealed class AmdGpu : GenericGpu
         }
 
         AtiAdlxx.ADLFanSpeedInfo fanSpeedInfo = new();
-        if (AtiAdlxx.ADL2_Overdrive5_FanSpeedInfo_Get(_context, _adapterInfo.AdapterIndex, 0, ref fanSpeedInfo) != AtiAdlxx.ADLStatus.ADL_OK)
+        bool isFanControllable = AtiAdlxx.ADL2_Overdrive5_FanSpeedInfo_Get(_context, _adapterInfo.AdapterIndex, 0, ref fanSpeedInfo) == AtiAdlxx.ADLStatus.ADL_OK &&
+                                 fanSpeedInfo.iMaxPercent > fanSpeedInfo.iMinPercent;
+        if (!isFanControllable)
         {
             fanSpeedInfo.iMaxPercent = 100;
             fanSpeedInfo.iMinPercent = 0;
@@ -259,7 +261,10 @@ internal sealed class AmdGpu : GenericGpu
         _fanControl.ControlModeChanged += ControlModeChanged;
         _fanControl.SoftwareControlValueChanged += SoftwareControlValueChanged;
         ControlModeChanged(_fanControl);
-        _controlSensor.Control = _fanControl;
+
+        // Newer cards take no fan speed through this interface, so they offer no control instead of one without effect.
+        if (isFanControllable)
+            _controlSensor.Control = _fanControl;
 
         Update();
     }
