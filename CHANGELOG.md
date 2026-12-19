@@ -6,6 +6,10 @@
 
 - Correct reading, in the context menu of a sensor, changes the numbers the hardware library uses for its value, as Parameters does in LibreHardwareMonitor's Windows Forms app: the offset of a motherboard temperature, the divider of a motherboard voltage, TjMax and slope of an Intel CPU. The minimum, maximum and average of the sensor start over, and Default brings the original numbers back.
 
+### Removed
+
+- LibreHardwareMonitor's Windows Forms app, with its browser page and its build artifacts. Releases of Hardware Buddy never contained it. Nothing changes in the app or its settings.
+
 ## 0.9.7 (December 14, 2026)
 
 The first release of Hardware Buddy. Everything below is new since the fork from LibreHardwareMonitor 0.9.6.
