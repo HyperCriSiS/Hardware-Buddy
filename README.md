@@ -13,7 +13,7 @@
 
 This is an independent fork of [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). It started from upstream commit [9e2d677](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/commit/9e2d677cefff5c614ecc38da88fbc447eb478e2a) of November 11, 2026, and is developed on its own from there. Hardware Buddy is its desktop app. It grew out of upstream's Avalonia app, which was still marked as in development at that point and showed only the sensor tree with value, minimum and maximum. I adapted it to my own needs, wherever the original got in my way: drives get a health verdict in plain words, sensors warn at their limits, memory timings and module profiles are readable at a glance, and the sensor tree can be grouped, sorted, filtered, renamed and pinned to a dashboard.
 
-Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows Forms app, so renamed or hidden sensors have to be set again. Files and folders keep the old names: the program file is still `LibreHardwareMonitor.Avalonia.exe`, and settings, logs and other data are still stored in folders named `LibreHardwareMonitor`. No NuGet package is published from here. Upstream changes after the fork point are not pulled in automatically; a weekly check lists new upstream commits in an issue for review, and a few open upstream pull requests were adopted by hand. This fork is not affiliated with the LibreHardwareMonitor project.
+Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows Forms app, so renamed or hidden sensors have to be set again. Files and folders keep the old names: the program file is still `LibreHardwareMonitor.Avalonia.exe`, and settings, logs and other data are still stored in folders named `LibreHardwareMonitor`. No NuGet package is published from here. Upstream changes after the fork point are not pulled in automatically; a weekly check lists new upstream commits in its run summary for review, and a few open upstream pull requests were adopted by hand. This fork is not affiliated with the LibreHardwareMonitor project.
 
 > [!IMPORTANT]
 > Hardware Buddy needs the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and administrator rights. The CPU, motherboard and memory sensors also need the [PawnIO](https://pawnio.eu) driver, version 2.0 or newer.
@@ -227,7 +227,7 @@ Changes taken from open pull requests of LibreHardwareMonitor. Credit goes to th
 - [CHANGELOG.md](CHANGELOG.md) lists the changes, [docs/board-files.md](docs/board-files.md) describes the board files, [docs/hawk-port.md](docs/hawk-port.md) what is left to adopt upstream's HAWK driver.
 - Releases and test builds, as pre-releases, are published on GitHub.
 - Dependabot keeps the packages and actions current, a weekly workflow lists new upstream commits in its run summary and ports motherboards that are new to the board data, which merge and ship as a pre-release on their own when nothing else changed, and issue and pull request templates and `AGENTS.md` describe how to contribute.
-- The Windows Forms app stays as upstream left it, except `EnableWindowsTargeting` in its project, so GitHub's dependency submission can restore it on Linux, the new Health sensor type in its web server, and the new namespace of the PawnIO class.
+- The Windows Forms app and its Aga.Controls tree view are removed, along with its browser page and its build artifacts. Hardware Buddy is the only app in this repository.
 
 ## 🛠️ Development
 
