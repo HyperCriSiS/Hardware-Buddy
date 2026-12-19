@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Gib in jedes Feld eine gültige Zahl ein.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatische Regelung</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Feste Ansteuerung…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Feste Ansteuerung</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>Der Lüfter oder die Pumpe behält diesen Wert unabhängig von den Temperaturen, auch nach dem nächsten Start der App. Ein zu niedriger Wert kann deine Hardware überhitzen und beschädigen. Wenn du die App beendest oder „Automatische Regelung“ wählst, übernimmt wieder die Hardware. Nutze das nicht zusammen mit einem anderen Programm zur Lüftersteuerung.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Gib eine Zahl von {0} bis {1} ein.</value>
+  </data>
 </root>

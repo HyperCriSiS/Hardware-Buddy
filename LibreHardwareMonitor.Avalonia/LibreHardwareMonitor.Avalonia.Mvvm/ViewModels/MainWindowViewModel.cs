@@ -145,6 +145,12 @@ public sealed class MainWindowViewModel : ObservableObject
     public event Action<string, IReadOnlyList<float>> CorrectionRequested;
 
     /// <summary>
+    /// Occurs when the user fixes the duty cycle of a fan or pump. The arguments are the identifier and the duty cycle in
+    /// percent, or null to hand it back to the hardware.
+    /// </summary>
+    public event Action<string, float?> DutyCycleRequested;
+
+    /// <summary>
     /// Occurs when the user resets the minimum, maximum and average values of all sensors.
     /// </summary>
     public event Action ResetValuesRequested;
@@ -264,6 +270,30 @@ public sealed class MainWindowViewModel : ObservableObject
     public void Correct(SensorTreeNodeViewModel node, IReadOnlyList<float> values)
     {
         CorrectionRequested?.Invoke(node.Identifier, values);
+    }
+
+    /// <summary>
+    /// Gets the row with the control of a fan or pump: the duty cycle itself, or the one shown below a fan.
+    /// </summary>
+    /// <param name="node">The row of the duty cycle or fan.</param>
+    /// <returns>The sensor with the control, or null if there is none.</returns>
+    public static SensorTreeNodeSnapshot GetControl(SensorTreeNodeViewModel node)
+    {
+        SensorTreeNodeSnapshot snapshot = node?.Snapshot;
+        if (snapshot?.Kind != SensorTreeNodeKind.Sensor)
+            return null;
+
+        return snapshot.Control != null ? snapshot : snapshot.Children.FirstOrDefault(child => child.Control != null);
+    }
+
+    /// <summary>
+    /// Fixes a duty cycle, or hands it back to the hardware.
+    /// </summary>
+    /// <param name="sensor">The sensor with the control.</param>
+    /// <param name="value">The duty cycle in percent, or null for the control by the hardware.</param>
+    public void SetDutyCycle(SensorTreeNodeSnapshot sensor, float? value)
+    {
+        DutyCycleRequested?.Invoke(sensor.Identifier, value);
     }
 
     /// <summary>

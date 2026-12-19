@@ -39,6 +39,11 @@ public sealed class SensorMonitor : IDisposable
     private readonly ConcurrentQueue<(string Identifier, IReadOnlyList<float> Values)> _corrections = new();
 
     /// <summary>
+    /// Holds duty cycles requested by the user until the polling thread applies them.
+    /// </summary>
+    private readonly ConcurrentQueue<(string Identifier, float? Value)> _dutyCycles = new();
+
+    /// <summary>
     /// The folder with the board files, or null to use none.
     /// </summary>
     private readonly string _boardDirectory;
@@ -190,6 +195,17 @@ public sealed class SensorMonitor : IDisposable
     public void Correct(string identifier, IReadOnlyList<float> values)
     {
         _corrections.Enqueue((identifier, values));
+    }
+
+    /// <summary>
+    /// Fixes the duty cycle of a fan or pump, or hands it back to the hardware. It is applied on the polling thread and
+    /// stored in the settings. Closing the hardware hands every duty cycle back, opening it fixes the stored ones again.
+    /// </summary>
+    /// <param name="identifier">The identifier of the duty cycle sensor.</param>
+    /// <param name="value">The duty cycle in percent, or null for the control by the hardware.</param>
+    public void SetDutyCycle(string identifier, float? value)
+    {
+        _dutyCycles.Enqueue((identifier, value));
     }
 
     /// <summary>
@@ -433,6 +449,26 @@ public sealed class SensorMonitor : IDisposable
     }
 
     /// <summary>
+    /// Applies the requested duty cycles.
+    /// </summary>
+    private void ApplyDutyCycles()
+    {
+        while (_dutyCycles.TryDequeue(out (string Identifier, float? Value) request))
+        {
+            foreach (ISensor sensor in _computer.Hardware.SelectMany(GetSensors).Where(sensor => sensor.Identifier.ToString() == request.Identifier))
+            {
+                if (sensor.Control is not { } control)
+                    continue;
+
+                if (request.Value is { } value)
+                    control.SetSoftware(Math.Clamp(value, control.MinSoftwareValue, control.MaxSoftwareValue));
+                else
+                    control.SetDefault();
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the sensors of a device and its child devices.
     /// </summary>
     private static IEnumerable<ISensor> GetSensors(IHardware hardware)
@@ -546,6 +582,7 @@ public sealed class SensorMonitor : IDisposable
                     }
 
                     ApplyCorrections();
+                    ApplyDutyCycles();
                     foreach (IHardware hardware in _computer.Hardware)
                     {
                         UpdateHardware(hardware);
@@ -598,6 +635,7 @@ public sealed class SensorMonitor : IDisposable
             if (!closed)
             {
                 ApplyCorrections();
+                ApplyDutyCycles();
                 ApplyRenames();
             }
 
@@ -772,7 +810,10 @@ public sealed class SensorMonitor : IDisposable
                 {
                     Parameters = sensor.Parameters.Count == 0
                         ? null
-                        : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList()
+                        : sensor.Parameters.Select(parameter => new SensorParameter(parameter.Name, parameter.Description, parameter.Value, parameter.DefaultValue)).ToList(),
+                    Control = sensor.Control is { } control
+                        ? new SensorControl(control.MinSoftwareValue, control.MaxSoftwareValue, control.ControlMode == ControlMode.Software ? control.SoftwareValue : null)
+                        : null
                 });
             }
 

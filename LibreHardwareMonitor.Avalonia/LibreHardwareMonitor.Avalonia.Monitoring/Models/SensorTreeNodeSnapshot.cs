@@ -160,6 +160,11 @@ public sealed class SensorTreeNodeSnapshot
     public IReadOnlyList<SensorParameter> Parameters { get; init; }
 
     /// <summary>
+    /// Gets the control of the fan or pump behind a duty cycle, or null if the sensor only reads it.
+    /// </summary>
+    public SensorControl Control { get; init; }
+
+    /// <summary>
     /// Gets the static hardware properties, or null for other nodes.
     /// </summary>
     public IReadOnlyDictionary<string, string> Properties { get; }

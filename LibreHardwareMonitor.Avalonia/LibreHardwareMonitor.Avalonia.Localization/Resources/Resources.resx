@@ -1582,4 +1582,19 @@
   <data name="CorrectionInvalid" xml:space="preserve">
     <value>Enter a valid number in every box.</value>
   </data>
+  <data name="ControlAutomatic" xml:space="preserve">
+    <value>Automatic control</value>
+  </data>
+  <data name="ControlSet" xml:space="preserve">
+    <value>Fixed duty cycle…</value>
+  </data>
+  <data name="ControlTitle" xml:space="preserve">
+    <value>Fixed duty cycle</value>
+  </data>
+  <data name="ControlWarning" xml:space="preserve">
+    <value>The fan or pump keeps this duty cycle whatever the temperatures do, also after the next start of the app. A value that is too low can overheat and damage your hardware. Exiting the app or choosing Automatic control hands it back to the hardware. Do not use this together with another fan control program.</value>
+  </data>
+  <data name="ControlInvalid" xml:space="preserve">
+    <value>Enter a number from {0} to {1}.</value>
+  </data>
 </root>
