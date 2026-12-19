@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>لم يبدأ الإصدار {0}، مثلًا بسبب غياب بيئة تشغيل .NET الخاصة به. يستمر التطبيق في العمل كما هو.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>تصحيح القراءة…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>تصحيح القراءة</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>أدخل رقمًا صالحًا في كل مربع.</value>
+  </data>
 </root>

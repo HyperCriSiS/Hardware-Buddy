@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>ვერსია {0} არ გაეშვა, მაგალითად იმიტომ, რომ მისი .NET გაშვების გარემო არ არის. აპი ისე აგრძელებს მუშაობას, როგორც იყო.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>ჩვენების კორექტირება…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>ჩვენების კორექტირება</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>შეიყვანეთ სწორი რიცხვი თითოეულ ველში.</value>
+  </data>
 </root>

@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>版本 {0} 未能启动，例如因为缺少其 .NET 运行时。应用将保持原样继续运行。</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>校正读数…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>校正读数</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>请在每个框中输入有效的数字。</value>
+  </data>
 </root>

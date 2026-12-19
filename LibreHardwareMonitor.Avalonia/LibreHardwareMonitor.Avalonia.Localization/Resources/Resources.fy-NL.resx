@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Ferzje {0} is net start, bygelyks om’t it .NET-runtime derfan ûntbrekt. De app bliuwt trochwurkje sa’t er is.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Mjitwearde korrigearje…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Mjitwearde korrigearje</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Fier yn elk fak in jildich getal yn.</value>
+  </data>
 </root>

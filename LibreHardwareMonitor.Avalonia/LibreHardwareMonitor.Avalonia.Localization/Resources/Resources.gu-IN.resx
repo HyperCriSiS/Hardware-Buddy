@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>સંસ્કરણ {0} શરૂ થયું નહીં, ઉદાહરણ તરીકે તેનું .NET રનટાઇમ ખૂટે છે. એપ્લિકેશન જેમ છે તેમ ચાલતી રહે છે.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>રીડિંગ સુધારો…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>રીડિંગ સુધારો</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>દરેક બોક્સમાં માન્ય સંખ્યા દાખલ કરો.</value>
+  </data>
 </root>

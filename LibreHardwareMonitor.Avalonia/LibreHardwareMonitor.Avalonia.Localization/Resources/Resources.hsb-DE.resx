@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Wersija {0} njeje so startowała, na přikład dokelž jeje wuwjedźenski čas .NET faluje. Nastawk dale běži, kaž je.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Čitanje korigować…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Čitanje korigować</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Zapisajće płaćiwe čisło do kóždeho pola.</value>
+  </data>
 </root>

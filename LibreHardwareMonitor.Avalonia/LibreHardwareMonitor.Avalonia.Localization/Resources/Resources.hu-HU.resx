@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>A(z) {0} verzió nem indult el, például mert hiányzik a .NET-futtatókörnyezete. Az alkalmazás változatlanul fut tovább.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Mért érték korrigálása…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Mért érték korrigálása</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Adjon meg érvényes számot minden mezőben.</value>
+  </data>
 </root>

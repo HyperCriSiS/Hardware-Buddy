@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versi {0} tidak bermula, contohnya kerana masa jalan .NET-nya tiada. Apl terus berjalan seperti sedia ada.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Betulkan bacaan…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Betulkan bacaan</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Masukkan nombor yang sah dalam setiap kotak.</value>
+  </data>
 </root>

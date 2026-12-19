@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Versie {0} is niet gestart, bijvoorbeeld omdat de .NET-runtime ontbreekt. De app blijft ongewijzigd draaien.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Meetwaarde corrigeren…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Meetwaarde corrigeren</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Voer in elk vak een geldig getal in.</value>
+  </data>
 </root>

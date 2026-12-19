@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>সংস্করণ {0} চালু হয়নি, যেমন এর .NET রানটাইম না থাকলে। অ্যাপ আগের মতোই চলতে থাকে।</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>রিডিং সংশোধন করুন…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>রিডিং সংশোধন</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>প্রতিটি বক্সে একটি বৈধ সংখ্যা লিখুন।</value>
+  </data>
 </root>

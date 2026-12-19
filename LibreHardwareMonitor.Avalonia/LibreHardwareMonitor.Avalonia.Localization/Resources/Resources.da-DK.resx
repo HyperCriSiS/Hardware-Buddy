@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>Version {0} blev ikke startet, f.eks. fordi dens .NET-runtime mangler. Appen kører videre, som den er.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Korriger aflæsning…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Korriger aflæsning</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Angiv et gyldigt tal i hvert felt.</value>
+  </data>
 </root>

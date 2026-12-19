@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>{0} bertsioa ez da abiarazi, adibidez bere .NET exekuzio-ingurunea falta delako. Aplikazioak dagoen bezala jarraitzen du.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>Zuzendu irakurketa…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>Zuzendu irakurketa</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>Sartu baliozko zenbaki bat koadro bakoitzean.</value>
+  </data>
 </root>

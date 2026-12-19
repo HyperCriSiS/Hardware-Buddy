@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>ਵਰਜਨ {0} ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ, ਜਿਵੇਂ ਇਸਦਾ .NET ਰਨਟਾਈਮ ਗੁੰਮ ਹੋਣ ਕਰਕੇ। ਐਪ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਚੱਲਦੀ ਰਹਿੰਦੀ ਹੈ।</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>ਰੀਡਿੰਗ ਠੀਕ ਕਰੋ…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>ਰੀਡਿੰਗ ਠੀਕ ਕਰੋ</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>ਹਰ ਬਾਕਸ ਵਿੱਚ ਜਾਇਜ਼ ਨੰਬਰ ਦਰਜ ਕਰੋ।</value>
+  </data>
 </root>

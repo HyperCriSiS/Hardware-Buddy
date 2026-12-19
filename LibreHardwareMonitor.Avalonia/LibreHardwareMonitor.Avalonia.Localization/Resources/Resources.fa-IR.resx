@@ -1573,4 +1573,13 @@
   <data name="UpdateNotStartedFormat" xml:space="preserve">
     <value>نسخه {0} اجرا نشد، مثلاً چون محیط اجرایی .NET آن موجود نیست. برنامه همان‌گونه که هست به کار ادامه می‌دهد.</value>
   </data>
+  <data name="CorrectionSet" xml:space="preserve">
+    <value>اصلاح مقدار خوانده‌شده…</value>
+  </data>
+  <data name="CorrectionTitle" xml:space="preserve">
+    <value>اصلاح مقدار خوانده‌شده</value>
+  </data>
+  <data name="CorrectionInvalid" xml:space="preserve">
+    <value>در هر کادر یک عدد معتبر وارد کنید.</value>
+  </data>
 </root>
