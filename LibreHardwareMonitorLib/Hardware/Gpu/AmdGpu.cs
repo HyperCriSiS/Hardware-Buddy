@@ -260,11 +260,14 @@ internal sealed class AmdGpu : GenericGpu
         _fanControl = new Control(_controlSensor, settings, fanSpeedInfo.iMinPercent, fanSpeedInfo.iMaxPercent);
         _fanControl.ControlModeChanged += ControlModeChanged;
         _fanControl.SoftwareControlValueChanged += SoftwareControlValueChanged;
-        ControlModeChanged(_fanControl);
 
-        // Newer cards take no fan speed through this interface, so they offer no control instead of one without effect.
+        // Newer cards take no fan speed through this interface, so they offer no control instead of one without effect, and
+        // a stored speed that could not be undone is not applied either.
         if (isFanControllable)
+        {
+            ControlModeChanged(_fanControl);
             _controlSensor.Control = _fanControl;
+        }
 
         Update();
     }

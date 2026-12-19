@@ -698,6 +698,10 @@ internal class Nct677X : ISuperIO
         if (Chip is Chip.NCT6687DR && !IsNct6687DrFanControlValid(index))
             return;
 
+        // A fan that was never set has nothing to hand back, so closing does not wait for the bus.
+        if (!value.HasValue && !_restoreDefaultFanControlRequired[index])
+            return;
+
         // A lost write leaves a fan at the wrong speed, so this waits longer for the bus than a reading does.
         if (!Mutexes.WaitIsaBus(1000))
             return;
