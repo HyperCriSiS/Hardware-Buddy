@@ -32,7 +32,7 @@ Hardware Buddy does not take over the settings of LibreHardwareMonitor's Windows
 - Hardware report for support requests, with serial numbers and names removed
 - Start with Windows, start minimized, temperatures in °F
 - 55 languages, among them Arabic, Hebrew, Persian and Urdu from right to left
-- Optional automatic updates from the GitHub releases, checked against their SHA-256 hash
+- Optional automatic updates from the GitHub releases, installed only with a valid signature of the release key
 - Two designs, Golden Times and Classic, each light, dark or like Windows, with a font of your choice
 
 ## 📦 Installation
@@ -81,7 +81,7 @@ The settings below are in **Options**, in its sections from Appearance to Other 
 | Automatic hardware limits | on | Warns when a sensor crosses a limit its hardware reports |
 | Web server | off | Serves `data.json` on port 8085 or the port set below it, only to this computer while **Only from this computer** is on |
 | Require sign-in | off | The web server answers only clients that send this user name and password (HTTP Basic); the password is stored as a hash |
-| Install new versions automatically | off | Looks for a newer release on GitHub at the chosen interval (every 6 or 12 hours, daily, weekly or a number of hours), checks it against the SHA-256 hash of the release, replaces the app and starts it again; settings and Start with Windows stay. **Update now** looks right away |
+| Install new versions automatically | off | Looks for a newer release on GitHub at the chosen interval (every 6 or 12 hours, daily, weekly or a number of hours), checks its signature, replaces the app and starts it again; settings and Start with Windows stay. **Update now** looks right away |
 | Include pre-releases | off | Pre-releases count as newer versions too |
 
 ## 🔀 Differences from upstream
@@ -126,7 +126,7 @@ I adapted the app to my own needs. Everything below differs from upstream commit
 | Golden Times | A second design and the default: blue-gray surfaces with gold as the accent, light or dark. The upstream look stays available as Classic |
 | Color mode | Light, dark or like Windows, for Golden Times and for Classic |
 | Language | 55 languages instead of English and German, chosen in the options instead of always the language of Windows; right to left for Arabic, Hebrew, Persian and Urdu |
-| Updates | Looks for a newer release on GitHub every 6 or 12 hours, daily, weekly or at an interval of your own, checks the download against the SHA-256 hash of the release, replaces itself and starts again; off by default, with pre-releases as an option |
+| Updates | Looks for a newer release on GitHub every 6 or 12 hours, daily, weekly or at an interval of your own, checks the signature of the download, replaces itself and starts again; off by default, with pre-releases as an option |
 | Settings | The view, the pinned sensors, the sensors of the tooltip, the limits, the column widths, the width of the details pane and the window's place, size and maximized state are kept between sessions; a window whose place is on no screen any more opens centered |
 
 ### Added to the hardware library

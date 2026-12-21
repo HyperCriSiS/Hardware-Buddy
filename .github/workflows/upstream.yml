@@ -367,18 +367,12 @@ jobs:
           gh run watch "$run" --exit-status --interval 60 > /dev/null || { echo "The master build failed. Needs the owner."; exit 1; }
           [ "$(git ls-remote origin refs/heads/master | cut -f1)" = "$sha" ] || { echo "Master moved during the build. Needs the owner."; exit 1; }
 
-          mkdir -p artifacts zips
-          version=""
-          for arch in x64 x86 arm64; do
-            gh run download "$run" -n "LibreHardwareMonitor.Avalonia (win-$arch)" -D "artifacts/$arch"
-            v=$(jq -r '.libraries | keys[] | select(startswith("LibreHardwareMonitor.Avalonia/")) | split("/")[1]' "artifacts/$arch/LibreHardwareMonitor.Avalonia.deps.json")
-            [ -z "$version" ] || [ "$version" = "$v" ] || { echo "The builds disagree on the version. Needs the owner."; exit 1; }
-            version=$v
-          done
+          # The signed zips of that build, so installed copies accept the update.
+          gh run download "$run" -n "Hardware Buddy release" -D release
+          zip=$(echo release/LibreHardwareMonitor-*-win-x64.zip)
+          version=${zip#release/LibreHardwareMonitor-}
+          version=${version%-win-x64.zip}
           [[ "$version" =~ ^([0-9]+\.[0-9]+\.[0-9]+)-pre([0-9]+)$ ]] || { echo "Unexpected version $version. Needs the owner."; exit 1; }
-          for arch in x64 x86 arm64; do
-            (cd "artifacts/$arch" && zip -qr "../../zips/LibreHardwareMonitor-$version-win-$arch.zip" .)
-          done
 
           {
             echo "Test build of Hardware Buddy from the current \`master\` (commit ${sha:0:7}), published automatically because it only adds boards. Not a final release."
@@ -392,6 +386,6 @@ jobs:
             echo "**How to run:** install [PawnIO](https://pawnio.eu) 2.0 or newer, which the CPU, motherboard and memory sensors need, and the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). Unpack the zip for your system (most PCs: \`win-x64\`) into any folder and start \`LibreHardwareMonitor.Avalonia.exe\`; the app needs administrator rights and asks for them when it starts. More in the [README](https://github.com/$repo#-installation)."
           } > notes.md
 
-          gh release create "v$version" zips/*.zip --target "$sha" --prerelease \
+          gh release create "v$version" release/* --target "$sha" --prerelease \
             --title "Hardware Buddy ${BASH_REMATCH[1]} pre-release ${BASH_REMATCH[2]}" --notes-file notes.md
           echo "Published pre-release v$version." | tee -a "$GITHUB_STEP_SUMMARY"
