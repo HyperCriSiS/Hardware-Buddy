@@ -19,11 +19,12 @@ namespace LibreHardwareMonitor.Avalonia.UI.Services;
 /// </summary>
 /// <param name="Version">The version, such as 0.9.7-pre130.</param>
 /// <param name="Url">The download address of the zip file.</param>
-/// <param name="Sha256">The SHA-256 hash of the zip file that GitHub reports, in hexadecimal.</param>
-public sealed record AppRelease(string Version, string Url, string Sha256);
+/// <param name="SignatureUrl">The download address of the signature of the zip file.</param>
+public sealed record AppRelease(string Version, string Url, string SignatureUrl);
 
 /// <summary>
 /// Finds newer releases on GitHub, downloads and checks them, and lets the new version copy itself over this one.
+/// A download counts only with a valid signature of the release key, whose private half GitHub never serves.
 /// </summary>
 [SupportedOSPlatform("windows")]
 public static partial class AppUpdater
@@ -56,39 +57,46 @@ public static partial class AppUpdater
         response.EnsureSuccessStatusCode();
         using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
 
-        string architecture = RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
         AppRelease newest = null;
         foreach (JsonElement release in document.RootElement.EnumerateArray())
         {
-            if (release.GetProperty("draft").GetBoolean() || (!includePreReleases && release.GetProperty("prerelease").GetBoolean()))
+            if (release.GetProperty("draft").GetBoolean())
                 continue;
 
+            // Every master build is signed, so a pre-release is told by its signed version, not by the flag on GitHub.
             string version = release.GetProperty("tag_name").GetString()?.TrimStart('v');
+            if (!includePreReleases && version?.Contains("-pre", StringComparison.Ordinal) != false)
+                continue;
+
             if (CompareVersions(version, newest?.Version ?? CurrentVersion) <= 0)
                 continue;
 
-            string name = $"LibreHardwareMonitor-{version}-win-{architecture}.zip";
+            // A release without a signature is not installed.
+            string name = ZipName(version);
+            string url = null, signatureUrl = null;
             foreach (JsonElement asset in release.GetProperty("assets").EnumerateArray())
             {
-                if (asset.GetProperty("name").GetString() != name)
-                    continue;
-
-                // GitHub reports the hash of every file uploaded since 2025. A release without one is not installed.
-                string digest = asset.TryGetProperty("digest", out JsonElement value) ? value.GetString() : null;
-                if (digest?.StartsWith("sha256:", StringComparison.Ordinal) == true)
-                    newest = new AppRelease(version, asset.GetProperty("browser_download_url").GetString(), digest["sha256:".Length..]);
+                string assetName = asset.GetProperty("name").GetString();
+                if (assetName == name)
+                    url = asset.GetProperty("browser_download_url").GetString();
+                else if (assetName == name + ".sig")
+                    signatureUrl = asset.GetProperty("browser_download_url").GetString();
             }
+
+            if (url != null && signatureUrl != null)
+                newest = new AppRelease(version, url, signatureUrl);
         }
 
         return newest;
     }
 
     /// <summary>
-    /// Downloads the zip file of a release, checks its hash and unpacks it into a folder that admits only administrators.
+    /// Downloads the zip file of a release, checks its signature and unpacks it into a folder that admits only
+    /// administrators.
     /// </summary>
     /// <param name="release">The release to download.</param>
     /// <returns>The program file of the unpacked version.</returns>
-    /// <exception cref="InvalidDataException">The download does not match the hash or holds no program file.</exception>
+    /// <exception cref="InvalidDataException">The download does not match its signature or holds no program file.</exception>
     public static async Task<string> DownloadAsync(AppRelease release)
     {
         // The new version runs from here with administrator rights and loads libraries from its own folder, so other
@@ -96,19 +104,29 @@ public static partial class AppUpdater
         string folder = PawnIoInstaller.CreateAdministratorFolder(Path.Combine(Path.GetTempPath(), FolderPrefix + Path.GetRandomFileName()));
         string zip = Path.Combine(folder, "update.zip");
 
+        string signature;
         using (CancellationTokenSource timeout = new(TimeSpan.FromMinutes(10)))
         using (HttpClient client = CreateClient())
-        await using (Stream download = await client.GetStreamAsync(release.Url, timeout.Token))
-        await using (FileStream file = File.Create(zip))
         {
-            await download.CopyToAsync(file, timeout.Token);
+            // A signature is a few hundred bytes; the zip below is streamed and not affected.
+            client.MaxResponseContentBufferSize = 4096;
+            await using (Stream download = await client.GetStreamAsync(release.Url, timeout.Token))
+            await using (FileStream file = File.Create(zip))
+            {
+                await download.CopyToAsync(file, timeout.Token);
+            }
+
+            signature = await client.GetStringAsync(release.SignatureUrl, timeout.Token);
         }
 
+        byte[] hash;
         await using (FileStream file = File.OpenRead(zip))
         {
-            if (!Convert.ToHexString(await SHA256.HashDataAsync(file)).Equals(release.Sha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("The download does not match the hash of the release.");
+            hash = await SHA256.HashDataAsync(file);
         }
+
+        if (!IsSigned(ZipName(release.Version), hash, signature))
+            throw new InvalidDataException("The download does not match the signature of the release.");
 
         string target = Path.Combine(folder, "new");
         ZipFile.ExtractToDirectory(zip, target);
@@ -246,6 +264,39 @@ public static partial class AppUpdater
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
         }
+    }
+
+    /// <summary>
+    /// Checks the signature of a zip file. The signed text is the file name and the SHA-256 hash of the file, so a
+    /// signed zip of one version or processor architecture cannot be offered as another.
+    /// </summary>
+    /// <param name="name">The file name, such as LibreHardwareMonitor-0.9.8-win-x64.zip.</param>
+    /// <param name="sha256">The SHA-256 hash of the file.</param>
+    /// <param name="signature">The ECDSA P-256 signature over SHA-256 of the signed text, DER encoded, in base64.</param>
+    /// <returns>True if the release key signed this file under this name.</returns>
+    public static bool IsSigned(string name, byte[] sha256, string signature)
+    {
+        byte[] raw;
+        try
+        {
+            raw = Convert.FromBase64String(signature.Trim());
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+
+        using Stream stream = typeof(AppUpdater).Assembly.GetManifestResourceStream("update-signing-key.pub")!;
+        using StreamReader reader = new(stream);
+        using ECDsa key = ECDsa.Create();
+        key.ImportFromPem(reader.ReadToEnd());
+        byte[] text = System.Text.Encoding.ASCII.GetBytes(name + " " + Convert.ToHexStringLower(sha256));
+        return key.VerifyData(text, raw, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence);
+    }
+
+    private static string ZipName(string version)
+    {
+        return $"LibreHardwareMonitor-{version}-win-{RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant()}.zip";
     }
 
     /// <summary>
