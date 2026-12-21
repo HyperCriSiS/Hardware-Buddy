@@ -3,6 +3,8 @@ name: master
 on:
   push:
     branches: [master]
+    # Docs alone build nothing. Not on pull requests, where the checks are required.
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   workflow_dispatch:
 
 jobs:
