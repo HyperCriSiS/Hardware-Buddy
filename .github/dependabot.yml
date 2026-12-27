@@ -16,6 +16,10 @@ updates:
         update-types:
           - minor
           - patch
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps
@@ -33,6 +37,10 @@ updates:
         update-types:
           - minor
           - patch
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     open-pull-requests-limit: 3
     commit-message:
       prefix: ci
