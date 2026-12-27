@@ -27,5 +27,6 @@
     <AvaloniaResource Include="Assets\*.png" />
     <AvaloniaResource Include="Assets\Brand\*.png" />
     <AvaloniaResource Include="Assets\Brand\*.ico" />
+    <EmbeddedResource Include="..\..\update-signing-key.pub" LogicalName="update-signing-key.pub" />
   </ItemGroup>
 </Project>
